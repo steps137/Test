@@ -4,11 +4,11 @@
     const {parseDocument,Session} = globalThis.FlashcardsCore;
     const {renderContent} = globalThis.FlashcardsMath;
     const $ = id => document.getElementById(id);
-    const levels = {1:'Базовый',2:'Средний',3:'Сложный'};
     const outcomes = {correct:'Верно',wrong:'Неверно',unknown:'Не знаю'};
     let deck = null, session = null, importVersion = 0, cancelConfirmation = null;
+    let audioContext = null;
     const debugParam = new URLSearchParams(location.search).get('debug');
-    const debug = debugParam === null || debugParam === '1';
+    const debug = debugParam === '1';
     const catalog = globalThis.FlashcardsCatalog;
     const modalTriggers = new WeakMap();
 
@@ -39,7 +39,50 @@
      */
     function setTheme(value) {
         document.documentElement.dataset.theme = value === 'night-ops' ? value : 'clarity';
-        for (const select of document.querySelectorAll('.theme-select')) select.value = document.documentElement.dataset.theme;
+        const action=value==='night-ops' ? 'Включить светлую тему' : 'Включить тёмную тему';
+        $('theme').setAttribute('aria-label',action); $('theme').title=action;
+    }
+
+    /** Play one short local tone sequence for a committed learning answer.
+     * Audio failure is deliberately non-fatal; no audio is requested for diagnostic/unknown.
+     * The page owns one lazily created context and closes it on pagehide.
+     * @param {string} outcome - correct or wrong.
+     * @returns {Promise<void>} Settles even when audio is unavailable or denied.
+     */
+    async function playAnswerSound(outcome) {
+        try {
+            const Context=globalThis.AudioContext || globalThis.webkitAudioContext;
+            if(!Context || !['correct','wrong'].includes(outcome)) return;
+            audioContext=audioContext || new Context();
+            const context=audioContext;
+            if(context.state==='suspended') await context.resume();
+            if(context.state!=='running') return;
+            const tones=outcome==='correct' ? [660,880] : [220,165];
+            const start=context.currentTime;
+            tones.forEach((frequency,index)=>{
+                const oscillator=context.createOscillator(), gain=context.createGain();
+                const when=start+index*0.09;
+                oscillator.type='sine'; oscillator.frequency.value=frequency;
+                gain.gain.setValueAtTime(0,when);
+                gain.gain.linearRampToValueAtTime(0.12,when+0.008);
+                gain.gain.exponentialRampToValueAtTime(0.001,when+0.075);
+                oscillator.connect(gain); gain.connect(context.destination);
+                oscillator.onended=()=>{oscillator.disconnect(); gain.disconnect();};
+                oscillator.start(when); oscillator.stop(when+0.08);
+            });
+        } catch { /* Visual feedback and session progress do not depend on audio. */ }
+    }
+
+    /** Show shape and accessible text only for learning; no answer key enters diagnostic DOM.
+     * @param {string} outcome - Committed correct/wrong/unknown result.
+     */
+    function showAnswerIndicator(outcome) {
+        const indicator=$('answer-indicator');
+        const glyph=element('span',{correct:'✓',wrong:'✕',unknown:'?'}[outcome]);
+        glyph.setAttribute('aria-hidden','true');
+        indicator.className='answer-indicator '+outcome;
+        indicator.replaceChildren(glyph,element('span',outcome==='unknown' ? 'Ответ: не знаю' : outcomes[outcome],'sr-only'));
+        indicator.hidden=false; indicator.focus();
     }
 
     /** Open a single native modal and remember its initiating control.
@@ -214,7 +257,7 @@
         $('progress').max=session.length; $('progress').value=session.records.length;
         $('question-topic').textContent=deck.topics.find(topic=>topic.id===card.topicId).title;
         $('question-level').hidden=session.mode==='diagnostic';
-        $('question-level').textContent=session.mode==='learning' ? levels[card.level]+' · '+card.level+'/3' : '';
+        $('question-level').textContent=session.mode==='learning' ? card.level+'/5' : '';
         $('question-heading').textContent='Вопрос '+(session.records.length+1);
         renderContent($('question-text'),card.question);
         $('options').replaceChildren(); $('answers').disabled=false;
@@ -227,8 +270,24 @@
         }
         $('submit-answer').textContent='Ответить'; $('submit-answer').disabled=true; $('unknown').disabled=false;
         $('explain').disabled=true; $('explain').title=session.mode==='diagnostic' ? 'Объяснения доступны в итогах диагностики.' : 'Сначала ответьте или нажмите «Не знаю».';
+        $('hint').disabled=session.mode==='diagnostic' || !card.hint;
+        $('hint').title=session.mode==='diagnostic' ? 'Подсказки доступны в итогах диагностики.' : card.hint ? '' : 'В этом наборе v2 нет авторских подсказок.';
+        $('hint-unavailable').hidden=session.mode!=='learning' || Boolean(card.hint);
+        $('hint').setAttribute('aria-describedby','hint-unavailable');
+        $('answer-indicator').hidden=true; $('answer-indicator').replaceChildren();
+        $('answer-status').textContent='';
         $('feedback').hidden=true;
         show('test','question-heading');
+    }
+
+    /** Open only the separately authored hint; selection and Session are left untouched.
+     * @param {object} card - Current or reviewed card with a nonempty hint.
+     */
+    function hint(card) {
+        if(!card?.hint) return;
+        renderContent($('hint-question'),card.question);
+        renderContent($('hint-body'),card.hint);
+        openModal('hint-dialog',$('hint-close'));
     }
 
     /** Open the shared explanation presentation; the final paragraph is the solution/answer.
@@ -240,7 +299,6 @@
         const body=$('explanation-body'); body.replaceChildren();
         if(record.outcome==='wrong') {
             const mistake=element('div','','distractor');
-            mistake.append(element('h3','Разбор вашего ответа'));
             const text=element('p','','rich'); renderContent(text,record.card.errors.find(item=>item.id===record.choice).text);
             mistake.append(text); body.append(mistake);
         }
@@ -258,9 +316,15 @@
         $('submit-answer').disabled=false; $('submit-answer').textContent='Дальше';
         $('explain').disabled=session.mode!=='learning';
         $('explain').title=session.mode==='diagnostic' ? 'Объяснения доступны в итогах диагностики.' : '';
-        $('feedback').hidden=false; $('progress').value=session.records.length;
-        $('answer-status').textContent=session.mode==='diagnostic' ? 'Ответ принят. Разбор будет доступен после завершения.' : outcomes[record.outcome]+'.';
-        $('answer-status').focus();
+        $('progress').value=session.records.length;
+        if(session.mode==='diagnostic') {
+            $('feedback').hidden=false;
+            $('answer-status').textContent='Ответ принят. Разбор будет доступен после завершения.';
+            $('answer-status').focus();
+        } else {
+            showAnswerIndicator(record.outcome);
+            if(record.outcome!=='unknown') void playAnswerSound(record.outcome);
+        }
     }
     /** Create a topic metric with counts as a textual equivalent to its bar.
      * @param {object} item - Aggregated count group.
@@ -288,7 +352,7 @@
             const card = element('div','','score-item'); card.append(element('strong',String(value)),element('span',label)); $('score').append(card);
         }
         $('topic-results').replaceChildren(...summary.topics.map(metric));
-        $('level-results').replaceChildren(...summary.levels.map(item=>metric({...item,title:`${item.level} · ${levels[item.level]}`})));
+        $('level-results').replaceChildren(...summary.levels.map(item=>metric({...item,title:`${item.level}/5`})));
         $('recommendations').replaceChildren();
         for (const item of summary.topics) {
             const text = !item.total ? `${item.title}: не проверено. Выделите вопросы для этой подтемы в новом тесте.` : item.wrong + item.unknown ? `${item.title}: повторите решения ${item.wrong + item.unknown} вопросов с ошибками или «Не знаю», затем потренируйтесь на новых карточках.` : `${item.title}: в этой выборке ${item.correct} из ${item.total} верно. Для более широкого охвата попробуйте новые вопросы.`;
@@ -299,7 +363,7 @@
         session.records.forEach((record,index)=>{
             const details = element('details','','review-item');
             const topic = deck.topics.find(item=>item.id===record.card.topicId);
-            details.append(element('summary',`${index+1}. ${topic.title} · ${levels[record.card.level]} · ${outcomes[record.outcome]}`));
+            details.append(element('summary',`${index+1}. ${topic.title} · ${record.card.level}/5 · ${outcomes[record.outcome]}`));
             const question = element('div','','rich question-text'); renderContent(question,record.card.question); details.append(question);
             const selected = element('p','','rich');
             if (record.choice === null) selected.textContent='Ваш ответ: «Не знаю».';
@@ -307,7 +371,12 @@
             details.append(selected);
             const button=element('button','Объясни','secondary'); button.type='button'; button.setAttribute('aria-haspopup','dialog');
             button.addEventListener('click',()=>explain(record));
-            details.append(button); $('review').append(details);
+            const hintButton=element('button','Подсказка','secondary'); hintButton.type='button'; hintButton.setAttribute('aria-haspopup','dialog');
+            hintButton.disabled=!record.card.hint;
+            hintButton.addEventListener('click',()=>hint(record.card));
+            const actions=element('div','','actions'); actions.append(hintButton,button); details.append(actions);
+            if(!record.card.hint) details.append(element('p','В этом наборе v2 нет авторских подсказок.','muted'));
+            $('review').append(details);
         });
         show('results','results-title');
     }
@@ -316,9 +385,8 @@
     for(const dialog of document.querySelectorAll('dialog')) {
         dialog.addEventListener('close',()=>restoreModalFocus(dialog));
     }
-    for(const select of document.querySelectorAll('.theme-select')) select.addEventListener('change',()=>setTheme(select.value));
+    $('theme').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='clarity' ? 'night-ops' : 'clarity'));
     setTheme('clarity');
-    $('debug-notice').hidden=!debug;
     fillFilter('filter-subject',['Математика','Физика','Компьютер',...catalog.map(item=>item.metadata.subject)]);
     fillFilter('filter-level',['Начальная школа','Средняя школа','Старшая школа','Высшая школа','Эксперт',...catalog.map(item=>item.metadata.education_level)]);
     for(const id of ['filter-subject','filter-topic','filter-level']) $(id).addEventListener('change',renderCatalog);
@@ -330,6 +398,7 @@
     $('paste-cancel').addEventListener('click',()=>closeModal('paste-dialog'));
     $('paste-form').addEventListener('submit',event=>{event.preventDefault(); void importDeck(Promise.resolve($('paste').value),'текст из поля',true);});
     $('explanation-close').addEventListener('click',()=>closeModal('explanation-dialog'));
+    $('hint-close').addEventListener('click',()=>closeModal('hint-dialog'));
 
     const zone=$('drop-zone');
     const isFileDrag=event=>[...(event.dataTransfer?.types || [])].includes('Files');
@@ -358,6 +427,7 @@
         else {const input=document.querySelector('input[name=answer]:checked'); if(input) submit(input.value);}
     });
     $('unknown').addEventListener('click',()=>submit(null));
+    $('hint').addEventListener('click',()=>{if(session && !session.done && session.mode==='learning') hint(session.current.card);});
     $('explain').addEventListener('click',()=>{if(session?.current?.answered && session.mode==='learning') explain(session.records.at(-1));});
     $('finish').addEventListener('click',async()=>{
         const active=session;
@@ -366,4 +436,5 @@
     });
     $('back').addEventListener('click',()=>{session=null; setup();});
     window.addEventListener('beforeunload',event=>{if(session && !session.done) {event.preventDefault(); event.returnValue='';}});
+    window.addEventListener('pagehide',()=>{const context=audioContext; audioContext=null; if(context) void context.close().catch(()=>{});});
 })();

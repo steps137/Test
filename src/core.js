@@ -1,15 +1,15 @@
-/** Strict v2 card import and adaptive sessions; no DOM, persistence or network. */
+/** Strict v3/v2 card import and adaptive sessions; no DOM, persistence or network. */
 (function (root) {
     'use strict';
     const math = typeof module !== 'undefined' && module.exports ? require('./math.js') : root.FlashcardsMath;
     const ID = '[a-z][a-z0-9-]{0,63}';
     const topicPattern = new RegExp('^# (' + ID + ') \\| (.+)$');
-    const cardPattern = new RegExp('^## (' + ID + ') \\| ([123])$');
+    const cardPattern = new RegExp('^## (' + ID + ') \\| ([1-5])$');
     const optionPattern = new RegExp('^(' + ID + ') \\| (.+)$');
 
-    /** Parse an entire v2 document before any caller state can change.
+    /** Parse an entire v3 or strict legacy v2 document before caller state changes.
      * @param {string} source - UTF-8-decoded text, at most 2 MiB encoded.
-     * @returns {{title:string,metadata:object,topics:Array<object>,cards:Array<object>}} Validated deck; metadata contains supplied string fields.
+     * @returns {{title:string,metadata:object,topics:Array<object>,cards:Array<object>}} Validated deck; cards have string hints in v3 and null hints in v2.
      * @throws {Error} With a line/card location for malformed metadata, structure or formulas, including unsupported v1.
      */
     function parseDocument(source) {
@@ -31,7 +31,7 @@
             const start = pos;
             while (pos < lines.length && lines[pos] !== until) {
                 const line = lines[pos].trim();
-                if (/^#{1,6}(?:\s|$)/.test(line) || /^(?:Вопрос:|Варианты:|Объяснение:|Ошибки:|Ответ:.*|Формат:.*|---)$/.test(line) || new RegExp('^(?:- )?' + ID + ' \\| ').test(line)) {
+                if (/^#{1,6}(?:\s|$)/.test(line) || /^(?:Вопрос:|Варианты:|Объяснение:|Ошибки:|Ответ:.*|Формат:.*|---)$/.test(line) || (hasHint && /^Подсказка:/.test(line)) || new RegExp('^(?:- )?' + ID + ' \\| ').test(line)) {
                     fail('зарезервированная структурная строка внутри ' + marker + '. Ожидается «' + until + '».');
                 }
                 pos++;
@@ -58,7 +58,7 @@
             return result;
         }
         skip();
-        if (lines.slice(pos,pos+5).some(line=>line==='Формат: adaptive-cards-v1')) fail('старая версия adaptive-cards-v1 не поддерживается. Преобразуйте набор в adaptive-cards-v2 по инструкции.');
+        if (lines.slice(pos,pos+5).some(line=>line==='Формат: adaptive-cards-v1')) fail('старая версия adaptive-cards-v1 не поддерживается. Преобразуйте набор в adaptive-cards-v3 по инструкции.');
         take('---');
         const allowed = new Set(['title','format','subject','topic','education_level']);
         while (pos < lines.length && lines[pos] !== '---') {
@@ -81,7 +81,9 @@
         }
         take('---');
         if (!deck.metadata.title || !deck.metadata.format) fail('нужны метаполя title и format.');
-        if (deck.metadata.format !== 'adaptive-cards-v2') fail('версия ' + deck.metadata.format + ' не поддерживается; нужен adaptive-cards-v2. Для v1 требуется преобразование.');
+        if (!['adaptive-cards-v2','adaptive-cards-v3'].includes(deck.metadata.format)) fail('версия ' + deck.metadata.format + ' не поддерживается; нужен adaptive-cards-v3 или adaptive-cards-v2. Для v1 требуется преобразование.');
+        const hasHint = deck.metadata.format === 'adaptive-cards-v3';
+        const maxLevel = hasHint ? 5 : 3;
         deck.title = deck.metadata.title; skip();
         let topic = null;
         while (pos < lines.length) {
@@ -96,8 +98,9 @@
                 continue;
             }
             const cardMatch = cardPattern.exec(lines[pos]);
-            if (!topic || !cardMatch) fail('ожидается тема «# id | Название» или карточка «## id | 1/2/3».');
+            if (!topic || !cardMatch) fail('ожидается тема «# id | Название» или карточка «## id | N», N от 1 до ' + maxLevel + '.');
             const id = cardMatch[1], level = Number(cardMatch[2]);
+            if (level > maxLevel) fail('уровень карточки для ' + deck.metadata.format + ' должен быть от 1 до ' + maxLevel + '.');
             if (cardIds.has(id)) fail('повтор ID карточки ' + id + '.');
             pos++;
             const question = block('### Вопрос','### Варианты'); take('### Варианты');
@@ -107,14 +110,15 @@
             const answer = lines[pos];
             if (!new RegExp('^' + ID + '$').test(answer || '') || !options.some(item=>item.id===answer)) fail('карточка ' + id + ': ответ должен ссылаться на существующий ID.');
             pos++;
+            const hint = hasHint ? block('### Подсказка','### Объяснение') : null;
             const explanation = block('### Объяснение','### Ошибки'); take('### Ошибки');
             const errors = entries(5);
             const wrongIds = options.filter(item=>item.id!==answer).map(item=>item.id);
             if (errors.length !== wrongIds.length || errors.some(item=>!wrongIds.includes(item.id))) fail('карточка ' + id + ': нужно пояснение каждого неверного варианта и только его.');
             try {
-                [question,explanation,...options.map(item=>item.text),...errors.map(item=>item.text)].forEach(text=>math.splitContent(text));
+                [question,...(hint === null ? [] : [hint]),explanation,...options.map(item=>item.text),...errors.map(item=>item.text)].forEach(text=>math.splitContent(text));
             } catch (error) { fail('карточка ' + id + ': ' + error.message); }
-            deck.cards.push({id,topicId:topic.id,level,question,options,answer,explanation,errors});
+            deck.cards.push({id,topicId:topic.id,level,question,options,answer,hint,explanation,errors});
             topic.count++; cardIds.add(id); skip();
             if (deck.cards.length > 2000) fail('больше 2000 карточек.');
         }
@@ -151,7 +155,7 @@
             this.pool = deck.cards.filter(card => ids.has(card.topicId));
             if (!this.topics.length || ids.size !== this.topics.length || !Number.isInteger(settings.length) || settings.length < 1 || settings.length > this.pool.length || !['learning','diagnostic'].includes(settings.mode)) throw new Error('Проверьте подтемы, режим и длину теста.');
             this.length = settings.length; this.mode = settings.mode; this.random = random;
-            this.states = Object.fromEntries(this.topics.map(topic => [topic.id,{level:2,streak:0,asked:0}]));
+            this.states = Object.fromEntries(this.topics.map(topic => [topic.id,{level:3,streak:0,asked:0}]));
             this.seen = new Set(); this.records = []; this.current = null; this.done = false;
             this.draw();
         }
@@ -186,7 +190,7 @@
             const outcome = choice === null ? 'unknown' : choice === card.answer ? 'correct' : 'wrong';
             if (outcome === 'correct') {
                 state.streak++;
-                if (state.streak === 2) { state.level = Math.min(3,state.level + 1); state.streak = 0; }
+                if (state.streak === 2) { state.level = Math.min(5,state.level + 1); state.streak = 0; }
             } else { state.level = Math.max(1,state.level - 1); state.streak = 0; }
             const record = {card,choice,outcome,before,after:state.level};
             this.records.push(record); this.current.answered = true;
@@ -206,13 +210,13 @@
         finish() { this.done = true; this.current = null; }
 
         /** Aggregate actual answers, including selected but untested topics.
-         * @returns {object} Counts and topic/actual-level groups; no inferred mastery scores.
+         * @returns {object} Counts and topic/actual-level groups 1–5, including zeros; no inferred mastery scores.
          */
         summary() {
             const counts = records => ({total:records.length,correct:records.filter(r=>r.outcome==='correct').length,wrong:records.filter(r=>r.outcome==='wrong').length,unknown:records.filter(r=>r.outcome==='unknown').length});
             return {...counts(this.records),planned:this.length,
                 topics:this.topics.map(topic=>({...topic,...counts(this.records.filter(r=>r.card.topicId===topic.id))})),
-                levels:[1,2,3].map(level=>({level,...counts(this.records.filter(r=>r.card.level===level))}))};
+                levels:[1,2,3,4,5].map(level=>({level,...counts(this.records.filter(r=>r.card.level===level))}))};
         }
     }
     const api = Object.freeze({parseDocument,shuffle,Session});

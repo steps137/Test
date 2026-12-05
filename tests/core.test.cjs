@@ -10,7 +10,11 @@ const root=path.resolve(__dirname,'..');
 const example=fs.readFileSync(path.join(root,'examples/geometry.md'),'utf8');
 const deck=core.parseDocument(example);
 const instruction=fs.readFileSync(path.join(root,'docs/lib/card-generation-instruction.md'),'utf8').replace(/\r\n?/g,'\n');
-const mini=instruction.match(/```markdown\n([\s\S]*?)\n```/)[1];
+const instructionMini=instruction.match(/```markdown\n([\s\S]*?)\n```/)[1];
+// Keep legacy fixtures strict v2 even when the reader-facing instruction moves to v3.
+const mini=instructionMini.replace('adaptive-cards-v3','adaptive-cards-v2').replace(/### Подсказка\n[\s\S]*?(?=### Объяснение)/g,'');
+const hint='Вспомните правило.\nСопоставьте известные величины с $x^2$.';
+const v3=mini.replace('adaptive-cards-v2','adaptive-cards-v3').replaceAll('### Объяснение','### Подсказка\n'+hint+'\n### Объяснение');
 
 /** Reproducible RNG for multiple routing samples.
  * @param {number} seed - Integer seed.
@@ -28,7 +32,7 @@ test('geometry covers 3 topics, 3 levels, 4 cards in every cell',()=>{
  assert.equal(deck.cards.length,36);assert.equal(deck.topics.length,3);
  for(const topic of deck.topics)for(const level of [1,2,3])assert.equal(deck.cards.filter(c=>c.topicId===topic.id&&c.level===level).length,4);
 });
-test('instruction supplies an actually importable complete file',()=>{assert.equal(core.parseDocument(mini).cards.length,2);});
+test('instruction supplies an actually importable complete file',()=>{assert.equal(core.parseDocument(instructionMini).cards.length,2);});
 
 test('BOM, CRLF and blank separators remain compatible',()=>{assert.equal(core.parseDocument('\uFEFF\n'+mini.replaceAll('\n','\r\n')).cards.length,2);});
 
@@ -46,9 +50,62 @@ test('v2 metadata is retained; custom imports may omit catalog metadata',()=>{
  assert.equal(core.parseDocument(custom).metadata.subject,undefined);
  assert.equal(core.parseDocument(mini.replace('title: "Геометрия — мини-пример"',"title: 'Учитель''s набор'")).title,"Учитель's набор");
 });
+
+test('v3 accepts every level 1–5 with a separate multiline hint; v2 keeps null hints',()=>{
+ for(const level of [1,2,3,4,5]) {
+  const parsed=core.parseDocument(v3.replace('## triangle-angles | 1','## triangle-angles | '+level));
+  assert.equal(parsed.cards[0].level,level);assert.equal(parsed.cards[0].hint,hint);
+  assert.notEqual(parsed.cards[0].hint,parsed.cards[0].explanation);
+ }
+ assert.ok(core.parseDocument(mini).cards.every(card=>card.hint===null));
+ for(const level of [4,5])assert.throws(()=>core.parseDocument(mini.replace('## triangle-area | 2','## triangle-area | '+level)));
+ assert.throws(()=>core.parseDocument(v3.replace('adaptive-cards-v3','adaptive-cards-v2')));
+});
+
+test('v3 rejects missing, blank, duplicate, malformed and misordered hints and out-of-range levels',()=>{
+ const hintField='### Подсказка\n'+hint+'\n';
+ const bad=[v3.replace(hintField,''),v3.replace(hint,'  \n  '),v3.replace(hintField,hintField+hintField),
+  v3.replace('### Подсказка','Подсказка:'),v3.replace('### Подсказка','### Подсказка:'),
+  v3.replace('### Ответ\na\n'+hintField,hintField+'### Ответ\na\n'),
+  v3.replace('### Объяснение','### Вопрос'),v3.replace(hint,'x'.repeat(12001))];
+ for(const level of [0,6,-1,1.5])bad.push(v3.replace('## triangle-area | 2','## triangle-area | '+level));
+ for(const source of bad){assert.notEqual(source,v3);assert.throws(()=>core.parseDocument(source),/Строка/);}
+});
+
+test('v3 hints share reserved-line and formula validation without interpreting raw HTML',()=>{
+ for(const inserted of ['Ответ: a','Подсказка: текст','### Ответ','#### title','# rogue','a | stray','- a | stray','---']) {
+  assert.throws(()=>core.parseDocument(v3.replace(hint,inserted+'\n'+hint)),undefined,inserted);
+ }
+ for(const formula of ['$\\unsupported{x}$','текст $x','$$x$','$x^$']) {
+  assert.throws(()=>core.parseDocument(v3.replace(hint,()=>formula)),/карточка triangle-angles/,formula);
+ }
+ const payload='<img src=x onerror=alert(1)><script>alert(2)</script>';
+ const parsed=core.parseDocument(v3.replace(hint,payload));
+ assert.equal(parsed.cards[0].hint,payload);assert.equal(math.splitContent(parsed.cards[0].hint)[0].text,payload);
+ assert.equal(core.parseDocument(v3.replace(hint,'x'.repeat(12000))).cards[0].hint.length,12000);
+});
+
+test('legacy v2 permits literal hint-colon prose while v3 rejects malformed hint fields',()=>{
+ const prose='Подсказка: вспомните правило.';
+ for(const field of ['### Вопрос','### Объяснение']) {
+  const legacy=core.parseDocument(mini.replace(field+'\n',field+'\n'+prose+'\n'));
+  const property=field==='### Вопрос'?'question':'explanation';
+  assert.ok(legacy.cards[0][property].startsWith(prose+'\n'));
+  assert.equal(legacy.cards[0].hint,null);
+  assert.throws(()=>core.parseDocument(v3.replace(field+'\n',field+'\n'+prose+'\n')),/зарезервированная структурная строка/);
+ }
+ assert.throws(()=>core.parseDocument(mini.replace('### Объяснение','### Подсказка\n'+prose+'\n### Объяснение')));
+});
+
+test('a malformed later v3 card rejects the whole document without touching a prior parsed deck',()=>{
+ const prior=core.parseDocument(v3),snapshot=JSON.stringify(prior);
+ const lastHint=v3.lastIndexOf('### Подсказка');
+ assert.throws(()=>core.parseDocument(v3.slice(0,lastHint)+v3.slice(lastHint).replace('### Подсказка','### Неизвестное')));
+ assert.equal(JSON.stringify(prior),snapshot);
+});
 test('empty, old/unknown versions, missing/duplicate/unknown metadata and YAML constructs fail',()=>{
  const header='format: adaptive-cards-v2';
- const bad=['','# Старый\nФормат: adaptive-cards-v1\n',malformed(header,'format: adaptive-cards-v3'),
+ const bad=['','# Старый\nФормат: adaptive-cards-v1\n',malformed(header,'format: adaptive-cards-v4'),
   malformed(header,''),malformed(header,header+'\n'+header),malformed(header,header+'\nunknown: value'),
   malformed(header,header+'\nsubject: x'),malformed('title: "Геометрия — мини-пример"','title: ""'),
   malformed('title: "Геометрия — мини-пример"','title: [one, two]'),malformed('title: "Геометрия — мини-пример"','title: &anchor text'),
@@ -103,17 +160,54 @@ test('settings reject invalid topic IDs, mode and non-integer/out-of-range lengt
  for(const settings of [{length:0},{length:13},{length:1.2},{topicIds:[]},{topicIds:['unknown']},{mode:'other'}])assert.throws(()=>session(settings));
 });
 test('two consecutive successes promote; an error and unknown demote and reset streak',()=>{
- const s=session();assert.equal(s.current.card.level,2);
- s.answer(s.current.card.answer);assert.equal(s.states.triangles.level,2);s.next();
- s.answer(s.current.card.answer);assert.equal(s.states.triangles.level,3);s.next();assert.equal(s.current.card.level,3);
- s.answer(s.current.card.options.find(o=>o.id!==s.current.card.answer).id);assert.equal(s.states.triangles.level,2);assert.equal(s.states.triangles.streak,0);s.next();
- s.answer(null);assert.equal(s.states.triangles.level,1);assert.equal(s.summary().unknown,1);
+ const s=session();assert.equal(s.current.card.level,3);
+ s.answer(s.current.card.answer);assert.equal(s.states.triangles.level,3);s.next();
+ s.answer(s.current.card.answer);assert.equal(s.states.triangles.level,4);s.next();assert.equal(s.current.card.level,3);
+ s.answer(s.current.card.options.find(o=>o.id!==s.current.card.answer).id);assert.equal(s.states.triangles.level,3);assert.equal(s.states.triangles.streak,0);s.next();
+ s.answer(null);assert.equal(s.states.triangles.level,2);assert.equal(s.summary().unknown,1);
 });
 test('topic knowledge/streaks remain independent under mixed answers',()=>{
  const s=session({topicIds:deck.topics.map(t=>t.id),length:12});
  while(!s.done){const c=s.current.card;s.answer(c.topicId==='triangles'?c.answer:null);s.next();}
- assert.equal(s.states.triangles.level,3);assert.equal(s.states.areas.level,1);assert.equal(s.states.circles.level,1);
+ assert.equal(s.states.triangles.level,5);assert.equal(s.states.areas.level,1);assert.equal(s.states.circles.level,1);
  assert.equal(s.summary().topics.find(t=>t.id==='triangles').correct,4);
+});
+
+test('adaptation clamps at both bounds, resets successful pairs, and summary keeps five zero groups',()=>{
+ const s=session();
+ const initial=s.summary();assert.deepEqual(initial.levels.map(group=>group.level),[1,2,3,4,5]);
+ assert.ok(initial.levels.every(group=>group.total===0&&group.correct===0&&group.wrong===0&&group.unknown===0));
+ for(let index=0;index<6;index++) {
+  const record=s.answer(s.current.card.answer);
+  assert.equal(record.before,3+Math.min(2,Math.floor(index/2)));
+  assert.equal(record.after,3+Math.min(2,Math.floor((index+1)/2)));
+  assert.equal(s.states.triangles.streak,(index+1)%2);s.next();
+ }
+ for(const expected of [4,3,2,1,1,1]) {
+  const record=s.answer(null);assert.equal(record.after,expected);assert.equal(s.states.triangles.streak,0);s.next();
+ }
+ assert.equal(s.summary().levels.find(group=>group.level===5).total,0);
+});
+
+test('five-level pool actually selects levels 4 and 5 and counts actual card levels',()=>{
+ const base=core.parseDocument(v3).cards[0];
+ const full={title:'Five levels',topics:[{id:'all',title:'All',count:10}],cards:[]};
+ for(const level of [1,2,3,4,5])for(let copy=0;copy<2;copy++)full.cards.push({...base,id:'card-'+level+'-'+copy,topicId:'all',level});
+ const s=new core.Session(full,{topicIds:['all'],length:10,mode:'learning'},random(1));
+ while(!s.done){s.answer(s.current.card.answer);s.next();}
+ assert.deepEqual(s.records.slice(0,6).map(record=>record.card.level),[3,3,4,4,5,5]);
+ assert.deepEqual(s.summary().levels.map(group=>[group.level,group.total,group.correct]),[[1,2,2],[2,2,2],[3,2,2],[4,2,2],[5,2,2]]);
+});
+
+test('answering a different topic preserves the pending success streak',()=>{
+ const s=session({topicIds:['triangles','areas'],length:4});
+ const first=s.current.card.topicId,other=first==='triangles'?'areas':'triangles';
+ s.answer(s.current.card.answer);s.next();assert.equal(s.current.card.topicId,other);
+ s.answer(null);assert.deepEqual([s.states[first].level,s.states[first].streak],[3,1]);s.next();
+ // Equal coverage may select either topic; its state remains independent in both cases.
+ while(!s.done){const card=s.current.card;s.answer(card.topicId===first?card.answer:null);s.next();}
+ assert.deepEqual([s.states[first].level,s.states[first].streak],[4,0]);
+ assert.deepEqual([s.states[other].level,s.states[other].streak],[1,0]);
 });
 test('no repeats, balanced coverage and exact length over 50 RNG seeds',()=>{
  for(let seed=0;seed<50;seed++){
@@ -125,8 +219,8 @@ test('no repeats, balanced coverage and exact length over 50 RNG seeds',()=>{
  }
 });
 test('fallback chooses nearest, simpler on tie; exhausted topics redistribute',()=>{
- const sparse={title:'sparse',topics:[{id:'a',title:'A',count:2},{id:'b',title:'B',count:1}],cards:[{...deck.cards[0],id:'a-low',topicId:'a',level:1},{...deck.cards[1],id:'a-high',topicId:'a',level:3},{...deck.cards[2],id:'b-only',topicId:'b',level:1}]};
- const s=new core.Session(sparse,{topicIds:['a'],length:2,mode:'learning'},random(2));assert.equal(s.current.card.level,1);s.answer(null);s.next();assert.equal(s.current.card.level,3);s.answer(null);s.next();assert.equal(s.records.length,2);
+ const sparse={title:'sparse',topics:[{id:'a',title:'A',count:2},{id:'b',title:'B',count:1}],cards:[{...deck.cards[0],id:'a-low',topicId:'a',level:2},{...deck.cards[1],id:'a-high',topicId:'a',level:4},{...deck.cards[2],id:'b-only',topicId:'b',level:1}]};
+ const s=new core.Session(sparse,{topicIds:['a'],length:2,mode:'learning'},random(2));assert.equal(s.current.card.level,2);s.answer(null);s.next();assert.equal(s.current.card.level,4);s.answer(null);s.next();assert.equal(s.records.length,2);
  const all=new core.Session(sparse,{topicIds:['a','b'],length:3,mode:'learning'},random(2));while(!all.done){all.answer(null);all.next();}assert.equal(all.records.length,3);
 });
 test('short test preserves explicitly untested selected topics',()=>{
@@ -144,7 +238,7 @@ test('shuffling preserves keys/explanations across 50 randomized option orders',
  assert.ok(orders.size>1);assert.deepEqual(deck.cards[0].options.map(o=>o.id),original);
 });
 test('early finish and new independent session do not count pending or previous cards',()=>{
- const s=session();s.finish();assert.equal(s.summary().total,0);assert.throws(()=>s.answer(null));const next=session();assert.equal(next.summary().total,0);assert.equal(next.states.triangles.level,2);
+ const s=session();s.finish();assert.equal(s.summary().total,0);assert.throws(()=>s.answer(null));const next=session();assert.equal(next.summary().total,0);assert.equal(next.states.triangles.level,3);
 });
 test('analytics reconcile outcomes, actual levels and topic denominators',()=>{
  const s=session({topicIds:deck.topics.map(t=>t.id),length:12});let i=0;
@@ -156,7 +250,7 @@ test('analytics reconcile outcomes, actual levels and topic denominators',()=>{
 test('distributable is reproducible and embeds catalog metadata from validated source headers',()=>{
  const html=require('../scripts/build.cjs').assemble();
  assert.equal(fs.readFileSync(path.join(root,'app/flashcards.html'),'utf8').replace(/\r\n?/g,'\n'),html);
- assert.ok(!/<script[^>]+src=|<link[^>]+href=|fetch\(/.test(html));
+ assert.ok(!/<script[^>]+src=|<link[^>]+href=["'](?!data:)|fetch\(/.test(html));
  const raw=html.match(/globalThis.FlashcardsCatalog = ([\s\S]*?);<\/script>/)[1];
  const catalog=JSON.parse(raw); const paths=JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8'));
  assert.equal(catalog.length,paths.length);

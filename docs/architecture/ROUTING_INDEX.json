@@ -2,7 +2,7 @@
   "schema_version": 1,
   "catalog": {
     "id": "flashcards",
-    "revision": "task-001-01-v2",
+    "revision": "task-001-02-v3",
     "completeness": "partial"
   },
   "modules": [
@@ -53,7 +53,7 @@
   "formats": [
     {
       "id": "markdown",
-      "label": "Markdown v2",
+      "label": "Markdown v3/v2",
       "aliases": []
     },
     {
@@ -81,7 +81,7 @@
     {
       "id": "card-import",
       "kind": "tool",
-      "summary": "Строгий импорт adaptive-cards-v2 с метаданными",
+      "summary": "Строгий импорт adaptive-cards-v3/v2 с метаданными и подсказками",
       "owner": "core",
       "related": [
         "math"
@@ -89,7 +89,7 @@
       "contracts": [
         "docs/contracts/card-format.md"
       ],
-      "evidence_revision": "task-001-01-v2",
+      "evidence_revision": "task-001-02-v3",
       "freshness": "CURRENT",
       "aliases": [
         "загрузка"
@@ -117,7 +117,7 @@
           "tests/core.test.cjs"
         ],
         "limitations": [
-          "Только adaptive-cards-v2; без полного YAML"
+          "V3: уровни 1–5 и подсказка; v2: 1–3 без подсказки; без полного YAML"
         ]
       }
     },
@@ -173,7 +173,7 @@
       "contracts": [
         "docs/spec/flashcards.md"
       ],
-      "evidence_revision": "task-001-v1",
+      "evidence_revision": "task-001-02-v3",
       "freshness": "CURRENT",
       "aliases": [
         "тест"
