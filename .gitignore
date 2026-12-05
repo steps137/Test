@@ -1,0 +1,5 @@
+/docs/reports/traces/
+/.common-transactions/
+/.common-apply.lock
+/.claude/projects/agents-common/
+/.cache/

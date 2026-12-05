@@ -1,0 +1,26 @@
+/** Bounded mechanical validation of the current TASK documents and published routing references. */
+'use strict';
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const files=['README.md','docs/README.md','docs/reports/REPORT_001_01_compact_flashcards.md','docs/PROJECT_SPEC.md','docs/spec/flashcards.md','docs/contracts/ui.md','docs/contracts/card-format.md','docs/contracts/README.md','docs/card-generation-instruction.md','docs/lib/card-generation-instruction.md','docs/tasks/TASK_001_01_compact_flashcards.md','docs/tasks/TASK_002_00_card_generation.md','docs/architecture/README.md','docs/architecture/modules/flashcards.md','docs/tasks/TASK_001_00_adaptive_flashcards.md','docs/reports/REPORT_001_00_adaptive_flashcards.md','docs/context/PROJECT_STATE.md','docs/context/PROJECT_CONTEXT.md','docs/context/PROJECT_HISTORY.md','docs/reports/assets/task-001/browser-checklist.md','docs/chats/chat_001.md'];
+const failures=[];let links=0;
+for(const file of files){
+ const full=path.join(root,file);const text=fs.readFileSync(full,'utf8');
+ if(text.includes('\uFFFD'))failures.push(`${file}: replacement character`);
+ if(!/^# .+/m.test(text))failures.push(`${file}: missing heading`);
+ const fences=text.match(/^```/gm)||[];if(fences.length%2)failures.push(`${file}: unpaired code fence`);
+ const prose=text.replace(/^```[^\n]*\n[\s\S]*?^```/gm,'');
+ for(const match of prose.matchAll(/\[[^\]]*\]\(([^\s)]+)(?:\s+"[^"]*")?\)/g)){
+  const target=match[1].split('#')[0];if(!target||/^[a-z]+:/i.test(target))continue;links++;
+  if(!fs.existsSync(path.resolve(path.dirname(full),decodeURIComponent(target))))failures.push(`${file}: missing ${target}`);
+ }
+}
+const index=JSON.parse(fs.readFileSync(path.join(root,'docs/architecture/ROUTING_INDEX.json'),'utf8'));
+const moduleIds=new Set(index.modules.map(m=>m.id));
+for(const item of [...index.modules.map(m=>({refs:[m.card]})),...index.capabilities.map(c=>({refs:[...c.contracts,c.tool.entry_point.path,...c.tool.verification_refs],owner:c.owner}))]){
+ if(item.owner&&!moduleIds.has(item.owner))failures.push(`unknown owner ${item.owner}`);
+ for(const ref of item.refs)if(!fs.existsSync(path.join(root,ref)))failures.push(`routing missing ${ref}`);
+}
+console.log(JSON.stringify({documents:files.length,localLinks:links,routingCapabilities:index.capabilities.length,failures},null,2));
+if(failures.length)process.exitCode=1;

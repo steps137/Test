@@ -1,0 +1,369 @@
+/** Page controller: transactional file import, accessible controls and disposable in-memory sessions. */
+(function () {
+    'use strict';
+    const {parseDocument,Session} = globalThis.FlashcardsCore;
+    const {renderContent} = globalThis.FlashcardsMath;
+    const $ = id => document.getElementById(id);
+    const levels = {1:'Базовый',2:'Средний',3:'Сложный'};
+    const outcomes = {correct:'Верно',wrong:'Неверно',unknown:'Не знаю'};
+    let deck = null, session = null, importVersion = 0, cancelConfirmation = null;
+    const debugParam = new URLSearchParams(location.search).get('debug');
+    const debug = debugParam === null || debugParam === '1';
+    const catalog = globalThis.FlashcardsCatalog;
+    const modalTriggers = new WeakMap();
+
+
+    /** Create a plain text node container; never interpret imported markup.
+     * @param {string} tag - Native element name.
+     * @param {string} text - Text content.
+     * @param {string} className - Optional CSS classes.
+     * @returns {HTMLElement} New element.
+     */
+    function element(tag,text = '',className = '') {
+        const result = document.createElement(tag); result.textContent = text; result.className = className; return result;
+    }
+
+    /** Switch the primary screen and focus its heading.
+     * @param {string} screen - empty/setup/test/results.
+     * @param {string} heading - Optional focus destination ID.
+     */
+    function show(screen,heading) {
+        for (const id of ['empty','setup','test','results']) $(id).hidden = id !== screen;
+        document.querySelector('.intro').hidden = ['test','results'].includes(screen);
+        if (heading) $(heading).focus();
+    }
+
+
+    /** Apply a theme on existing DOM; selection, dialogs and session remain intact.
+     * @param {string} value - clarity or night-ops.
+     */
+    function setTheme(value) {
+        document.documentElement.dataset.theme = value === 'night-ops' ? value : 'clarity';
+        for (const select of document.querySelectorAll('.theme-select')) select.value = document.documentElement.dataset.theme;
+    }
+
+    /** Open a single native modal and remember its initiating control.
+     * @param {string} id - Dialog ID.
+     * @param {HTMLElement} focus - Initial focus target.
+     */
+    function openModal(id,focus) {
+        const dialog=$(id);
+        if (dialog.open || document.querySelector('dialog[open]')) return;
+        modalTriggers.set(dialog,document.activeElement);
+        dialog.showModal(); focus.focus();
+    }
+
+    /** Return focus once, before a caller's subsequent screen transition.
+     * @param {HTMLDialogElement} dialog - Closed modal whose initiator is remembered.
+     */
+    function restoreModalFocus(dialog) {
+        const previous=modalTriggers.get(dialog);
+        modalTriggers.delete(dialog);
+        if(previous?.isConnected && !previous.closest('[hidden]')) previous.focus();
+    }
+
+    /** Close synchronously so the later native close event cannot steal screen focus.
+     * @param {string} id - Open dialog ID.
+     */
+    function closeModal(id) {
+        const dialog=$(id); dialog.close(); restoreModalFocus(dialog);
+    }
+
+    /** Ask for explicit confirmation; a newer import can resolve this as cancelled.
+     * @param {string} title - Accessible heading.
+     * @param {string} message - Consequence of acceptance.
+     * @returns {Promise<boolean>} True only for explicit acceptance.
+     */
+    function confirmAction(title,message) {
+        const dialog=$('confirm-dialog');
+        if (document.querySelector('dialog[open]')) return Promise.resolve(false);
+        $('confirm-title').textContent=title; $('confirm-message').textContent=message;
+        return new Promise(resolve=>{
+            /** Settle once and release per-request handlers before resolving.
+             * @param {boolean} accepted - Explicit acceptance result.
+             */
+            function finish(accepted) {
+                $('confirm-ok').removeEventListener('click',accept);
+                $('confirm-cancel').removeEventListener('click',cancel);
+                dialog.removeEventListener('cancel',escape);
+                cancelConfirmation=null; closeModal('confirm-dialog'); resolve(accepted);
+            }
+            const accept=()=>finish(true), cancel=()=>finish(false);
+            const escape=event=>{event.preventDefault(); finish(false);};
+            cancelConfirmation=cancel;
+            $('confirm-ok').addEventListener('click',accept);
+            $('confirm-cancel').addEventListener('click',cancel);
+            dialog.addEventListener('cancel',escape);
+            openModal('confirm-dialog',$('confirm-cancel'));
+        });
+    }
+
+    /** Validate then replace, only if this is still the latest import request.
+     * @param {Promise<string>} source - Pending strict UTF-8 read or supplied text.
+     * @param {string} name - Display name only.
+     * @param {boolean} fromPaste - Keep paste errors in its modal; close it before confirmation.
+     * @returns {Promise<boolean>} Whether a deck was applied.
+     */
+    async function importDeck(source,name,fromPaste=false) {
+        const version=++importVersion;
+        if (cancelConfirmation) cancelConfirmation();
+        $('import-error').hidden=true; $('paste-error').hidden=true;
+        $('import-status').textContent='Проверяем набор…';
+        try {
+            const text=await source;
+            if(version!==importVersion) return false;
+            const candidate=parseDocument(text);
+            if(fromPaste && $('paste-dialog').open) closeModal('paste-dialog');
+            if(session && !session.done) {
+                const accepted=await confirmAction('Загрузить новый набор?','Текущее прохождение и его ответы будут потеряны. Результаты не сохраняются.');
+                if(version!==importVersion) return false;
+                if(!accepted) { $('import-status').textContent='Загрузка отменена. Текущее прохождение сохранено в памяти.'; return false; }
+            }
+            deck=candidate; session=null;
+            $('import-status').textContent='Загружен '+name+'. '+deck.cards.length+' карточек; подтем: '+deck.topics.length+'.';
+            setup(); return true;
+        } catch(error) {
+            if(version!==importVersion) return false;
+            const target=fromPaste && $('paste-dialog').open ? $('paste-error') : $('import-error');
+            target.textContent='Не удалось загрузить набор. '+error.message;
+            target.hidden=false; target.focus();
+            $('import-status').textContent='Исправьте набор и загрузите снова. Текущий набор и ответы не изменены.';
+            return false;
+        }
+    }
+
+    /** Share file validation, decoding and transactional application for chooser/drop.
+     * @param {FileList|Array<File>} files - Exactly one Markdown file.
+     * @param {boolean} directory - A dropped item was identified as a directory.
+     */
+    function importFiles(files,directory=false) {
+        let source;
+        const file=files[0];
+        if(directory) source=Promise.reject(new Error('Папку загрузить нельзя. Выберите один Markdown-файл.'));
+        else if(files.length!==1) source=Promise.reject(new Error('Нужен ровно один Markdown-файл.'));
+        else if(!/\.(md|markdown)$/i.test(file.name)) source=Promise.reject(new Error('Выберите файл .md или .markdown.'));
+        else if(file.size>2*1024*1024) source=Promise.reject(new Error('Файл больше 2 MiB.'));
+        else source=file.arrayBuffer().then(buffer=>new TextDecoder('utf-8',{fatal:true}).decode(buffer));
+        void importDeck(source,file?.name || 'файл');
+    }
+
+    /** Fill a native filter while preserving its value when still available.
+     * @param {string} id - Select ID.
+     * @param {Array<string>} values - Filter vocabulary.
+     */
+    function fillFilter(id,values) {
+        const select=$(id), value=select.value;
+        select.replaceChildren(new Option('Все',''),...[...new Set(values)].map(item=>new Option(item,item)));
+        select.value=[...select.options].some(item=>item.value===value) ? value : '';
+    }
+
+    /** Derive subject/topic associations from catalog metadata; render working/empty results. */
+    function renderCatalog() {
+        const subject=$('filter-subject').value;
+        const topics=subject ? catalog.filter(item=>item.metadata.subject===subject).map(item=>item.metadata.topic) : ['Геометрия','Алгебра','Арифметика',...catalog.map(item=>item.metadata.topic)];
+        fillFilter('filter-topic',topics);
+        const matches=catalog.filter(item=>(!subject || item.metadata.subject===subject) && (!$('filter-topic').value || item.metadata.topic===$('filter-topic').value) && (!$('filter-level').value || item.metadata.education_level===$('filter-level').value));
+        $('catalog-count').textContent=matches.length ? 'Наборов: '+matches.length+'.' : 'Наборов по выбранным фильтрам нет. Измените фильтры или нажмите «Сбросить».';
+        $('catalog-list').replaceChildren();
+        for(const item of matches) {
+            const row=element('div','','catalog-entry'), info=element('div');
+            info.append(element('h3',item.metadata.title),element('p',item.metadata.subject+' · '+item.metadata.topic+' · '+item.metadata.education_level+' · '+item.count+' карточек','muted'));
+            const button=element('button','Загрузить','secondary'); button.type='button'; button.setAttribute('aria-label','Загрузить '+item.metadata.title);
+            button.addEventListener('click',()=>{void importDeck(Promise.resolve(item.source),item.metadata.title);});
+            row.append(info,button); $('catalog-list').append(row);
+        }
+    }
+    /** Populate settings for the current deck; resets selection and requested length. */
+    function setup() {
+        $('deck-title').textContent = deck.title; $('deck-count').textContent = `${deck.cards.length} карточек`;
+        $('topics').replaceChildren();
+        for (const topic of deck.topics) {
+            const label = element('label','','topic');
+            const input = element('input'); input.type = 'checkbox'; input.name = 'topic'; input.value = topic.id; input.checked = true;
+            label.append(input,element('span',topic.title),element('small',`${topic.count} шт.`)); $('topics').append(label);
+        }
+        $('length').value = Math.min(12,deck.cards.length);
+        updateSettings(); show('setup','deck-title');
+    }
+
+    /** Return selected stable topic IDs from native checkboxes.
+     * @returns {Array<string>} Selected IDs in deck order.
+     */
+    function selectedTopics() { return [...document.querySelectorAll('input[name=topic]:checked')].map(input=>input.value); }
+
+    /** Recompute availability and actionable validation after any settings edit. */
+    function updateSettings() {
+        if (!deck) return;
+        const ids = selectedTopics();
+        const count = deck.cards.filter(card=>ids.includes(card.topicId)).length;
+        const length = $('length').valueAsNumber;
+        $('length').max = count;
+        $('length-hint').textContent = `Доступно: ${count}. Введите целое число от 1 до ${count || 1}.`;
+        const valid = ids.length > 0 && Number.isInteger(length) && length >= 1 && length <= count;
+        $('start').disabled = !valid;
+        const warning = !ids.length ? 'Выберите хотя бы одну подтему.' : !valid ? `Для выбранных подтем доступны ${count} карточек. Измените длину теста.` : length < ids.length ? `Вопросов меньше, чем подтем. Будет проверено случайное подмножество (${length} из ${ids.length}); остальные отметим в итогах.` : '';
+        $('settings-warning').textContent = warning; $('settings-warning').hidden = !warning;
+    }
+
+
+    /** Render one question, with answer hints only under the explicit debug policy. */
+    function renderQuestion() {
+        const {card,options}=session.current;
+        $('test-mode').textContent=session.mode==='learning' ? 'ОБУЧЕНИЕ' : 'ДИАГНОСТИКА';
+        $('position').textContent='Вопрос '+(session.records.length+1)+' из '+session.length;
+        $('progress').max=session.length; $('progress').value=session.records.length;
+        $('question-topic').textContent=deck.topics.find(topic=>topic.id===card.topicId).title;
+        $('question-level').hidden=session.mode==='diagnostic';
+        $('question-level').textContent=session.mode==='learning' ? levels[card.level]+' · '+card.level+'/3' : '';
+        $('question-heading').textContent='Вопрос '+(session.records.length+1);
+        renderContent($('question-text'),card.question);
+        $('options').replaceChildren(); $('answers').disabled=false;
+        for(const option of options) {
+            const label=element('label','','option');
+            if(debug && option.id===card.answer) label.classList.add('debug-correct');
+            const input=element('input'); input.type='radio'; input.name='answer'; input.value=option.id;
+            const content=element('span','','rich'); renderContent(content,option.text);
+            label.append(input,content); $('options').append(label);
+        }
+        $('submit-answer').textContent='Ответить'; $('submit-answer').disabled=true; $('unknown').disabled=false;
+        $('explain').disabled=true; $('explain').title=session.mode==='diagnostic' ? 'Объяснения доступны в итогах диагностики.' : 'Сначала ответьте или нажмите «Не знаю».';
+        $('feedback').hidden=true;
+        show('test','question-heading');
+    }
+
+    /** Open the shared explanation presentation; the final paragraph is the solution/answer.
+     * @param {object} record - Committed answer record, or a record reviewed in results.
+     */
+    function explain(record) {
+        if(!record) return;
+        renderContent($('explanation-question'),record.card.question);
+        const body=$('explanation-body'); body.replaceChildren();
+        if(record.outcome==='wrong') {
+            const mistake=element('div','','distractor');
+            mistake.append(element('h3','Разбор вашего ответа'));
+            const text=element('p','','rich'); renderContent(text,record.card.errors.find(item=>item.id===record.choice).text);
+            mistake.append(text); body.append(mistake);
+        }
+        const solution=element('p','','rich solution-text'); renderContent(solution,record.card.explanation); body.append(solution);
+        openModal('explanation-dialog',$('explanation-close'));
+    }
+
+    /** Commit once; the same primary button subsequently advances without another answer.
+     * @param {string|null} choice - Stable option ID or explicit unknown.
+     */
+    function submit(choice) {
+        if(!session || session.done || session.current.answered) return;
+        const record=session.answer(choice);
+        $('answers').disabled=true; $('unknown').disabled=true;
+        $('submit-answer').disabled=false; $('submit-answer').textContent='Дальше';
+        $('explain').disabled=session.mode!=='learning';
+        $('explain').title=session.mode==='diagnostic' ? 'Объяснения доступны в итогах диагностики.' : '';
+        $('feedback').hidden=false; $('progress').value=session.records.length;
+        $('answer-status').textContent=session.mode==='diagnostic' ? 'Ответ принят. Разбор будет доступен после завершения.' : outcomes[record.outcome]+'.';
+        $('answer-status').focus();
+    }
+    /** Create a topic metric with counts as a textual equivalent to its bar.
+     * @param {object} item - Aggregated count group.
+     * @returns {HTMLElement} Metric container.
+     */
+    function metric(item) {
+        const box = element('div','','metric');
+        const title = element('div','','metric-title');
+        title.append(element('strong',item.title),element('span',item.total ? `${item.correct} из ${item.total} верно` : 'Не проверено')); box.append(title);
+        if (item.total) {
+            const bar = element('div','','bar'); bar.setAttribute('aria-hidden','true');
+            const fill = element('div','','bar-fill'); fill.style.width = `${100*item.correct/item.total}%`; bar.append(fill); box.append(bar);
+            box.append(element('small',`Ошибки: ${item.wrong} · Не знаю: ${item.unknown}`));
+            if (item.total < 5) box.append(element('small','Мало данных: меньше 5 ответов.'));
+        }
+        return box;
+    }
+
+    /** Build end-of-session analysis entirely from committed records; untested topics remain visible. */
+    function renderResults() {
+        const summary = session.summary();
+        $('results-count').textContent = `${deck.title}. Отвечено ${summary.total} из ${summary.planned} запланированных вопросов. ${summary.total < summary.planned ? 'Тест завершён досрочно.' : 'Тест завершён.'}`;
+        $('score').replaceChildren();
+        for (const [value,label] of [[summary.correct,'Верно'],[summary.wrong,'Ошибки'],[summary.unknown,'Не знаю']]) {
+            const card = element('div','','score-item'); card.append(element('strong',String(value)),element('span',label)); $('score').append(card);
+        }
+        $('topic-results').replaceChildren(...summary.topics.map(metric));
+        $('level-results').replaceChildren(...summary.levels.map(item=>metric({...item,title:`${item.level} · ${levels[item.level]}`})));
+        $('recommendations').replaceChildren();
+        for (const item of summary.topics) {
+            const text = !item.total ? `${item.title}: не проверено. Выделите вопросы для этой подтемы в новом тесте.` : item.wrong + item.unknown ? `${item.title}: повторите решения ${item.wrong + item.unknown} вопросов с ошибками или «Не знаю», затем потренируйтесь на новых карточках.` : `${item.title}: в этой выборке ${item.correct} из ${item.total} верно. Для более широкого охвата попробуйте новые вопросы.`;
+            $('recommendations').append(element('li',text));
+        }
+        $('review').replaceChildren();
+        if (!session.records.length) $('review').append(element('p','Ответов пока нет. Незавершённый вопрос не включён в результаты.'));
+        session.records.forEach((record,index)=>{
+            const details = element('details','','review-item');
+            const topic = deck.topics.find(item=>item.id===record.card.topicId);
+            details.append(element('summary',`${index+1}. ${topic.title} · ${levels[record.card.level]} · ${outcomes[record.outcome]}`));
+            const question = element('div','','rich question-text'); renderContent(question,record.card.question); details.append(question);
+            const selected = element('p','','rich');
+            if (record.choice === null) selected.textContent='Ваш ответ: «Не знаю».';
+            else { selected.append(document.createTextNode('Ваш ответ: ')); const value=element('span'); renderContent(value,record.card.options.find(item=>item.id===record.choice).text); selected.append(value); }
+            details.append(selected);
+            const button=element('button','Объясни','secondary'); button.type='button'; button.setAttribute('aria-haspopup','dialog');
+            button.addEventListener('click',()=>explain(record));
+            details.append(button); $('review').append(details);
+        });
+        show('results','results-title');
+    }
+
+
+    for(const dialog of document.querySelectorAll('dialog')) {
+        dialog.addEventListener('close',()=>restoreModalFocus(dialog));
+    }
+    for(const select of document.querySelectorAll('.theme-select')) select.addEventListener('change',()=>setTheme(select.value));
+    setTheme('clarity');
+    $('debug-notice').hidden=!debug;
+    fillFilter('filter-subject',['Математика','Физика','Компьютер',...catalog.map(item=>item.metadata.subject)]);
+    fillFilter('filter-level',['Начальная школа','Средняя школа','Старшая школа','Высшая школа','Эксперт',...catalog.map(item=>item.metadata.education_level)]);
+    for(const id of ['filter-subject','filter-topic','filter-level']) $(id).addEventListener('change',renderCatalog);
+    $('filter-reset').addEventListener('click',()=>{for(const id of ['filter-subject','filter-topic','filter-level']) $(id).value=''; renderCatalog();});
+    renderCatalog();
+    $('file-open').addEventListener('click',()=>$('file').click());
+    $('file').addEventListener('change',()=>{if($('file').files.length) importFiles($('file').files); $('file').value='';});
+    $('paste-open').addEventListener('click',()=>{ $('paste-error').hidden=true; openModal('paste-dialog',$('paste')); });
+    $('paste-cancel').addEventListener('click',()=>closeModal('paste-dialog'));
+    $('paste-form').addEventListener('submit',event=>{event.preventDefault(); void importDeck(Promise.resolve($('paste').value),'текст из поля',true);});
+    $('explanation-close').addEventListener('click',()=>closeModal('explanation-dialog'));
+
+    const zone=$('drop-zone');
+    const isFileDrag=event=>[...(event.dataTransfer?.types || [])].includes('Files');
+    const resetDrag=()=>zone.classList.remove('drag-active');
+    zone.addEventListener('dragover',event=>{if(isFileDrag(event)) {event.preventDefault(); event.dataTransfer.dropEffect='copy'; zone.classList.add('drag-active');}});
+    zone.addEventListener('dragleave',event=>{if(!zone.contains(event.relatedTarget)) resetDrag();});
+    zone.addEventListener('drop',event=>{
+        event.preventDefault(); resetDrag();
+        const data=event.dataTransfer;
+        const directory=[...(data?.items || [])].some(item=>item.webkitGetAsEntry?.()?.isDirectory);
+        importFiles(data?.files || [],directory);
+    });
+    document.addEventListener('dragover',event=>{if(isFileDrag(event)) event.preventDefault();});
+    document.addEventListener('drop',event=>{event.preventDefault(); resetDrag();});
+    document.addEventListener('dragend',resetDrag); window.addEventListener('blur',resetDrag);
+    $('settings').addEventListener('input',updateSettings);
+    $('settings').addEventListener('change',updateSettings);
+    $('settings').addEventListener('submit',event=>{
+        event.preventDefault(); updateSettings(); if($('start').disabled) return;
+        session=new Session(deck,{topicIds:selectedTopics(),length:$('length').valueAsNumber,mode:document.querySelector('input[name=mode]:checked').value}); renderQuestion();
+    });
+    $('answer-form').addEventListener('change',()=>{if(session && !session.current.answered) $('submit-answer').disabled=!document.querySelector('input[name=answer]:checked');});
+    $('answer-form').addEventListener('submit',event=>{
+        event.preventDefault(); if(!session || session.done) return;
+        if(session.current.answered) {session.next(); if(session.done) renderResults(); else renderQuestion();}
+        else {const input=document.querySelector('input[name=answer]:checked'); if(input) submit(input.value);}
+    });
+    $('unknown').addEventListener('click',()=>submit(null));
+    $('explain').addEventListener('click',()=>{if(session?.current?.answered && session.mode==='learning') explain(session.records.at(-1));});
+    $('finish').addEventListener('click',async()=>{
+        const active=session;
+        const accepted=await confirmAction('Завершить прохождение?','В итог войдут только уже отвеченные вопросы. Незавершённый вопрос не учитывается.');
+        if(accepted && session===active && session && !session.done) {session.finish(); renderResults();}
+    });
+    $('back').addEventListener('click',()=>{session=null; setup();});
+    window.addEventListener('beforeunload',event=>{if(session && !session.done) {event.preventDefault(); event.returnValue='';}});
+})();

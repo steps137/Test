@@ -1,0 +1,32 @@
+✔ geometry covers 3 topics, 3 levels, 4 cards in every cell (1.3657ms)
+✔ instruction supplies an actually importable complete file (0.4106ms)
+✔ BOM, CRLF and blank separators remain compatible (0.254ms)
+✔ empty, unsupported version, malformed headings and trailing text fail clearly (1.3668ms)
+✔ duplicate card/topic/option IDs and invalid answer key fail (0.8704ms)
+✔ reserved structural field lines are rejected inside content blocks (0.5446ms)
+✔ distractor coverage, option uniqueness and empty blocks are mandatory (0.357ms)
+✔ untrusted HTML stays literal parser data (1.0814ms)
+✔ limits reject overlarge text, option and formula (2.156ms)
+✔ supported formulas produce fraction/root/scripts and mixed text spans (0.4254ms)
+✔ unsupported/malformed formulas are rejected before import succeeds (0.6351ms)
+✔ settings reject invalid topic IDs, mode and non-integer/out-of-range lengths (0.4925ms)
+✔ two consecutive successes promote; an error and unknown demote and reset streak (0.7994ms)
+✔ topic knowledge/streaks remain independent under mixed answers (0.55ms)
+✔ no repeats, balanced coverage and exact length over 50 RNG seeds (10.3039ms)
+✔ fallback chooses nearest, simpler on tie; exhausted topics redistribute (0.4009ms)
+✔ short test preserves explicitly untested selected topics (0.2031ms)
+✔ ID checks, double commit and advance-before-answer preserve records (0.2151ms)
+✔ shuffling preserves keys/explanations across 50 randomized option orders (1.8143ms)
+✔ early finish and new independent session do not count pending or previous cards (0.141ms)
+✔ analytics reconcile outcomes, actual levels and topic denominators (0.2195ms)
+✔ distributable equals an assembly of current sources, without external dependencies (1.6887ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 135.411
+
+Final content check: geometry SHA-256 F81DA4761B25FC13DDAFA2D0B906ACCABC5DFB85E47CF46563949CA82585831D; node --test tests/core.test.cjs observed 22/22 PASS, duration_ms 94.5486. App SHA-256 unchanged: 2DDF68AD4E16D77633462A019B50F5147C3B750DF85366526DA6EA8832BC83BD.

@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "catalog": {
+    "id": "flashcards",
+    "revision": "task-001-01-v2",
+    "completeness": "partial"
+  },
+  "modules": [
+    {
+      "id": "math",
+      "card": "docs/architecture/modules/flashcards.md"
+    },
+    {
+      "id": "core",
+      "card": "docs/architecture/modules/flashcards.md"
+    },
+    {
+      "id": "ui",
+      "card": "docs/architecture/modules/flashcards.md"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cards",
+      "parent": null,
+      "label": "Карточки",
+      "aliases": []
+    }
+  ],
+  "operations": [
+    {
+      "id": "parse-cards",
+      "label": "Импорт карточек",
+      "aliases": [
+        "Markdown"
+      ]
+    },
+    {
+      "id": "render-formulas",
+      "label": "Формулы",
+      "aliases": [
+        "MathML"
+      ]
+    },
+    {
+      "id": "adaptive-test",
+      "label": "Адаптивное прохождение",
+      "aliases": [
+        "адаптация"
+      ]
+    }
+  ],
+  "formats": [
+    {
+      "id": "markdown",
+      "label": "Markdown v2",
+      "aliases": []
+    },
+    {
+      "id": "deck",
+      "label": "Набор карточек",
+      "aliases": []
+    },
+    {
+      "id": "text",
+      "label": "Текст",
+      "aliases": []
+    },
+    {
+      "id": "dom",
+      "label": "DOM",
+      "aliases": []
+    },
+    {
+      "id": "session",
+      "label": "Сессия в памяти",
+      "aliases": []
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "card-import",
+      "kind": "tool",
+      "summary": "Строгий импорт adaptive-cards-v2 с метаданными",
+      "owner": "core",
+      "related": [
+        "math"
+      ],
+      "contracts": [
+        "docs/contracts/card-format.md"
+      ],
+      "evidence_revision": "task-001-01-v2",
+      "freshness": "CURRENT",
+      "aliases": [
+        "загрузка"
+      ],
+      "categories": [
+        "cards"
+      ],
+      "tool": {
+        "offers": [
+          {
+            "operation": "parse-cards",
+            "inputs": [
+              "markdown"
+            ],
+            "outputs": [
+              "deck"
+            ]
+          }
+        ],
+        "entry_point": {
+          "path": "src/core.js"
+        },
+        "readiness": "candidate",
+        "verification_refs": [
+          "tests/core.test.cjs"
+        ],
+        "limitations": [
+          "Только adaptive-cards-v2; без полного YAML"
+        ]
+      }
+    },
+    {
+      "id": "safe-formulas",
+      "kind": "tool",
+      "summary": "Ограниченный LaTeX в безопасный MathML",
+      "owner": "math",
+      "related": [],
+      "contracts": [
+        "docs/contracts/card-format.md"
+      ],
+      "evidence_revision": "task-001-v1",
+      "freshness": "CURRENT",
+      "aliases": [
+        "формулы"
+      ],
+      "categories": [
+        "cards"
+      ],
+      "tool": {
+        "offers": [
+          {
+            "operation": "render-formulas",
+            "inputs": [
+              "text"
+            ],
+            "outputs": [
+              "dom"
+            ]
+          }
+        ],
+        "entry_point": {
+          "path": "src/math.js"
+        },
+        "readiness": "candidate",
+        "verification_refs": [
+          "tests/core.test.cjs"
+        ],
+        "limitations": [
+          "Отрисовка в браузере пока NOT_VERIFIED"
+        ]
+      }
+    },
+    {
+      "id": "adaptive-session",
+      "kind": "tool",
+      "summary": "Подбор по подтеме и сложности без повторов",
+      "owner": "core",
+      "related": [
+        "ui"
+      ],
+      "contracts": [
+        "docs/spec/flashcards.md"
+      ],
+      "evidence_revision": "task-001-v1",
+      "freshness": "CURRENT",
+      "aliases": [
+        "тест"
+      ],
+      "categories": [
+        "cards"
+      ],
+      "tool": {
+        "offers": [
+          {
+            "operation": "adaptive-test",
+            "inputs": [
+              "deck"
+            ],
+            "outputs": [
+              "session"
+            ]
+          }
+        ],
+        "entry_point": {
+          "path": "src/core.js"
+        },
+        "readiness": "candidate",
+        "verification_refs": [
+          "tests/core.test.cjs"
+        ],
+        "limitations": [
+          "Авторская сложность не откалибрована"
+        ]
+      }
+    }
+  ],
+  "dependencies": []
+}

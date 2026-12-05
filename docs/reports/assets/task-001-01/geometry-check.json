@@ -1,0 +1,185 @@
+﻿{
+  "checked": 36,
+  "results": [
+    {
+      "id": "triangles-1",
+      "expected": "80°",
+      "actual": "80°"
+    },
+    {
+      "id": "triangles-2",
+      "expected": "55°",
+      "actual": "55°"
+    },
+    {
+      "id": "triangles-3",
+      "expected": "70°",
+      "actual": "70°"
+    },
+    {
+      "id": "triangles-4",
+      "expected": "60°",
+      "actual": "60°"
+    },
+    {
+      "id": "triangles-5",
+      "expected": "10 см",
+      "actual": "10 см"
+    },
+    {
+      "id": "triangles-6",
+      "expected": "80°",
+      "actual": "80°"
+    },
+    {
+      "id": "triangles-7",
+      "expected": "75°",
+      "actual": "75°"
+    },
+    {
+      "id": "triangles-8",
+      "expected": "90°",
+      "actual": "90°"
+    },
+    {
+      "id": "triangles-9",
+      "expected": "12 см",
+      "actual": "12 см"
+    },
+    {
+      "id": "triangles-10",
+      "expected": "4 см",
+      "actual": "4 см"
+    },
+    {
+      "id": "triangles-11",
+      "expected": "5 см",
+      "actual": "5 см"
+    },
+    {
+      "id": "triangles-12",
+      "expected": "9 см",
+      "actual": "9 см"
+    },
+    {
+      "id": "areas-1",
+      "expected": "28 см²",
+      "actual": "28 см²"
+    },
+    {
+      "id": "areas-2",
+      "expected": "36 см²",
+      "actual": "36 см²"
+    },
+    {
+      "id": "areas-3",
+      "expected": "20 см²",
+      "actual": "20 см²"
+    },
+    {
+      "id": "areas-4",
+      "expected": "9π см²",
+      "actual": "9π см²"
+    },
+    {
+      "id": "areas-5",
+      "expected": "36 см²",
+      "actual": "36 см²"
+    },
+    {
+      "id": "areas-6",
+      "expected": "40 см²",
+      "actual": "40 см²"
+    },
+    {
+      "id": "areas-7",
+      "expected": "24 см²",
+      "actual": "24 см²"
+    },
+    {
+      "id": "areas-8",
+      "expected": "5 см",
+      "actual": "5 см"
+    },
+    {
+      "id": "areas-9",
+      "expected": "3 см",
+      "actual": "3 см"
+    },
+    {
+      "id": "areas-10",
+      "expected": "9√3 см²",
+      "actual": "9√3 см²"
+    },
+    {
+      "id": "areas-11",
+      "expected": "50 см²",
+      "actual": "50 см²"
+    },
+    {
+      "id": "areas-12",
+      "expected": "9:25",
+      "actual": "9:25"
+    },
+    {
+      "id": "circles-1",
+      "expected": "7 см",
+      "actual": "7 см"
+    },
+    {
+      "id": "circles-2",
+      "expected": "8π см",
+      "actual": "8π см"
+    },
+    {
+      "id": "circles-3",
+      "expected": "25π см²",
+      "actual": "25π см²"
+    },
+    {
+      "id": "circles-4",
+      "expected": "120°",
+      "actual": "120°"
+    },
+    {
+      "id": "circles-5",
+      "expected": "40°",
+      "actual": "40°"
+    },
+    {
+      "id": "circles-6",
+      "expected": "70°",
+      "actual": "70°"
+    },
+    {
+      "id": "circles-7",
+      "expected": "4π см",
+      "actual": "4π см"
+    },
+    {
+      "id": "circles-8",
+      "expected": "6π см²",
+      "actual": "6π см²"
+    },
+    {
+      "id": "circles-9",
+      "expected": "10 см",
+      "actual": "10 см"
+    },
+    {
+      "id": "circles-10",
+      "expected": "5 см",
+      "actual": "5 см"
+    },
+    {
+      "id": "circles-11",
+      "expected": "30 см",
+      "actual": "30 см"
+    },
+    {
+      "id": "circles-12",
+      "expected": "6 см",
+      "actual": "6 см"
+    }
+  ]
+}

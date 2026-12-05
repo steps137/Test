@@ -1,0 +1,32 @@
+﻿✔ geometry covers 3 topics, 3 levels, 4 cards in every cell (0.84ms)
+✔ instruction supplies an actually importable complete file (0.2633ms)
+✔ BOM, CRLF and blank separators remain compatible (0.2063ms)
+✔ v2 metadata is retained; custom imports may omit catalog metadata (0.403ms)
+✔ empty, old/unknown versions, missing/duplicate/unknown metadata and YAML constructs fail (1.1829ms)
+✔ missing/duplicate/reordered fields, invalid IDs/headings and mixed v1/v2 fail (0.5634ms)
+✔ reserved structural lines inside content remain rejected (0.8677ms)
+✔ every wrong ID, distinct options and nonempty content are mandatory (0.2652ms)
+✔ untrusted HTML stays literal parser data (0.2199ms)
+✔ encoded size and text/option/formula limits are enforced (2.8644ms)
+✔ supported formulas produce fraction/root/scripts and mixed text spans (0.2406ms)
+✔ unsupported/malformed formulas are rejected before import succeeds (0.5231ms)
+✔ settings reject invalid topic IDs, mode and non-integer/out-of-range lengths (0.3019ms)
+✔ two consecutive successes promote; an error and unknown demote and reset streak (0.7008ms)
+✔ topic knowledge/streaks remain independent under mixed answers (1.0148ms)
+✔ no repeats, balanced coverage and exact length over 50 RNG seeds (6.6264ms)
+✔ fallback chooses nearest, simpler on tie; exhausted topics redistribute (0.3504ms)
+✔ short test preserves explicitly untested selected topics (0.188ms)
+✔ ID checks, double commit and advance-before-answer preserve records (0.2555ms)
+✔ shuffling preserves keys/explanations across 50 randomized option orders (1.1412ms)
+✔ early finish and new independent session do not count pending or previous cards (0.1235ms)
+✔ analytics reconcile outcomes, actual levels and topic denominators (0.2025ms)
+✔ distributable is reproducible and embeds catalog metadata from validated source headers (9.0077ms)
+✔ assembly stays identical when Windows checkout supplies CRLF text files (8.4322ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 115.5492
