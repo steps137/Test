@@ -6,7 +6,7 @@
     const {renderDiagram} = globalThis.FlashcardsVectorRenderer;
     const $ = id => document.getElementById(id);
     const outcomes = {correct:'Верно',wrong:'Неверно',unknown:'Не знаю'};
-    let deck = null, session = null, importVersion = 0, cancelConfirmation = null;
+    let deck = null, session = null, importVersion = 0, cancelConfirmation = null, sourceName = '';
     let audioContext = null;
     const debugParam = new URLSearchParams(location.search).get('debug');
     const debug = debugParam === '1';
@@ -14,6 +14,51 @@
     const modalTriggers = new WeakMap();
     const catalogCollator = new Intl.Collator('ru',{numeric:true,sensitivity:'base'});
     let catalogSort = null, pendingCatalogItem = null;
+
+    /** Identify pasted content consistently, including from file:// without Web Crypto.
+     * Not a security digest: FNV-1a 64 over UTF-8 after BOM/line-ending normalization.
+     * @param {string} text - Complete validated source.
+     * @returns {string} Reproducible content ID with byte length.
+     */
+    function contentId(text) {
+        const bytes=new TextEncoder().encode(text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n'));
+        let hash=0xcbf29ce484222325n;
+        for(const byte of bytes) hash=BigInt.asUintN(64,(hash ^ BigInt(byte))*0x100000001b3n);
+        return 'text-'+hash.toString(16).padStart(16,'0')+'-'+bytes.length;
+    }
+
+    /** Keep source identity and the displayed author's card ID selectable and separate from position.
+     * @param {object|null} card - Visible practice card, or null outside practice.
+     */
+    function renderIdentity(card=null) {
+        $('footer-test').textContent=sourceName ? 'Тест: '+sourceName : '';
+        $('footer-card').textContent=card ? 'ID карточки: '+card.id : '';
+    }
+
+    /** Fill available viewport space; short viewports scroll the page instead of clipping controls.
+     * Height depends on chrome/viewport, never on question, answer or feedback length.
+     */
+    function fitPractice() {
+        if($('test').hidden || !globalThis.innerHeight) return;
+        const top=$('test').getBoundingClientRect().top+window.scrollY;
+        const footer=document.querySelector('footer');
+        $('test').style.height=Math.max(460,innerHeight-top-footer.offsetHeight-28)+'px';
+    }
+
+    /** On narrow windows, put question and options in one scroll area above the same action footer.
+     * Existing nodes are moved, preserving controls, selection and their listeners.
+     */
+    function arrangePractice() {
+        if(!globalThis.matchMedia) return;
+        const question=$('question-panel');
+        const destination=$(matchMedia('(max-width: 759px)').matches ? 'answer-scroll' : 'question-grid');
+        if(question.parentElement!==destination) {
+            const focused=document.activeElement, restoreFocus=question.contains(focused);
+            destination.prepend(question);
+            if(restoreFocus) focused.focus();
+        }
+        fitPractice();
+    }
 
 
     /** Create a plain text node container; never interpret imported markup.
@@ -46,6 +91,8 @@
     function show(screen,heading) {
         for (const id of ['empty','setup','test','results']) $(id).hidden = id !== screen;
         document.querySelector('.intro').hidden = ['test','results'].includes(screen);
+        renderIdentity(screen==='test' ? session.current.card : null);
+        fitPractice();
         if (heading) $(heading).focus();
     }
 
@@ -159,7 +206,7 @@
 
     /** Validate then replace, only if this is still the latest import request.
      * @param {Promise<string>} source - Pending strict UTF-8 read or supplied text.
-     * @param {string} name - Display name only.
+     * @param {string} name - Source filename (basename), or descriptive label for paste.
      * @param {boolean} fromPaste - Keep paste errors in its modal; close it before confirmation.
      * @returns {Promise<boolean>} Whether a deck was applied.
      */
@@ -172,13 +219,14 @@
             const text=await source;
             if(version!==importVersion) return false;
             const candidate=parseDocument(text);
+            const candidateName=fromPaste ? contentId(text) : name.split(/[\\/]/).at(-1);
             if(fromPaste && $('paste-dialog').open) closeModal('paste-dialog');
             if(session && !session.done) {
                 const accepted=await confirmAction('Загрузить новый набор?','Текущее прохождение и его ответы будут потеряны. Результаты не сохраняются.');
                 if(version!==importVersion) return false;
                 if(!accepted) { $('import-status').textContent='Загрузка отменена. Текущее прохождение сохранено в памяти.'; return false; }
             }
-            deck=candidate; session=null;
+            deck=candidate; session=null; sourceName=candidateName;
             $('import-status').textContent='Загружен '+name+'. '+deck.cards.length+' карточек; подтем: '+deck.topics.length+'.';
             $('catalog').open=false;
             setup(); return true;
@@ -188,6 +236,7 @@
             target.textContent='Не удалось загрузить набор. '+error.message;
             target.hidden=false; target.focus();
             $('import-status').textContent='Исправьте набор и загрузите снова. Текущий набор и ответы не изменены.';
+            fitPractice();
             return false;
         }
     }
@@ -224,7 +273,7 @@
     async function selectCatalogItem(item) {
         if(pendingCatalogItem===item) return;
         pendingCatalogItem=item;
-        try { await importDeck(Promise.resolve(item.source),item.metadata.title); }
+        try { await importDeck(Promise.resolve(item.source),item.filename); }
         finally { if(pendingCatalogItem===item) pendingCatalogItem=null; }
     }
 
@@ -236,7 +285,7 @@
         const matches=catalog.filter(item=>(!subject || item.metadata.subject===subject) && (!$('filter-topic').value || item.metadata.topic===$('filter-topic').value) && (!$('filter-level').value || item.metadata.education_level===$('filter-level').value));
         if(catalogSort) matches.sort((a,b)=>{
             const {key,direction}=catalogSort;
-            const result=key==='count' ? a.count-b.count : catalogCollator.compare(a.metadata[key],b.metadata[key]);
+            const result=key==='count' ? a.count-b.count : /^level-[1-5]$/.test(key) ? a.levels[Number(key.at(-1))-1]-b.levels[Number(key.at(-1))-1] : catalogCollator.compare(a.metadata[key],b.metadata[key]);
             return result*direction || catalog.indexOf(a)-catalog.indexOf(b);
         });
         $('catalog-count').textContent='Наборов: '+matches.length;
@@ -248,18 +297,19 @@
         $('catalog-list').replaceChildren();
         if(!matches.length) {
             const row=element('tr'),cell=element('td','Наборов по выбранным фильтрам нет. Измените фильтры или нажмите «Сбросить».','muted');
-            cell.colSpan=5; row.append(cell); $('catalog-list').append(row);
+            cell.colSpan=9; row.append(cell); $('catalog-list').append(row);
         }
         for(const item of matches) {
             const row=element('tr','','catalog-entry'); row.tabIndex=0;
             row.setAttribute('aria-label','Выбрать тест: '+item.metadata.title);
-            for(const value of [item.metadata.subject,item.metadata.topic,item.metadata.education_level,item.count,item.metadata.title]) row.append(element('td',String(value)));
+            for(const value of [item.metadata.subject,item.metadata.topic,item.metadata.education_level,item.count,...item.levels]) row.append(element('td',String(value)));
             row.addEventListener('click',event=>{if(event.detail<2) void selectCatalogItem(item);});
             row.addEventListener('keydown',event=>{
                 if(event.key==='Enter' || event.key===' ') {event.preventDefault(); if(!event.repeat) void selectCatalogItem(item);}
             });
             $('catalog-list').append(row);
         }
+        fitPractice();
     }
     /** Populate settings for the current deck; resets selection and requested length. */
     function setup() {
@@ -297,7 +347,8 @@
     /** Render one question, with answer hints only under the explicit debug policy. */
     function renderQuestion() {
         const {card,options}=session.current;
-        for(const id of ['hint-question','hint-body','theory-body','explanation-question','explanation-body']) $(id).replaceChildren();
+        for(const id of ['hint-body','theory-body','explanation-question','explanation-body']) $(id).replaceChildren();
+        $('answer-scroll').scrollTop=0; $('question-text').scrollTop=0;
         $('test-mode').textContent=session.mode==='learning' ? 'ОБУЧЕНИЕ' : 'ДИАГНОСТИКА';
         $('position').textContent='Вопрос '+(session.records.length+1)+' из '+session.length;
         $('progress').max=session.length; $('progress').value=session.records.length;
@@ -333,7 +384,6 @@
      */
     function hint(card) {
         if(!card?.hint) return;
-        renderPart($('hint-question'),card,'question',card.question);
         renderPart($('hint-body'),card,'hint',card.hint);
         openModal('hint-dialog',$('hint-close'));
     }
@@ -401,7 +451,6 @@
             const bar = element('div','','bar'); bar.setAttribute('aria-hidden','true');
             const fill = element('div','','bar-fill'); fill.style.width = `${100*item.correct/item.total}%`; bar.append(fill); box.append(bar);
             box.append(element('small',`Ошибки: ${item.wrong} · Не знаю: ${item.unknown}`));
-            if (item.total < 5) box.append(element('small','Мало данных: меньше 5 ответов.'));
         }
         return box;
     }
@@ -415,7 +464,7 @@
             const card = element('div','','score-item'); card.append(element('strong',String(value)),element('span',label)); $('score').append(card);
         }
         $('topic-results').replaceChildren(...summary.topics.map(metric));
-        $('level-results').replaceChildren(...summary.levels.map(item=>metric({...item,title:`${item.level}/5`})));
+        $('level-results').replaceChildren(...summary.levels.filter(item=>item.total>0).map(item=>metric({...item,title:String(item.level)})));
         $('recommendations').replaceChildren();
         for (const item of summary.topics) {
             const text = !item.total ? `${item.title}: не проверено. Выделите вопросы для этой подтемы в новом тесте.` : item.wrong + item.unknown ? `${item.title}: повторите решения ${item.wrong + item.unknown} вопросов с ошибками или «Не знаю», затем потренируйтесь на новых карточках.` : `${item.title}: в этой выборке ${item.correct} из ${item.total} верно. Для более широкого охвата попробуйте новые вопросы.`;
@@ -454,6 +503,9 @@
     }
     $('theme').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='clarity' ? 'night-ops' : 'clarity'));
     setTheme('clarity');
+    arrangePractice();
+    window.addEventListener('resize',arrangePractice);
+    $('catalog').addEventListener('toggle',fitPractice);
     fillFilter('filter-subject',['Математика','Физика','Компьютер',...catalog.map(item=>item.metadata.subject)]);
     fillFilter('filter-level',['Начальная школа','Средняя школа','Старшая школа','Высшая школа','Эксперт',...catalog.map(item=>item.metadata.education_level)]);
     for(const id of ['filter-subject','filter-topic','filter-level']) $(id).addEventListener('change',renderCatalog);

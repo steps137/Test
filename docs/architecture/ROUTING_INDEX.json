@@ -2,7 +2,7 @@
   "schema_version": 1,
   "catalog": {
     "id": "flashcards",
-    "revision": "task-002-01-methodology-ui",
+    "revision": "task-002-02-practice-ui-colors",
     "completeness": "partial"
   },
   "modules": [
@@ -120,7 +120,7 @@
       "contracts": [
         "docs/contracts/card-format.md"
       ],
-      "evidence_revision": "task-002-00-v4",
+      "evidence_revision": "task-002-02-practice-ui-colors",
       "freshness": "CURRENT",
       "aliases": [
         "загрузка"
@@ -205,7 +205,7 @@
       "contracts": [
         "docs/spec/flashcards.md"
       ],
-      "evidence_revision": "task-001-02-v3",
+      "evidence_revision": "task-002-02-practice-ui-colors",
       "freshness": "CURRENT",
       "aliases": [
         "тест"
@@ -246,7 +246,7 @@
       "contracts": [
         "docs/contracts/vector-format.md"
       ],
-      "evidence_revision": "task-002-01-methodology-ui",
+      "evidence_revision": "task-002-02-practice-ui-colors",
       "freshness": "CURRENT",
       "aliases": [],
       "categories": [
@@ -285,7 +285,7 @@
       "contracts": [
         "docs/contracts/vector-format.md"
       ],
-      "evidence_revision": "task-002-01-methodology-ui",
+      "evidence_revision": "task-002-02-practice-ui-colors",
       "freshness": "CURRENT",
       "aliases": [],
       "categories": [

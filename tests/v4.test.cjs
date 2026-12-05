@@ -120,3 +120,23 @@ test('renderer crops a short line and partial arc to occupied geometry, applies 
  assert.deepEqual(svg.children.map(item=>item.attributes['stroke-width']),['1','2.5']);
  assert.ok(plot.style.cssText.includes('aspect-ratio:40/30'));
 });
+
+test('semantic colors and fills survive transformations; arbitrary CSS and style overrides are rejected',()=>{
+ for(const color of ['red','blue'])for(const fill of ['none','soft','red','blue']) {
+  const input=[{id:'c',type:'circle',center:[30,60],radius:8,color,fill,strokeWidth:2.5},{id:'r',type:'reflect',source:'c',axis:[[50,0],[50,100]]},{id:'t',type:'rotate',source:'r',center:[50,50],angle:90}];
+  const snapshot=JSON.stringify(input),output=validate(input);
+  assert.deepEqual(output.map(s=>[s.color,s.fill,s.strokeWidth]),Array.from({length:3},()=>[color,fill,2.5]));
+  assert.equal(JSON.stringify(input),snapshot);
+ }
+ for(const value of ['#ff0000','rgb(0,0,255)','url(x)','var(--ink)','RED',null,3])for(const field of ['color','fill']) {
+  assert.throws(()=>validate([{id:'c',type:'circle',center:[50,50],radius:8,[field]:value}]));
+ }
+ assert.throws(()=>validate([{id:'c',type:'circle',center:[30,60],radius:8,fill:'red'},{id:'r',type:'reflect',source:'c',axis:[[50,0],[50,100]],fill:'blue'}]));
+ const doc={createElement:tag=>el(tag),createElementNS:(ns,tag)=>el(tag)};
+ function el(tag){return {tag,ownerDocument:doc,children:[],attributes:{},style:{},append(...nodes){this.children.push(...nodes);},setAttribute(key,value){this.attributes[key]=String(value);}};}
+ const drawing={...baseDiagram,shapes:validate([{id:'c',type:'circle',center:[50,50],radius:8,color:'blue',fill:'red'},{id:'label',type:'label',at:[50,70],text:'К',color:'red'}])};
+ const plot=renderer.renderDiagram(el('div'),drawing).children[0];
+ assert.equal(plot.children[0].children[0].attributes.stroke,'var(--vector-blue, #225cce)');
+ assert.equal(plot.children[0].children[0].attributes.fill,'var(--vector-red, #c62828)');
+ assert.equal(plot.children[1].style.color,'var(--vector-red, #c62828)');
+});

@@ -1,4 +1,4 @@
-/** Assemble standalone HTML and catalog from validated local v3/v2 files; no network/dependencies. */
+/** Assemble standalone HTML and catalog from validated local v4/v3/v2 files; no network/dependencies. */
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
@@ -13,7 +13,7 @@ function readText(file) {return fs.readFileSync(file,'utf8').replace(/\r\n?/g,'\
 
 /** Load an allowlisted local deck and derive the complete catalog record.
  * @param {string} file - Relative examples/*.md path from the catalog configuration.
- * @returns {{source:string,metadata:object,count:number}} Validated embedded record.
+ * @returns {{source:string,filename:string,metadata:object,count:number,levels:Array<number>}} Validated record; levels indexes 0–4 count actual difficulties 1–5.
  * @throws {Error} For unsafe/missing paths, malformed cards or incomplete catalog metadata.
  */
 function readCatalogEntry(file) {
@@ -21,7 +21,8 @@ function readCatalogEntry(file) {
     const source=readText(path.join(root,file));
     const deck=parseDocument(source);
     for(const key of ['subject','topic','education_level']) if(!deck.metadata[key]) throw new Error(file+': catalog requires '+key);
-    return {source,metadata:deck.metadata,count:deck.cards.length};
+    const levels=[1,2,3,4,5].map(level=>deck.cards.filter(card=>card.level===level).length);
+    return {source,filename:path.basename(file),metadata:deck.metadata,count:deck.cards.length,levels};
 }
 
 /** Assemble without writing, deriving catalog metadata from each Markdown header.

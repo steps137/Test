@@ -168,7 +168,7 @@
             this.pool = deck.cards.filter(card => ids.has(card.topicId));
             if (!this.topics.length || ids.size !== this.topics.length || !Number.isInteger(settings.length) || settings.length < 1 || settings.length > this.pool.length || !['learning','diagnostic'].includes(settings.mode)) throw new Error('Проверьте подтемы, режим и длину теста.');
             this.length = settings.length; this.mode = settings.mode; this.random = random;
-            this.states = Object.fromEntries(this.topics.map(topic => [topic.id,{level:3,streak:0,asked:0}]));
+            this.states = Object.fromEntries(this.topics.map(topic => [topic.id,{level:1,streak:0,asked:0}]));
             this.seen = new Set(); this.records = []; this.current = null; this.done = false;
             this.draw();
         }

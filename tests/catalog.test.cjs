@@ -31,15 +31,17 @@ test('the canonical author instruction has an importable full v4 example',()=>{
 
 /** Exercise real UI event handlers against a minimal DOM; geometry/native input require browser QA.
  * @param {Array<object>} catalog - Embedded catalog records for the test.
+ * @param {boolean} responsive - Enable media-query/resize behavior with simulated native reparent blur.
  * @returns {object} Controls, sort buttons, events and observed sessions.
  */
-function uiHarness(catalog) {
+function uiHarness(catalog,responsive=false) {
  const vm=require('node:vm'),nodes=new Map(),sessions=[],sortButtons=[];
  const shell=fs.readFileSync(path.join(root,'src/shell.html'),'utf8');
  let doc;
  class Node {
   constructor(tag='div'){this.tagName=tag;this.children=[];this.attributes={};this.dataset={};this.listeners={};this.hidden=false;this.value='';this.style={};this.className='';this.isConnected=true;this.classList={add:()=>{},remove:()=>{}};}
   append(...nodes){for(const node of nodes){this.children.push(node);node.parentElement=this;}}
+  prepend(node){const parent=node.parentElement;if(parent)parent.children.splice(parent.children.indexOf(node),1);if(node.contains(doc.activeElement))doc.activeElement=null;this.children.unshift(node);node.parentElement=this;}
   replaceChildren(...nodes){this.children=[];this.append(...nodes);}
   setAttribute(key,value){this.attributes[key]=String(value);}
   addEventListener(type,handler){(this.listeners[type]??=[]).push(handler);}
@@ -55,7 +57,8 @@ function uiHarness(catalog) {
   close(){this.open=false;this.dispatch('close');}
  }
  for(const match of shell.matchAll(/<([a-z0-9]+)\b[^>]*\bid="([^"]+)"[^>]*>/g))nodes.set(match[2],new Node(match[1]));
- for(const key of ['subject','topic','education_level','count','title']){
+ nodes.get('question-grid').append(nodes.get('question-panel'));nodes.get('question-panel').append(nodes.get('question-text'),nodes.get('answer-indicator'));
+ for(const key of ['subject','topic','education_level','count','level-1','level-2','level-3','level-4','level-5']){
   const th=new Node('th'),button=new Node('button'),arrow=new Node('span');button.dataset.catalogSort=key;arrow.className='sort-direction';button.append(arrow);th.append(button);sortButtons.push(button);
  }
  const intro=new Node('section'),mode=new Node('input');mode.value='learning';
@@ -72,25 +75,27 @@ function uiHarness(catalog) {
  nodes.get('length').value=2;
  class ObservedSession extends Session{constructor(deck,settings){super(deck,settings,()=>0);sessions.push(this);}}
  let parseCalls=0;
- const sandbox={document:doc,window:{addEventListener(){}},location:{search:''},URLSearchParams,Intl,Option:class extends Node{constructor(text,value){super('option');this.textContent=text;this.value=value;}},FlashcardsCore:{parseDocument(source){parseCalls++;return parseDocument(source);},Session:ObservedSession},FlashcardsMath:{renderContent(node,text){node.textContent=text;node.replaceChildren();}},FlashcardsVectorRenderer:{renderDiagram(node,diagram){const figure=new Node('figure');figure.diagram=diagram;node.append(figure);}},FlashcardsCatalog:catalog};
+ const events={};let narrow=false;
+ const sandbox={document:doc,window:{addEventListener(type,handler){events[type]=handler;}},location:{search:''},URLSearchParams,TextEncoder,TextDecoder,Intl,Option:class extends Node{constructor(text,value){super('option');this.textContent=text;this.value=value;}},FlashcardsCore:{parseDocument(source){parseCalls++;return parseDocument(source);},Session:ObservedSession},FlashcardsMath:{renderContent(node,text){node.textContent=text;node.replaceChildren();}},FlashcardsVectorRenderer:{renderDiagram(node,diagram){const figure=new Node('figure');figure.diagram=diagram;node.append(figure);}},FlashcardsCatalog:catalog};
+ if(responsive)sandbox.matchMedia=()=>({matches:narrow});
  vm.runInNewContext(fs.readFileSync(path.join(root,'src/ui.js'),'utf8'),sandbox);
- return {nodes,sortButtons,sessions,doc,mode,choose(value){answer={value};nodes.get('answer-form').dispatch('change');},get parseCalls(){return parseCalls;}};
+ return {nodes,sortButtons,sessions,doc,mode,resize(isNarrow){narrow=isNarrow;events.resize();},choose(value){answer={value};nodes.get('answer-form').dispatch('change');},get parseCalls(){return parseCalls;}};
 }
 const settle=async()=>{for(let i=0;i<8;i++)await Promise.resolve();};
 function catalogFixtures(){
  const source=fs.readFileSync(path.join(root,'tests/fixtures/legacy-v3.md'),'utf8');
- return [{subject:'Физика',topic:'Ядро',education_level:'Эксперт',title:'Тест 10',count:100},{subject:'Математика',topic:'Анализ',education_level:'Высшая школа',title:'Тест 2',count:2},{subject:'Математика',topic:'Алгебра',education_level:'Средняя школа',title:'Тест 1',count:10},{subject:'Математика',topic:'Алгебра',education_level:'Средняя школа',title:'Тест 1',count:10}].map((item,index)=>({metadata:item,count:item.count,source:source.replace('Геометрия — мини-пример','Набор '+index)}));
+ return [{subject:'Физика',topic:'Ядро',education_level:'Эксперт',title:'Тест 10',count:100},{subject:'Математика',topic:'Анализ',education_level:'Высшая школа',title:'Тест 2',count:2},{subject:'Математика',topic:'Алгебра',education_level:'Средняя школа',title:'Тест 1',count:10},{subject:'Математика',topic:'Алгебра',education_level:'Средняя школа',title:'Тест 1',count:10}].map((item,index)=>({metadata:item,count:item.count,filename:'test-'+index+'.md',levels:[item.count-2,0,1,0,1],source:source.replace('Геометрия — мини-пример','Набор '+index)}));
 }
 
-test('catalog handlers sort all five columns both ways, keep stable ties, filter and count without import',()=>{
+test('catalog handlers sort all nine columns both ways, keep stable ties, filter and count without import',()=>{
  const catalog=catalogFixtures(),ui=uiHarness(catalog),rows=()=>ui.nodes.get('catalog-list').children;
  const collator=new Intl.Collator('ru',{numeric:true,sensitivity:'base'});
  for(const button of ui.sortButtons){
   const key=button.dataset.catalogSort;
   for(const direction of [1,-1]){
    button.dispatch('click');
-   const expected=[...catalog].sort((a,b)=>(key==='count'?a.count-b.count:collator.compare(a.metadata[key],b.metadata[key]))*direction||catalog.indexOf(a)-catalog.indexOf(b));
-   assert.deepEqual(rows().map(row=>row.children.map(cell=>cell.textContent)),expected.map(item=>[item.metadata.subject,item.metadata.topic,item.metadata.education_level,String(item.count),item.metadata.title]));
+   const expected=[...catalog].sort((a,b)=>(key==='count'?a.count-b.count:key.startsWith('level-')?a.levels[Number(key.at(-1))-1]-b.levels[Number(key.at(-1))-1]:collator.compare(a.metadata[key],b.metadata[key]))*direction||catalog.indexOf(a)-catalog.indexOf(b));
+   assert.deepEqual(rows().map(row=>row.children.map(cell=>cell.textContent)),expected.map(item=>[item.metadata.subject,item.metadata.topic,item.metadata.education_level,String(item.count),...item.levels.map(String)]));
    assert.equal(button.parentElement.attributes['aria-sort'],direction===1?'ascending':'descending');
   }
  }
@@ -101,7 +106,7 @@ test('catalog handlers sort all five columns both ways, keep stable ties, filter
  assert.equal(ui.nodes.get('filter-topic').value,'','changing subject clears an unavailable topic');
  assert.equal(rows().length,3);assert.equal(ui.nodes.get('catalog-count').textContent,'Наборов: 3');
  ui.nodes.get('filter-level').value='Эксперт';ui.nodes.get('filter-level').dispatch('change');
- assert.equal(ui.nodes.get('catalog-count').textContent,'Наборов: 0');assert.equal(rows()[0].children[0].colSpan,5);
+ assert.equal(ui.nodes.get('catalog-count').textContent,'Наборов: 0');assert.equal(rows()[0].children[0].colSpan,9);
  ui.nodes.get('filter-reset').dispatch('click');assert.equal(rows().length,4);
  assert.equal(ui.sortButtons.at(-1).parentElement.attributes['aria-sort'],'descending');
 });
@@ -178,4 +183,71 @@ test('legacy v2 import keeps absent hint and theory unavailable in learning',asy
  n.get('paste-form').dispatch('submit');await settle();n.get('length').value=2;n.get('settings').dispatch('submit');
  assert.equal(n.get('hint').disabled,true);assert.equal(n.get('hint-unavailable').hidden,false);assert.equal(n.get('theory').disabled,true);
  n.get('unknown').dispatch('click');assert.equal(n.get('hint').disabled,true);assert.equal(n.get('theory').disabled,true);
+});
+
+test('hint shows only its own text and diagram and preserves the pending answer',async()=>{
+ const ui=uiHarness(catalogFixtures()),n=ui.nodes;
+ const withHint=theoryFixture().replaceAll('"id":"theory","target":"theory"','"id":"hint","target":"hint"');
+ n.get('paste').value=withHint;n.get('paste-form').dispatch('submit');await settle();
+ n.get('length').value=2;n.get('settings').dispatch('submit');const active=ui.sessions[0];
+ const choice=active.current.options[1].id;ui.choose(choice);const snapshot=JSON.stringify(active);
+ n.get('hint').dispatch('click');
+ assert.equal(n.has('hint-question'),false);assert.equal(n.get('hint-body').textContent,'Ориентир');
+ assert.deepEqual(n.get('hint-body').children.map(node=>node.diagram.target),['hint']);
+ assert.equal(JSON.stringify(active),snapshot);n.get('hint-close').dispatch('click');
+ n.get('answer-form').dispatch('submit');assert.equal(active.records[0].choice,choice);
+});
+
+test('footer identity changes only with successful import and follows author IDs across topics',async()=>{
+ const catalog=catalogFixtures(),ui=uiHarness(catalog),n=ui.nodes;
+ n.get('catalog-list').children[0].dispatch('click');await settle();
+ assert.equal(n.get('footer-test').textContent,'Тест: test-0.md');assert.equal(n.get('footer-card').textContent,'');
+ n.get('length').value=2;n.get('settings').dispatch('submit');const active=ui.sessions[0];
+ assert.equal(n.get('footer-card').textContent,'ID карточки: '+active.current.card.id);
+ n.get('unknown').dispatch('click');const identity=n.get('footer-test').textContent,card=n.get('footer-card').textContent;
+ n.get('catalog-list').children[1].dispatch('click');await settle();n.get('confirm-cancel').dispatch('click');await settle();
+ assert.equal(n.get('footer-test').textContent,identity);assert.equal(n.get('footer-card').textContent,card);
+ n.get('paste').value='invalid';n.get('paste-form').dispatch('submit');await settle();
+ assert.equal(n.get('footer-test').textContent,identity);assert.equal(n.get('footer-card').textContent,card);
+ n.get('answer-form').dispatch('submit');assert.equal(n.get('footer-card').textContent,'ID карточки: '+active.current.card.id);
+ n.get('unknown').dispatch('click');n.get('answer-form').dispatch('submit');assert.equal(n.get('footer-card').textContent,'');
+ n.get('paste').value=catalog[0].source;n.get('paste-form').dispatch('submit');await settle();
+ const pasted=n.get('footer-test').textContent;assert.match(pasted,/^Тест: text-[0-9a-f]{16}-[0-9]+$/);
+ n.get('paste').value='\uFEFF'+catalog[0].source.replace(/\r?\n/g,'\r\n');n.get('paste-form').dispatch('submit');await settle();
+ assert.equal(n.get('footer-test').textContent,pasted,'line endings and BOM do not change content identity');
+});
+
+test('file/drop identity is a basename and an older file read cannot replace a newer import',async()=>{
+ const catalog=catalogFixtures(),ui=uiHarness(catalog),n=ui.nodes;
+ const bytes=source=>new TextEncoder().encode(source).buffer;
+ let resolveOld;
+ n.get('file').files=[{name:'old.md',size:100,arrayBuffer:()=>new Promise(resolve=>{resolveOld=resolve;})}];
+ n.get('file').dispatch('change');
+ n.get('paste').value=catalog[1].source;n.get('paste-form').dispatch('submit');await settle();
+ const current=n.get('footer-test').textContent;resolveOld(bytes(catalog[0].source));await settle();
+ assert.equal(n.get('footer-test').textContent,current);
+ n.get('drop-zone').dispatch('drop',{dataTransfer:{files:[{name:'folder\\source.markdown',size:100,arrayBuffer:async()=>bytes(catalog[0].source)}]}});await settle();
+ assert.equal(n.get('footer-test').textContent,'Тест: source.markdown');
+ n.get('file').files=[{name:'chosen.md',size:100,arrayBuffer:async()=>bytes(catalog[1].source)}];n.get('file').dispatch('change');await settle();
+ assert.equal(n.get('footer-test').textContent,'Тест: chosen.md');
+});
+
+test('results show only answered integer levels, while summary retains five levels and untested topics',async()=>{
+ const ui=uiHarness(catalogFixtures()),n=ui.nodes;
+ n.get('catalog-list').children[0].dispatch('click');await settle();
+ n.get('length').value=1;n.get('settings').dispatch('submit');const active=ui.sessions[0];
+ n.get('unknown').dispatch('click');n.get('answer-form').dispatch('submit');
+ const titles=n.get('level-results').children.map(metric=>metric.children[0].children[0].textContent);
+ assert.deepEqual(titles,[String(active.records[0].card.level)]);assert.equal(active.summary().levels.length,5);
+ const allText=JSON.stringify([n.get('topic-results').children,n.get('level-results').children],(key,value)=>key==='parentElement'?undefined:value);
+ assert.ok(!allText.includes('Мало данных'));
+ assert.equal(ui.doc.activeElement,n.get('results-title'));
+});
+
+test('responsive layout preserves question focus on resize and breakpoint changes',()=>{
+ const ui=uiHarness(catalogFixtures(),true),n=ui.nodes;
+ n.get('question-text').focus();ui.resize(false);assert.equal(ui.doc.activeElement,n.get('question-text'));
+ ui.resize(true);assert.equal(n.get('question-panel').parentElement,n.get('answer-scroll'));assert.equal(ui.doc.activeElement,n.get('question-text'));
+ n.get('answer-indicator').focus();ui.resize(true);assert.equal(ui.doc.activeElement,n.get('answer-indicator'));
+ ui.resize(false);assert.equal(n.get('question-panel').parentElement,n.get('question-grid'));assert.equal(ui.doc.activeElement,n.get('answer-indicator'));
 });

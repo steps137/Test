@@ -163,32 +163,33 @@ test('two consecutive successes promote; an error and unknown demote and reset s
  // Controlled availability isolates adaptation from authored difficulty revisions.
  const controlled={...deck,cards:deck.cards.map(card=>({...card,level:card.topicId==='triangles'?3:card.level}))};
  const s=new core.Session(controlled,{topicIds:['triangles'],length:12,mode:'learning'},random(1));assert.equal(s.current.card.level,3);
- s.answer(s.current.card.answer);assert.equal(s.states.triangles.level,3);s.next();
- s.answer(s.current.card.answer);assert.equal(s.states.triangles.level,4);s.next();assert.equal(s.current.card.level,3);
- s.answer(s.current.card.options.find(o=>o.id!==s.current.card.answer).id);assert.equal(s.states.triangles.level,3);assert.equal(s.states.triangles.streak,0);s.next();
- s.answer(null);assert.equal(s.states.triangles.level,2);assert.equal(s.summary().unknown,1);
+ s.answer(s.current.card.answer);assert.equal(s.states.triangles.level,1);s.next();
+ s.answer(s.current.card.answer);assert.equal(s.states.triangles.level,2);s.next();assert.equal(s.current.card.level,3);
+ s.answer(s.current.card.options.find(o=>o.id!==s.current.card.answer).id);assert.equal(s.states.triangles.level,1);assert.equal(s.states.triangles.streak,0);s.next();
+ s.answer(null);assert.equal(s.states.triangles.level,1);assert.equal(s.summary().unknown,1);
 });
 test('topic knowledge/streaks remain independent under mixed answers',()=>{
  const s=session({topicIds:deck.topics.map(t=>t.id),length:12});
  while(!s.done){const c=s.current.card;s.answer(c.topicId==='triangles'?c.answer:null);s.next();}
- assert.equal(s.states.triangles.level,5);assert.equal(s.states.areas.level,1);assert.equal(s.states.circles.level,1);
+ assert.equal(s.states.triangles.level,3);assert.equal(s.states.areas.level,1);assert.equal(s.states.circles.level,1);
  assert.equal(s.summary().topics.find(t=>t.id==='triangles').correct,4);
 });
 
 test('adaptation clamps at both bounds, resets successful pairs, and summary keeps five zero groups',()=>{
- const s=session();
+ const full={...deck,cards:Array.from({length:16},(_,i)=>({...deck.cards[0],id:'clamp-'+i,level:1+i%5})),topics:[{id:'triangles',title:'Треугольники',count:16}]};
+ const s=new core.Session(full,{topicIds:['triangles'],length:16,mode:'learning'},random(1));
  const initial=s.summary();assert.deepEqual(initial.levels.map(group=>group.level),[1,2,3,4,5]);
  assert.ok(initial.levels.every(group=>group.total===0&&group.correct===0&&group.wrong===0&&group.unknown===0));
- for(let index=0;index<6;index++) {
+ for(let index=0;index<10;index++) {
   const record=s.answer(s.current.card.answer);
-  assert.equal(record.before,3+Math.min(2,Math.floor(index/2)));
-  assert.equal(record.after,3+Math.min(2,Math.floor((index+1)/2)));
+  assert.equal(record.before,1+Math.min(4,Math.floor(index/2)));
+  assert.equal(record.after,1+Math.min(4,Math.floor((index+1)/2)));
   assert.equal(s.states.triangles.streak,(index+1)%2);s.next();
  }
  for(const expected of [4,3,2,1,1,1]) {
   const record=s.answer(null);assert.equal(record.after,expected);assert.equal(s.states.triangles.streak,0);s.next();
  }
- assert.equal(s.summary().levels.find(group=>group.level===5).total,0);
+ assert.equal(s.summary().total,16);assert.equal(s.summary().correct,10);
 });
 
 test('five-level pool actually selects levels 4 and 5 and counts actual card levels',()=>{
@@ -197,7 +198,7 @@ test('five-level pool actually selects levels 4 and 5 and counts actual card lev
  for(const level of [1,2,3,4,5])for(let copy=0;copy<2;copy++)full.cards.push({...base,id:'card-'+level+'-'+copy,topicId:'all',level});
  const s=new core.Session(full,{topicIds:['all'],length:10,mode:'learning'},random(1));
  while(!s.done){s.answer(s.current.card.answer);s.next();}
- assert.deepEqual(s.records.slice(0,6).map(record=>record.card.level),[3,3,4,4,5,5]);
+ assert.deepEqual(s.records.map(record=>record.card.level),[1,1,2,2,3,3,4,4,5,5]);
  assert.deepEqual(s.summary().levels.map(group=>[group.level,group.total,group.correct]),[[1,2,2],[2,2,2],[3,2,2],[4,2,2],[5,2,2]]);
 });
 
@@ -205,10 +206,10 @@ test('answering a different topic preserves the pending success streak',()=>{
  const s=session({topicIds:['triangles','areas'],length:4});
  const first=s.current.card.topicId,other=first==='triangles'?'areas':'triangles';
  s.answer(s.current.card.answer);s.next();assert.equal(s.current.card.topicId,other);
- s.answer(null);assert.deepEqual([s.states[first].level,s.states[first].streak],[3,1]);s.next();
+ s.answer(null);assert.deepEqual([s.states[first].level,s.states[first].streak],[1,1]);s.next();
  // Equal coverage may select either topic; its state remains independent in both cases.
  while(!s.done){const card=s.current.card;s.answer(card.topicId===first?card.answer:null);s.next();}
- assert.deepEqual([s.states[first].level,s.states[first].streak],[4,0]);
+ assert.deepEqual([s.states[first].level,s.states[first].streak],[2,0]);
  assert.deepEqual([s.states[other].level,s.states[other].streak],[1,0]);
 });
 test('no repeats, balanced coverage and exact length over 50 RNG seeds',()=>{
@@ -223,6 +224,10 @@ test('no repeats, balanced coverage and exact length over 50 RNG seeds',()=>{
 test('fallback chooses nearest, simpler on tie; exhausted topics redistribute',()=>{
  const sparse={title:'sparse',topics:[{id:'a',title:'A',count:2},{id:'b',title:'B',count:1}],cards:[{...deck.cards[0],id:'a-low',topicId:'a',level:2},{...deck.cards[1],id:'a-high',topicId:'a',level:4},{...deck.cards[2],id:'b-only',topicId:'b',level:1}]};
  const s=new core.Session(sparse,{topicIds:['a'],length:2,mode:'learning'},random(2));assert.equal(s.current.card.level,2);s.answer(null);s.next();assert.equal(s.current.card.level,4);s.answer(null);s.next();assert.equal(s.records.length,2);
+ const ramp={...sparse,topics:[{id:'a',title:'A',count:6}],cards:[...Array.from({length:4},(_,i)=>({...deck.cards[0],id:'ramp-'+i,topicId:'a',level:i<2?1:2})),...sparse.cards.slice(0,2)]};
+ const tie=new core.Session(ramp,{topicIds:['a'],length:6,mode:'learning'},random(2));
+ for(let i=0;i<4;i++){assert.equal(tie.current.card.level,i<2?1:2);tie.answer(tie.current.card.answer);tie.next();}
+ assert.equal(tie.current.target,3);assert.equal(tie.current.card.level,2,'equidistant fallback prefers simpler');
  const all=new core.Session(sparse,{topicIds:['a','b'],length:3,mode:'learning'},random(2));while(!all.done){all.answer(null);all.next();}assert.equal(all.records.length,3);
 });
 test('short test preserves explicitly untested selected topics',()=>{
@@ -240,7 +245,7 @@ test('shuffling preserves keys/explanations across 50 randomized option orders',
  assert.ok(orders.size>1);assert.deepEqual(deck.cards[0].options.map(o=>o.id),original);
 });
 test('early finish and new independent session do not count pending or previous cards',()=>{
- const s=session();s.finish();assert.equal(s.summary().total,0);assert.throws(()=>s.answer(null));const next=session();assert.equal(next.summary().total,0);assert.equal(next.states.triangles.level,3);
+ const s=session();s.finish();assert.equal(s.summary().total,0);assert.throws(()=>s.answer(null));const next=session();assert.equal(next.summary().total,0);assert.equal(next.states.triangles.level,1);
 });
 test('analytics reconcile outcomes, actual levels and topic denominators',()=>{
  const s=session({topicIds:deck.topics.map(t=>t.id),length:12});let i=0;
@@ -259,6 +264,9 @@ test('distributable is reproducible and embeds catalog metadata from validated s
  for(let i=0;i<catalog.length;i++) {
   assert.equal(catalog[i].source,fs.readFileSync(path.join(root,paths[i]),'utf8').replace(/\r\n?/g,'\n'));
   const parsed=core.parseDocument(catalog[i].source); assert.deepEqual(catalog[i].metadata,parsed.metadata); assert.equal(catalog[i].count,parsed.cards.length);
+  assert.equal(catalog[i].filename,path.basename(paths[i]));
+  assert.deepEqual(catalog[i].levels,[1,2,3,4,5].map(level=>parsed.cards.filter(card=>card.level===level).length));
+  assert.equal(catalog[i].levels.reduce((a,b)=>a+b,0),catalog[i].count);
   for(const key of ['subject','topic','education_level'])assert.ok(catalog[i].metadata[key]);
  }
  assert.ok(!raw.includes('<'));assert.ok(!raw.includes('>'));

@@ -61,8 +61,9 @@
         svg.style.cssText='display:block;width:100%;height:100%;overflow:visible';
         plot.append(svg);
         for (const shape of diagram.shapes) {
-            const palette={ink:'currentColor',accent:'var(--vector-accent, currentColor)',muted:'var(--vector-muted, currentColor)'};
-            const attrs={stroke:palette[shape.color],'stroke-width':shape.strokeWidth,'vector-effect':'non-scaling-stroke',fill:shape.fill==='soft'?'var(--vector-soft, transparent)':'none'};
+            const palette={ink:'currentColor',accent:'var(--vector-accent, currentColor)',muted:'var(--vector-muted, currentColor)',red:'var(--vector-red, #c62828)',blue:'var(--vector-blue, #225cce)'};
+            const fills={none:'none',soft:'var(--vector-soft, transparent)',red:palette.red,blue:palette.blue};
+            const attrs={stroke:palette[shape.color],'stroke-width':shape.strokeWidth,'vector-effect':'non-scaling-stroke',fill:fills[shape.fill] || 'none'};
             if (shape.dashed) attrs['stroke-dasharray']='4 3';
             if (shape.type==='label') {
                 const label=doc.createElement('span'); label.textContent=shape.text;label.setAttribute('aria-hidden','true');

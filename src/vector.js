@@ -2,7 +2,7 @@
 (function (root) {
     'use strict';
     const ID = /^[a-z][a-z0-9-]{0,63}$/;
-    const COLORS = ['ink','accent','muted'];
+    const COLORS = ['ink','accent','muted','red','blue'];
     const fail = message => { throw new Error('Иллюстрации: ' + message); };
 
     /** Require exactly the declared own keys, rejecting extension and executable attributes.
@@ -71,7 +71,7 @@
         const result = {id:identifier(shape.id),type:shape.type,color:shape.color === undefined?'ink':shape.color,dashed:shape.dashed === undefined?false:shape.dashed,strokeWidth:shape.strokeWidth === undefined?1.5:shape.strokeWidth};
         if (![1,1.5,2.5].includes(result.strokeWidth)) fail('strokeWidth должен быть числом 1, 1.5 или 2.5 CSS px.');
         if (!COLORS.includes(result.color) || typeof result.dashed !== 'boolean') fail('неверный цвет или dashed.');
-        if (fillable) { result.fill = shape.fill === undefined?'none':shape.fill; if (!['none','soft'].includes(result.fill)) fail('неверная заливка.'); }
+        if (fillable) { result.fill = shape.fill === undefined?'none':shape.fill; if (!['none','soft','red','blue'].includes(result.fill)) fail('неверная заливка.'); }
         for (const name of ['at','from','to','center','origin']) if (fields[shape.type].includes(name)) result[name] = point(shape[name]);
         if (shape.type === 'line' || shape.type === 'arrow') {
             if (Math.hypot(result.from[0]-result.to[0],result.from[1]-result.to[1]) < 0.01) fail('отрезок нулевой длины.');
