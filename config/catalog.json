@@ -1,3 +1,6 @@
 [
-  "examples/geometry.md"
+  "examples/geometry.md",
+  "examples/llm-agents.md",
+  "examples/quantum-mechanics.md",
+  "examples/symmetry.md"
 ]

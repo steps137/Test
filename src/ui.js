@@ -3,6 +3,7 @@
     'use strict';
     const {parseDocument,Session} = globalThis.FlashcardsCore;
     const {renderContent} = globalThis.FlashcardsMath;
+    const {renderDiagram} = globalThis.FlashcardsVectorRenderer;
     const $ = id => document.getElementById(id);
     const outcomes = {correct:'Верно',wrong:'Неверно',unknown:'Не знаю'};
     let deck = null, session = null, importVersion = 0, cancelConfirmation = null;
@@ -21,6 +22,19 @@
      */
     function element(tag,text = '',className = '') {
         const result = document.createElement(tag); result.textContent = text; result.className = className; return result;
+    }
+
+    /** Render a field with only its own validated illustrations; other materials stay undisclosed.
+     * @param {HTMLElement} container - Owned field container, replaced in place.
+     * @param {object} card - Validated card, with stable illustration targets.
+     * @param {string} target - question, option:id, hint, theory, explanation or error:id.
+     * @param {string} text - Literal text and supported formulas.
+     */
+    function renderPart(container,card,target,text) {
+        renderContent(container,text);
+        for(const diagram of card.illustrations || []) {
+            if(diagram.target===target) renderDiagram(container,diagram);
+        }
     }
 
     /** Switch the primary screen and focus its heading.
@@ -252,6 +266,7 @@
     /** Render one question, with answer hints only under the explicit debug policy. */
     function renderQuestion() {
         const {card,options}=session.current;
+        for(const id of ['hint-question','hint-body','theory-question','theory-body','explanation-question','explanation-body']) $(id).replaceChildren();
         $('test-mode').textContent=session.mode==='learning' ? 'ОБУЧЕНИЕ' : 'ДИАГНОСТИКА';
         $('position').textContent='Вопрос '+(session.records.length+1)+' из '+session.length;
         $('progress').max=session.length; $('progress').value=session.records.length;
@@ -259,21 +274,23 @@
         $('question-level').hidden=session.mode==='diagnostic';
         $('question-level').textContent=session.mode==='learning' ? card.level+'/5' : '';
         $('question-heading').textContent='Вопрос '+(session.records.length+1);
-        renderContent($('question-text'),card.question);
+        renderPart($('question-text'),card,'question',card.question);
         $('options').replaceChildren(); $('answers').disabled=false;
         for(const option of options) {
             const label=element('label','','option');
             if(debug && option.id===card.answer) label.classList.add('debug-correct');
             const input=element('input'); input.type='radio'; input.name='answer'; input.value=option.id;
-            const content=element('span','','rich'); renderContent(content,option.text);
+            const content=element('span','','rich'); renderPart(content,card,'option:'+option.id,option.text);
             label.append(input,content); $('options').append(label);
         }
         $('submit-answer').textContent='Ответить'; $('submit-answer').disabled=true; $('unknown').disabled=false;
         $('explain').disabled=true; $('explain').title=session.mode==='diagnostic' ? 'Объяснения доступны в итогах диагностики.' : 'Сначала ответьте или нажмите «Не знаю».';
         $('hint').disabled=session.mode==='diagnostic' || !card.hint;
-        $('hint').title=session.mode==='diagnostic' ? 'Подсказки доступны в итогах диагностики.' : card.hint ? '' : 'В этом наборе v2 нет авторских подсказок.';
+        $('hint').title=session.mode==='diagnostic' ? 'Подсказки доступны в итогах диагностики.' : card.hint ? '' : 'Для этой карточки авторская подсказка не предусмотрена.';
         $('hint-unavailable').hidden=session.mode!=='learning' || Boolean(card.hint);
         $('hint').setAttribute('aria-describedby','hint-unavailable');
+        $('theory').disabled=true;
+        $('theory').title=!card.theory ? 'В этом наборе нет отдельной теории.' : session.mode==='diagnostic' ? 'Теория доступна в итогах диагностики.' : 'Сначала ответьте или нажмите «Не знаю».';
         $('answer-indicator').hidden=true; $('answer-indicator').replaceChildren();
         $('answer-status').textContent='';
         $('feedback').hidden=true;
@@ -285,9 +302,19 @@
      */
     function hint(card) {
         if(!card?.hint) return;
-        renderContent($('hint-question'),card.question);
-        renderContent($('hint-body'),card.hint);
+        renderPart($('hint-question'),card,'question',card.question);
+        renderPart($('hint-body'),card,'hint',card.hint);
         openModal('hint-dialog',$('hint-close'));
+    }
+
+    /** Open separately authored theory after an attempt or from results; Session stays unchanged.
+     * @param {object} card - Answered/reviewed card with a nonempty theory.
+     */
+    function theory(card) {
+        if(!card?.theory) return;
+        renderPart($('theory-question'),card,'question',card.question);
+        renderPart($('theory-body'),card,'theory',card.theory);
+        openModal('theory-dialog',$('theory-close'));
     }
 
     /** Open the shared explanation presentation; the final paragraph is the solution/answer.
@@ -295,14 +322,14 @@
      */
     function explain(record) {
         if(!record) return;
-        renderContent($('explanation-question'),record.card.question);
+        renderPart($('explanation-question'),record.card,'question',record.card.question);
         const body=$('explanation-body'); body.replaceChildren();
         if(record.outcome==='wrong') {
             const mistake=element('div','','distractor');
-            const text=element('p','','rich'); renderContent(text,record.card.errors.find(item=>item.id===record.choice).text);
+            const text=element('div','','rich'); renderPart(text,record.card,'error:'+record.choice,record.card.errors.find(item=>item.id===record.choice).text);
             mistake.append(text); body.append(mistake);
         }
-        const solution=element('p','','rich solution-text'); renderContent(solution,record.card.explanation); body.append(solution);
+        const solution=element('div','','rich solution-text'); renderPart(solution,record.card,'explanation',record.card.explanation); body.append(solution);
         openModal('explanation-dialog',$('explanation-close'));
     }
 
@@ -316,6 +343,8 @@
         $('submit-answer').disabled=false; $('submit-answer').textContent='Дальше';
         $('explain').disabled=session.mode!=='learning';
         $('explain').title=session.mode==='diagnostic' ? 'Объяснения доступны в итогах диагностики.' : '';
+        $('theory').disabled=session.mode!=='learning' || !record.card.theory;
+        $('theory').title=!record.card.theory ? 'В этом наборе нет отдельной теории.' : session.mode==='diagnostic' ? 'Теория доступна в итогах диагностики.' : '';
         $('progress').value=session.records.length;
         if(session.mode==='diagnostic') {
             $('feedback').hidden=false;
@@ -364,18 +393,22 @@
             const details = element('details','','review-item');
             const topic = deck.topics.find(item=>item.id===record.card.topicId);
             details.append(element('summary',`${index+1}. ${topic.title} · ${record.card.level}/5 · ${outcomes[record.outcome]}`));
-            const question = element('div','','rich question-text'); renderContent(question,record.card.question); details.append(question);
+            const question = element('div','','rich question-text'); renderPart(question,record.card,'question',record.card.question); details.append(question);
             const selected = element('p','','rich');
             if (record.choice === null) selected.textContent='Ваш ответ: «Не знаю».';
-            else { selected.append(document.createTextNode('Ваш ответ: ')); const value=element('span'); renderContent(value,record.card.options.find(item=>item.id===record.choice).text); selected.append(value); }
+            else { selected.append(document.createTextNode('Ваш ответ: ')); const value=element('span'); renderPart(value,record.card,'option:'+record.choice,record.card.options.find(item=>item.id===record.choice).text); selected.append(value); }
             details.append(selected);
             const button=element('button','Объясни','secondary'); button.type='button'; button.setAttribute('aria-haspopup','dialog');
             button.addEventListener('click',()=>explain(record));
             const hintButton=element('button','Подсказка','secondary'); hintButton.type='button'; hintButton.setAttribute('aria-haspopup','dialog');
             hintButton.disabled=!record.card.hint;
             hintButton.addEventListener('click',()=>hint(record.card));
-            const actions=element('div','','actions'); actions.append(hintButton,button); details.append(actions);
-            if(!record.card.hint) details.append(element('p','В этом наборе v2 нет авторских подсказок.','muted'));
+            const theoryButton=element('button','Теория','secondary'); theoryButton.type='button'; theoryButton.setAttribute('aria-haspopup','dialog');
+            theoryButton.disabled=!record.card.theory;
+            theoryButton.title=record.card.theory ? '' : 'В этом наборе нет отдельной теории.';
+            theoryButton.addEventListener('click',()=>theory(record.card));
+            const actions=element('div','','actions'); actions.append(hintButton,theoryButton,button); details.append(actions);
+            if(!record.card.hint) details.append(element('p','Для этой карточки авторская подсказка не предусмотрена.','muted'));
             $('review').append(details);
         });
         show('results','results-title');
@@ -399,6 +432,7 @@
     $('paste-form').addEventListener('submit',event=>{event.preventDefault(); void importDeck(Promise.resolve($('paste').value),'текст из поля',true);});
     $('explanation-close').addEventListener('click',()=>closeModal('explanation-dialog'));
     $('hint-close').addEventListener('click',()=>closeModal('hint-dialog'));
+    $('theory-close').addEventListener('click',()=>closeModal('theory-dialog'));
 
     const zone=$('drop-zone');
     const isFileDrag=event=>[...(event.dataTransfer?.types || [])].includes('Files');
@@ -429,6 +463,7 @@
     $('unknown').addEventListener('click',()=>submit(null));
     $('hint').addEventListener('click',()=>{if(session && !session.done && session.mode==='learning') hint(session.current.card);});
     $('explain').addEventListener('click',()=>{if(session?.current?.answered && session.mode==='learning') explain(session.records.at(-1));});
+    $('theory').addEventListener('click',()=>{if(session?.current?.answered && session.mode==='learning') theory(session.current.card);});
     $('finish').addEventListener('click',async()=>{
         const active=session;
         const accepted=await confirmAction('Завершить прохождение?','В итог войдут только уже отвеченные вопросы. Незавершённый вопрос не учитывается.');

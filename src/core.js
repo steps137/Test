@@ -1,15 +1,16 @@
-/** Strict v3/v2 card import and adaptive sessions; no DOM, persistence or network. */
+/** Strict v4/v3/v2 card import and adaptive sessions; no DOM, persistence or network. */
 (function (root) {
     'use strict';
     const math = typeof module !== 'undefined' && module.exports ? require('./math.js') : root.FlashcardsMath;
+    const vector = typeof module !== 'undefined' && module.exports ? require('./vector.js') : root.FlashcardsVector;
     const ID = '[a-z][a-z0-9-]{0,63}';
     const topicPattern = new RegExp('^# (' + ID + ') \\| (.+)$');
     const cardPattern = new RegExp('^## (' + ID + ') \\| ([1-5])$');
     const optionPattern = new RegExp('^(' + ID + ') \\| (.+)$');
 
-    /** Parse an entire v3 or strict legacy v2 document before caller state changes.
+    /** Parse an entire v4 or strict legacy v3/v2 document before caller state changes.
      * @param {string} source - UTF-8-decoded text, at most 2 MiB encoded.
-     * @returns {{title:string,metadata:object,topics:Array<object>,cards:Array<object>}} Validated deck; cards have string hints in v3 and null hints in v2.
+     * @returns {{title:string,metadata:object,topics:Array<object>,cards:Array<object>}} Validated deck; theory is null and illustrations empty in legacy versions.
      * @throws {Error} With a line/card location for malformed metadata, structure or formulas, including unsupported v1.
      */
     function parseDocument(source) {
@@ -31,7 +32,7 @@
             const start = pos;
             while (pos < lines.length && lines[pos] !== until) {
                 const line = lines[pos].trim();
-                if (/^#{1,6}(?:\s|$)/.test(line) || /^(?:Вопрос:|Варианты:|Объяснение:|Ошибки:|Ответ:.*|Формат:.*|---)$/.test(line) || (hasHint && /^Подсказка:/.test(line)) || new RegExp('^(?:- )?' + ID + ' \\| ').test(line)) {
+                if (/^#{1,6}(?:\s|$)/.test(line) || /^(?:Вопрос:|Варианты:|Объяснение:|Ошибки:|Ответ:.*|Формат:.*|---)$/.test(line) || (hasHint && /^Подсказка:/.test(line)) || (isV4 && /^(?:Теория:|Иллюстрации:)/.test(line)) || new RegExp('^(?:- )?' + ID + ' \\| ').test(line)) {
                     fail('зарезервированная структурная строка внутри ' + marker + '. Ожидается «' + until + '».');
                 }
                 pos++;
@@ -81,8 +82,9 @@
         }
         take('---');
         if (!deck.metadata.title || !deck.metadata.format) fail('нужны метаполя title и format.');
-        if (!['adaptive-cards-v2','adaptive-cards-v3'].includes(deck.metadata.format)) fail('версия ' + deck.metadata.format + ' не поддерживается; нужен adaptive-cards-v3 или adaptive-cards-v2. Для v1 требуется преобразование.');
-        const hasHint = deck.metadata.format === 'adaptive-cards-v3';
+        if (!['adaptive-cards-v2','adaptive-cards-v3','adaptive-cards-v4'].includes(deck.metadata.format)) fail('версия ' + deck.metadata.format + ' не поддерживается; нужен adaptive-cards-v4, adaptive-cards-v3 или adaptive-cards-v2. Для v1 требуется преобразование.');
+        const isV4 = deck.metadata.format === 'adaptive-cards-v4';
+        const hasHint = deck.metadata.format !== 'adaptive-cards-v2';
         const maxLevel = hasHint ? 5 : 3;
         deck.title = deck.metadata.title; skip();
         let topic = null;
@@ -110,15 +112,26 @@
             const answer = lines[pos];
             if (!new RegExp('^' + ID + '$').test(answer || '') || !options.some(item=>item.id===answer)) fail('карточка ' + id + ': ответ должен ссылаться на существующий ID.');
             pos++;
-            const hint = hasHint ? block('### Подсказка','### Объяснение') : null;
+            const rawHint = hasHint ? block('### Подсказка',isV4?'### Теория':'### Объяснение') : null;
+            const hint = isV4 && rawHint === '—' ? null : rawHint;
+            const theory = isV4 ? block('### Теория','### Объяснение') : null;
             const explanation = block('### Объяснение','### Ошибки'); take('### Ошибки');
             const errors = entries(5);
             const wrongIds = options.filter(item=>item.id!==answer).map(item=>item.id);
             if (errors.length !== wrongIds.length || errors.some(item=>!wrongIds.includes(item.id))) fail('карточка ' + id + ': нужно пояснение каждого неверного варианта и только его.');
+            let illustrations = [];
+            if (isV4) {
+                take('### Иллюстрации');
+                const start = pos;
+                while (pos < lines.length && !lines[pos].startsWith('#')) pos++;
+                try {
+                    illustrations = vector.parseIllustrations(lines.slice(start,pos).join('\n').trim(),{optionIds:options.map(item=>item.id),wrongIds,hasHint:hint!==null});
+                } catch (error) { fail('карточка ' + id + ': ' + error.message); }
+            }
             try {
-                [question,...(hint === null ? [] : [hint]),explanation,...options.map(item=>item.text),...errors.map(item=>item.text)].forEach(text=>math.splitContent(text));
+                [question,...(hint === null ? [] : [hint]),...(theory === null ? [] : [theory]),explanation,...options.map(item=>item.text),...errors.map(item=>item.text)].forEach(text=>math.splitContent(text));
             } catch (error) { fail('карточка ' + id + ': ' + error.message); }
-            deck.cards.push({id,topicId:topic.id,level,question,options,answer,hint,explanation,errors});
+            deck.cards.push({id,topicId:topic.id,level,question,options,answer,hint,theory,explanation,errors,illustrations});
             topic.count++; cardIds.add(id); skip();
             if (deck.cards.length > 2000) fail('больше 2000 карточек.');
         }

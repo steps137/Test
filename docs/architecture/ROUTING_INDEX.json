@@ -2,7 +2,7 @@
   "schema_version": 1,
   "catalog": {
     "id": "flashcards",
-    "revision": "task-001-02-v3",
+    "revision": "task-002-00-v4",
     "completeness": "partial"
   },
   "modules": [
@@ -16,6 +16,14 @@
     },
     {
       "id": "ui",
+      "card": "docs/architecture/modules/flashcards.md"
+    },
+    {
+      "id": "vector",
+      "card": "docs/architecture/modules/flashcards.md"
+    },
+    {
+      "id": "vector-renderer",
       "card": "docs/architecture/modules/flashcards.md"
     }
   ],
@@ -48,12 +56,24 @@
       "aliases": [
         "адаптация"
       ]
+    },
+    {
+      "id": "validate-vectors",
+      "label": "Проверка векторных данных",
+      "aliases": []
+    },
+    {
+      "id": "render-vectors",
+      "label": "Отрисовка векторных данных",
+      "aliases": [
+        "SVG"
+      ]
     }
   ],
   "formats": [
     {
       "id": "markdown",
-      "label": "Markdown v3/v2",
+      "label": "Markdown v4/v3/v2",
       "aliases": []
     },
     {
@@ -75,21 +95,32 @@
       "id": "session",
       "label": "Сессия в памяти",
       "aliases": []
+    },
+    {
+      "id": "vector-json",
+      "label": "Ограниченные векторные JSON-данные",
+      "aliases": []
+    },
+    {
+      "id": "vector-scene",
+      "label": "Нормализованные векторные примитивы",
+      "aliases": []
     }
   ],
   "capabilities": [
     {
       "id": "card-import",
       "kind": "tool",
-      "summary": "Строгий импорт adaptive-cards-v3/v2 с метаданными и подсказками",
+      "summary": "Строгий импорт adaptive-cards-v4/v3/v2 с теорией и векторными данными",
       "owner": "core",
       "related": [
-        "math"
+        "math",
+        "vector"
       ],
       "contracts": [
         "docs/contracts/card-format.md"
       ],
-      "evidence_revision": "task-001-02-v3",
+      "evidence_revision": "task-002-00-v4",
       "freshness": "CURRENT",
       "aliases": [
         "загрузка"
@@ -114,10 +145,11 @@
         },
         "readiness": "candidate",
         "verification_refs": [
-          "tests/core.test.cjs"
+          "tests/core.test.cjs",
+          "tests/v4.test.cjs"
         ],
         "limitations": [
-          "V3: уровни 1–5 и подсказка; v2: 1–3 без подсказки; без полного YAML"
+          "V4 с теорией/рисунками; прежние v3/v2 сохраняют смысл; без полного YAML"
         ]
       }
     },
@@ -202,6 +234,84 @@
         ],
         "limitations": [
           "Авторская сложность не откалибрована"
+        ]
+      }
+    },
+    {
+      "id": "vector-validation",
+      "kind": "tool",
+      "summary": "Проверка ограниченных JSON-данных и геометрические построения",
+      "owner": "vector",
+      "related": [],
+      "contracts": [
+        "docs/contracts/vector-format.md"
+      ],
+      "evidence_revision": "task-002-00-v4",
+      "freshness": "CURRENT",
+      "aliases": [],
+      "categories": [
+        "cards"
+      ],
+      "tool": {
+        "offers": [
+          {
+            "operation": "validate-vectors",
+            "inputs": [
+              "vector-json"
+            ],
+            "outputs": [
+              "vector-scene"
+            ]
+          }
+        ],
+        "entry_point": {
+          "path": "src/vector.js"
+        },
+        "readiness": "candidate",
+        "verification_refs": [
+          "tests/v4.test.cjs"
+        ],
+        "limitations": [
+          "Читаемость и предметная точность требуют проверки итоговой отрисовки"
+        ]
+      }
+    },
+    {
+      "id": "vector-rendering",
+      "kind": "tool",
+      "summary": "Безопасная SVG-геометрия с текстовыми подписями",
+      "owner": "vector-renderer",
+      "related": [],
+      "contracts": [
+        "docs/contracts/vector-format.md"
+      ],
+      "evidence_revision": "task-002-00-v4",
+      "freshness": "CURRENT",
+      "aliases": [],
+      "categories": [
+        "cards"
+      ],
+      "tool": {
+        "offers": [
+          {
+            "operation": "render-vectors",
+            "inputs": [
+              "vector-scene"
+            ],
+            "outputs": [
+              "dom"
+            ]
+          }
+        ],
+        "entry_point": {
+          "path": "src/vector-renderer.js"
+        },
+        "readiness": "candidate",
+        "verification_refs": [
+          "tests/v4.test.cjs"
+        ],
+        "limitations": [
+          "Читаемость и предметная точность требуют проверки итоговой отрисовки"
         ]
       }
     }

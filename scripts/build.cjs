@@ -30,7 +30,7 @@ function readCatalogEntry(file) {
  */
 function assemble() {
     let html = readText(path.join(root,'src/shell.html'));
-    for (const [marker,file] of [['CSS','style.css'],['MATH','math.js'],['CORE','core.js'],['UI','ui.js']]) {
+    for (const [marker,file] of [['CSS','style.css'],['MATH','math.js'],['VECTOR','vector.js'],['VECTOR_RENDERER','vector-renderer.js'],['CORE','core.js'],['UI','ui.js']]) {
         const content = readText(path.join(root,'src',file));
         if (/<\/script/i.test(content)) throw new Error('Unsafe closing script tag in '+file);
         html = html.replace('/* BUILD:'+marker+' */',()=>content);
