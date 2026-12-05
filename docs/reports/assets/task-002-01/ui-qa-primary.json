@@ -1,0 +1,37 @@
+{
+  "task": "TASK_002_01 independent UI QA",
+  "artifact": {"path": "app/flashcards.html", "sha256": "BF6D96E547A4D1B758367E47856E8F3A78AAC7BF985341CFF6EC8F4D88D335B4", "bytes": 450299, "binding": "independently hashed after final candidate; no source behavior inferred"},
+  "scope": "Read-only rendered UI and real-user interaction checks on final build; native Chrome file:// plus headless browser at 360/768/1440 CSS px; actual renderer gallery/target figure.",
+  "verified": [
+    "Catalog: five sort columns in both directions, stable equal-value rows; actual card counts 24/24/36/76 sort numerically; filters subset/combined zero/reset and sort preservation.",
+    "Catalog row selection/collapse and setup controls; active learning attempt with incorrect submitted answer retained after canceling test replacement and after invalid pasted Markdown. Error reported parse issue; current deck/answers unchanged.",
+    "Learning mode: selected correct answer retains hint before commit; commit exposes result and disables hint; Next resets hint. Unknown response accepted. Theory dialog contains theory material only; Escape closes, answer/progress remain.",
+    "Diagnostic mode: selected/submitted correct answer exposes only generic accepted status; hint/theory/explain unavailable until completion. Result summary and expanded result details own the question/diagram; theory dialog contains concept only and explanation contains that item’s prompt/diagram/derivation. No unrelated-material leak observed.",
+    "Responsive DOM/layout at 360, 768, 1440: document horizontal overflow false; table may overflow only its own container at 360; filter labels are 14px; primary controls 44px; question screens rendered without clipping at 360/768/1440 light/dark samples.",
+    "Actual gallery: 34 accessible rendered diagram images in exact gallery; sampled sym-mirror-order question/explanation at native Chrome, corrected O label visually separate from diagonal. Parent supplied complete final contact sheet as supplemental evidence.",
+    "Native Chrome file:// sample at real 200% zoom, dark theme; browser zoom reset to 100%, theme restored, own app/gallery tabs closed."
+  ],
+  "not_verified": [
+    "Native keyboard-only catalog/answer path using Tab/Space/Enter was not independently completed; disabled state alone was not counted as keyboard evidence.",
+    "Real file picker selection and drag/drop import were not exercised.",
+    "Synthetic 2/10/100 count ordering was not available in the actual browser catalog; no worker-unit result is claimed as browser evidence.",
+    "No-hint v2/v4 end-to-end sample was not executed in this UI session."
+  ],
+  "blocked": [],
+  "findings": [],
+  "evidence_refs": [
+    "D:/Agents/Test/.nimbalyst/transcript-images/uiqa00201-catalog-light-1440-1796498287679.png",
+    "D:/Agents/Test/.nimbalyst/transcript-images/uiqa00201-question-1440-1796498311564.png",
+    "D:/Agents/Test/.nimbalyst/transcript-images/uiqa00201-question-360-1796498340045.png",
+    "D:/Agents/Test/.nimbalyst/transcript-images/uiqa00201-question-768-dark-1796498364593.png",
+    "D:/Agents/Test/.nimbalyst/transcript-images/uiqa00201-question-768-light-1796498410294.png",
+    "D:/Agents/Test/.nimbalyst/transcript-images/uiqa00201-question-360-dark-1796498389908.png",
+    "D:/Agents/Test/.nimbalyst/transcript-images/uiqa00201-question-1440-dark-1796498386731.png",
+    "Native CUA Chrome observations: file:// app, 200% dark theme screenshot, theory/explanation dialogs, gallery problem figure; screenshots observed in-session, not saved as standalone files."
+  ],
+  "limitations": [
+    "Headless DOM and rendered screenshots verify CSS viewport states; physical mobile hardware was unavailable.",
+    "Native Chrome file:// is live Chrome evidence; its screenshots were observed through CUA, not saved separately.",
+    "No UI defects observed in executed coverage; mandatory NOT_VERIFIED items above remain open."
+  ]
+}

@@ -1,0 +1,39 @@
+﻿{
+  "schema":"task-002-01-qa-bank-v4-final-content-1",
+  "block":"expanded-bank-v4-final-content-recheck",
+  "reviewer":"independent qa-tester",
+  "tested_revision":"7741303755277b00a56de523034c6a7fef89df93",
+  "sources":{
+    "full_v3_sha256":"876D61BB6CFA05055BFFA294F629C8AD819AD473DF44B0F393F371E48B28CB8B",
+    "full_v4_sha256":"C75A3D1F9FAF32366D98267D500ABACDECCD908B6328B21D1CB45CEC6BDB1CD8",
+    "blind_v4_sha256":"CBFA3E8F86C10731797221BDB458248B59EFEE967D72BCD692259EAEF99C9C35",
+    "examples_v4_sha256":"5ED5AA16C0A47021FE071BF8D29B39F5569119DA64E10D2F02688C1857241161"
+  },
+  "targeted_changes":{
+    "answer_option_text_changes_from_v3":11,
+    "ids":["llm-eval-leak","llm-rag-or-training","agent-react","agent-stop-condition","agent-tool-error","agent-plan-revision","agent-result-test","agent-parallel","agent-approval-version","context-data-minimization","context-cache-scope"],
+    "explanation_text_changes_from_v3":3,
+    "explanation_ids":["agent-react","agent-stop-condition","context-cache-scope"],
+    "ordinal_references_remaining":0,
+    "unexpected_field_changes":0
+  },
+  "verified":{
+    "answer_shortening":"All 11 preserve the intended content. The five prior clarity remarks are resolved: plan revision uses a permitted read path, result testing checks expected behavior, approval renewal is conditional on K not executing, minimization retains user permission, and cache rebuild uses permitted data.",
+    "explanations":"All seven formerly ordinal explanations now identify the answer semantically. Three quotes were updated to match the further-shortened option text.",
+    "full_bank_consistency":"76 full cards, 76 blind cards, 76 Markdown cards; questions/options match blind and Markdown, all keys match, each error list covers exactly the three wrong choices, and all hint/theory/explanation/error fields match final Markdown. Zero mismatches.",
+    "coverage":"The coverage map's LLM/Agent/Context IDs, actions and level ranges match the bank. Each topic contains levels 1–5 and bounded level-5 items. llm-equal-loss is absent. agent-compensate and context-multi-hop scenarios remain adequately specified.",
+    "length_and_position":"Correct option positions are balanced 19 each. Correct option is strictly longest for 19/76 (25%, chance baseline), down from 46/76 in v2. One item has an 11-character gap; no systematic length cue remains in aggregate."
+  },
+  "notes":[
+    {
+      "id":"SCALE-POSTCONDITION",
+      "status":"ACCEPTED_AUTHOR_JUDGMENT",
+      "text":"My initial blind estimate was level 4; after seeing the question/materials I consider the item an intermediate 2–3. The owner retains level 2 because the queue-only contract is explicit and no hidden condition must be discovered. This is comparative author judgment, not empirical calibration or a blocking discrepancy."
+    }
+  ],
+  "not_verified":["Human difficulty calibration","Actual UI/runtime acceptance (assigned to a separate fresh reviewer)","Parser/build integration","Guide isolated trial (assigned to a separate fresh reviewer)"],
+  "blocked":[],
+  "findings":[],
+  "verdict":"PASS_CONTENT_SCOPE",
+  "limitations":"This independent block accepts content and final-bank consistency for the exact v4 hashes above. It does not certify UI behavior, parser/build acceptance or empirical difficulty. No product files were edited and no test suite was run. Same-block context/call telemetry was unavailable; no pilot budget threshold was supplied, and no occupancy/savings were inferred."
+}

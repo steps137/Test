@@ -1,0 +1,64 @@
+﻿{
+  "schema": "task-002-01-qa-pilot-full-1",
+  "block": "full-pilot-key-material-review",
+  "tested_revision": "7741303755277b00a56de523034c6a7fef89df93",
+  "source": ".cache/task-002/002-01/pilot-full.json",
+  "source_sha256": "35b80b00e8674973fe4d039763610473fdd0c33762ac652a55352fe93d83b9c4",
+  "blind_assessments": [
+    {"id":"llm-token-unit","blind_answer":"b","full_answer":"b","key":"MATCH","materials":"No blocking issue found","level_review":"1; matches blind"},
+    {"id":"llm-temperature-purpose","blind_answer":"c","full_answer":"c","key":"MATCH","materials":"Theory qualifies non-equal fixed logits; explanation tracks the stem","level_review":"2; matches blind"},
+    {"id":"llm-causal-prefill","blind_answer":"c","full_answer":"c","key":"MATCH","materials":"Hint/theory/explanation accurately preserve causal dependency through parallel prefill","level_review":"3; after comparative review this is defensible as direct mask application, not rare terminology"},
+    {"id":"llm-rag-ablation","blind_answer":"a","full_answer":"a","key":"MATCH","materials":"Correctly treats E2/E2 as a diagnostic comparison, not a promise of quality improvement","level_review":"4; matches blind"},
+    {"id":"llm-cache-layer-edit","blind_answer":"c","full_answer":"c","key":"MATCH","materials":"Layer-specific dependency explanation and distractor errors are consistent with the stipulated architecture","level_review":"5; bounded professional inference, not research problem"},
+    {"id":"agent-purpose","blind_answer":"b","full_answer":"b","key":"MATCH","materials":"No blocking issue found","level_review":"1; matches blind"},
+    {"id":"agent-tool-execution","blind_answer":"c","full_answer":"c","key":"MATCH","materials":"Correctly bounds answer to client-side tool calling and distinguishes provider-executed tools","level_review":"2; matches blind; some distractors are very easy, acceptable as a basic item but could be more realistic"},
+    {"id":"agent-retry","blind_answer":"c","full_answer":"c","key":"MATCH","materials":"Correctly handles unknown outcome with unique ID and same-key deduplication","level_review":"3; matches blind"},
+    {"id":"agent-compensate","blind_answer":"c","full_answer":"c","key":"MATCH","materials":"Theory/explanation correctly avoid promising eventual recovery if the service remains unavailable","level_review":"4; matches blind"},
+    {"id":"agent-approval-version","blind_answer":"c","full_answer":"c","key":"MATCH","materials":"Correctly preserves exact approved diff, key identity, and version precondition","level_review":"5; defensible professional upper question"},
+    {"id":"context-dialog-history","blind_answer":"d","full_answer":"d","key":"MATCH","materials":"Theory correctly notes that a chat visible in UI need not all be transmitted","level_review":"1; matches blind"},
+    {"id":"context-unknown-answer","blind_answer":"b","full_answer":"b","key":"MATCH","materials":"No blocking issue found","level_review":"FULL LEVEL MISMATCH: assigned level 2, while Chair said retain level 1 and blind rating was 1"},
+    {"id":"context-retrieval","blind_answer":"a","full_answer":"a","key":"MATCH","materials":"Both denominators and all distractor explanations are correct","level_review":"3; matches blind"},
+    {"id":"context-multi-hop","blind_answer":"c","full_answer":"c","key":"MATCH","materials":"Temporal join, same intermediate entity, and distractor explanations are coherent","level_review":"FULL LEVEL MISMATCH: assigned level 4, while Chair accepted level 3 and blind rating was 3"},
+    {"id":"context-revocation-race","blind_answer":"d","full_answer":"d","key":"MATCH","materials":"Correctly qualifies guarantee to the stipulated atomic authorization-and-send service and includes derived text","level_review":"5; defensible professional upper question"},
+    {"id":"llm-greedy-path","blind_answer":"b","full_answer":"b","key":"MATCH","materials":"Path probabilities and explanation are correct; hint distinguishes local and global choice","level_review":"3; matches blind"},
+    {"id":"context-cache-scope","blind_answer":"a","full_answer":"a","key":"MATCH","materials":"Correctly rejects stripping a source citation as removal of derived information","level_review":"4; matches blind"},
+    {"id":"context-handoff-human","blind_answer":"c","full_answer":"c","key":"MATCH","materials":"No blocking issue found","level_review":"2; matches blind"}
+  ],
+  "findings": [
+    {
+      "id":"PILOT-LEVEL-01",
+      "severity":"moderate",
+      "status":"OPEN",
+      "expected":"context-unknown-answer at level 1 per Chair steering and blind estimate",
+      "observed":"level 2 in full pilot",
+      "impact":"Misplaces a foundational abstention/clarification behavior and conflicts with the accepted calibration decision.",
+      "recommendation":"Set level to 1 or have Chair explicitly reopen the calibration decision."
+    },
+    {
+      "id":"PILOT-LEVEL-02",
+      "severity":"moderate",
+      "status":"OPEN",
+      "expected":"context-multi-hop at level 3 per Chair steering and blind estimate",
+      "observed":"level 4 in full pilot",
+      "impact":"Leaves the stated context 3-to-4 coverage correction unapplied and makes the topic's transition appear harder than independently assessed.",
+      "recommendation":"Set level to 3 or have Chair explicitly reopen the calibration decision."
+    },
+    {
+      "id":"PILOT-CLUE-01",
+      "severity":"low",
+      "status":"OPEN",
+      "expected":"Correct-position distribution not systematically informative",
+      "observed":"Across 18 cards: c=9, b=4, a=3, d=2 (c is 50% of answer keys).",
+      "impact":"A learner who notices the position imbalance may gain an artificial cue, especially in a compact pilot.",
+      "recommendation":"Rebalance correct option positions across the pilot/full bank while preserving option semantics; recheck all answer/error mappings after any shuffling."
+    }
+  ],
+  "summary": {
+    "card_count": 18,
+    "keys_matching_blind_answers": 18,
+    "blocking_key_or_material_errors_found": 0,
+    "topic_review":"LLM, Agent Programming, and Context/Chatbots each have foundational-to-professional content; the added LLM level-3 path item and Context level-4 authorization-scope item supply meaningful transitions.",
+    "coverage_verdict":"PILOT_ACCEPTABLE_AFTER_TARGETED_LEVEL_CORRECTIONS; two declared calibration levels remain inconsistent, plus a low-severity answer-position clue.",
+    "limitations":"Content-only pilot review. No parser, standalone guide, UI, rendered build, or full expanded bank acceptance was performed."
+  }
+}

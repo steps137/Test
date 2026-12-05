@@ -1,0 +1,95 @@
+{
+  "task": "TASK_002_01 instruction portability trial",
+  "worker_scope": "Generate a self-contained five-card physics bank using only docs/lib/CARDS_INSTRUCTION.md plus the supplied task parameters; no application import or ChatGPT upload.",
+  "stage": "instruction-based draft complete; independent parser and subject acceptance pending with Chair",
+  "tested_revision": {
+    "instruction_path": "docs/lib/CARDS_INSTRUCTION.md",
+    "instruction_sha256": "33EE024E8577618BFFDD4896F5114BDE779348DD82222C14BED104117EB0F77B",
+    "instruction_revision": "4.1 · 2026-12-05"
+  },
+  "skill_read_receipts": [
+    {"path": ".agents/skills/qa-testing/SKILL.md", "encoding": "UTF-8", "complete": true},
+    {"path": ".agents/skills/qa-testing/references/testing-core.md", "encoding": "UTF-8", "complete": true},
+    {"path": ".agents/skills/qa-testing/references/product-qa.md", "encoding": "UTF-8", "complete": true},
+    {"path": ".agents/skills/qa-testing/references/context-lifecycle.md", "encoding": "UTF-8", "complete": true},
+    {"path": ".agents/skills/docs-writing/SKILL.md", "encoding": "UTF-8", "complete": true},
+    {"path": ".agents/skills/docs-writing/references/readability.md", "encoding": "UTF-8", "complete": true},
+    {"path": ".agents/skills/docs-writing/references/technical-explanation.md", "encoding": "UTF-8", "complete": true},
+    {"path": ".agents/skills/docs-markdown/SKILL.md", "encoding": "UTF-8", "complete": true}
+  ],
+  "product_reads": [
+    {
+      "path": "docs/lib/CARDS_INSTRUCTION.md",
+      "sha256": "33EE024E8577618BFFDD4896F5114BDE779348DD82222C14BED104117EB0F77B",
+      "read_method": "PowerShell Get-Content -Encoding UTF8; initial terminal delivery was truncated, then the full line range was read in four slices",
+      "unique_product_files": 1
+    }
+  ],
+  "scope": {
+    "subject": "Физика",
+    "topic": "Последовательное соединение резисторов",
+    "education_level": "Средняя школа",
+    "subtopic": "Ток, напряжение и общее сопротивление в идеальной последовательной цепи",
+    "card_count": 5,
+    "card_ids": ["opora-1", "opora-2", "opora-3", "opora-4", "opora-5"],
+    "difficulty_estimates_preliminary": {"1": ["opora-1", "opora-2"], "2": ["opora-3", "opora-4"], "3": ["opora-5"], "4": [], "5": []},
+    "assumptions": ["Идеальные резисторы, замкнутая цепь и идеальный источник постоянного напряжения с явно заданным напряжением там, где это существенно.", "Один законченный демонстрационный поднабор, не претендующий на исчерпывающий охват темы.", "Предварительные числовые оценки сложности — авторские рабочие оценки, не эмпирическая калибровка."]
+  },
+  "checkpoint": {
+    "schema": "qa-checkpoint-1.0",
+    "plan_id": "task-002-01-portability-one-instruction",
+    "revision": "CARDS_INSTRUCTION.md sha256 33EE024E8577618BFFDD4896F5114BDE779348DD82222C14BED104117EB0F77B",
+    "completed_criteria": [
+      {"criterion": "Use only the assigned instruction and supplied task parameters as product input", "status": "VERIFIED_BY_READ_SCOPE_RECORD", "evidence_refs": ["product_reads"]},
+      {"criterion": "Create a complete v4 Markdown bank with five cards in one subtopic, per-card fields, wrong-option explanations, and both image/no-image states", "status": "MANUALLY_INSPECTED", "evidence_refs": [".cache/task-002/002-01/portability-bank.md"]},
+      {"criterion": "Include a diagram with different allowed primary/supporting stroke widths", "status": "STRUCTURALLY_INSPECTED", "evidence_refs": [".cache/task-002/002-01/portability-bank.md, opora-4 illustration shapes"]}
+    ],
+    "open_findings": [
+      "Parser/import compatibility is NOT_VERIFIED by design; Chair will check with the public parser.",
+      "Rendered readability at 300 by 300 CSS px and contrast in both themes are NOT_VERIFIED.",
+      "Independent blind subject and difficulty review is NOT_VERIFIED.",
+      "No source-based regression or browser checks were authorized or performed."
+    ],
+    "next_block": "Chair performs public parser acceptance and independent content review; if parser rejects, report exact error before considering schema changes."
+  },
+  "coverage_map": [
+    {"action": "Recognize equal current along a single series path", "cards": ["opora-1"], "preliminary_difficulty": 1, "diagnostic_error": "Mistaking series connection for current splitting or resistance-dependent current differences."},
+    {"action": "Find equivalent resistance by addition", "cards": ["opora-2"], "preliminary_difficulty": 1, "diagnostic_error": "Subtracting, multiplying, or omitting a series element."},
+    {"action": "Relate voltage drops to current and resistance", "cards": ["opora-3"], "preliminary_difficulty": 2, "diagnostic_error": "Equal voltage division despite unequal resistances, or assigning the source voltage to one resistor."},
+    {"action": "Apply Ohm's law to a complete series circuit", "cards": ["opora-4"], "preliminary_difficulty": 2, "diagnostic_error": "Using a single resistance instead of the sum or multiplying U by R."},
+    {"action": "Predict effect of adding a positive series resistance with fixed source voltage", "cards": ["opora-5"], "preliminary_difficulty": 3, "diagnostic_error": "Treating fixed source voltage as fixed current or missing the change to voltage on an unchanged resistor."}
+  ],
+  "verified": [
+    "The generated bank has required metadata and five distinct card IDs in one topic block.",
+    "Each card has the eight required headings in order, two to six answer options, one listed answer ID, a nonempty theory, a hint, an explanation, and an error entry for each non-answer option.",
+    "Illustration arrays are present on all cards; four are empty and one contains a question-target diagram with 2.5 CSS px resistor outlines and 1 CSS px wires.",
+    "Calculations and qualitative consequences were directly reasoned under the stated ideal conditions; no vendor-specific or changeable facts and no internet sources were used.",
+    "The final bank file was read in full with explicit UTF-8 after writing."
+  ],
+  "not_verified": [
+    "Import/parser acceptance and all parser-enforced limits: NOT_VERIFIED; explicitly reserved for Chair's public parser check.",
+    "Rendered illustration sizing, label overlap, readability, and light/dark theme contrast: NOT_VERIFIED.",
+    "Independent subject-matter, distractor, and comparative difficulty acceptance: NOT_VERIFIED.",
+    "Empirical difficulty, learner performance, and transfer: NOT_VERIFIED."
+  ],
+  "ambiguities_and_gaps": [
+    "The task's word 'предварительная' for difficulty is not a card field in the v4 schema; encoded working integer scores and retained their provisional status here, outside the importable bank.",
+    "The source instruction asks for a coverage map and a result summary, while also requiring the import file to contain only importable content; the map is recorded here outside the bank.",
+    "The requested diagram has different allowed stroke widths, but actual rendering is outside the evidence available in this trial."
+  ],
+  "findings": [],
+  "evidence_refs": [
+    {"path": ".cache/task-002/002-01/portability-bank.md", "sha256": "F9F4BEE5ACB0DDB092C938771CA204BF1959A8B3977662D7D8F8C3F0B89AD469", "bytes": 14987, "evidence": "Final artifact reread in full; structural and prose inspection only, not parser execution."},
+    {"path": "docs/lib/CARDS_INSTRUCTION.md", "sha256": "33EE024E8577618BFFDD4896F5114BDE779348DD82222C14BED104117EB0F77B", "evidence": "Sole product instruction used."}
+  ],
+  "actual_ChatGPT_upload": false,
+  "limitations": [
+    "This is another agent's instruction-driven generation trial, not a ChatGPT upload or application-runtime test.",
+    "The artifact is not independently accepted; requested handoff is limited to the instruction-only generation block.",
+    "No project parser, contracts, examples, source files, historical tasks, or context files were read."
+  ],
+  "files_written": [
+    ".cache/task-002/002-01/portability-bank.md",
+    ".cache/task-002/002-01/portability-observations.json"
+  ]
+}

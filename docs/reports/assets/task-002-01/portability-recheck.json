@@ -1,0 +1,93 @@
+{
+  "task": "TASK_002_01 targeted instruction portability recheck",
+  "stage": "instruction-only interpretation recheck complete; no new bank generated",
+  "tested_revision": {
+    "path": "docs/lib/CARDS_INSTRUCTION.md",
+    "sha256": "D46A98BFA7160F5B929D7951314C87A71B41B6972B6B9E081B53F70AA5C6A10A"
+  },
+  "context_and_budget": {
+    "bounded_block": "same instruction-portability block and worker context as the original trial",
+    "pilot_budget": "not supplied; experimental thresholds unset",
+    "runtime_usage_or_call_counters": "not exposed; no numeric usage or budget claim",
+    "stop_reason": "the scoped paragraph and format/example comparison have sufficient evidence for this interpretation check"
+  },
+  "product_reads": [
+    {
+      "path": "docs/lib/CARDS_INSTRUCTION.md",
+      "encoding": "UTF-8",
+      "sha256": "D46A98BFA7160F5B929D7951314C87A71B41B6972B6B9E081B53F70AA5C6A10A",
+      "sections": ["§8 blind-review paragraph", "Application A full v4 example", "Appendix B metadata and structure", "Appendix B complete two-card example", "Appendix B illustration schema and strokeWidth rules"],
+      "unique_product_files": 1
+    }
+  ],
+  "interpretation": {
+    "self_contained_for_content_selection": true,
+    "requires_external_project_rules_to_determine_inclusions_or_exclusions": false,
+    "precise_boundaries": {
+      "blind_representation_includes": [
+        "topic ID and topic name",
+        "each card ID",
+        "the question text",
+        "answer-option IDs and texts",
+        "question- and option-target illustrations only, with their accessible descriptions"
+      ],
+      "blind_representation_omits": [
+        "author-assigned difficulty/level",
+        "answer key",
+        "hints",
+        "theory",
+        "solution/explanation",
+        "wrong-answer explanations",
+        "illustrations attached to hints, theory, explanation, or error materials"
+      ],
+      "review_sequence": [
+        "Provide only the assignment/audience parameters and this self-contained instruction with the blind representation; do not provide the answer map or project contracts.",
+        "The critic first solves every question and records their answers, preparation/difficulty estimates, and comments.",
+        "Only after that record is fixed, provide the full importable v4 bank with keys and learning materials for answer uniqueness, distractor, explanation, and comparative difficulty review.",
+        "Previously seen pilot questions must be marked separately; repeat review does not count as a new blind solve."
+      ],
+      "source_bank_handling": "The blind representation is separate from the importable bank; required fields must not be deleted from or substituted into the full v4 source."
+    },
+    "unspecified_details": [
+      "No exact file/container syntax or template is prescribed for the separate blind representation.",
+      "No exact field or markup location is prescribed for marking previously seen pilot questions; retain the distinction without inventing an in-bank field."
+    ]
+  },
+  "trial_comparison": {
+    "result": "Current v4 format/schema and complete examples match the prior trial instruction content on manual comparison; no format, schema, or example change was observed.",
+    "evidence_basis": "Current UTF-8 sections inspected against the complete prior-trial instruction read preserved in this worker context. This is a content comparison, not a bytewise historical diff.",
+    "prior_bank_path": ".cache/task-002/002-01/portability-bank.md",
+    "prior_bank_sha256": "F9F4BEE5ACB0DDB092C938771CA204BF1959A8B3977662D7D8F8C3F0B89AD469",
+    "prior_bank_hash_check": "MATCHES original trial hash; bank was not edited or regenerated",
+    "five_card_trial_within_unchanged_v4_format": "YES, based on the prior manual structural inspection: required metadata, one topic, five cards with the complete eight-field sequence, and illustration arrays remain in the previously verified artifact. Parser acceptance remains NOT_VERIFIED."
+  },
+  "verified": [
+    "The new §8 paragraph gives enough self-contained guidance to construct the blind presentation's content and to stage subsequent full-bank review without consulting project contracts.",
+    "The visible question and option text/IDs and question/option figures are separated from keys, author ratings, and learning materials.",
+    "The instruction explicitly distinguishes previously seen pilot items from new blind solves.",
+    "Current v4 structure, illustration schema, stroke-width rules, and complete examples are unchanged by manual comparison with the prior trial instruction text.",
+    "The original five-card bank SHA-256 still matches the recorded trial artifact."
+  ],
+  "not_verified": [
+    "Parser/import acceptance of the five-card bank: NOT_VERIFIED; no parser was read or run.",
+    "Rendered diagram readability or visual acceptance: NOT_VERIFIED.",
+    "Independent critical review of bank content: NOT_VERIFIED."
+  ],
+  "blocked": [],
+  "findings": [
+    {
+      "severity": "low / process detail unspecified",
+      "finding": "The inclusion/exclusion and review order are clear, but the instruction does not prescribe a serialized format for the separate blind representation or an exact annotation syntax for pilot-seen status.",
+      "impact": "A reviewer can prepare a plain-text blind packet using the stated fields without external project rules; exact packaging and tagging remain an author/coordinator choice."
+    }
+  ],
+  "evidence_refs": [
+    {"path": "docs/lib/CARDS_INSTRUCTION.md", "sha256": "D46A98BFA7160F5B929D7951314C87A71B41B6972B6B9E081B53F70AA5C6A10A", "evidence": "Targeted UTF-8 read of §8 and current v4 format/schema/example sections."},
+    {"path": ".cache/task-002/002-01/portability-bank.md", "sha256": "F9F4BEE5ACB0DDB092C938771CA204BF1959A8B3977662D7D8F8C3F0B89AD469", "evidence": "Hash matches original trial; no content edit performed."}
+  ],
+  "limitations": [
+    "No bytewise old-versus-new source diff was available in the bounded scope; unchanged format/example content was checked manually against the prior complete read in context.",
+    "The check concerns interpretation of the instruction only; it does not establish runtime masking, information leakage, parser compatibility, rendering, or blind-review effectiveness."
+  ],
+  "files_written": [".cache/task-002/002-01/portability-recheck.json"]
+}

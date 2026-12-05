@@ -2,7 +2,7 @@
   "schema_version": 1,
   "catalog": {
     "id": "flashcards",
-    "revision": "task-002-00-v4",
+    "revision": "task-002-01-methodology-ui",
     "completeness": "partial"
   },
   "modules": [
@@ -246,7 +246,7 @@
       "contracts": [
         "docs/contracts/vector-format.md"
       ],
-      "evidence_revision": "task-002-00-v4",
+      "evidence_revision": "task-002-01-methodology-ui",
       "freshness": "CURRENT",
       "aliases": [],
       "categories": [
@@ -285,7 +285,7 @@
       "contracts": [
         "docs/contracts/vector-format.md"
       ],
-      "evidence_revision": "task-002-00-v4",
+      "evidence_revision": "task-002-01-methodology-ui",
       "freshness": "CURRENT",
       "aliases": [],
       "categories": [

@@ -1,0 +1,23 @@
+{
+  "source": "Final handoff from independent /root/ui_gap_recheck; recorded by integration owner",
+  "task": "TASK_002_01",
+  "artifact": {
+    "path": "app/flashcards.html",
+    "sha256": "BF6D96E547A4D1B758367E47856E8F3A78AAC7BF985341CFF6EC8F4D88D335B4",
+    "bytes": 450299
+  },
+  "verified": [
+    {"criterion": "Browser count sort 2/10/100", "status": "PASS", "observed": "Real clicks on count header sorted 2,10,100 and 100,10,2; aria-sort changed and focus stayed on count header.", "fixture": ".cache/task-002/002-01/gapqa-numeric.html"},
+    {"criterion": "v2 no-hint UI", "status": "PASS", "observed": "Paste import and learning session showed hint/theory disabled, with hint unavailability title/description and visible explanation.", "fixture": ".cache/task-002/002-01/gapqa-nohint-v2.md"},
+    {"criterion": "Native catalog keyboard", "status": "PASS", "observed": "Chrome file://; Tab visible row focus; Enter and after reload Space each loaded row and moved focus to setup heading; Tab reached first checkbox and Shift+Tab moved back."},
+    {"criterion": "Expanded catalog image", "status": "PASS", "observed": "Actual final app innerWidth/innerHeight 1440x900, DPR1.25; all four rows and five columns visible.", "evidence": "ui-catalog-open-1440-light.png"}
+  ],
+  "not_verified": [
+    "v4 no-hint marker end-to-end UI flow",
+    "Native picker and drag/drop",
+    "Gap worker did not finish Escape dialog closing; separately verified by root and primary UI reviewer"
+  ],
+  "interruption": "Physical Escape key stopped native continuation while opening paste dialog; no further Computer Use was performed.",
+  "findings": [],
+  "limits": "Read-only product. Numeric fixture changes only catalog data, not UI code. Native screenshots observed in-session, not saved separately. One v2 preview was 1280x800; separate catalog capture was verified1440x900. Native test tab may remain after the physical interruption."
+}

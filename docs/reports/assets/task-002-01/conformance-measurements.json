@@ -1,0 +1,435 @@
+{
+  "viewport": [
+    1440,
+    3000
+  ],
+  "dpr": 1.25,
+  "theme": "clarity",
+  "url": "nim-preview://443a5c4167656e74735c54657374/.cache/task-002/002-01/root-conformance.html",
+  "rows": [
+    {
+      "id": "triangles-5",
+      "target": "question",
+      "figureHeight": 175,
+      "gapBox": 5.999992370605469,
+      "gapVisible": 29.333335876464844,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": [
+        "14px",
+        "14px"
+      ]
+    },
+    {
+      "id": "triangles-10",
+      "target": "question",
+      "figureHeight": 183.75,
+      "gapBox": 5.999992370605469,
+      "gapVisible": 32.24999237060547,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": [
+        "14px",
+        "14px",
+        "14px"
+      ]
+    },
+    {
+      "id": "triangles-10",
+      "target": "explanation",
+      "figureHeight": 178.5,
+      "gapBox": 6.000007629394531,
+      "gapVisible": 32.25000762939453,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": [
+        "14px"
+      ]
+    },
+    {
+      "id": "areas-5",
+      "target": "question",
+      "figureHeight": 125.5625,
+      "gapBox": 5.999992370605469,
+      "gapVisible": 27.648704528808594,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": [
+        "14px",
+        "14px"
+      ]
+    },
+    {
+      "id": "areas-6",
+      "target": "question",
+      "figureHeight": 189,
+      "gapBox": 6,
+      "gapVisible": 23.8375244140625,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": [
+        "14px",
+        "14px",
+        "14px"
+      ]
+    },
+    {
+      "id": "areas-7",
+      "target": "question",
+      "figureHeight": 178.5,
+      "gapBox": 6,
+      "gapVisible": 18.60003662109375,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": [
+        "14px",
+        "14px"
+      ]
+    },
+    {
+      "id": "areas-11",
+      "target": "question",
+      "figureHeight": 210,
+      "gapBox": 6,
+      "gapVisible": 32.25,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": [
+        "14px"
+      ]
+    },
+    {
+      "id": "circles-insufficient-tangent",
+      "target": "explanation",
+      "figureHeight": 210,
+      "gapBox": 6,
+      "gapVisible": 27,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": [
+        "14px",
+        "14px"
+      ]
+    },
+    {
+      "id": "circles-7",
+      "target": "question",
+      "figureHeight": 210,
+      "gapBox": 6,
+      "gapVisible": 29.3333740234375,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": [
+        "14px",
+        "14px"
+      ]
+    },
+    {
+      "id": "circles-9",
+      "target": "question",
+      "figureHeight": 210,
+      "gapBox": 6,
+      "gapVisible": 27,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": [
+        "14px",
+        "14px",
+        "14px"
+      ]
+    },
+    {
+      "id": "qm-born",
+      "target": "question",
+      "figureHeight": 207.9499969482422,
+      "gapBox": 6,
+      "gapVisible": 17.9749755859375,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": [
+        "14px",
+        "14px",
+        "14px",
+        "14px",
+        "14px",
+        "14px"
+      ]
+    },
+    {
+      "id": "sym-fold-axis",
+      "target": "question",
+      "figureHeight": 210,
+      "gapBox": 6,
+      "gapVisible": 29.3333740234375,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": []
+    },
+    {
+      "id": "sym-point-image",
+      "target": "question",
+      "figureHeight": 236.25,
+      "gapBox": 6,
+      "gapVisible": 32.25,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": [
+        "14px",
+        "14px"
+      ]
+    },
+    {
+      "id": "sym-point-image",
+      "target": "explanation",
+      "figureHeight": 259.9875183105469,
+      "gapBox": 6,
+      "gapVisible": 34.8875732421875,
+      "centerDelta": -0.00623321533203125,
+      "caption": false,
+      "labelSizes": [
+        "14px",
+        "14px",
+        "14px"
+      ]
+    },
+    {
+      "id": "sym-half-shape",
+      "target": "question",
+      "figureHeight": 236.25,
+      "gapBox": 6,
+      "gapVisible": 32.25,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": []
+    },
+    {
+      "id": "sym-half-shape",
+      "target": "explanation",
+      "figureHeight": 236.25,
+      "gapBox": 6,
+      "gapVisible": 32.25,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": []
+    },
+    {
+      "id": "sym-false-axis",
+      "target": "question",
+      "figureHeight": 136.3874969482422,
+      "gapBox": 6,
+      "gapVisible": 27.64892578125,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": [
+        "14px",
+        "14px"
+      ]
+    },
+    {
+      "id": "sym-grid-match",
+      "target": "question",
+      "figureHeight": 259.9875183105469,
+      "gapBox": 6,
+      "gapVisible": 34.887451171875,
+      "centerDelta": 0.00002288818359375,
+      "caption": false,
+      "labelSizes": []
+    },
+    {
+      "id": "sym-grid-match",
+      "target": "explanation",
+      "figureHeight": 189,
+      "gapBox": 6,
+      "gapVisible": 27,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": []
+    },
+    {
+      "id": "sym-cut-hole",
+      "target": "explanation",
+      "figureHeight": 210,
+      "gapBox": 6,
+      "gapVisible": 29.33349609375,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": []
+    },
+    {
+      "id": "sym-half-turn",
+      "target": "question",
+      "figureHeight": 199.6999969482422,
+      "gapBox": 6,
+      "gapVisible": 38.77490234375,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": [
+        "14px",
+        "14px"
+      ]
+    },
+    {
+      "id": "sym-half-turn",
+      "target": "explanation",
+      "figureHeight": 212.9499969482422,
+      "gapBox": 6,
+      "gapVisible": 27.1748046875,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": [
+        "14px",
+        "14px",
+        "14px"
+      ]
+    },
+    {
+      "id": "sym-flag-turn",
+      "target": "question",
+      "figureHeight": 210,
+      "gapBox": 6,
+      "gapVisible": 31.7666015625,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": []
+    },
+    {
+      "id": "sym-flag-turn",
+      "target": "explanation",
+      "figureHeight": 210,
+      "gapBox": 6,
+      "gapVisible": 19.9375,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": [
+        "14px",
+        "14px",
+        "14px"
+      ]
+    },
+    {
+      "id": "sym-turn-center",
+      "target": "question",
+      "figureHeight": 210,
+      "gapBox": 6,
+      "gapVisible": 32.25,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": [
+        "14px",
+        "14px"
+      ]
+    },
+    {
+      "id": "sym-turn-center",
+      "target": "explanation",
+      "figureHeight": 210,
+      "gapBox": 6,
+      "gapVisible": 32.25,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": [
+        "14px",
+        "14px",
+        "14px"
+      ]
+    },
+    {
+      "id": "sym-missing-petal",
+      "target": "question",
+      "figureHeight": 210,
+      "gapBox": 6,
+      "gapVisible": 27,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": []
+    },
+    {
+      "id": "sym-letter-turn",
+      "target": "question",
+      "figureHeight": 260,
+      "gapBox": 6,
+      "gapVisible": 38.5,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": []
+    },
+    {
+      "id": "sym-mirror-order",
+      "target": "question",
+      "figureHeight": 259.3999938964844,
+      "gapBox": 6,
+      "gapVisible": 22.300048828125,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": [
+        "14px",
+        "14px",
+        "14px",
+        "14px"
+      ]
+    },
+    {
+      "id": "sym-mirror-order",
+      "target": "explanation",
+      "figureHeight": 260,
+      "gapBox": 6,
+      "gapVisible": 32,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": [
+        "14px",
+        "14px",
+        "14px"
+      ]
+    },
+    {
+      "id": "sym-mirror-vs-turn",
+      "target": "question",
+      "figureHeight": 144.1999969482422,
+      "gapBox": 6,
+      "gapVisible": 34,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": []
+    },
+    {
+      "id": "sym-minimum-add",
+      "target": "question",
+      "figureHeight": 210,
+      "gapBox": 6,
+      "gapVisible": 29.333251953125,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": [
+        "14px"
+      ]
+    },
+    {
+      "id": "sym-minimum-add",
+      "target": "explanation",
+      "figureHeight": 210,
+      "gapBox": 6,
+      "gapVisible": 29.3330078125,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": [
+        "14px"
+      ]
+    },
+    {
+      "id": "sym-both",
+      "target": "question",
+      "figureHeight": 210,
+      "gapBox": 6,
+      "gapVisible": 32.9228515625,
+      "centerDelta": 0,
+      "caption": false,
+      "labelSizes": [
+        "14px",
+        "14px",
+        "14px",
+        "14px"
+      ]
+    }
+  ]
+}

@@ -6,11 +6,13 @@ const root=path.resolve(__dirname,'..');
 const files=JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8'));
 test('the catalog embeds exactly the four authorized complete v4 banks',()=>{
  assert.deepEqual(files,['examples/geometry.md','examples/llm-agents.md','examples/quantum-mechanics.md','examples/symmetry.md']);
- const expected=[['Математика','Геометрия','Средняя школа',36],['Компьютер','LLM и Агенты','Эксперт',30],['Физика','Квантовая механика','Высшая школа',24],['Математика','Симметрия','Начальная школа',24]];
+ const expected=[['Математика','Геометрия','Средняя школа'],['Компьютер','LLM и Агенты','Эксперт'],['Физика','Квантовая механика','Высшая школа'],['Математика','Симметрия','Начальная школа']];
  files.forEach((file,i)=>{
   const deck=parseDocument(fs.readFileSync(path.join(root,file),'utf8'));
   assert.equal(deck.metadata.format,'adaptive-cards-v4');
-  assert.deepEqual([deck.metadata.subject,deck.metadata.topic,deck.metadata.education_level,deck.cards.length],expected[i]);
+  assert.deepEqual([deck.metadata.subject,deck.metadata.topic,deck.metadata.education_level],expected[i]);
+  if(i===1) assert.ok(deck.cards.length>30,'LLM bank must grow beyond its original 30 cards');
+  else assert.equal(deck.cards.length,[36,null,24,24][i]);
   assert.ok(deck.cards.every(card=>card.theory && Array.isArray(card.illustrations)));
   const run=new Session(deck,{topicIds:deck.topics.map(t=>t.id),length:deck.cards.length,mode:'diagnostic'},()=>.37);
   while(!run.done){run.answer(null);run.next();}
@@ -25,4 +27,155 @@ test('the canonical author instruction has an importable full v4 example',()=>{
  const examples=[...instruction.matchAll(/```markdown\n([\s\S]*?)\n```/g)];
  assert.ok(examples.length>0);
  for(const [,source]of examples){const deck=parseDocument(source);assert.equal(deck.metadata.format,'adaptive-cards-v4');assert.ok(deck.cards.length);}
+});
+
+/** Exercise real UI event handlers against a minimal DOM; geometry/native input require browser QA.
+ * @param {Array<object>} catalog - Embedded catalog records for the test.
+ * @returns {object} Controls, sort buttons, events and observed sessions.
+ */
+function uiHarness(catalog) {
+ const vm=require('node:vm'),nodes=new Map(),sessions=[],sortButtons=[];
+ const shell=fs.readFileSync(path.join(root,'src/shell.html'),'utf8');
+ let doc;
+ class Node {
+  constructor(tag='div'){this.tagName=tag;this.children=[];this.attributes={};this.dataset={};this.listeners={};this.hidden=false;this.value='';this.style={};this.className='';this.isConnected=true;this.classList={add:()=>{},remove:()=>{}};}
+  append(...nodes){for(const node of nodes){this.children.push(node);node.parentElement=this;}}
+  replaceChildren(...nodes){this.children=[];this.append(...nodes);}
+  setAttribute(key,value){this.attributes[key]=String(value);}
+  addEventListener(type,handler){(this.listeners[type]??=[]).push(handler);}
+  removeEventListener(type,handler){this.listeners[type]=(this.listeners[type]||[]).filter(item=>item!==handler);}
+  dispatch(type,extra={}){const event={key:'',detail:1,preventDefault(){},...extra};for(const handler of [...(this.listeners[type]||[])])handler(event);}
+  focus(){doc.activeElement=this;}
+  closest(){return null;}
+  contains(node){return this===node || this.children.some(child=>child.contains?.(node));}
+  get options(){return this.children;}
+  get valueAsNumber(){return Number(this.value);}
+  querySelector(selector){return this.children.find(node=>selector==='.'+node.className)||null;}
+  showModal(){this.open=true;}
+  close(){this.open=false;this.dispatch('close');}
+ }
+ for(const match of shell.matchAll(/<([a-z0-9]+)\b[^>]*\bid="([^"]+)"[^>]*>/g))nodes.set(match[2],new Node(match[1]));
+ for(const key of ['subject','topic','education_level','count','title']){
+  const th=new Node('th'),button=new Node('button'),arrow=new Node('span');button.dataset.catalogSort=key;arrow.className='sort-direction';button.append(arrow);th.append(button);sortButtons.push(button);
+ }
+ const intro=new Node('section'),mode=new Node('input');mode.value='learning';
+ let answer=null;
+ doc={documentElement:new Node('html'),activeElement:null,getElementById:id=>nodes.get(id),createElement:tag=>new Node(tag),createTextNode:text=>Object.assign(new Node('#text'),{textContent:text}),addEventListener(){},
+  querySelectorAll(selector){
+   if(selector==='dialog')return [...nodes.values()].filter(node=>node.tagName==='dialog');
+   if(selector==='[data-catalog-sort]')return sortButtons;
+   if(selector==='input[name=topic]:checked')return nodes.get('topics').children.map(label=>label.children[0]).filter(input=>input.checked);
+   return [];
+  },
+  querySelector(selector){if(selector==='.intro')return intro;if(selector==='dialog[open]')return [...nodes.values()].find(node=>node.tagName==='dialog'&&node.open);if(selector==='input[name=mode]:checked')return mode;if(selector==='input[name=answer]:checked')return answer;return null;}
+ };
+ nodes.get('length').value=2;
+ class ObservedSession extends Session{constructor(deck,settings){super(deck,settings,()=>0);sessions.push(this);}}
+ let parseCalls=0;
+ const sandbox={document:doc,window:{addEventListener(){}},location:{search:''},URLSearchParams,Intl,Option:class extends Node{constructor(text,value){super('option');this.textContent=text;this.value=value;}},FlashcardsCore:{parseDocument(source){parseCalls++;return parseDocument(source);},Session:ObservedSession},FlashcardsMath:{renderContent(node,text){node.textContent=text;node.replaceChildren();}},FlashcardsVectorRenderer:{renderDiagram(node,diagram){const figure=new Node('figure');figure.diagram=diagram;node.append(figure);}},FlashcardsCatalog:catalog};
+ vm.runInNewContext(fs.readFileSync(path.join(root,'src/ui.js'),'utf8'),sandbox);
+ return {nodes,sortButtons,sessions,doc,mode,choose(value){answer={value};nodes.get('answer-form').dispatch('change');},get parseCalls(){return parseCalls;}};
+}
+const settle=async()=>{for(let i=0;i<8;i++)await Promise.resolve();};
+function catalogFixtures(){
+ const source=fs.readFileSync(path.join(root,'tests/fixtures/legacy-v3.md'),'utf8');
+ return [{subject:'Физика',topic:'Ядро',education_level:'Эксперт',title:'Тест 10',count:100},{subject:'Математика',topic:'Анализ',education_level:'Высшая школа',title:'Тест 2',count:2},{subject:'Математика',topic:'Алгебра',education_level:'Средняя школа',title:'Тест 1',count:10},{subject:'Математика',topic:'Алгебра',education_level:'Средняя школа',title:'Тест 1',count:10}].map((item,index)=>({metadata:item,count:item.count,source:source.replace('Геометрия — мини-пример','Набор '+index)}));
+}
+
+test('catalog handlers sort all five columns both ways, keep stable ties, filter and count without import',()=>{
+ const catalog=catalogFixtures(),ui=uiHarness(catalog),rows=()=>ui.nodes.get('catalog-list').children;
+ const collator=new Intl.Collator('ru',{numeric:true,sensitivity:'base'});
+ for(const button of ui.sortButtons){
+  const key=button.dataset.catalogSort;
+  for(const direction of [1,-1]){
+   button.dispatch('click');
+   const expected=[...catalog].sort((a,b)=>(key==='count'?a.count-b.count:collator.compare(a.metadata[key],b.metadata[key]))*direction||catalog.indexOf(a)-catalog.indexOf(b));
+   assert.deepEqual(rows().map(row=>row.children.map(cell=>cell.textContent)),expected.map(item=>[item.metadata.subject,item.metadata.topic,item.metadata.education_level,String(item.count),item.metadata.title]));
+   assert.equal(button.parentElement.attributes['aria-sort'],direction===1?'ascending':'descending');
+  }
+ }
+ assert.equal(ui.parseCalls,0);
+ assert.equal(ui.nodes.get('catalog-count').textContent,'Наборов: 4');
+ ui.nodes.get('filter-topic').value='Ядро';
+ ui.nodes.get('filter-subject').value='Математика';ui.nodes.get('filter-subject').dispatch('change');
+ assert.equal(ui.nodes.get('filter-topic').value,'','changing subject clears an unavailable topic');
+ assert.equal(rows().length,3);assert.equal(ui.nodes.get('catalog-count').textContent,'Наборов: 3');
+ ui.nodes.get('filter-level').value='Эксперт';ui.nodes.get('filter-level').dispatch('change');
+ assert.equal(ui.nodes.get('catalog-count').textContent,'Наборов: 0');assert.equal(rows()[0].children[0].colSpan,5);
+ ui.nodes.get('filter-reset').dispatch('click');assert.equal(rows().length,4);
+ assert.equal(ui.sortButtons.at(-1).parentElement.attributes['aria-sort'],'descending');
+});
+
+test('row Enter/Space/click share atomic import; double click, cancellation and invalid input preserve answers',async()=>{
+ const ui=uiHarness(catalogFixtures()),n=ui.nodes;
+ n.get('catalog').open=true;
+ n.get('catalog-list').children[0].dispatch('keydown',{key:'Enter'});await settle();
+ assert.equal(ui.parseCalls,1);assert.equal(n.get('catalog').open,false);assert.equal(ui.doc.activeElement,n.get('deck-title'));
+ n.get('length').value=2;n.get('settings').dispatch('submit');
+ const active=ui.sessions[0];ui.choose(active.current.card.answer);n.get('answer-form').dispatch('submit');
+ const snapshot=JSON.stringify(active);n.get('catalog').open=true;
+ const row=n.get('catalog-list').children[1];row.dispatch('click');row.dispatch('click',{detail:2});await settle();
+ assert.equal(ui.parseCalls,2);assert.equal(n.get('confirm-dialog').open,true);
+ n.get('confirm-cancel').dispatch('click');await settle();
+ assert.equal(JSON.stringify(active),snapshot);assert.equal(n.get('catalog').open,true);
+ n.get('paste').value='invalid';n.get('paste-form').dispatch('submit');await settle();
+ assert.equal(JSON.stringify(active),snapshot);assert.equal(n.get('catalog').open,true);assert.equal(n.get('import-error').hidden,false);
+ row.dispatch('keydown',{key:' '});await settle();n.get('confirm-ok').dispatch('click');await settle();
+ assert.equal(n.get('catalog').open,false);assert.equal(ui.doc.activeElement,n.get('deck-title'));
+});
+
+test('hint gates on committed correct learning outcome, resets next question and preserves diagnostic secrecy',async()=>{
+ const ui=uiHarness(catalogFixtures()),n=ui.nodes;
+ n.get('paste').value=catalogFixtures()[0].source;n.get('paste-form').dispatch('submit');await settle();
+ n.get('length').value=2;n.get('settings').dispatch('submit');const active=ui.sessions[0];
+ assert.equal(n.get('theory').disabled,true);assert.equal(n.get('theory').title,'В этом наборе нет отдельной теории.');
+ ui.choose(active.current.card.answer);assert.equal(n.get('hint').disabled,false);
+ n.get('answer-form').dispatch('submit');assert.equal(n.get('hint').disabled,true);
+ n.get('answer-form').dispatch('submit');assert.equal(n.get('hint').disabled,false);
+ n.get('unknown').dispatch('click');assert.equal(n.get('hint').disabled,false);
+ n.get('back').dispatch('click');ui.mode.value='diagnostic';n.get('length').value=2;n.get('settings').dispatch('submit');
+ assert.equal(n.get('hint').disabled,true);n.get('unknown').dispatch('click');assert.equal(n.get('hint').disabled,true);assert.equal(n.get('theory').disabled,true);
+});
+
+/** Supply two simple v4 cards with deliberately distinct question/theory content and diagrams.
+ * @param {string} hint - Hint text, including the absent-hint marker.
+ * @returns {string} Complete valid bank independent of production content.
+ */
+function theoryFixture(hint='Ориентир'){
+ const diagram=target=>({id:target,target,description:'Описание '+target,caption:'Прежняя подпись',shapes:[{id:'p',type:'point',at:[50,50]}]});
+ const card=id=>'## '+id+' | 3\n### Вопрос\nТекст только задачи\n### Варианты\na | Верный\nb | Ошибка\n### Ответ\na\n### Подсказка\n'+hint+'\n### Теория\nТекст только теории\n### Объяснение\nПолное решение\n### Ошибки\nb | Разбор\n### Иллюстрации\n'+JSON.stringify([diagram('question'),diagram('theory')])+'\n';
+ return '---\ntitle: Теория\nformat: adaptive-cards-v4\n---\n# topic | Тема\n'+card('one')+card('two');
+}
+
+test('theory dialog from learning and results contains only theory and its own diagram; absent hint stays disabled',async()=>{
+ const catalog=catalogFixtures();catalog[0].source=theoryFixture();
+ const ui=uiHarness(catalog),n=ui.nodes;
+ n.get('paste').value=catalog[0].source;n.get('paste-form').dispatch('submit');await settle();
+ n.get('length').value=1;n.get('settings').dispatch('submit');
+ const active=ui.sessions[0];ui.choose(active.current.card.answer);n.get('answer-form').dispatch('submit');
+ const snapshot=JSON.stringify(active);n.get('theory').dispatch('click');
+ assert.equal(n.get('theory-body').textContent,'Текст только теории');
+ assert.deepEqual(n.get('theory-body').children.map(node=>node.diagram.target),['theory']);
+ assert.equal(n.has('theory-question'),false);assert.equal(JSON.stringify(active),snapshot);
+ n.get('theory-close').dispatch('click');n.get('answer-form').dispatch('submit');
+ const review=n.get('review').children[0],actions=review.children.find(node=>node.className==='actions');
+ assert.equal(actions.children[0].disabled,false,'results keep hints even after correct answers');
+ actions.children[1].dispatch('click');assert.equal(n.get('theory-body').textContent,'Текст только теории');assert.equal(n.get('theory-body').children[0].diagram.target,'theory');
+ n.get('theory-close').dispatch('click');
+ catalog[1].source=theoryFixture('—');n.get('catalog-list').children[1].dispatch('click');await settle();
+ n.get('length').value=2;n.get('settings').dispatch('submit');assert.equal(n.get('hint').disabled,true);assert.equal(n.get('hint-unavailable').hidden,false);
+});
+
+test('newer catalog selection supersedes an earlier unresolved selection without applying its deck',async()=>{
+ const ui=uiHarness(catalogFixtures()),n=ui.nodes,rows=n.get('catalog-list').children;
+ n.get('catalog').open=true;rows[0].dispatch('keydown',{key:'Enter'});rows[1].dispatch('keydown',{key:' '});await settle();
+ assert.equal(ui.parseCalls,1);assert.equal(n.get('deck-title').textContent,'Набор 1');assert.equal(n.get('catalog').open,false);
+});
+
+test('legacy v2 import keeps absent hint and theory unavailable in learning',async()=>{
+ const ui=uiHarness(catalogFixtures()),n=ui.nodes;
+ n.get('paste').value=catalogFixtures()[0].source.replace('adaptive-cards-v3','adaptive-cards-v2').replace(/### Подсказка\r?\n[\s\S]*?(?=### Объяснение)/g,'');
+ n.get('paste-form').dispatch('submit');await settle();n.get('length').value=2;n.get('settings').dispatch('submit');
+ assert.equal(n.get('hint').disabled,true);assert.equal(n.get('hint-unavailable').hidden,false);assert.equal(n.get('theory').disabled,true);
+ n.get('unknown').dispatch('click');assert.equal(n.get('hint').disabled,true);assert.equal(n.get('theory').disabled,true);
 });

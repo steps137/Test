@@ -67,8 +67,9 @@
         const fields = {point:['at'],line:['from','to'],arrow:['from','to'],polygon:['points'],polyline:['points'],circle:['center','radius'],arc:['center','radius','start','end'],label:['at','text'],axes:['origin','x','y']};
         if (!Object.hasOwn(fields,shape.type)) fail('неизвестный тип фигуры.');
         const fillable = ['polygon','circle'].includes(shape.type);
-        keys(shape,['id','type',...fields[shape.type]],['color','dashed',...(fillable?['fill']:[])]);
-        const result = {id:identifier(shape.id),type:shape.type,color:shape.color === undefined?'ink':shape.color,dashed:shape.dashed === undefined?false:shape.dashed};
+        keys(shape,['id','type',...fields[shape.type]],['color','dashed','strokeWidth',...(fillable?['fill']:[])]);
+        const result = {id:identifier(shape.id),type:shape.type,color:shape.color === undefined?'ink':shape.color,dashed:shape.dashed === undefined?false:shape.dashed,strokeWidth:shape.strokeWidth === undefined?1.5:shape.strokeWidth};
+        if (![1,1.5,2.5].includes(result.strokeWidth)) fail('strokeWidth должен быть числом 1, 1.5 или 2.5 CSS px.');
         if (!COLORS.includes(result.color) || typeof result.dashed !== 'boolean') fail('неверный цвет или dashed.');
         if (fillable) { result.fill = shape.fill === undefined?'none':shape.fill; if (!['none','soft'].includes(result.fill)) fail('неверная заливка.'); }
         for (const name of ['at','from','to','center','origin']) if (fields[shape.type].includes(name)) result[name] = point(shape[name]);

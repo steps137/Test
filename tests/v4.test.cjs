@@ -88,6 +88,35 @@ test('renderer creates only fixed SVG tags and literal accessible text; labels s
  const figure=renderer.renderDiagram(container,diagram),plot=figure.children[0],svg=plot.children[0],label=plot.children[1];
  assert.equal(container.children[0],figure);assert.equal(figure.attributes['aria-label'],diagram.description);
  assert.equal(svg.namespace,'http://www.w3.org/2000/svg');assert.equal(svg.children[0].tag,'polygon');
- assert.equal(label.textContent,'C');assert.match(label.style.cssText,/14px/);assert.equal(figure.children[1].textContent,diagram.caption);
+ assert.equal(label.textContent,'C');assert.match(label.style.cssText,/14px/);assert.equal(figure.children.length,1);
+ assert.match(figure.style.cssText,/margin:6px auto/);assert.equal(svg.children[0].attributes['stroke-width'],'1.5');
+ assert.equal(svg.attributes.viewBox,'10 8 80 82');
  assert.ok(!JSON.stringify(figure.attributes).includes('onclick'));
+});
+
+test('bounded strokeWidth defaults, rejects unsafe values and survives constructions without mutation',()=>{
+ const shape={id:'line',type:'line',from:[20,20],to:[40,40]};
+ assert.equal(validate([shape])[0].strokeWidth,1.5);
+ for(const strokeWidth of [1,1.5,2.5]) {
+  const input=[{...shape,strokeWidth},{id:'mirror',type:'reflect',source:'line',axis:[[50,0],[50,100]]},{id:'turn',type:'rotate',source:'mirror',center:[50,50],angle:90}];
+  const snapshot=JSON.stringify(input),output=validate(input);
+  assert.deepEqual(output.map(item=>item.strokeWidth),[strokeWidth,strokeWidth,strokeWidth]);
+  assert.equal(JSON.stringify(input),snapshot);
+ }
+ for(const strokeWidth of [null,'1',true,0,-1,1.2,2,3,NaN,Infinity,{},'url(x)','1;fill:red']) assert.throws(()=>validate([{...shape,strokeWidth}]),/strokeWidth/);
+ assert.throws(()=>validate([shape,{id:'r',type:'rotate',source:'line',center:[50,50],angle:90,strokeWidth:1}]),/поля/);
+ const prior=core.parseDocument(document()),session=new core.Session(prior,{topicIds:['topic'],length:1,mode:'learning'},()=>0);
+ session.answer('a');const snapshot=JSON.stringify(session);
+ assert.throws(()=>core.parseDocument(document([{...baseDiagram,shapes:[{...shape,strokeWidth:'2.5'}]}])),/strokeWidth/);
+ assert.equal(JSON.stringify(session),snapshot);
+});
+
+test('renderer crops a short line and partial arc to occupied geometry, applies selected widths',()=>{
+ const doc={createElement:tag=>el(tag),createElementNS:(ns,tag)=>el(tag)};
+ function el(tag){return {tag,ownerDocument:doc,children:[],attributes:{},style:{},append(...nodes){this.children.push(...nodes);},setAttribute(key,value){this.attributes[key]=String(value);}};}
+ const shapes=[{id:'line',type:'line',from:[40,50],to:[60,50],strokeWidth:1},{id:'arc',type:'arc',center:[50,50],radius:10,start:0,end:90,strokeWidth:2.5}];
+ const figure=renderer.renderDiagram(el('div'),{...baseDiagram,shapes:validate(shapes)}),plot=figure.children[0],svg=plot.children[0];
+ assert.equal(svg.attributes.viewBox,'30 30 40 30');
+ assert.deepEqual(svg.children.map(item=>item.attributes['stroke-width']),['1','2.5']);
+ assert.ok(plot.style.cssText.includes('aspect-ratio:40/30'));
 });

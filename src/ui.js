@@ -12,6 +12,8 @@
     const debug = debugParam === '1';
     const catalog = globalThis.FlashcardsCatalog;
     const modalTriggers = new WeakMap();
+    const catalogCollator = new Intl.Collator('ru',{numeric:true,sensitivity:'base'});
+    let catalogSort = null, pendingCatalogItem = null;
 
 
     /** Create a plain text node container; never interpret imported markup.
@@ -178,6 +180,7 @@
             }
             deck=candidate; session=null;
             $('import-status').textContent='Загружен '+name+'. '+deck.cards.length+' карточек; подтем: '+deck.topics.length+'.';
+            $('catalog').open=false;
             setup(); return true;
         } catch(error) {
             if(version!==importVersion) return false;
@@ -214,20 +217,48 @@
         select.value=[...select.options].some(item=>item.value===value) ? value : '';
     }
 
-    /** Derive subject/topic associations from catalog metadata; render working/empty results. */
+    /** Import a catalog row once while its request is pending; newer different requests can supersede it.
+     * @param {object} item - Embedded catalog record.
+     * @returns {Promise<void>} Settles after application or cancellation.
+     */
+    async function selectCatalogItem(item) {
+        if(pendingCatalogItem===item) return;
+        pendingCatalogItem=item;
+        try { await importDeck(Promise.resolve(item.source),item.metadata.title); }
+        finally { if(pendingCatalogItem===item) pendingCatalogItem=null; }
+    }
+
+    /** Derive filter associations, then stably sort rows without changing the active deck. */
     function renderCatalog() {
         const subject=$('filter-subject').value;
         const topics=subject ? catalog.filter(item=>item.metadata.subject===subject).map(item=>item.metadata.topic) : ['Геометрия','Алгебра','Арифметика',...catalog.map(item=>item.metadata.topic)];
         fillFilter('filter-topic',topics);
         const matches=catalog.filter(item=>(!subject || item.metadata.subject===subject) && (!$('filter-topic').value || item.metadata.topic===$('filter-topic').value) && (!$('filter-level').value || item.metadata.education_level===$('filter-level').value));
-        $('catalog-count').textContent=matches.length ? 'Наборов: '+matches.length+'.' : 'Наборов по выбранным фильтрам нет. Измените фильтры или нажмите «Сбросить».';
+        if(catalogSort) matches.sort((a,b)=>{
+            const {key,direction}=catalogSort;
+            const result=key==='count' ? a.count-b.count : catalogCollator.compare(a.metadata[key],b.metadata[key]);
+            return result*direction || catalog.indexOf(a)-catalog.indexOf(b);
+        });
+        $('catalog-count').textContent='Наборов: '+matches.length;
+        for(const button of document.querySelectorAll('[data-catalog-sort]')) {
+            const active=catalogSort?.key===button.dataset.catalogSort;
+            button.parentElement.setAttribute('aria-sort',active ? (catalogSort.direction===1?'ascending':'descending') : 'none');
+            button.querySelector('.sort-direction').textContent=active ? (catalogSort.direction===1?' ↑':' ↓') : ' ↕';
+        }
         $('catalog-list').replaceChildren();
+        if(!matches.length) {
+            const row=element('tr'),cell=element('td','Наборов по выбранным фильтрам нет. Измените фильтры или нажмите «Сбросить».','muted');
+            cell.colSpan=5; row.append(cell); $('catalog-list').append(row);
+        }
         for(const item of matches) {
-            const row=element('div','','catalog-entry'), info=element('div');
-            info.append(element('h3',item.metadata.title),element('p',item.metadata.subject+' · '+item.metadata.topic+' · '+item.metadata.education_level+' · '+item.count+' карточек','muted'));
-            const button=element('button','Загрузить','secondary'); button.type='button'; button.setAttribute('aria-label','Загрузить '+item.metadata.title);
-            button.addEventListener('click',()=>{void importDeck(Promise.resolve(item.source),item.metadata.title);});
-            row.append(info,button); $('catalog-list').append(row);
+            const row=element('tr','','catalog-entry'); row.tabIndex=0;
+            row.setAttribute('aria-label','Выбрать тест: '+item.metadata.title);
+            for(const value of [item.metadata.subject,item.metadata.topic,item.metadata.education_level,item.count,item.metadata.title]) row.append(element('td',String(value)));
+            row.addEventListener('click',event=>{if(event.detail<2) void selectCatalogItem(item);});
+            row.addEventListener('keydown',event=>{
+                if(event.key==='Enter' || event.key===' ') {event.preventDefault(); if(!event.repeat) void selectCatalogItem(item);}
+            });
+            $('catalog-list').append(row);
         }
     }
     /** Populate settings for the current deck; resets selection and requested length. */
@@ -266,7 +297,7 @@
     /** Render one question, with answer hints only under the explicit debug policy. */
     function renderQuestion() {
         const {card,options}=session.current;
-        for(const id of ['hint-question','hint-body','theory-question','theory-body','explanation-question','explanation-body']) $(id).replaceChildren();
+        for(const id of ['hint-question','hint-body','theory-body','explanation-question','explanation-body']) $(id).replaceChildren();
         $('test-mode').textContent=session.mode==='learning' ? 'ОБУЧЕНИЕ' : 'ДИАГНОСТИКА';
         $('position').textContent='Вопрос '+(session.records.length+1)+' из '+session.length;
         $('progress').max=session.length; $('progress').value=session.records.length;
@@ -312,7 +343,6 @@
      */
     function theory(card) {
         if(!card?.theory) return;
-        renderPart($('theory-question'),card,'question',card.question);
         renderPart($('theory-body'),card,'theory',card.theory);
         openModal('theory-dialog',$('theory-close'));
     }
@@ -345,6 +375,10 @@
         $('explain').title=session.mode==='diagnostic' ? 'Объяснения доступны в итогах диагностики.' : '';
         $('theory').disabled=session.mode!=='learning' || !record.card.theory;
         $('theory').title=!record.card.theory ? 'В этом наборе нет отдельной теории.' : session.mode==='diagnostic' ? 'Теория доступна в итогах диагностики.' : '';
+        if(session.mode==='learning' && record.outcome==='correct') {
+            $('hint').disabled=true;
+            $('hint').title='После правильного ответа подсказка недоступна.';
+        }
         $('progress').value=session.records.length;
         if(session.mode==='diagnostic') {
             $('feedback').hidden=false;
@@ -423,6 +457,11 @@
     fillFilter('filter-subject',['Математика','Физика','Компьютер',...catalog.map(item=>item.metadata.subject)]);
     fillFilter('filter-level',['Начальная школа','Средняя школа','Старшая школа','Высшая школа','Эксперт',...catalog.map(item=>item.metadata.education_level)]);
     for(const id of ['filter-subject','filter-topic','filter-level']) $(id).addEventListener('change',renderCatalog);
+    for(const button of document.querySelectorAll('[data-catalog-sort]')) button.addEventListener('click',()=>{
+        const key=button.dataset.catalogSort;
+        catalogSort={key,direction:catalogSort?.key===key ? -catalogSort.direction : 1};
+        renderCatalog();
+    });
     $('filter-reset').addEventListener('click',()=>{for(const id of ['filter-subject','filter-topic','filter-level']) $(id).value=''; renderCatalog();});
     renderCatalog();
     $('file-open').addEventListener('click',()=>$('file').click());
@@ -461,7 +500,7 @@
         else {const input=document.querySelector('input[name=answer]:checked'); if(input) submit(input.value);}
     });
     $('unknown').addEventListener('click',()=>submit(null));
-    $('hint').addEventListener('click',()=>{if(session && !session.done && session.mode==='learning') hint(session.current.card);});
+    $('hint').addEventListener('click',()=>{if(session && !session.done && session.mode==='learning' && (!session.current.answered || session.records.at(-1)?.outcome!=='correct')) hint(session.current.card);});
     $('explain').addEventListener('click',()=>{if(session?.current?.answered && session.mode==='learning') explain(session.records.at(-1));});
     $('theory').addEventListener('click',()=>{if(session?.current?.answered && session.mode==='learning') theory(session.current.card);});
     $('finish').addEventListener('click',async()=>{
