@@ -971,7 +971,8 @@
     class Session {
         /** Construct and draw the first question.
          * @param {object} deck - Validated parseDocument result; caller must not mutate it.
-         * @param {object} settings - topicIds, integer length and learning/diagnostic mode.
+         * @param {object} settings - topicIds, positive integer perTopic (default 5),
+         * sequential/random order and learning/diagnostic mode. Legacy length is a total cap.
          * @param {Function} random - Injectable random source for reproducible checks.
          * @throws {Error} When settings have no valid finite test.
          */
@@ -979,22 +980,32 @@
             const ids = new Set(settings.topicIds);
             this.topics = deck.topics.filter(topic => ids.has(topic.id));
             this.pool = deck.cards.filter(card => ids.has(card.topicId));
-            if (!this.topics.length || ids.size !== this.topics.length || !Number.isInteger(settings.length) || settings.length < 1 || settings.length > this.pool.length || !['learning','diagnostic'].includes(settings.mode)) throw new Error('Проверьте подтемы, режим и длину теста.');
-            this.length = settings.length; this.mode = settings.mode; this.random = random;
+            const perTopic = settings.perTopic ?? (settings.length === undefined ? 5 : null);
+            const order = settings.order ?? 'sequential';
+            if (!this.topics.length || ids.size !== this.topics.length || !['learning','diagnostic'].includes(settings.mode) || !['sequential','random'].includes(order) || (perTopic !== null && (!Number.isSafeInteger(perTopic) || perTopic < 1)) || (settings.length !== undefined && (settings.perTopic !== undefined || !Number.isInteger(settings.length) || settings.length < 1 || settings.length > this.pool.length))) throw new Error('Проверьте подтемы, режим и длину теста.');
+            this.quotas = Object.fromEntries(this.topics.map(topic => [topic.id,perTopic === null ? 0 : Math.min(perTopic,this.pool.filter(card => card.topicId === topic.id).length)]));
+            // Legacy total-length callers retain balanced final quotas; new callers specify perTopic.
+            if (perTopic === null) {
+                let allocated = 0;
+                while (allocated < settings.length) for (const topic of this.topics) {
+                    if (allocated < settings.length && this.quotas[topic.id] < this.pool.filter(card => card.topicId === topic.id).length) { this.quotas[topic.id]++; allocated++; }
+                }
+            }
+            const positions = this.topics.flatMap(topic => Array(this.quotas[topic.id]).fill(topic.id));
+            this.schedule = order === 'random' ? shuffle(positions,random) : positions;
+            this.length = positions.length; this.mode = settings.mode; this.order = order; this.random = random;
             this.states = Object.fromEntries(this.topics.map(topic => [topic.id,{level:1,streak:0,asked:0}]));
             this.seen = new Set(); this.records = []; this.current = null; this.done = false;
             this.draw();
         }
 
-        /** Draw the least-covered available topic, then nearest level (lower on ties).
+        /** Draw the next quota position, then nearest available level (lower on ties).
          * Only private session state changes; no repeated card may be drawn.
          */
         draw() {
             const remaining = this.pool.filter(card => !this.seen.has(card.id));
             if (!remaining.length || this.records.length >= this.length) { this.done = true; this.current = null; return; }
-            const available = this.topics.filter(topic => remaining.some(card => card.topicId === topic.id));
-            const minAsked = Math.min(...available.map(topic => this.states[topic.id].asked));
-            const topic = shuffle(available.filter(item => this.states[item.id].asked === minAsked),this.random)[0];
+            const topic = this.topics.find(item => item.id === this.schedule[this.records.length]);
             const target = this.states[topic.id].level;
             const candidates = remaining.filter(card => card.topicId === topic.id);
             const levels = [...new Set(candidates.map(card => card.level))].sort((a,b) => Math.abs(a-target)-Math.abs(b-target) || a-b);
@@ -1026,8 +1037,7 @@
             const outcome = choice === null ? 'unknown' : choice === card.answer ? 'correct' : 'wrong';
             const hintUsed = this.current.hintUsed, independent = !hintUsed;
             if (independent && outcome === 'correct') {
-                state.streak++;
-                if (state.streak === 2) { state.level = Math.min(5,state.level + 1); state.streak = 0; }
+                state.level = Math.min(5,state.level + 1); state.streak = 0;
             } else if (independent) { state.level = Math.max(1,state.level - 1); state.streak = 0; }
             const record = {card,choice,outcome,before,after:state.level,hintUsed,independent};
             this.records.push(record); this.current.answered = true;

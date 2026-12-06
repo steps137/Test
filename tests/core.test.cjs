@@ -159,19 +159,19 @@ test('unsupported/malformed formulas are rejected before import succeeds',()=>{
 test('settings reject invalid topic IDs, mode and non-integer/out-of-range lengths',()=>{
  for(const settings of [{length:0},{length:13},{length:1.2},{topicIds:[]},{topicIds:['unknown']},{mode:'other'}])assert.throws(()=>session(settings));
 });
-test('two consecutive successes promote; an error and unknown demote and reset streak',()=>{
+test('each independent success promotes; an error and unknown demote',()=>{
  // Controlled availability isolates adaptation from authored difficulty revisions.
  const controlled={...deck,cards:deck.cards.map(card=>({...card,level:card.topicId==='triangles'?3:card.level}))};
  const s=new core.Session(controlled,{topicIds:['triangles'],length:12,mode:'learning'},random(1));assert.equal(s.current.card.level,3);
- s.answer(s.current.card.answer);assert.equal(s.states.triangles.level,1);s.next();
- s.answer(s.current.card.answer);assert.equal(s.states.triangles.level,2);s.next();assert.equal(s.current.card.level,3);
- s.answer(s.current.card.options.find(o=>o.id!==s.current.card.answer).id);assert.equal(s.states.triangles.level,1);assert.equal(s.states.triangles.streak,0);s.next();
+ s.answer(s.current.card.answer);assert.equal(s.states.triangles.level,2);s.next();
+ s.answer(s.current.card.answer);assert.equal(s.states.triangles.level,3);s.next();assert.equal(s.current.card.level,3);
+ s.answer(s.current.card.options.find(o=>o.id!==s.current.card.answer).id);assert.equal(s.states.triangles.level,2);assert.equal(s.states.triangles.streak,0);s.next();
  s.answer(null);assert.equal(s.states.triangles.level,1);assert.equal(s.summary().unknown,1);
 });
 test('topic knowledge/streaks remain independent under mixed answers',()=>{
  const s=session({topicIds:deck.topics.map(t=>t.id),length:12});
  while(!s.done){const c=s.current.card;s.answer(c.topicId==='triangles'?c.answer:null);s.next();}
- assert.equal(s.states.triangles.level,3);assert.equal(s.states.areas.level,1);assert.equal(s.states.circles.level,1);
+ assert.equal(s.states.triangles.level,5);assert.equal(s.states.areas.level,1);assert.equal(s.states.circles.level,1);
  assert.equal(s.summary().topics.find(t=>t.id==='triangles').correct,4);
 });
 
@@ -182,9 +182,9 @@ test('adaptation clamps at both bounds, resets successful pairs, and summary kee
  assert.ok(initial.levels.every(group=>group.total===0&&group.correct===0&&group.wrong===0&&group.unknown===0));
  for(let index=0;index<10;index++) {
   const record=s.answer(s.current.card.answer);
-  assert.equal(record.before,1+Math.min(4,Math.floor(index/2)));
-  assert.equal(record.after,1+Math.min(4,Math.floor((index+1)/2)));
-  assert.equal(s.states.triangles.streak,(index+1)%2);s.next();
+  assert.equal(record.before,1+Math.min(4,index));
+  assert.equal(record.after,1+Math.min(4,index+1));
+  assert.equal(s.states.triangles.streak,0);s.next();
  }
  for(const expected of [4,3,2,1,1,1]) {
   const record=s.answer(null);assert.equal(record.after,expected);assert.equal(s.states.triangles.streak,0);s.next();
@@ -198,18 +198,16 @@ test('five-level pool actually selects levels 4 and 5 and counts actual card lev
  for(const level of [1,2,3,4,5])for(let copy=0;copy<2;copy++)full.cards.push({...base,id:'card-'+level+'-'+copy,topicId:'all',level});
  const s=new core.Session(full,{topicIds:['all'],length:10,mode:'learning'},random(1));
  while(!s.done){s.answer(s.current.card.answer);s.next();}
- assert.deepEqual(s.records.map(record=>record.card.level),[1,1,2,2,3,3,4,4,5,5]);
+ assert.deepEqual(s.records.map(record=>record.card.level),[1,2,3,4,5,5,4,3,2,1]);
  assert.deepEqual(s.summary().levels.map(group=>[group.level,group.total,group.correct]),[[1,2,2],[2,2,2],[3,2,2],[4,2,2],[5,2,2]]);
 });
 
-test('answering a different topic preserves the pending success streak',()=>{
- const s=session({topicIds:['triangles','areas'],length:4});
+test('answering a different topic preserves the independent target',()=>{
+ const s=session({topicIds:['triangles','areas'],length:4,order:'random'});
  const first=s.current.card.topicId,other=first==='triangles'?'areas':'triangles';
- s.answer(s.current.card.answer);s.next();assert.equal(s.current.card.topicId,other);
- s.answer(null);assert.deepEqual([s.states[first].level,s.states[first].streak],[1,1]);s.next();
- // Equal coverage may select either topic; its state remains independent in both cases.
+ s.answer(s.current.card.answer);s.next();
  while(!s.done){const card=s.current.card;s.answer(card.topicId===first?card.answer:null);s.next();}
- assert.deepEqual([s.states[first].level,s.states[first].streak],[2,0]);
+ assert.deepEqual([s.states[first].level,s.states[first].streak],[3,0]);
  assert.deepEqual([s.states[other].level,s.states[other].streak],[1,0]);
 });
 test('no repeats, balanced coverage and exact length over 50 RNG seeds',()=>{
@@ -218,7 +216,7 @@ test('no repeats, balanced coverage and exact length over 50 RNG seeds',()=>{
   while(!s.done){s.answer(s.current.card.answer);s.next();}
   assert.equal(s.records.length,36);assert.equal(new Set(s.records.map(r=>r.card.id)).size,36);
   assert.equal(s.summary().correct,36);
-  const first=s.records.slice(0,3).map(r=>r.card.topicId);assert.equal(new Set(first).size,3);
+  assert.deepEqual(s.records.map(r=>r.card.topicId),deck.topics.flatMap(t=>Array(t.count).fill(t.id)));
  }
 });
 test('fallback chooses nearest, simpler on tie; exhausted topics redistribute',()=>{
@@ -226,7 +224,7 @@ test('fallback chooses nearest, simpler on tie; exhausted topics redistribute',(
  const s=new core.Session(sparse,{topicIds:['a'],length:2,mode:'learning'},random(2));assert.equal(s.current.card.level,2);s.answer(null);s.next();assert.equal(s.current.card.level,4);s.answer(null);s.next();assert.equal(s.records.length,2);
  const ramp={...sparse,topics:[{id:'a',title:'A',count:6}],cards:[...Array.from({length:4},(_,i)=>({...deck.cards[0],id:'ramp-'+i,topicId:'a',level:i<2?1:2})),...sparse.cards.slice(0,2)]};
  const tie=new core.Session(ramp,{topicIds:['a'],length:6,mode:'learning'},random(2));
- for(let i=0;i<4;i++){assert.equal(tie.current.card.level,i<2?1:2);tie.answer(tie.current.card.answer);tie.next();}
+ tie.answer(tie.current.card.answer);tie.next();tie.answer(tie.current.card.answer);tie.next();
  assert.equal(tie.current.target,3);assert.equal(tie.current.card.level,2,'equidistant fallback prefers simpler');
  const all=new core.Session(sparse,{topicIds:['a','b'],length:3,mode:'learning'},random(2));while(!all.done){all.answer(null);all.next();}assert.equal(all.records.length,3);
 });

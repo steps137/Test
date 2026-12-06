@@ -128,7 +128,7 @@ test('pre-answer hints mark assistance only; assisted outcomes freeze both level
   const state={...run.states.topic},before=run.summary();assert.equal(run.markHintUsed(),true);assert.equal(run.markHintUsed(),true);
   assert.deepEqual(run.states.topic,state);assert.deepEqual(run.summary(),before);assert.equal(run.records.length,1);
   const record=run.answer(choice);assert.equal(record.hintUsed,true);assert.equal(record.independent,false);assert.equal(record.before,record.after);assert.deepEqual(run.states.topic,state);
-  assert.throws(()=>run.answer('a'));run.next();assert.equal(run.current.hintUsed,false);run.answer('a');assert.equal(run.states.topic.level,2);assert.equal(run.states.topic.streak,0);
+  assert.throws(()=>run.answer('a'));run.next();assert.equal(run.current.hintUsed,false);run.answer('a');assert.equal(run.states.topic.level,3);assert.equal(run.states.topic.streak,0);
   assert.equal(run.summary().total,3);assert.deepEqual(run.summary().independent,{total:2,correct:2,wrong:0,unknown:0});assert.equal(run.summary().assisted.total,1);
   for(const groups of [run.summary().topics,run.summary().levels])for(const category of ['independent','assisted'])assert.equal(groups.reduce((sum,g)=>sum+g[category].total,0),run.summary()[category].total);
  }
