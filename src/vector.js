@@ -145,19 +145,21 @@
 
     /** Validate diagrams and card-local references; never mutates input or card/session state.
      * @param {unknown} value - JSON array of zero to 15 diagram records.
-     * @param {{optionIds:Array<string>,wrongIds:Array<string>,hasHint:boolean,format?:string}} context - Stable IDs, hint availability and optional format (defaults to legacy v4).
+     * @param {{optionIds:Array<string>,wrongIds:Array<string>,hasHint:boolean,format?:string,article?:boolean}} context - Stable IDs, hint availability, format (defaults to v4). V6 article=true omits target/caption; card-local theory is forbidden only in v6.
      * @returns {Array<object>} Fresh diagrams containing only normalized primitives.
      * @throws {Error} On any unknown field, unsafe text, invalid target, geometry or resource bound.
      */
     function validateIllustrations(value, context) {
-        const isV5 = context.format === 'adaptive-cards-v5';
+        const isV6 = context.format === 'adaptive-cards-v6';
+        const isV5 = context.format === 'adaptive-cards-v5' || isV6;
+        const article = isV6 && context.article === true;
         if (!Array.isArray(value) || value.length > 15) fail('ожидается массив до 15 рисунков.');
-        const allowed = new Set(['question','theory','explanation',...(context.hasHint?['hint']:[]),...context.optionIds.map(id=>'option:'+id),...context.wrongIds.map(id=>'error:'+id)]);
+        const allowed = new Set(['question',...(!isV6?['theory']:[]),'explanation',...(context.hasHint?['hint']:[]),...context.optionIds.map(id=>'option:'+id),...context.wrongIds.map(id=>'error:'+id)]);
         const ids = new Set(), targets = new Set();
         return value.map(diagram=>{
-            keys(diagram,['id','target','description',...(!isV5?['caption']:[]),'shapes']);
+            keys(diagram,['id',...(!article?['target']:[]),'description',...(!isV5?['caption']:[]),'shapes']);
             const id=identifier(diagram.id);
-            if (ids.has(id) || targets.has(diagram.target) || !allowed.has(diagram.target)) fail('повтор ID/цели или неизвестная цель рисунка.');
+            if (ids.has(id) || (!article && (targets.has(diagram.target) || !allowed.has(diagram.target)))) fail('повтор ID/цели или неизвестная цель рисунка '+id+'.');
             ids.add(id); targets.add(diagram.target);
             if (!Array.isArray(diagram.shapes) || diagram.shapes.length < 1 || diagram.shapes.length > 80) fail('нужно 1–80 фигур.');
             const previous = new Map();
@@ -168,7 +170,7 @@
                 const normalized=['reflect','rotate'].includes(shape.type)?construct(shape,previous,isV5):primitive(shape,isV5);
                 previous.set(shapeId,normalized); return normalized;
             });
-            return {id,target:diagram.target,description:text(diagram.description,240),...(!isV5?{caption:text(diagram.caption,60)}:{}),shapes};
+            return {id,...(!article?{target:diagram.target}:{}),description:text(diagram.description,240),...(!isV5?{caption:text(diagram.caption,60)}:{}),shapes};
         });
     }
     const api=Object.freeze({parseIllustrations,validateIllustrations});

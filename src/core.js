@@ -1,23 +1,24 @@
-/** Strict v5/v4/v3/v2 card import and adaptive sessions; no DOM, persistence or network. */
+/** Strict v6–v2 card/library import and adaptive sessions; no DOM, persistence or network. */
 (function (root) {
     'use strict';
     const math = typeof module !== 'undefined' && module.exports ? require('./math.js') : root.FlashcardsMath;
     const vector = typeof module !== 'undefined' && module.exports ? require('./vector.js') : root.FlashcardsVector;
+    const theoryParser = typeof module !== 'undefined' && module.exports ? require('./theory.js') : root.FlashcardsTheory;
     const ID = '[a-z][a-z0-9-]{0,63}';
     const topicPattern = new RegExp('^# (' + ID + ') \\| (.+)$');
     const cardPattern = new RegExp('^## (' + ID + ') \\| ([1-5])$');
     const optionPattern = new RegExp('^(' + ID + ') \\| (.+)$');
 
-    /** Parse an entire v5 or strict legacy v4/v3/v2 document before caller state changes.
+    /** Parse an entire v6 or strict legacy v5/v4/v3/v2 document before caller state changes.
      * @param {string} source - UTF-8-decoded text, at most 2 MiB encoded.
-     * @returns {{title:string,metadata:object,topics:Array<object>,cards:Array<object>}} Validated deck; skill is {id,statement} in v5 and null in legacy versions. V2/v3 have null theory and empty illustrations.
+     * @returns {{title:string,metadata:object,topics:Array<object>,cards:Array<object>,theoryLibrary:Array<object>}} Validated deck. V6 cards have theoryRefs and null theory; library entries contain validated blocks/illustrations. Legacy retains literal theory, empty refs/library; V2/v3 have no theory/illustrations. Skill exists in v6/v5 only.
      * @throws {Error} With a line/card location for malformed metadata, structure or formulas, including unsupported v1.
      */
     function parseDocument(source) {
         if (typeof source !== 'string' || new TextEncoder().encode(source).length > 2 * 1024 * 1024) throw new Error('Документ должен быть текстом размером до 2 MiB.');
         const lines = source.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').split('\n');
         let pos = 0;
-        const deck = {title:'',metadata:{},topics:[],cards:[]};
+        const deck = {title:'',metadata:{},topics:[],cards:[],theoryLibrary:[]};
         const topicIds = new Set(), cardIds = new Set(), skills = new Map();
         const fail = message => { throw new Error('Строка ' + Math.min(pos + 1, lines.length) + ': ' + message); };
         const skip = () => { while (pos < lines.length && !lines[pos].trim()) pos++; };
@@ -85,8 +86,9 @@
         }
         take('---');
         if (!deck.metadata.title || !deck.metadata.format) fail('нужны метаполя title и format.');
-        if (!['adaptive-cards-v2','adaptive-cards-v3','adaptive-cards-v4','adaptive-cards-v5'].includes(deck.metadata.format)) fail('версия ' + deck.metadata.format + ' не поддерживается; нужен adaptive-cards-v5, adaptive-cards-v4, adaptive-cards-v3 или adaptive-cards-v2. Для v1 требуется преобразование.');
-        const isV5 = deck.metadata.format === 'adaptive-cards-v5';
+        if (!['adaptive-cards-v2','adaptive-cards-v3','adaptive-cards-v4','adaptive-cards-v5','adaptive-cards-v6'].includes(deck.metadata.format)) fail('версия ' + deck.metadata.format + ' не поддерживается; нужен adaptive-cards-v6, adaptive-cards-v5, adaptive-cards-v4, adaptive-cards-v3 или adaptive-cards-v2. Для v1 требуется преобразование.');
+        const isV6 = deck.metadata.format === 'adaptive-cards-v6';
+        const isV5 = deck.metadata.format === 'adaptive-cards-v5' || isV6;
         const isV4 = deck.metadata.format === 'adaptive-cards-v4';
         const hasFigures = isV4 || isV5;
         if (isV5 && [...allowed].some(key=>!deck.metadata[key])) fail('для v5 нужны title, format, subject, topic и education_level.');
@@ -96,6 +98,7 @@
         deck.title = deck.metadata.title; skip();
         let topic = null;
         while (pos < lines.length) {
+            if (isV6 && lines[pos]==='# Theory Library') break;
             const topicMatch = topicPattern.exec(lines[pos]);
             if (topicMatch) {
                 if (topic && !topic.count) fail('в теме ' + topic.id + ' нет карточек.');
@@ -130,7 +133,10 @@
             pos++;
             const rawHint = hasHint ? block(field('Hint'),hasFigures?field('Theory'):field('Explanation')) : null;
             const hint = hasFigures && rawHint === '—' ? null : rawHint;
-            const theory = hasFigures ? block(field('Theory'),field('Explanation')) : null;
+            const rawTheory = hasFigures ? block(field('Theory'),field('Explanation')) : null;
+            const theory = isV6 ? null : rawTheory;
+            const theoryRefs = isV6 ? rawTheory.split(', ') : [];
+            if (isV6 && (theoryRefs.length>8 || new Set(theoryRefs).size!==theoryRefs.length || theoryRefs.some(ref=>!new RegExp('^'+ID+'$').test(ref)))) fail('карточка '+id+': Theory требует 1–8 уникальных ID через «, ».');
             const explanation = block(field('Explanation'),field('Errors')); take(field('Errors'));
             const errors = entries(5);
             const wrongIds = options.filter(item=>item.id!==answer).map(item=>item.id);
@@ -147,12 +153,40 @@
             try {
                 [question,...(hint === null ? [] : [hint]),...(theory === null ? [] : [theory]),explanation,...options.map(item=>item.text),...errors.map(item=>item.text)].forEach(text=>math.splitContent(text,deck.metadata.format));
             } catch (error) { fail('карточка ' + id + ': ' + error.message); }
-            deck.cards.push({id,topicId:topic.id,level,skill,question,options,answer,hint,theory,explanation,errors,illustrations});
+            deck.cards.push({id,topicId:topic.id,level,skill,question,options,answer,hint,theory,theoryRefs,explanation,errors,illustrations});
             topic.count++; cardIds.add(id); skip();
             if (deck.cards.length > 2000) fail('больше 2000 карточек.');
         }
         if (!deck.cards.length) fail('документ не содержит карточек.');
         if (!topic.count) fail('в теме ' + topic.id + ' нет карточек.');
+        if (isV6) {
+            take('# Theory Library'); skip();
+            const articleIds=new Set();
+            while (pos<lines.length) {
+                const match=new RegExp('^## ('+ID+') \\| (.+)$').exec(lines[pos]);
+                if (!match || !match[2].trim() || match[2].length>200) fail('ожидается статья «## article-id | Название» до 200 символов.');
+                const id=match[1], title=match[2].trim();
+                if (articleIds.has(id)) fail('повтор ID статьи '+id+'.');
+                articleIds.add(id);pos++;
+                take('### Body');
+                const start=pos, end=theoryParser.bodyEnd(lines,start);
+                const body=lines.slice(start,end).join('\n').trim();pos=end;
+                if (pos===lines.length) fail('статья '+id+': отсутствует незакрытый кодом/формулой ### Figures.');
+                take('### Figures');const figuresStart=pos;
+                while (pos<lines.length && !lines[pos].startsWith('#')) pos++;
+                try {
+                    const illustrations=vector.parseIllustrations(lines.slice(figuresStart,pos).join('\n').trim(),{article:true,format:deck.metadata.format,optionIds:[],wrongIds:[],hasHint:false});
+                    const blocks=theoryParser.parseBody(body,illustrations.map(item=>item.id));
+                    deck.theoryLibrary.push({id,title,body,blocks,illustrations});
+                } catch(error) {fail('статья '+id+' (Body от строки '+(start+1)+'): '+error.message);}
+                if(deck.theoryLibrary.length>200) fail('больше 200 статей.');
+                skip();
+            }
+            if (!deck.theoryLibrary.length) fail('Theory Library требует хотя бы одну статью.');
+            for (const card of deck.cards) for (const ref of card.theoryRefs) {
+                if (!articleIds.has(ref)) fail('карточка '+card.id+': неизвестная статья '+ref+'.');
+            }
+        }
         return deck;
     }
 

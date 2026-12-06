@@ -42,6 +42,7 @@
                 }
                 pos += command[0].length;
                 const name = command[0];
+                if (format === 'adaptive-cards-v6' && name === 'vert') return node('mo', [], '|');
                 if (name === 'frac') return node('mfrac', [group(depth), group(depth)]);
                 if (name === 'sqrt') return node('msqrt', [group(depth)]);
                 if (name === 'text') {
@@ -50,7 +51,7 @@
                     const end = source.indexOf('}', pos);
                     if (end < 0 || /[{}\\]/.test(source.slice(pos, end))) throw new Error('В text нужен простой текст без вложенных команд.');
                     const value = source.slice(pos, end); pos = end + 1;
-                    if (format === 'adaptive-cards-v5' && !value.trim()) throw new Error('Пустой аргумент text в формуле.');
+                    if (['adaptive-cards-v5','adaptive-cards-v6'].includes(format) && !value.trim()) throw new Error('Пустой аргумент text в формуле.');
                     return node('mtext', [], value);
                 }
                 if (!Object.hasOwn(symbols, name)) throw new Error(`Команда \\${name} не поддерживается.`);
@@ -106,7 +107,7 @@
         const parts = [];
         let pos = 0, plain = '';
         while (pos < text.length) {
-            if (format === 'adaptive-cards-v5' && text[pos] === '\\' && text[pos+1] === '$') {
+            if (['adaptive-cards-v5','adaptive-cards-v6'].includes(format) && text[pos] === '\\' && text[pos+1] === '$') {
                 plain += '$'; pos += 2; continue;
             }
             if (text[pos] !== '$') { plain += text[pos++]; continue; }

@@ -24,6 +24,8 @@
 @media(max-width:759px){.site-header,main,footer{width:calc(100% - 24px);padding:12px 0}.site-header{gap:8px 12px}.local{flex-basis:100%;margin:0}.question-grid,.settings-grid,.results-grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters button{align-self:end}.import-actions{width:100%}.import-actions button{flex:1}.section-heading{align-items:flex-start}.score-grid{gap:8px}.score-item{padding:10px 8px}.actions{gap:8px}.actions button{padding:8px 10px}.practice-actions button{padding:8px}.question-text{font-size:18px}}
 @media(max-width:399px){.filters{grid-template-columns:1fr}}
 .catalog-scroll{overflow-x:auto;max-width:100%;margin-top:12px}.catalog-table{width:100%;min-width:760px;border-collapse:collapse;table-layout:fixed;white-space:normal;font-size:14px}.catalog-table th,.catalog-table td{text-align:left;padding:8px;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.catalog-table th:nth-child(1){width:17%}.catalog-table th:nth-child(2){width:22%}.catalog-table th:nth-child(3){width:20%}.catalog-table th:nth-child(4){width:11%}.catalog-table th:nth-child(n+5){width:6%}.catalog-table th button.secondary{display:flex;align-items:center;gap:4px;width:100%;padding:8px 0;text-align:left;font-size:14px;font-weight:750;text-decoration:underline;border:0;background:transparent;color:var(--accent)}.catalog-table th button.secondary:hover{background:transparent;color:var(--ink)}.catalog-table .catalog-entry{display:table-row;cursor:pointer}.catalog-entry:hover,.catalog-entry:focus{background:var(--soft)}.catalog-entry:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}.catalog-table td:nth-child(n+4){font-variant-numeric:tabular-nums}
+/* Article typography uses the existing theme and secondary action family. */
+.theory-article{white-space:normal;line-height:1.65}.theory-article p{margin:12px 0}.theory-article h3,.theory-article h4,.theory-article h5{line-height:1.35;margin:20px 0 8px;color:var(--heading)}.theory-article blockquote{margin:12px 0;padding:8px 12px;border-left:3px solid var(--accent);background:var(--soft)}.theory-article pre{max-width:100%;overflow:auto;white-space:pre;padding:12px;border:1px solid var(--line);background:var(--soft)}.theory-article code{font:0.9em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.theory-article pre code{overflow-wrap:normal}.theory-table{max-width:100%;overflow:auto;margin:12px 0}.theory-table table{border-collapse:collapse;width:100%;min-width:260px}.theory-table td,.theory-table th{padding:8px;text-align:left;border:1px solid var(--line);min-width:100px;vertical-align:top}.theory-links{padding-left:24px}.theory-links button{text-align:left;width:100%;overflow-wrap:anywhere}.theory-article .formula{max-width:100%}#theory-title{overflow-wrap:anywhere;min-width:0}#theory-body{min-width:0}
 </style>
 </head>
 <body>
@@ -136,6 +138,7 @@
                 }
                 pos += command[0].length;
                 const name = command[0];
+                if (format === 'adaptive-cards-v6' && name === 'vert') return node('mo', [], '|');
                 if (name === 'frac') return node('mfrac', [group(depth), group(depth)]);
                 if (name === 'sqrt') return node('msqrt', [group(depth)]);
                 if (name === 'text') {
@@ -144,7 +147,7 @@
                     const end = source.indexOf('}', pos);
                     if (end < 0 || /[{}\\]/.test(source.slice(pos, end))) throw new Error('В text нужен простой текст без вложенных команд.');
                     const value = source.slice(pos, end); pos = end + 1;
-                    if (format === 'adaptive-cards-v5' && !value.trim()) throw new Error('Пустой аргумент text в формуле.');
+                    if (['adaptive-cards-v5','adaptive-cards-v6'].includes(format) && !value.trim()) throw new Error('Пустой аргумент text в формуле.');
                     return node('mtext', [], value);
                 }
                 if (!Object.hasOwn(symbols, name)) throw new Error(`Команда \\${name} не поддерживается.`);
@@ -200,7 +203,7 @@
         const parts = [];
         let pos = 0, plain = '';
         while (pos < text.length) {
-            if (format === 'adaptive-cards-v5' && text[pos] === '\\' && text[pos+1] === '$') {
+            if (['adaptive-cards-v5','adaptive-cards-v6'].includes(format) && text[pos] === '\\' && text[pos+1] === '$') {
                 plain += '$'; pos += 2; continue;
             }
             if (text[pos] !== '$') { plain += text[pos++]; continue; }
@@ -399,19 +402,21 @@
 
     /** Validate diagrams and card-local references; never mutates input or card/session state.
      * @param {unknown} value - JSON array of zero to 15 diagram records.
-     * @param {{optionIds:Array<string>,wrongIds:Array<string>,hasHint:boolean,format?:string}} context - Stable IDs, hint availability and optional format (defaults to legacy v4).
+     * @param {{optionIds:Array<string>,wrongIds:Array<string>,hasHint:boolean,format?:string,article?:boolean}} context - Stable IDs, hint availability, format (defaults to v4). V6 article=true omits target/caption; card-local theory is forbidden only in v6.
      * @returns {Array<object>} Fresh diagrams containing only normalized primitives.
      * @throws {Error} On any unknown field, unsafe text, invalid target, geometry or resource bound.
      */
     function validateIllustrations(value, context) {
-        const isV5 = context.format === 'adaptive-cards-v5';
+        const isV6 = context.format === 'adaptive-cards-v6';
+        const isV5 = context.format === 'adaptive-cards-v5' || isV6;
+        const article = isV6 && context.article === true;
         if (!Array.isArray(value) || value.length > 15) fail('ожидается массив до 15 рисунков.');
-        const allowed = new Set(['question','theory','explanation',...(context.hasHint?['hint']:[]),...context.optionIds.map(id=>'option:'+id),...context.wrongIds.map(id=>'error:'+id)]);
+        const allowed = new Set(['question',...(!isV6?['theory']:[]),'explanation',...(context.hasHint?['hint']:[]),...context.optionIds.map(id=>'option:'+id),...context.wrongIds.map(id=>'error:'+id)]);
         const ids = new Set(), targets = new Set();
         return value.map(diagram=>{
-            keys(diagram,['id','target','description',...(!isV5?['caption']:[]),'shapes']);
+            keys(diagram,['id',...(!article?['target']:[]),'description',...(!isV5?['caption']:[]),'shapes']);
             const id=identifier(diagram.id);
-            if (ids.has(id) || targets.has(diagram.target) || !allowed.has(diagram.target)) fail('повтор ID/цели или неизвестная цель рисунка.');
+            if (ids.has(id) || (!article && (targets.has(diagram.target) || !allowed.has(diagram.target)))) fail('повтор ID/цели или неизвестная цель рисунка '+id+'.');
             ids.add(id); targets.add(diagram.target);
             if (!Array.isArray(diagram.shapes) || diagram.shapes.length < 1 || diagram.shapes.length > 80) fail('нужно 1–80 фигур.');
             const previous = new Map();
@@ -422,7 +427,7 @@
                 const normalized=['reflect','rotate'].includes(shape.type)?construct(shape,previous,isV5):primitive(shape,isV5);
                 previous.set(shapeId,normalized); return normalized;
             });
-            return {id,target:diagram.target,description:text(diagram.description,240),...(!isV5?{caption:text(diagram.caption,60)}:{}),shapes};
+            return {id,...(!article?{target:diagram.target}:{}),description:text(diagram.description,240),...(!isV5?{caption:text(diagram.caption,60)}:{}),shapes};
         });
     }
     const api=Object.freeze({parseIllustrations,validateIllustrations});
@@ -530,26 +535,252 @@
     else root.FlashcardsVectorRenderer=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
 </script>
-    <script>/** Strict v5/v4/v3/v2 card import and adaptive sessions; no DOM, persistence or network. */
+    <script>/** Bounded v6 article Markdown parser. Produces data only; no DOM, HTML, I/O or evaluation. */
+(function (root) {
+    'use strict';
+    const math = typeof module !== 'undefined' && module.exports ? require('./math.js') : root.FlashcardsMath;
+    const FORMAT = 'adaptive-cards-v6';
+    const ID = '[a-z][a-z0-9-]{0,63}';
+
+    /** Read inline code, formulas and emphasis before interpreting ordinary text.
+     * @param {string} source - One inline span (paragraphs can contain newlines).
+     * @returns {Array<object>} Whitelisted inline nodes; unknown markup remains text.
+     * @throws {Error} On malformed code/formulas or excessive nesting.
+     */
+    function inline(source) {
+        const nodes = [];
+        let pos = 0, plain = '';
+        const flush = () => {
+            if (plain.includes('![figure:')) throw new Error('вставка рисунка должна занимать отдельную строку с корректным ID.');
+            if (plain) nodes.push({type:'text',text:plain}); plain='';
+        };
+        while (pos < source.length) {
+            if (source[pos] === '\\' && source[pos+1] === '$') { plain+='$'; pos+=2; continue; }
+            if (source[pos] === '`') {
+                flush(); const end=source.indexOf('`',pos+1);
+                if (end < 0 || source.slice(pos+1,end).includes('\n') || end===pos+1) throw new Error('непарный или пустой inline code.');
+                nodes.push({type:'code',text:source.slice(pos+1,end)}); pos=end+1; continue;
+            }
+            if (source[pos] === '$') {
+                flush(); const delimiter=source[pos+1]==='$'?'$$':'$', end=source.indexOf(delimiter,pos+delimiter.length);
+                if (end < 0) throw new Error('непарные разделители формулы.');
+                const value=source.slice(pos,end+delimiter.length);
+                math.splitContent(value,FORMAT);
+                nodes.push({type:'math',text:value}); pos=end+delimiter.length; continue;
+            }
+            if (source[pos] === '*') {
+                const run=/^\*+/.exec(source.slice(pos))[0];
+                if(run.length>2){plain+=run;pos+=run.length;continue;}
+                flush();nodes.push({type:'marker',text:run});pos+=run.length;continue;
+            }
+            plain+=source[pos++];
+        }
+        flush();
+        // Emphasis consumes only marker tokens, so code/math content cannot close it.
+        const frames=[{children:[]}];
+        for (const token of nodes) {
+            const top=frames.at(-1);
+            if (token.type!=='marker') {top.children.push(token);continue;}
+            if (top.marker===token.text) {
+                frames.pop();frames.at(-1).children.push({type:token.text==='**'?'strong':'em',children:top.children});
+            } else {
+                frames.push({marker:token.text,children:[]});
+            }
+        }
+        while(frames.length>1){const top=frames.pop();frames.at(-1).children.push({type:'text',text:top.marker},...top.children);}
+        const pending=frames[0].children.map(node=>({node,depth:0}));
+        while(pending.length){const {node,depth}=pending.pop();if(node.children){if(depth>=4)throw new Error('разметка вложена глубже 4 уровней.');for(const child of node.children)pending.push({node:child,depth:depth+1});}}
+        return frames[0].children;
+    }
+
+    /** Track display delimiters outside inline code and escaped dollars.
+     * @param {string} line - A non-fenced line.
+     * @param {boolean} current - Whether a display formula is currently open.
+     * @returns {boolean} Display formula state after this line.
+     */
+    function displayAfter(line,current) {
+        const scan=line.replace(/`[^`]*`/g,'').replace(/\\\$/g,'');
+        return (scan.match(/\$\$/g)||[]).length%2 ? !current : current;
+    }
+
+    /** Locate the article Figures boundary, protecting fenced code and multiline math.
+     * @param {Array<string>} lines - Complete normalized document lines.
+     * @param {number} start - First Body line, zero based.
+     * @returns {number} Index of the unprotected exact `### Figures`, or lines.length.
+     */
+    function bodyEnd(lines,start) {
+        let fence=null, display=false;
+        for (let i=start;i<lines.length;i++) {
+            const line=lines[i];
+            if (fence) { if (line===fence) fence=null; continue; }
+            const opening=/^(`{3,}|~{3,})([a-zA-Z0-9-]*)$/.exec(line);
+            if (!display && opening) { fence=opening[1]; continue; }
+            if (!display && line==='### Figures') return i;
+            // Inline code is opaque, including dollars. Escaped dollars do not delimit math.
+            display=displayAfter(line,display);
+        }
+        return lines.length;
+    }
+
+    /** Validate one article body and all local figure placements before acceptance.
+     * @param {string} source - Nonempty supported Markdown, at most 12000 characters.
+     * @param {Array<string>} figureIds - Validated article-local diagram IDs.
+     * @returns {Array<object>} Bounded block/inline AST for the safe renderer.
+     * @throws {Error} With a Body-relative line for invalid structure, math or references.
+     */
+    function parseBody(source,figureIds) {
+        if (typeof source!=='string' || !source.trim() || source.length>12000) throw new Error('Body: нужен текст 1–12000 символов.');
+        const lines=source.split('\n'), blocks=[], placed=new Set();
+        let pos=0;
+        const fail=message=>{throw new Error('Body, строка '+(pos+1)+': '+message);};
+        const cells=line=>line.slice(1,-1).split('|').map(value=>value.trim());
+        const isTable=line=>/^\|.*\|$/.test(line);
+        const isSpecial=line=>/^(?:#{1,6}(?:\s|$)|`{3,}|~{3,}|!\[figure:|[-*] |\d+\. |> |\||---$|[ \t])/.test(line);
+        try {
+            while (pos<lines.length) {
+                const line=lines[pos];
+                if (!line.trim()) {pos++;continue;}
+                const fence=/^(`{3,}|~{3,})([a-zA-Z0-9-]*)$/.exec(line);
+                if (fence) {
+                    const start=++pos;
+                    while (pos<lines.length && lines[pos]!==fence[1]) pos++;
+                    if (pos===lines.length) fail('не закрыт блок code.');
+                    blocks.push({type:'pre',text:lines.slice(start,pos).join('\n')}); pos++; continue;
+                }
+                if (/^[ \t]/.test(line)) fail('вложенные блоки и отступы не поддерживаются.');
+                const figure=new RegExp('^!\\[figure:('+ID+')\\]$').exec(line);
+                if (figure) {
+                    if (!figureIds.includes(figure[1]) || placed.has(figure[1])) fail('неизвестная или повторная вставка рисунка '+figure[1]+'.');
+                    placed.add(figure[1]); blocks.push({type:'figure',id:figure[1]});pos++;continue;
+                }
+                if (line.replace(/`[^`]*`/g,'').includes('![figure:')) fail('вставка рисунка должна занимать отдельную строку с корректным ID.');
+                const heading=/^(#{4,6}) (.+)$/.exec(line);
+                if (heading) {blocks.push({type:'heading',level:heading[1].length-1,children:inline(heading[2])});pos++;continue;}
+                if (/^#{1,6}(?:\s|$)|^---$|^`{3,}|^~{3,}/.test(line)) fail('неподдерживаемая структурная строка.');
+                if (isTable(line)) {
+                    const header=cells(line), separator=lines[pos+1];
+                    if (header.length>20 || !separator || !isTable(separator) || cells(separator).length!==header.length || cells(separator).some(cell=>!/^---+$/.test(cell))) fail('неверный заголовок/разделитель таблицы.');
+                    const rows=[];pos+=2;
+                    while (pos<lines.length && isTable(lines[pos])) {
+                        const row=cells(lines[pos]);
+                        if (row.length!==header.length || rows.length>=200) fail('неверное число ячеек или больше 200 строк таблицы.');
+                        rows.push(row.map(cell=>inline(cell)));pos++;
+                    }
+                    blocks.push({type:'table',header:header.map(cell=>inline(cell)),rows});continue;
+                }
+                if (/^> /.test(line)) {
+                    const quote=[];
+                    while (pos<lines.length && /^> /.test(lines[pos])) {
+                        const value=lines[pos++].slice(2);
+                        if (/^>/.test(value)) fail('вложенные цитаты не поддерживаются.');
+                        quote.push(value);
+                    }
+                    blocks.push({type:'quote',children:inline(quote.join(' '))});continue;
+                }
+                if (/^- |^\d+\. /.test(line)) {
+                    const ordered=/^\d/.test(line), items=[];
+                    while (pos<lines.length && (ordered?/^\d+\. /:/^- /).test(lines[pos])) {
+                        const match=ordered?/^(\d+)\. (.+)$/.exec(lines[pos]):/^- (.+)$/.exec(lines[pos]);
+                        if (!match || (ordered && Number(match[1])!==items.length+1)) fail('нужен плоский список с номерами от 1.');
+                        items.push(inline(match[ordered?2:1]));pos++;
+                    }
+                    blocks.push({type:ordered?'ol':'ul',items});continue;
+                }
+                const paragraph=[line];pos++;
+                // Display formulas can include otherwise structural-looking lines.
+                let display=displayAfter(line,false);
+                while (pos<lines.length && (display || (lines[pos].trim() && !isSpecial(lines[pos])))) {
+                    const next=lines[pos++];paragraph.push(next);
+                    display=displayAfter(next,display);
+                }
+                blocks.push({type:'p',children:inline(paragraph.join('\n'))});
+            }
+            const missing=figureIds.filter(id=>!placed.has(id));
+            if (missing.length) fail('нет вставки рисунка '+missing.join(', ')+'.');
+            let count=0;
+            const visit=value=>{if(value && typeof value==='object'){count++;for(const child of Object.values(value)) visit(child);}};
+            visit(blocks);if(count>4000) fail('больше 4000 узлов разметки.');
+            return blocks;
+        } catch (error) { if (error.message.startsWith('Body,')) throw error; fail(error.message); }
+    }
+    const api=Object.freeze({parseBody,bodyEnd});
+    if (typeof module!=='undefined' && module.exports) module.exports=api;
+    else root.FlashcardsTheory=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+</script>
+    <script>/** Materialize validated v6 article blocks through fixed DOM tags; owns no application state. */
+(function (root) {
+    'use strict';
+    /** Replace an article container, preserving the caller's ownership of its lifecycle.
+     * @param {HTMLElement} container - Destination in the active document.
+     * @param {object} article - Validated parseDocument theoryLibrary entry, never raw imported data.
+     */
+    function renderArticle(container,article) {
+        const doc=container.ownerDocument;
+        const make=tag=>doc.createElement(tag);
+        /** Append only inline nodes admitted by the parser.
+         * @param {HTMLElement} parent - Owned inline container.
+         * @param {Array<object>} nodes - Validated inline AST.
+         */
+        function appendInline(parent,nodes) {
+            for (const node of nodes) {
+                if (node.type==='text') {parent.append(doc.createTextNode(node.text.replace(/\n/g,' ')));continue;}
+                if (node.type==='math') {
+                    const span=make('span');root.FlashcardsMath.renderContent(span,node.text,'adaptive-cards-v6');parent.append(span);continue;
+                }
+                const tag={code:'code',em:'em',strong:'strong'}[node.type];
+                if (!tag) throw new Error('Unknown article inline node');
+                const element=make(tag);
+                if (node.type==='code') element.textContent=node.text;else appendInline(element,node.children);
+                parent.append(element);
+            }
+        }
+        container.replaceChildren();container.classList.add('theory-article');
+        for (const block of article.blocks) {
+            if (block.type==='figure') {
+                root.FlashcardsVectorRenderer.renderDiagram(container,article.illustrations.find(item=>item.id===block.id));continue;
+            }
+            if (block.type==='table') {
+                const scroll=make('div');scroll.className='theory-table';scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label','Таблица статьи');
+                const table=make('table'), head=make('thead'), row=make('tr');
+                for (const cell of block.header) {const th=make('th');th.scope='col';appendInline(th,cell);row.append(th);}
+                head.append(row);table.append(head);const body=make('tbody');
+                for (const cells of block.rows) {const tr=make('tr');for(const cell of cells){const td=make('td');appendInline(td,cell);tr.append(td);}body.append(tr);}
+                table.append(body);scroll.append(table);container.append(scroll);continue;
+            }
+            const tag=block.type==='heading'?'h'+block.level:{p:'p',quote:'blockquote',pre:'pre',ul:'ul',ol:'ol'}[block.type];
+            if (!tag) throw new Error('Unknown article block');
+            const element=make(tag);
+            if (block.type==='pre') {const code=make('code');code.textContent=block.text;element.append(code);element.tabIndex=0;element.setAttribute('aria-label','Пример кода');}
+            else if (block.items) for(const item of block.items){const li=make('li');appendInline(li,item);element.append(li);}
+            else appendInline(element,block.children);
+            container.append(element);
+        }
+    }
+    root.FlashcardsTheoryRenderer=Object.freeze({renderArticle});
+})(typeof globalThis!=='undefined'?globalThis:this);
+</script>
+    <script>/** Strict v6–v2 card/library import and adaptive sessions; no DOM, persistence or network. */
 (function (root) {
     'use strict';
     const math = typeof module !== 'undefined' && module.exports ? require('./math.js') : root.FlashcardsMath;
     const vector = typeof module !== 'undefined' && module.exports ? require('./vector.js') : root.FlashcardsVector;
+    const theoryParser = typeof module !== 'undefined' && module.exports ? require('./theory.js') : root.FlashcardsTheory;
     const ID = '[a-z][a-z0-9-]{0,63}';
     const topicPattern = new RegExp('^# (' + ID + ') \\| (.+)$');
     const cardPattern = new RegExp('^## (' + ID + ') \\| ([1-5])$');
     const optionPattern = new RegExp('^(' + ID + ') \\| (.+)$');
 
-    /** Parse an entire v5 or strict legacy v4/v3/v2 document before caller state changes.
+    /** Parse an entire v6 or strict legacy v5/v4/v3/v2 document before caller state changes.
      * @param {string} source - UTF-8-decoded text, at most 2 MiB encoded.
-     * @returns {{title:string,metadata:object,topics:Array<object>,cards:Array<object>}} Validated deck; skill is {id,statement} in v5 and null in legacy versions. V2/v3 have null theory and empty illustrations.
+     * @returns {{title:string,metadata:object,topics:Array<object>,cards:Array<object>,theoryLibrary:Array<object>}} Validated deck. V6 cards have theoryRefs and null theory; library entries contain validated blocks/illustrations. Legacy retains literal theory, empty refs/library; V2/v3 have no theory/illustrations. Skill exists in v6/v5 only.
      * @throws {Error} With a line/card location for malformed metadata, structure or formulas, including unsupported v1.
      */
     function parseDocument(source) {
         if (typeof source !== 'string' || new TextEncoder().encode(source).length > 2 * 1024 * 1024) throw new Error('Документ должен быть текстом размером до 2 MiB.');
         const lines = source.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').split('\n');
         let pos = 0;
-        const deck = {title:'',metadata:{},topics:[],cards:[]};
+        const deck = {title:'',metadata:{},topics:[],cards:[],theoryLibrary:[]};
         const topicIds = new Set(), cardIds = new Set(), skills = new Map();
         const fail = message => { throw new Error('Строка ' + Math.min(pos + 1, lines.length) + ': ' + message); };
         const skip = () => { while (pos < lines.length && !lines[pos].trim()) pos++; };
@@ -617,8 +848,9 @@
         }
         take('---');
         if (!deck.metadata.title || !deck.metadata.format) fail('нужны метаполя title и format.');
-        if (!['adaptive-cards-v2','adaptive-cards-v3','adaptive-cards-v4','adaptive-cards-v5'].includes(deck.metadata.format)) fail('версия ' + deck.metadata.format + ' не поддерживается; нужен adaptive-cards-v5, adaptive-cards-v4, adaptive-cards-v3 или adaptive-cards-v2. Для v1 требуется преобразование.');
-        const isV5 = deck.metadata.format === 'adaptive-cards-v5';
+        if (!['adaptive-cards-v2','adaptive-cards-v3','adaptive-cards-v4','adaptive-cards-v5','adaptive-cards-v6'].includes(deck.metadata.format)) fail('версия ' + deck.metadata.format + ' не поддерживается; нужен adaptive-cards-v6, adaptive-cards-v5, adaptive-cards-v4, adaptive-cards-v3 или adaptive-cards-v2. Для v1 требуется преобразование.');
+        const isV6 = deck.metadata.format === 'adaptive-cards-v6';
+        const isV5 = deck.metadata.format === 'adaptive-cards-v5' || isV6;
         const isV4 = deck.metadata.format === 'adaptive-cards-v4';
         const hasFigures = isV4 || isV5;
         if (isV5 && [...allowed].some(key=>!deck.metadata[key])) fail('для v5 нужны title, format, subject, topic и education_level.');
@@ -628,6 +860,7 @@
         deck.title = deck.metadata.title; skip();
         let topic = null;
         while (pos < lines.length) {
+            if (isV6 && lines[pos]==='# Theory Library') break;
             const topicMatch = topicPattern.exec(lines[pos]);
             if (topicMatch) {
                 if (topic && !topic.count) fail('в теме ' + topic.id + ' нет карточек.');
@@ -662,7 +895,10 @@
             pos++;
             const rawHint = hasHint ? block(field('Hint'),hasFigures?field('Theory'):field('Explanation')) : null;
             const hint = hasFigures && rawHint === '—' ? null : rawHint;
-            const theory = hasFigures ? block(field('Theory'),field('Explanation')) : null;
+            const rawTheory = hasFigures ? block(field('Theory'),field('Explanation')) : null;
+            const theory = isV6 ? null : rawTheory;
+            const theoryRefs = isV6 ? rawTheory.split(', ') : [];
+            if (isV6 && (theoryRefs.length>8 || new Set(theoryRefs).size!==theoryRefs.length || theoryRefs.some(ref=>!new RegExp('^'+ID+'$').test(ref)))) fail('карточка '+id+': Theory требует 1–8 уникальных ID через «, ».');
             const explanation = block(field('Explanation'),field('Errors')); take(field('Errors'));
             const errors = entries(5);
             const wrongIds = options.filter(item=>item.id!==answer).map(item=>item.id);
@@ -679,12 +915,40 @@
             try {
                 [question,...(hint === null ? [] : [hint]),...(theory === null ? [] : [theory]),explanation,...options.map(item=>item.text),...errors.map(item=>item.text)].forEach(text=>math.splitContent(text,deck.metadata.format));
             } catch (error) { fail('карточка ' + id + ': ' + error.message); }
-            deck.cards.push({id,topicId:topic.id,level,skill,question,options,answer,hint,theory,explanation,errors,illustrations});
+            deck.cards.push({id,topicId:topic.id,level,skill,question,options,answer,hint,theory,theoryRefs,explanation,errors,illustrations});
             topic.count++; cardIds.add(id); skip();
             if (deck.cards.length > 2000) fail('больше 2000 карточек.');
         }
         if (!deck.cards.length) fail('документ не содержит карточек.');
         if (!topic.count) fail('в теме ' + topic.id + ' нет карточек.');
+        if (isV6) {
+            take('# Theory Library'); skip();
+            const articleIds=new Set();
+            while (pos<lines.length) {
+                const match=new RegExp('^## ('+ID+') \\| (.+)$').exec(lines[pos]);
+                if (!match || !match[2].trim() || match[2].length>200) fail('ожидается статья «## article-id | Название» до 200 символов.');
+                const id=match[1], title=match[2].trim();
+                if (articleIds.has(id)) fail('повтор ID статьи '+id+'.');
+                articleIds.add(id);pos++;
+                take('### Body');
+                const start=pos, end=theoryParser.bodyEnd(lines,start);
+                const body=lines.slice(start,end).join('\n').trim();pos=end;
+                if (pos===lines.length) fail('статья '+id+': отсутствует незакрытый кодом/формулой ### Figures.');
+                take('### Figures');const figuresStart=pos;
+                while (pos<lines.length && !lines[pos].startsWith('#')) pos++;
+                try {
+                    const illustrations=vector.parseIllustrations(lines.slice(figuresStart,pos).join('\n').trim(),{article:true,format:deck.metadata.format,optionIds:[],wrongIds:[],hasHint:false});
+                    const blocks=theoryParser.parseBody(body,illustrations.map(item=>item.id));
+                    deck.theoryLibrary.push({id,title,body,blocks,illustrations});
+                } catch(error) {fail('статья '+id+' (Body от строки '+(start+1)+'): '+error.message);}
+                if(deck.theoryLibrary.length>200) fail('больше 200 статей.');
+                skip();
+            }
+            if (!deck.theoryLibrary.length) fail('Theory Library требует хотя бы одну статью.');
+            for (const card of deck.cards) for (const ref of card.theoryRefs) {
+                if (!articleIds.has(ref)) fail('карточка '+card.id+': неизвестная статья '+ref+'.');
+            }
+        }
         return deck;
     }
 
@@ -1148,6 +1412,7 @@
     /** Render one question, with answer hints only under the explicit debug policy. */
     function renderQuestion() {
         const {card,options}=session.current;
+        $('theory-title').textContent='Теория'; $('theory-body').classList.remove('theory-article');
         for(const id of ['hint-body','theory-body','explanation-question','explanation-body']) $(id).replaceChildren();
         $('answer-scroll').scrollTop=0; $('question-text').scrollTop=0;
         $('test-mode').textContent=session.mode==='learning' ? 'ОБУЧЕНИЕ' : 'ДИАГНОСТИКА';
@@ -1173,7 +1438,7 @@
         $('hint-unavailable').hidden=session.mode!=='learning' || Boolean(card.hint);
         $('hint').setAttribute('aria-describedby','hint-unavailable');
         $('theory').disabled=true;
-        $('theory').title=!card.theory ? 'В этом наборе нет отдельной теории.' : session.mode==='diagnostic' ? 'Теория доступна в итогах диагностики.' : 'Сначала ответьте или нажмите «Не знаю».';
+        $('theory').title=!hasTheory(card) ? 'В этом наборе нет отдельной теории.' : session.mode==='diagnostic' ? 'Теория доступна в итогах диагностики.' : 'Сначала ответьте или нажмите «Не знаю».';
         $('answer-indicator').hidden=true; $('answer-indicator').replaceChildren();
         $('answer-status').textContent='';
         $('feedback').hidden=true;
@@ -1194,10 +1459,47 @@
      * @param {object} card - Answered/reviewed card with a nonempty theory.
      */
     function theory(card) {
-        if(!card?.theory) return;
-        renderPart($('theory-body'),card,'theory',card.theory);
+        if(!hasTheory(card)) return;
+        const body=$('theory-body'), title=$('theory-title'), dialog=$('theory-dialog');
+        body.classList.remove('theory-article');
+        if (!card.theoryRefs?.length) {
+            title.textContent='Теория';renderPart(body,card,'theory',card.theory);
+        } else {
+            const articles=card.theoryRefs.map(id=>deck.theoryLibrary.find(article=>article.id===id));
+            /** Display the author's ordered list without touching Session. */
+            function list() {
+                title.textContent='Теория';body.replaceChildren();body.classList.remove('theory-article');
+                const intro=element('p','Выберите материал для повторения.'), links=element('ol','','theory-links');
+                articles.forEach(article=>{
+                    const li=element('li'), button=element('button',article.title,'secondary');button.type='button';
+                    button.addEventListener('click',()=>{showArticle(article,button);});li.append(button);links.append(li);
+                });
+                body.append(intro,links);dialog.scrollTop=0;
+            }
+            /** Render a validated article, with a return route when several are linked.
+             * @param {object} article - Library entry already checked during import.
+             * @param {HTMLElement|null} origin - List button to restore after going back.
+             */
+            function showArticle(article,origin) {
+                title.textContent=article.title;
+                globalThis.FlashcardsTheoryRenderer.renderArticle(body,article);
+                if (articles.length>1) {
+                    const back=element('button','К списку материалов','secondary');back.type='button';
+                    back.addEventListener('click',()=>{list();const index=articles.indexOf(article);body.querySelectorAll('button')[index].focus();});body.prepend(back);
+                }
+                dialog.scrollTop=0;
+                if (origin) {title.tabIndex=-1;title.focus({preventScroll:true});}
+            }
+            if(articles.length===1) showArticle(articles[0],null);else list();
+        }
         openModal('theory-dialog',$('theory-close'));
     }
+
+    /** Whether a validated card offers legacy theory or v6 references.
+     * @param {object} card - Card in the current deck.
+     * @returns {boolean} Availability, without revealing any article metadata.
+     */
+    function hasTheory(card) {return Boolean(card && (card.theory || card.theoryRefs?.length));}
 
     /** Open the shared explanation presentation; the final paragraph is the solution/answer.
      * @param {object} record - Committed answer record, or a record reviewed in results.
@@ -1225,8 +1527,8 @@
         $('submit-answer').disabled=false; $('submit-answer').textContent='Дальше';
         $('explain').disabled=session.mode!=='learning';
         $('explain').title=session.mode==='diagnostic' ? 'Объяснения доступны в итогах диагностики.' : '';
-        $('theory').disabled=session.mode!=='learning' || !record.card.theory;
-        $('theory').title=!record.card.theory ? 'В этом наборе нет отдельной теории.' : session.mode==='diagnostic' ? 'Теория доступна в итогах диагностики.' : '';
+        $('theory').disabled=session.mode!=='learning' || !hasTheory(record.card);
+        $('theory').title=!hasTheory(record.card) ? 'В этом наборе нет отдельной теории.' : session.mode==='diagnostic' ? 'Теория доступна в итогах диагностики.' : '';
         if(session.mode==='learning' && record.outcome==='correct') {
             $('hint').disabled=true;
             $('hint').title='После правильного ответа подсказка недоступна.';
@@ -1291,8 +1593,8 @@
             hintButton.disabled=!record.card.hint;
             hintButton.addEventListener('click',()=>hint(record.card));
             const theoryButton=element('button','Теория','secondary'); theoryButton.type='button'; theoryButton.setAttribute('aria-haspopup','dialog');
-            theoryButton.disabled=!record.card.theory;
-            theoryButton.title=record.card.theory ? '' : 'В этом наборе нет отдельной теории.';
+            theoryButton.disabled=!hasTheory(record.card);
+            theoryButton.title=hasTheory(record.card) ? '' : 'В этом наборе нет отдельной теории.';
             theoryButton.addEventListener('click',()=>theory(record.card));
             const actions=element('div','','actions'); actions.append(hintButton,theoryButton,button); details.append(actions);
             if(!record.card.hint) details.append(element('p','Для этой карточки авторская подсказка не предусмотрена.','muted'));

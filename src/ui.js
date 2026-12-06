@@ -348,6 +348,7 @@
     /** Render one question, with answer hints only under the explicit debug policy. */
     function renderQuestion() {
         const {card,options}=session.current;
+        $('theory-title').textContent='Теория'; $('theory-body').classList.remove('theory-article');
         for(const id of ['hint-body','theory-body','explanation-question','explanation-body']) $(id).replaceChildren();
         $('answer-scroll').scrollTop=0; $('question-text').scrollTop=0;
         $('test-mode').textContent=session.mode==='learning' ? 'ОБУЧЕНИЕ' : 'ДИАГНОСТИКА';
@@ -373,7 +374,7 @@
         $('hint-unavailable').hidden=session.mode!=='learning' || Boolean(card.hint);
         $('hint').setAttribute('aria-describedby','hint-unavailable');
         $('theory').disabled=true;
-        $('theory').title=!card.theory ? 'В этом наборе нет отдельной теории.' : session.mode==='diagnostic' ? 'Теория доступна в итогах диагностики.' : 'Сначала ответьте или нажмите «Не знаю».';
+        $('theory').title=!hasTheory(card) ? 'В этом наборе нет отдельной теории.' : session.mode==='diagnostic' ? 'Теория доступна в итогах диагностики.' : 'Сначала ответьте или нажмите «Не знаю».';
         $('answer-indicator').hidden=true; $('answer-indicator').replaceChildren();
         $('answer-status').textContent='';
         $('feedback').hidden=true;
@@ -394,10 +395,47 @@
      * @param {object} card - Answered/reviewed card with a nonempty theory.
      */
     function theory(card) {
-        if(!card?.theory) return;
-        renderPart($('theory-body'),card,'theory',card.theory);
+        if(!hasTheory(card)) return;
+        const body=$('theory-body'), title=$('theory-title'), dialog=$('theory-dialog');
+        body.classList.remove('theory-article');
+        if (!card.theoryRefs?.length) {
+            title.textContent='Теория';renderPart(body,card,'theory',card.theory);
+        } else {
+            const articles=card.theoryRefs.map(id=>deck.theoryLibrary.find(article=>article.id===id));
+            /** Display the author's ordered list without touching Session. */
+            function list() {
+                title.textContent='Теория';body.replaceChildren();body.classList.remove('theory-article');
+                const intro=element('p','Выберите материал для повторения.'), links=element('ol','','theory-links');
+                articles.forEach(article=>{
+                    const li=element('li'), button=element('button',article.title,'secondary');button.type='button';
+                    button.addEventListener('click',()=>{showArticle(article,button);});li.append(button);links.append(li);
+                });
+                body.append(intro,links);dialog.scrollTop=0;
+            }
+            /** Render a validated article, with a return route when several are linked.
+             * @param {object} article - Library entry already checked during import.
+             * @param {HTMLElement|null} origin - List button to restore after going back.
+             */
+            function showArticle(article,origin) {
+                title.textContent=article.title;
+                globalThis.FlashcardsTheoryRenderer.renderArticle(body,article);
+                if (articles.length>1) {
+                    const back=element('button','К списку материалов','secondary');back.type='button';
+                    back.addEventListener('click',()=>{list();const index=articles.indexOf(article);body.querySelectorAll('button')[index].focus();});body.prepend(back);
+                }
+                dialog.scrollTop=0;
+                if (origin) {title.tabIndex=-1;title.focus({preventScroll:true});}
+            }
+            if(articles.length===1) showArticle(articles[0],null);else list();
+        }
         openModal('theory-dialog',$('theory-close'));
     }
+
+    /** Whether a validated card offers legacy theory or v6 references.
+     * @param {object} card - Card in the current deck.
+     * @returns {boolean} Availability, without revealing any article metadata.
+     */
+    function hasTheory(card) {return Boolean(card && (card.theory || card.theoryRefs?.length));}
 
     /** Open the shared explanation presentation; the final paragraph is the solution/answer.
      * @param {object} record - Committed answer record, or a record reviewed in results.
@@ -425,8 +463,8 @@
         $('submit-answer').disabled=false; $('submit-answer').textContent='Дальше';
         $('explain').disabled=session.mode!=='learning';
         $('explain').title=session.mode==='diagnostic' ? 'Объяснения доступны в итогах диагностики.' : '';
-        $('theory').disabled=session.mode!=='learning' || !record.card.theory;
-        $('theory').title=!record.card.theory ? 'В этом наборе нет отдельной теории.' : session.mode==='diagnostic' ? 'Теория доступна в итогах диагностики.' : '';
+        $('theory').disabled=session.mode!=='learning' || !hasTheory(record.card);
+        $('theory').title=!hasTheory(record.card) ? 'В этом наборе нет отдельной теории.' : session.mode==='diagnostic' ? 'Теория доступна в итогах диагностики.' : '';
         if(session.mode==='learning' && record.outcome==='correct') {
             $('hint').disabled=true;
             $('hint').title='После правильного ответа подсказка недоступна.';
@@ -491,8 +529,8 @@
             hintButton.disabled=!record.card.hint;
             hintButton.addEventListener('click',()=>hint(record.card));
             const theoryButton=element('button','Теория','secondary'); theoryButton.type='button'; theoryButton.setAttribute('aria-haspopup','dialog');
-            theoryButton.disabled=!record.card.theory;
-            theoryButton.title=record.card.theory ? '' : 'В этом наборе нет отдельной теории.';
+            theoryButton.disabled=!hasTheory(record.card);
+            theoryButton.title=hasTheory(record.card) ? '' : 'В этом наборе нет отдельной теории.';
             theoryButton.addEventListener('click',()=>theory(record.card));
             const actions=element('div','','actions'); actions.append(hintButton,theoryButton,button); details.append(actions);
             if(!record.card.hint) details.append(element('p','Для этой карточки авторская подсказка не предусмотрена.','muted'));

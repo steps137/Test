@@ -2,7 +2,7 @@
   "schema_version": 1,
   "catalog": {
     "id": "flashcards",
-    "revision": "task-002-03-cards-v5",
+    "revision": "task-003-shared-theory",
     "completeness": "partial"
   },
   "modules": [
@@ -24,6 +24,14 @@
     },
     {
       "id": "vector-renderer",
+      "card": "docs/architecture/modules/flashcards.md"
+    },
+    {
+      "id": "theory",
+      "card": "docs/architecture/modules/flashcards.md"
+    },
+    {
+      "id": "theory-renderer",
       "card": "docs/architecture/modules/flashcards.md"
     }
   ],
@@ -68,6 +76,16 @@
       "aliases": [
         "SVG"
       ]
+    },
+    {
+      "id": "parse-theory",
+      "label": "Разбор Markdown статей",
+      "aliases": []
+    },
+    {
+      "id": "render-theory",
+      "label": "Показ статей",
+      "aliases": []
     }
   ],
   "formats": [
@@ -105,13 +123,18 @@
       "id": "vector-scene",
       "label": "Нормализованные векторные примитивы",
       "aliases": []
+    },
+    {
+      "id": "article-ast",
+      "label": "Проверенная структура статьи",
+      "aliases": []
     }
   ],
   "capabilities": [
     {
       "id": "card-import",
       "kind": "tool",
-      "summary": "Строгий импорт adaptive-cards-v5/v4/v3/v2 с Skill, теорией и векторами",
+      "summary": "Строгий импорт v6–v2 с общей библиотекой, Skill и векторами",
       "owner": "core",
       "related": [
         "math",
@@ -120,7 +143,7 @@
       "contracts": [
         "docs/contracts/card-format.md"
       ],
-      "evidence_revision": "task-002-03-cards-v5",
+      "evidence_revision": "task-003-shared-theory",
       "freshness": "CURRENT",
       "aliases": [
         "загрузка"
@@ -163,7 +186,7 @@
       "contracts": [
         "docs/contracts/card-format.md"
       ],
-      "evidence_revision": "task-002-03-cards-v5",
+      "evidence_revision": "task-003-shared-theory",
       "freshness": "CURRENT",
       "aliases": [
         "формулы"
@@ -206,7 +229,7 @@
       "contracts": [
         "docs/spec/flashcards.md"
       ],
-      "evidence_revision": "task-002-03-cards-v5",
+      "evidence_revision": "task-003-shared-theory",
       "freshness": "CURRENT",
       "aliases": [
         "тест"
@@ -247,7 +270,7 @@
       "contracts": [
         "docs/contracts/vector-format.md"
       ],
-      "evidence_revision": "task-002-03-cards-v5",
+      "evidence_revision": "task-003-shared-theory",
       "freshness": "CURRENT",
       "aliases": [],
       "categories": [
@@ -286,7 +309,7 @@
       "contracts": [
         "docs/contracts/vector-format.md"
       ],
-      "evidence_revision": "task-002-03-cards-v5",
+      "evidence_revision": "task-003-shared-theory",
       "freshness": "CURRENT",
       "aliases": [],
       "categories": [
@@ -313,6 +336,84 @@
         ],
         "limitations": [
           "Читаемость и предметная точность требуют проверки итоговой отрисовки"
+        ]
+      }
+    },
+    {
+      "id": "theory",
+      "kind": "tool",
+      "summary": "Ограниченный Markdown и локальные вставки рисунков",
+      "owner": "theory",
+      "related": [],
+      "contracts": [
+        "docs/contracts/card-format.md"
+      ],
+      "evidence_revision": "task-003-shared-theory",
+      "freshness": "CURRENT",
+      "aliases": [],
+      "categories": [
+        "cards"
+      ],
+      "tool": {
+        "offers": [
+          {
+            "operation": "parse-theory",
+            "inputs": [
+              "text"
+            ],
+            "outputs": [
+              "article-ast"
+            ]
+          }
+        ],
+        "entry_point": {
+          "path": "src/theory.js"
+        },
+        "readiness": "candidate",
+        "verification_refs": [
+          "tests/v6.test.cjs"
+        ],
+        "limitations": [
+          "Нативная приёмка отделяется от исходных проверок"
+        ]
+      }
+    },
+    {
+      "id": "theory-renderer",
+      "kind": "tool",
+      "summary": "Безопасный DOM проверенной статьи",
+      "owner": "theory-renderer",
+      "related": [],
+      "contracts": [
+        "docs/contracts/card-format.md"
+      ],
+      "evidence_revision": "task-003-shared-theory",
+      "freshness": "CURRENT",
+      "aliases": [],
+      "categories": [
+        "cards"
+      ],
+      "tool": {
+        "offers": [
+          {
+            "operation": "render-theory",
+            "inputs": [
+              "article-ast"
+            ],
+            "outputs": [
+              "dom"
+            ]
+          }
+        ],
+        "entry_point": {
+          "path": "src/theory-renderer.js"
+        },
+        "readiness": "candidate",
+        "verification_refs": [
+          "tests/v6.test.cjs"
+        ],
+        "limitations": [
+          "Нативная приёмка отделяется от исходных проверок"
         ]
       }
     }
