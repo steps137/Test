@@ -7,10 +7,11 @@ const files=['README.md','docs/README.md','docs/reports/REPORT_001_02_knowledge_
 files.push('docs/lib/CARDS_INSTRUCTION.md','docs/research/coverage-geometry.md','docs/research/coverage-new-banks.md','docs/contracts/vector-format.md','docs/reports/REPORT_002_00_card_generation.md');
 files.push('docs/tasks/TASK_002_01_methodology_llm_ui.md','docs/reports/REPORT_002_01_methodology_llm_ui.md');
 files.push('docs/tasks/TASK_002_02_practice_ui_colors.md','docs/reports/REPORT_002_02_practice_ui_colors.md');
-files.push('docs/tasks/TASK_002_03_cards_v5.md','docs/reports/REPORT_002_03_cards_v5.md',...JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8')).map(entry=>'examples/'+entry.id+'.notes.md'));
+files.push('docs/tasks/TASK_002_03_cards_v5.md','docs/reports/REPORT_002_03_cards_v5.md',...JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8')).map(entry=>'app/tests/'+entry.id+'.notes.md'));
 files.push('docs/tasks/TASK_005_00_bank_structure_agreement.md','docs/reports/REPORT_005_00_bank_structure_agreement.md','docs/tasks/TASK_006_00_adaptive_multilingual_practice.md','docs/reports/REPORT_006_00_adaptive_multilingual_practice.md');
 files.push('docs/tasks/TASK_003_00_shared_theory.md','docs/reports/REPORT_003_00_shared_theory.md');
 files.push('docs/tasks/TASK_004_00_symmetry_rework.md','docs/reports/REPORT_004_00_symmetry_rework.md');
+files.push('docs/tasks/TASK_007_00_test_notes_colocation.md','docs/reports/REPORT_007_00_test_notes_colocation.md');
 const failures=[];let links=0;
 
 /** Exclude fenced examples using their actual delimiter, preserving inner shorter fences.

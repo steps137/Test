@@ -1,0 +1,55 @@
+{
+  "task": "TASK_007",
+  "base": "4ab4c342e4f4ae1462c5813e9242222452c7d69c",
+  "notes": [
+    {
+      "source": "examples/geometry.notes.md",
+      "destination": "app/tests/geometry.notes.md",
+      "before": "86af7965c166773abfb713270d111d766ed27dd40133d3dca5c38a1f67de4165",
+      "after": "cbcf266df9261abc42e5f7eaeaf47b62d8bfeae9fec70a49092748e2c3d7d460"
+    },
+    {
+      "source": "examples/llm-agents.notes.md",
+      "destination": "app/tests/llm-agents.notes.md",
+      "before": "1e07e72ff07200092bfde3efa216397a1b84848c30defbc536de32cef45ef9d4",
+      "after": "0962d4ced4d57bf40eb1a71c19008854bd610738be06d4c99c5ed9edb84fe7f9"
+    },
+    {
+      "source": "examples/quantum-mechanics.notes.md",
+      "destination": "app/tests/quantum-mechanics.notes.md",
+      "before": "0624d37186e13e8c1d40877b62c5acc1f10afcfa2ee7837e6aed8609219c2d9a",
+      "after": "020cde0a665a65039703153e2b77109187f3ec7cba9ad2b12f731a3de74378c8"
+    },
+    {
+      "source": "examples/symmetry.notes.md",
+      "destination": "app/tests/symmetry.notes.md",
+      "before": "1e539c5523e474bd6d14be109ed32f7c5abb03e0c147bea82c0b16716805037c",
+      "after": "d0989a9d2286fc861db40908290a15631cc530f629b5282e5b19172415dac09b"
+    }
+  ],
+  "unchangedFileSha256": {
+    "config/catalog.json": "a51fc63189beb7e06c6c04cf47f255b32f2ca7ecfc1a641c838dcf508269d161",
+    "app/flashcards.html": "aa1b3908ad7dc7423add2b7b374e28bfff36df56baae346c29ecd07eb3e0bc06",
+    "app/tests/geometry-ru.md": "9d82bd3ee0aed3b7cc0923059f7392a2c688df568aa5158335fe7e1f17b71785",
+    "app/tests/llm-agents-ru.md": "5795f641170d4d3d7caa262b11edbfa1ef07ba5f058057ad9e990aba884e8124",
+    "app/tests/quantum-mechanics-ru.md": "8ceac84da937c08e1a6516c3f072d792b5d155294e6f5056531dc310acf7a5e8",
+    "app/tests/symmetry-ru.md": "0ba7a2c1d5761dfb97bb106668953fa3b3084f37142488a7bce6c8a81bcc40e2"
+  },
+  "verification": {
+    "notes": 4,
+    "noteLocalLinks": 13,
+    "unchangedFiles": 6,
+    "historicalDocumentsLinkOnly": 4,
+    "catalogTests": 4,
+    "catalogCards": 185,
+    "assembledBytes": 748426,
+    "htmlSha256": "aa1b3908ad7dc7423add2b7b374e28bfff36df56baae346c29ecd07eb3e0bc06",
+    "newDocumentNamesAndHeaders": "PASS"
+  },
+  "documentationCheck": {
+    "documents": 47,
+    "localLinks": 628,
+    "routingCapabilities": 8,
+    "failures": []
+  }
+}
