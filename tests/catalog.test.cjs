@@ -4,15 +4,15 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {parseDocument,Session,CardReview}=require('../src/core.js');
 const root=path.resolve(__dirname,'..');
 const files=JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8')).flatMap(entry=>entry.files);
-test('the catalog embeds exactly the four authorized v6 banks including revised symmetry',()=>{
- assert.deepEqual(files,['app/tests/geometry-ru.md','app/tests/llm-agents-ru.md','app/tests/quantum-mechanics-ru.md','app/tests/symmetry-ru.md']);
- const expected=[['Математика','Геометрия','Средняя школа'],['Компьютер','LLM и Агенты','Эксперт'],['Физика','Квантовая механика','Высшая школа'],['Математика','Симметрия','Начальная школа']];
+test('the catalog embeds five authorized v6 tests, including Linux ru/en and revised symmetry',()=>{
+ assert.deepEqual(files,['app/tests/geometry-ru.md','app/tests/llm-agents-ru.md','app/tests/quantum-mechanics-ru.md','app/tests/symmetry-ru.md','app/tests/linux-expert-ru.md','app/tests/linux-expert-en.md']);
+ const expected=[['Математика','Геометрия','Средняя школа'],['Компьютер','LLM и Агенты','Эксперт'],['Физика','Квантовая механика','Высшая школа'],['Математика','Симметрия','Начальная школа'],['Компьютер','Работа с Linux','Эксперт'],['Компьютер','Работа с Linux','Эксперт']];
  files.forEach((file,i)=>{
   const deck=parseDocument(fs.readFileSync(path.join(root,file),'utf8'));
   assert.equal(deck.metadata.format,'adaptive-cards-v6');
   assert.deepEqual([deck.metadata.subject,deck.metadata.topic,deck.metadata.education_level],expected[i]);
   if(i===1) assert.ok(deck.cards.length>30,'LLM bank must grow beyond its original 30 cards');
-  else assert.equal(deck.cards.length,[36,null,24,49][i]);
+  else assert.equal(deck.cards.length,[36,null,24,49,66,66][i]);
   if(i===3) {
    assert.ok(deck.cards.every(card=>card.illustrations.some(figure=>figure.target==='question')));
    for(const topic of deck.topics) assert.deepEqual([...new Set(deck.cards.filter(card=>card.topicId===topic.id).map(card=>card.level))].sort(),[1,2,3,4,5]);
@@ -89,14 +89,29 @@ function uiHarness(catalog,responsive=false,browserLanguages=['ru'],search='') {
  nodes.get('length').value=2;
  class ObservedSession extends Session{constructor(deck,settings){super(deck,settings,()=>0);sessions.push(this);}}
  let parseCalls=0;
- const events={};let narrow=false;
+ const events={},blobs=[],revoked=[];let narrow=false;
  const sandbox={document:doc,navigator:{languages:browserLanguages},FlashcardsMessages:require('../src/messages.js'),window:{addEventListener(type,handler){events[type]=handler;}},location:{search},URLSearchParams,TextEncoder,TextDecoder,Intl,Option:class extends Node{constructor(text,value){super('option');this.textContent=text;this.value=value;}},FlashcardsCore:{parseDocument(source){parseCalls++;return parseDocument(source);},Session:ObservedSession,CardReview},FlashcardsMath:{renderContent(node,text,format){renderCalls.push({text,format});node.textContent=text;node.replaceChildren();}},FlashcardsVectorRenderer:{renderDiagram(node,diagram){const figure=new Node('figure');figure.diagram=diagram;node.append(figure);}},FlashcardsTheoryRenderer:{renderArticle(node,article){renderCalls.push({text:article.body.replace(/\n!\[figure:[^\]]+\]/g,''),format:'adaptive-cards-v6'});node.textContent=article.body.replace(/\n!\[figure:[^\]]+\]/g,'');node.replaceChildren();for(const diagram of article.illustrations){const figure=new Node('figure');figure.diagram=diagram;node.append(figure);}}},FlashcardsCatalog:catalog};
  sandbox.AudioContext=class {constructor(){this.state='running';this.currentTime=0;this.destination={};}createOscillator(){tones++;return {frequency:{},connect(){},start(){},stop(){},disconnect(){}};}createGain(){return {gain:{setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){}},connect(){},disconnect(){}};}close(){return Promise.resolve();}};
+ sandbox.Blob=Blob;sandbox.FlashcardsInstruction='Complete UTF-8 instruction: Україна';sandbox.URL={createObjectURL(blob){blobs.push(blob);return 'blob:fixture-'+blobs.length;},revokeObjectURL(url){revoked.push(url);}};
  if(responsive)sandbox.matchMedia=()=>({matches:narrow});
  vm.runInNewContext(fs.readFileSync(path.join(root,'src/ui.js'),'utf8'),sandbox);
- return {nodes,sortButtons,sessions,renderCalls,doc,mode,resize(isNarrow){narrow=isNarrow;events.resize();},choose(value){answer={value};nodes.get('answer-form').dispatch('change');},get parseCalls(){return parseCalls;},get tones(){return tones;}};
+ return {nodes,sortButtons,sessions,renderCalls,doc,mode,events,blobs,revoked,resize(isNarrow){narrow=isNarrow;events.resize();},choose(value){answer={value};nodes.get('answer-form').dispatch('change');},get parseCalls(){return parseCalls;},get tones(){return tones;}};
 }
 const settle=async()=>{for(let i=0;i<8;i++)await Promise.resolve();};
+
+test('instruction URL is reused, revoked and restored as a keyboard link after pagehide',async()=>{
+ const ui=uiHarness(catalogFixtures()),link=ui.nodes.get('author-instruction');
+ link.dispatch('click');const first=link.href;link.dispatch('click');assert.equal(link.href,first);assert.equal(ui.blobs.length,1);
+ assert.equal(await ui.blobs[0].text(),'Complete UTF-8 instruction: Україна');ui.events.pagehide();assert.deepEqual(ui.revoked,[first]);assert.equal(link.href,'#');
+ link.dispatch('click');assert.equal(ui.blobs.length,2);assert.notEqual(link.href,first);ui.events.pagehide();assert.equal(ui.revoked.length,2);
+});
+
+test('review-language group is outside all practice-only hidden fields',()=>{
+ const shell=fs.readFileSync(path.join(root,'src/shell.html'),'utf8');
+ for(const id of ['practice-settings','practice-quota','practice-order']) {
+  const block=shell.match(new RegExp('<(fieldset|div|label) id="'+id+'"[\\s\\S]*?</\\1>'))?.[0];assert.ok(block,id);assert.ok(!block.includes('test-language-options'),id);
+ }
+});
 
 test('initial catalog is subject ascending with matching indicator and locale comparator',()=>{
  const catalog=catalogFixtures(),ui=uiHarness(catalog),button=ui.sortButtons[0];

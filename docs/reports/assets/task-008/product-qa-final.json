@@ -1,0 +1,75 @@
+﻿{
+    "schema":  "qa-checkpoint-1.0",
+    "task":  "TASK_008",
+    "plan_id":  "practice-review-linux-final-copy-download-language-recheck",
+    "tested_stage":  {
+                         "revision":  "5bf2c7ba9ef6c4f0c339d5217726a6c8eba7e77c",
+                         "artifact":  "app/flashcards.html",
+                         "sha256_before_after":  "6786be3e9624cc104b164ce88caaeede5d155a4bdf3a20aac02e93034d2fdccd",
+                         "bytes":  1297670,
+                         "stage":  "final rebuilt artifact on HEAD plus working tree"
+                     },
+    "baseline_carry":  {
+                           "artifact_sha256":  "942511a729fd4b75242c0d116ad28cd366e98383fb5b68dd1cd20d4fce5da25a",
+                           "justification":  "Only copy/content deltas were reported by the integrator: review helper wording, EN Requires stop/restart sentence, EN no-ACL premise and journald size sentence. Baseline UI arithmetic, import transaction, responsive states, dialogs, no-hint state and query check path remain supported for unchanged surfaces; current final recheck covers changed content and adjacent language/navigation/download smoke.",
+                           "baseline_checkpoint":  ".cache/task-008/qa/baseline-checkpoint.json"
+                       },
+    "context_budget":  {
+                           "pilot_threshold":  "unset",
+                           "runtime_call_or_token_counters":  "not exposed",
+                           "context_clearing":  "not observed or claimed",
+                           "recheck":  "bounded final-hash delta check in fresh browser sessions"
+                       },
+    "scope":  [
+                  "Changed RU/EN review helper and EN Linux content copy",
+                  "Final check=1 and check=bogus route behavior",
+                  "Unchanged review navigation/material smoke",
+                  "Instruction Blob content, URL reuse and cleanup lifecycle",
+                  "Final HTML hash before/after"
+              ],
+    "verified":  [
+                     "Russian review helper rendered: Просмотрите все карточки выбранных подтем. It contains no quota guidance.",
+                     "English review helper rendered: Review every card in the selected subtopics. It contains no quota guidance.",
+                     "With the English bank selected, check review showed the EN Linux question about /srv/d with the premise \u0027no ACLs are configured on these paths\u0027. Switching interface language to ru localized the UI while that English question and linux-expert-en.md source remained unchanged.",
+                     "On English card wants-after, pre-answer Theory rendered the article \u0027systemd dependencies: requirements versus ordering\u0027 in lang=en, including: Requires= with After= blocks activation failure, and explicit stop/restart of the required unit correspondingly stops/restarts the dependent unit.",
+                     "On English card journal-unit, pre-answer Theory rendered the systemd journal article in lang=en with the restored SystemMaxUse=, SystemKeepFree= and MaxRetentionSec= size-and-age sentence.",
+                     "In check=1 review, forward navigation reached the targeted questions and backward/forward returned between card 5 and card 4 with IDs dir-x-no-r and sudo-redirect.",
+                     "Fresh ?check=bogus session entered ordinary Learning: no debug-correct marker, normal Answer/Unknown controls shown, review arrows hidden, score view hidden, theory unavailable before answer.",
+                     "Final instruction link click produced CARDS_INSTRUCTION.md as text/markdown;charset=utf-8. Blob payload was 95,989 chars / 109,859 UTF-8 bytes; FNV-1a64 eff895ed203fe926 matched normalized docs/lib/CARDS_INSTRUCTION.md, including expected first and last lines.",
+                     "A repeated instruction click reused one Blob URL. A synthetic pagehide event revoked that URL and reset href to #; the next click created a second URL with identical length and FNV-1a64."
+                 ],
+    "not_verified":  [
+                         "The actual downloaded file written to disk was not observable through the browser tool. Blob payload was read through an intercepted URL.createObjectURL argument because fetch(blob:) fails in nim-preview.",
+                         "Real native file:// launch, picker/drop, Escape/focus trapping across all dialogs, actual 200% zoom, audible sound, native insets and assistive technology remain NOT_VERIFIED from baseline.",
+                         "Full 66-card ordering/final boundary, unequal-sized topic arithmetic, no-answer mean and early-finish score remain NOT_VERIFIED from baseline.",
+                         "The final artifact screenshot was captured by the integrator but not independently captured by this tester; this tester\u0027s own headless screenshot tool had returned Current display surface not available for capture on baseline."
+                     ],
+    "blocked":  [
+
+                ],
+    "findings":  [
+
+                 ],
+    "evidence_refs":  [
+                          "Final browser session agent-browser:1796589022633-392528e28275c8 (1440 CSS px; check=1; EN/RU helper, EN premise, requirements/journald articles and navigation).",
+                          "Final browser session agent-browser:1796589469043-b0cc0723009758 (1440 CSS px; check=bogus ordinary secrecy).",
+                          "Final browser session agent-browser:1796589501310-a6e5983e5bc9c (1440 CSS px; instruction Blob).",
+                          "Baseline checkpoint .cache/task-008/qa/baseline-checkpoint.json; normalized source hash helper .cache/task-008/qa/hash-instruction.cjs.",
+                          "Final integrator screenshot reference only: docs/reports/assets/task-008/author-final-theory-360-night.png."
+                      ],
+    "sessions":  {
+                     "closed":  [
+                                    "agent-browser:1796589022633-392528e28275c8",
+                                    "agent-browser:1796589469043-b0cc0723009758",
+                                    "agent-browser:1796589501310-a6e5983e5bc9c"
+                                ],
+                     "post_close_list":  "No agent-owned QA browser sessions remained in browser_list_sessions."
+                 },
+    "next_block":  "None unless app/flashcards.html changes again; baseline and targeted final-copy acceptance are complete with stated native/download limits.",
+    "hash_transcription_correction":  {
+                                          "reason":  "Corrected an extra-e transcription in the recorded SHA-256; product artifact and QA observations were not changed or rechecked.",
+                                          "source":  "PowerShell Get-FileHash -LiteralPath app/flashcards.html -Algorithm SHA256, independently recalculated during correction; 64 hex characters; 1,297,670 bytes.",
+                                          "previous_recorded":  "6786be3e9624cc104b164ce88caaeeede5d155a4bdf3a20aac02e93034d2fdccd",
+                                          "corrected":  "6786be3e9624cc104b164ce88caaeede5d155a4bdf3a20aac02e93034d2fdccd"
+                                      }
+}

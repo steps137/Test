@@ -1,0 +1,54 @@
+{
+  "task": "TASK_008",
+  "base": "16d4a75e8153e03cbbfc0e82950af6d6fd5ad527",
+  "firstCommit": "5bf2c7ba9ef6c4f0c339d5217726a6c8eba7e77c",
+  "stage": "Final frozen product sources and completed documentation checks before integration commit",
+  "artifact": {
+    "path": "app/flashcards.html",
+    "bytes": 1297670,
+    "sha256": "6786be3e9624cc104b164ce88caaeede5d155a4bdf3a20aac02e93034d2fdccd"
+  },
+  "node": "v24.22.1",
+  "checks": [
+    {
+      "command": "node scripts/build.cjs",
+      "result": "PASS"
+    },
+    {
+      "command": "node --test tests/*.test.cjs",
+      "result": "91 PASS, 0 FAIL"
+    },
+    {
+      "command": "node scripts/check-docs.cjs",
+      "result": "50 documents, 685 local links, 8 routing capabilities, no failures"
+    },
+    {
+      "command": "git -c core.autocrlf=false diff --check",
+      "result": "PASS"
+    }
+  ],
+  "hashes": {
+    "src/core.js": "ddc69db3e2ece7cd2c083bd05985b9671158e3e13310c0615e9a118f122996b4",
+    "src/ui.js": "45588566fbf1da9a08ad0b81203f8ed24837ee4580c2ab5d4332ca6b6e8c9101",
+    "src/shell.html": "4f3ea60ecabd0801aeb8d72da43363df8293a26ff412b1187cb3dcd0614f3c59",
+    "src/messages.js": "ecb392f7de7b48e812cba8f52e88e1801343d625f64e7ac3a6c8345319f947d7",
+    "src/style.css": "0b3e5ae2a35eb361a577076c7b8c09b7508e585963f4652e09112ce690d86a5d",
+    "scripts/build.cjs": "efd3eb7ce15b6bc6425f84a382bec39a299f6baa8a50a4e318445272f3b57ba9",
+    "app/tests/linux-expert-ru.md": "b2a6411eafbb4edad37229027209200f3dc9227d0f3bd66933b0335939b0d118",
+    "app/tests/linux-expert-en.md": "7ae502230258aba26169fb1accf536b4db6871edc662ce3537217eddb151ddc5",
+    "app/tests/linux-expert.notes.md": "5a8570c30c4deb9f1538296e076aed400032e84220a66d571e96bfbb02cf1a35",
+    "config/catalog.json": "83ca6ed7521ee09d0a89534f44b127ee87bd05b9d143cb97cabf08870c90d2f4"
+  },
+  "unchangedOriginalBanks": true,
+  "limitations": [
+    "Native file://, physical keys/focus-trap, real zoom, picker/drop, audible sound and actual saved download NOT_VERIFIED.",
+    "Linux full 1–5 range NOT_ESTABLISHED; prior-learning effect remains."
+  ],
+  "productQa": {
+    "baseline": "product-qa-baseline.json",
+    "targetedFinal": "product-qa-final.json",
+    "findings": [],
+    "scope": "Headless baseline plus final delta; mandatory NOT_VERIFIED preserved"
+  },
+  "manualDownload": "User stopped repeated download checks and will verify instruction independently; result not yet reported"
+}

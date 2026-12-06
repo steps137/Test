@@ -1,0 +1,2666 @@
+﻿{
+    "task":  "TASK_008",
+    "stage":  "2-disclosed-original-bank",
+    "reviewer":  "linux_critic; independent subject review",
+    "base":  "main@16d4a75e8153e03cbbfc0e82950af6d6fd5ad527",
+    "bank":  "app/tests/linux-expert-ru.md",
+    "bank_sha256":  "337b806ee9e5f7c46ce7ad4ccbc63427706af74c69f98178cdc9ab2b16dc2390",
+    "notes":  "app/tests/linux-expert.notes.md",
+    "notes_sha256":  "c19e4d139df6a5d02e11bbc32734d081ddfbda13f7a7452e008f71e69566d107",
+    "stage1":  ".cache/task-008/critic/blind-result.json",
+    "stage1_sha256":  "1d7cc4f62fb07709461690a91ec99fc3154e8c079fc863c4aa718f61514d87a1",
+    "scope":  "All 66 cards, all keys/distractors/hints/explanations/errors, 28 complete articles and every incoming card link; skill/prerequisite map, duplication and six topic difficulty ladders. Read-only product; no runtime Linux operations; no app source read.",
+    "summary":  {
+                    "key_agreement":  "66/66 author keys match frozen chosen IDs, including five conditional choices. Agreement does not remove literal correctness defects.",
+                    "correctness_acceptance":  "CHANGES_REQUESTED: repair findings L-D01 through L-D11. Additional metadata/methodological findings L-D12 through L-D14 also require owner disposition.",
+                    "range_acceptance":  "NOT_ESTABLISHED for full adaptive 1-5 bank. Provisional independent ratings cover 1-4, with no item rated 5 for experienced administrators. This is expert judgement, not calibration. The demonstrable defect is the notes\u0027 claimed completion of all range criteria without content-specific adjacent-transition reasoning sufficient to support the upper endpoints.",
+                    "suggested_release_status":  "After local correctness repairs: limited-purpose expert diagnostic/training bank, full adaptive upper-range acceptance pending substantive anchor redesign/review. Do not force relabeling into five quantiles.",
+                    "product_acceptance":  "NOT_VERIFIED: parser/import/rendering and Linux runtime behavior were outside this subject-review stage."
+                },
+    "findings":  [
+                     {
+                         "id":  "L-D01",
+                         "severity":  "P2",
+                         "kind":  "literal-key-prerequisites",
+                         "cards":  [
+                                       "default-acl-umask"
+                                   ],
+                         "articles":  [
+                                          "posix-acl",
+                                          "unix-permissions"
+                                      ],
+                         "evidence":  "app/tests/linux-expert-ru.md:855; default ACL only specifies default:group:devs:rwx, no default mask; Explanation concludes mask will be rw-.",
+                         "impact":  "A valid default:mask::r-- blocks devs write. Access mode on parent does not determine default mask. Existing report or an overriding named bob ACL is also not excluded. The listed yes answer is not guaranteed.",
+                         "before":  "Каталог ... getfacl показывает ... default:group:devs:rwx (вместе с обязательными записями ...). alice ... touch ... report. Сможет ли bob дописывать?",
+                         "after":  "Каталог /srv/share доступен alice и bob для прохода и записи. report ещё не существует. Других ограничений доступа нет. Полный ACL по умолчанию: default:user::rwx; default:group::---; default:group:devs:rwx; default:mask::rwx; default:other::---. alice и bob входят в devs; иных именованных записей нет. alice с umask 077 создаёт report командой touch. Сможет ли bob дописывать?",
+                         "materials_change":  "Explain inherited mask rwx intersected with creation mode 0666 gives rw-. In posix-acl say group write is granted only if both inherited group entry and inherited mask permit it; 0666 limits, never broadens, the inherited mask.",
+                         "verification":  "Check new-file mode intersection and ACL matching order against acl(5); recheck both incoming links to posix-acl and all four to unix-permissions if edited.",
+                         "sources":  [
+                                         "https://man7.org/linux/man-pages/man5/acl.5.html",
+                                         "https://man7.org/linux/man-pages/man2/umask.2.html"
+                                     ],
+                         "stage1_disposition":  "L-B1 accepted, confirmed"
+                     },
+                     {
+                         "id":  "L-D02",
+                         "severity":  "P2",
+                         "kind":  "literal-option-accuracy",
+                         "cards":  [
+                                       "restart-on-failure"
+                                   ],
+                         "articles":  [
+
+                                      ],
+                         "evidence":  "app/tests/linux-expert-ru.md:1187, option a says signal termination triggers on-failure without exceptions; Explanation itself lists four clean signals.",
+                         "impact":  "Intended answer contains an inaccurate general assertion, despite the code-zero conclusion being correct.",
+                         "before":  "Нет: код 0 — чистое завершение, а on-failure реагирует на ненулевой код, сигнал, тайм-аут или срабатывание watchdog",
+                         "after":  "Нет: при обычных настройках код 0 считается успешным завершением и не вызывает перезапуск с Restart=on-failure",
+                         "materials_change":  "Keep documented clean-signal exception; qualify it as applying to types other than oneshot. State other restart-related overrides are absent if literal guarantees are desired.",
+                         "verification":  "Compare systemd.service Restart definition and table; no key change needed.",
+                         "sources":  [
+                                         "https://freedesktop.org/software/systemd/man/latest/systemd.service.html"
+                                     ],
+                         "stage1_disposition":  "L-B2 accepted, confirmed"
+                     },
+                     {
+                         "id":  "L-D03",
+                         "severity":  "P2",
+                         "kind":  "missing-readiness-premise",
+                         "cards":  [
+                                       "wants-after"
+                                   ],
+                         "articles":  [
+                                          "systemd-dependencies"
+                                      ],
+                         "evidence":  "app/tests/linux-expert-ru.md:1290 asks what fixes startup before assigned IP; no enabled/configured wait-online premise.",
+                         "impact":  "After orders the service relative to a target, but target can become active without required address readiness if wait-online provider is absent or configured differently.",
+                         "before":  "Параметры порядка (After, Before) не задавались. Что исправит проблему?",
+                         "after":  "Служба ожидания сети включена и настроена так, что network-online.target достигается только после назначения нужного IP-адреса. Параметры порядка (After, Before) для app не задавались. Какое изменение задаст нужный порядок запуска?",
+                         "materials_change":  "In article network-online paragraph add enabled/configured provider requirement and clarify this is boot ordering, not ongoing connectivity monitoring.",
+                         "verification":  "Check network-online provider premise and recheck wants-after plus requires-no-after after article edit.",
+                         "sources":  [
+                                         "https://systemd.io/NETWORK_ONLINE/",
+                                         "https://www.freedesktop.org/software/systemd/man/latest/systemd.unit"
+                                     ],
+                         "stage1_disposition":  "L-B3 accepted, confirmed"
+                     },
+                     {
+                         "id":  "L-D04",
+                         "severity":  "P2",
+                         "kind":  "literal-key-prerequisites",
+                         "cards":  [
+                                       "word-splitting"
+                                   ],
+                         "articles":  [
+
+                                      ],
+                         "evidence":  "app/tests/linux-expert-ru.md:36, key b and explanation assert my and file.txt do not exist; question only asserts my file.txt exists.",
+                         "impact":  "If either separate filename exists, rm may delete it instead of emitting the promised two missing-file errors.",
+                         "before":  "В текущем каталоге есть файл с именем «my file.txt» (с пробелом). В bash выполнили:",
+                         "after":  "Текущий каталог содержит только обычный файл «my file.txt» и доступен пользователю для записи и прохода. Bash использует параметры и IFS по умолчанию; rm — стандартная утилита без алиасов или функций. Выполнили:",
+                         "verification":  "Re-evaluate expanded argv and error claims under stated directory contents. No destructive runtime action needed.",
+                         "sources":  [
+
+                                     ],
+                         "stage1_disposition":  "L-B4 accepted, confirmed"
+                     },
+                     {
+                         "id":  "L-D05",
+                         "severity":  "P2",
+                         "kind":  "article-technical-error",
+                         "cards":  [
+                                       "enable-vs-start",
+                                       "daemon-reload",
+                                       "dropin-execstart",
+                                       "mask-unit"
+                                   ],
+                         "articles":  [
+                                          "systemd-units"
+                                      ],
+                         "evidence":  "app/tests/linux-expert-ru.md:2340 includes After among list parameters and says lists can be reset by empty assignment.",
+                         "impact":  "Readers are taught an ineffective way to remove ordering dependencies in drop-ins. Dependency lists cannot be reset this way.",
+                         "before":  "... списочные, такие как ExecStart, Environment, After, дополняются. Чтобы заменить список, его сначала сбрасывают пустым присваиванием:",
+                         "after":  "Правила объединения зависят от параметра. Список ExecStart можно сбросить пустой строкой ExecStart= и затем задать новую команду. Зависимости, включая After=, в drop-in можно только добавлять: пустое присваивание их не удаляет. Для удаления зависимости нужен полный переопределяющий файл юнита.",
+                         "verification":  "Check systemd.unit drop-in example and re-read all four incoming cards against modified article.",
+                         "sources":  [
+                                         "https://www.freedesktop.org/software/systemd/man/259/systemd.unit.html"
+                                     ]
+                     },
+                     {
+                         "id":  "L-D06",
+                         "severity":  "P2",
+                         "kind":  "error-review-technical-error",
+                         "cards":  [
+                                       "ssh-local-forward"
+                                   ],
+                         "articles":  [
+                                          "ssh-access"
+                                      ],
+                         "evidence":  "app/tests/linux-expert-ru.md:1621, error c says even for -R destination connection is initiated by sshd; article table correctly says client.",
+                         "impact":  "Wrong-option review contradicts transferable tunnel direction principle and own article.",
+                         "before":  "Это похоже на обратное перенаправление (-R), но и там подключение инициирует sshd. При -L база лишь принимает входящее соединение от bastion.",
+                         "after":  "При -L SSH-сервер на bastion сам подключается к базе, а база принимает это соединение. При -R на серверной стороне слушал бы SSH-сервер, а соединение с заданной целью создавал бы SSH-клиент; база не начинает обратное соединение к порту ноутбука автоматически.",
+                         "verification":  "Check ssh(1) -L and -R. Article table needs no technical repair for this finding; verify consistency only.",
+                         "sources":  [
+                                         "https://man.openbsd.org/ssh"
+                                     ]
+                     },
+                     {
+                         "id":  "L-D07",
+                         "severity":  "P2",
+                         "kind":  "hint-explanation-article-accuracy",
+                         "cards":  [
+                                       "copytruncate-sparse",
+                                       "deleted-open",
+                                       "mv-open-log"
+                                   ],
+                         "articles":  [
+                                          "open-files-inode"
+                                      ],
+                         "evidence":  "app/tests/linux-expert-ru.md:586 says offset is stored in process; :590 and article claim copytruncate works only with O_APPEND; :593 invents prior rate and rules out 5GB/min.",
+                         "impact":  "Correct key is supported by an inaccurate model of shared file offsets, overbroad operational advice and unsupported distractor rejection.",
+                         "before":  "Где ... запись ..., если смещение дескриптора хранится в самом процессе ...? / copytruncate корректно работает только с ... O_APPEND. / Записать 5 ГБ за минуту при прежней скорости журнала нереально.",
+                         "after":  "Hint: Меняет ли обрезка файла текущее смещение уже открытого описания файла? Explanation/article: Смещение хранится в открытом описании файла в ядре и не меняется при truncate; разные дескрипторы могут разделять это описание. Для описанного последовательного писателя без переустановки смещения продолжение после обрезки создаёт дыру. O_APPEND ставит каждую запись в текущий конец файла; другие программы могут сами переоткрывать файл или корректировать смещение. Error b: du показывает выделенные блоки, а ls -l — логический размер. Такое расхождение объясняет запись за концом файла, а не само ожидание сброса данных на диск; скорость записи из условия неизвестна.",
+                         "verification":  "Check open(2), truncate(2) and lseek(2), then recheck all three incoming cards. Avoid absolute claims about all filesystems or guaranteed crash-safe copytruncate; data loss window remains.",
+                         "sources":  [
+                                         "https://man7.org/linux/man-pages/man2/open.2.html",
+                                         "https://man7.org/linux/man-pages/man2/truncate.2.html",
+                                         "https://man7.org/linux/man-pages/man2/lseek.2.html"
+                                     ]
+                     },
+                     {
+                         "id":  "L-D08",
+                         "severity":  "P2",
+                         "kind":  "error-review-overclaim",
+                         "cards":  [
+                                       "rp-filter"
+                                   ],
+                         "articles":  [
+                                          "sockets-filtering"
+                                      ],
+                         "evidence":  "app/tests/linux-expert-ru.md:1721 asserts empty ss LISTEN Recv-Q proves no queue overflow; current explanation does not distinguish accept queue from incomplete SYN requests.",
+                         "impact":  "Teaches an invalid diagnostic exclusion. Empty accept queue does not prove SYN backlog has spare capacity. Strict rp_filter is still the strongest listed cause under the given route.",
+                         "before":  "Очередь в ss пуста, значит, переполнения нет. При переполнении в ss был бы виден ненулевой Recv-Q.",
+                         "after":  "Recv-Q у LISTEN-сокета показывает завершившие рукопожатие соединения, ожидающие accept, а не очередь незавершённых SYN. Одно это число не исключает переполнение SYN-очереди. Однако в условии явно включён строгий rp_filter и обратный маршрут идёт через другой интерфейс: этого достаточно для отбрасывания данного SYN до TCP.",
+                         "materials_change":  "In sockets-filtering distinguish completed accept queue from SYN backlog when naming ss counters. Optionally state no SYN backlog overflow in rp-filter premise if distractor must be categorically excluded.",
+                         "verification":  "Check listen(2) backlog distinction and sock_diag(7) LISTEN fields; recheck listen-loopback, firewall-order, dual-stack if shared article edited.",
+                         "sources":  [
+                                         "https://man7.org/linux/man-pages/man2/listen.2.html",
+                                         "https://man7.org/linux/man-pages/man7/sock_diag.7.html",
+                                         "https://www.kernel.org/doc/html/latest/networking/ip-sysctl.html?highlight=rp_filter"
+                                     ]
+                     },
+                     {
+                         "id":  "L-D09",
+                         "severity":  "P2",
+                         "kind":  "article-overgeneralization",
+                         "cards":  [
+                                       "listen-loopback",
+                                       "firewall-order",
+                                       "dual-stack"
+                                   ],
+                         "articles":  [
+                                          "sockets-filtering"
+                                      ],
+                         "evidence":  "app/tests/linux-expert-ru.md:2566 extends final first-verdict language to both iptables and nftables and says packet is not checked further.",
+                         "impact":  "In nftables an accept can be followed by another base chain at the same or later hook that drops the packet. Article extends beyond bank\u0027s explicit exclusion of nftables syntax without its required caveat.",
+                         "before":  "В iptables и nftables ... первое ... ACCEPT ... решает судьбу пакета, и дальше он не проверяется.",
+                         "after":  "В рассматриваемой цепочке INPUT iptables правила проверяются по порядку. ACCEPT или DROP завершает обработку этой цепочки; до более поздних правил в ней пакет не дойдёт. Это не означает, что ACCEPT во всякой цепочке всей подсистемы фильтрации гарантирует доставку: другие цепочки и этапы могут добавить проверки.",
+                         "verification":  "Keep card\u0027s single-chain reasoning; either remove nftables mention to honor scope or explicitly describe base-chain accept semantics. Recheck all three incoming cards.",
+                         "sources":  [
+                                         "https://www.netfilter.org/projects/nftables/manpage.html"
+                                     ]
+                     },
+                     {
+                         "id":  "L-D10",
+                         "severity":  "P2",
+                         "kind":  "article-format-boundary",
+                         "cards":  [
+                                       "grep-count",
+                                       "cut-vs-awk",
+                                       "uniq-adjacent"
+                                   ],
+                         "articles":  [
+                                          "text-pipelines"
+                                      ],
+                         "evidence":  "app/tests/linux-expert-ru.md:1883 recommends cut for CSV with one delimiter, without restricting quoting/newlines inside fields.",
+                         "impact":  "A learner can apply delimiter-only cut to valid CSV containing a quoted comma and extract wrong fields.",
+                         "before":  "cut хорош для строгих форматов вроде CSV с одним разделителем или файлов с табуляцией.",
+                         "after":  "cut подходит для простого текста с одним разделителем без экранирования и без разделителей внутри полей, например для табличного файла с табуляцией. Для общего CSV с кавычками и разделителями или переводами строк внутри полей нужен CSV-парсер.",
+                         "verification":  "Reason on 1,\"a,b\",3: delimiter splitting cannot recover semantic second field. GNU cut delimiter semantics and CSV-aware gawk documentation support boundary. Recheck all three incoming cards.",
+                         "sources":  [
+                                         "https://gnu.org/software/coreutils/manual/coreutils.pdf",
+                                         "https://www.gnu.org/software/gawk/manual/gawk.pdf"
+                                     ]
+                     },
+                     {
+                         "id":  "L-D11",
+                         "severity":  "P2",
+                         "kind":  "article-config-dependence",
+                         "cards":  [
+                                       "journal-volatile",
+                                       "journal-unit"
+                                   ],
+                         "articles":  [
+                                          "journald"
+                                      ],
+                         "evidence":  "app/tests/linux-expert-ru.md:2467 says if rsyslog is installed, journald forwards messages and text files appear.",
+                         "impact":  "Package presence does not guarantee forwarding, collection module or output-file rules; readers can infer nonexistent logs.",
+                         "before":  "Если установлен rsyslog, journald пересылает ему сообщения, и появляются текстовые /var/log/syslog или /var/log/messages.",
+                         "after":  "Если настроена передача в syslog или rsyslog читает журнал своим модулем, rsyslog может создавать текстовые журналы по своим правилам, например /var/log/syslog или /var/log/messages. Установка пакета сама по себе этого не гарантирует; journalctl такие текстовые файлы не читает.",
+                         "verification":  "Check journald.conf ForwardToSyslog and syslog-daemon collection methods; recheck both incoming cards.",
+                         "sources":  [
+                                         "https://www.freedesktop.org/software/systemd/man/254/journald.conf.html"
+                                     ]
+                     },
+                     {
+                         "id":  "L-D12",
+                         "severity":  "P2",
+                         "kind":  "range-acceptance-not-supported",
+                         "cards":  [
+                                       "empty-test",
+                                       "setuid-script",
+                                       "group-relogin",
+                                       "acl-mask",
+                                       "pid1-signal",
+                                       "simple-daemonize",
+                                       "requires-no-after",
+                                       "pmtu-blackhole",
+                                       "rp-filter"
+                                   ],
+                         "articles":  [
+
+                                      ],
+                         "evidence":  "app/tests/linux-expert.notes.md:92-102 equates linking two mechanisms or a documented exception with L5 and gives one generic transition explanation for all six ladders. No four content-specific adjacent transitions per topic, no prerequisite-separation discussion.",
+                         "impact":  "Counts demonstrate label coverage, not the mandatory audience-relative challenge, smooth progression or comparable demand. Several upper anchors are straightforward recognition once an administrator knows the documented rule, and visible alternatives make selection easier.",
+                         "before":  "Итог: по авторской оценке критерии выполнены ... каждый уровень ... минимум двумя карточками.",
+                         "after":  "Числовая представленность уровней подтверждена. Независимый просмотр не подтвердил достаточное обоснование верхнего диапазона для опытных администраторов: текущие верхние якоря в основном проверяют знание отдельных механизмов. Полный адаптивный диапазон 1–5 остаётся NOT_ESTABLISHED; банк ограниченного назначения до содержательной переработки и повторной проверки якорей. Экспертные оценки не являются эмпирической калибровкой.",
+                         "verification":  "For each of six topics identify five substantive final anchors with actual options and write four specific transitions distinguishing deeper reasoning from new prerequisites. If retaining full-bank claim, redesign existing upper items and independently recheck changed items plus adjacent anchors; do not fill counts through arbitrary labels.",
+                         "sources":  [
+
+                                     ],
+                         "judgement_boundary":  "Exact numerical disagreement (e.g. reviewer 3 vs author 5) is subjective. Demonstrable noncompliance: generic two-mechanism rationale is used as sufficient L5 criterion, contrary to instruction; topic-specific transition and prerequisite justification is incomplete. No empirical claim that all strong admins would find items easy."
+                     },
+                     {
+                         "id":  "L-D13",
+                         "severity":  "P2",
+                         "kind":  "skill-scope-prerequisites",
+                         "cards":  [
+                                       "copytruncate-sparse",
+                                       "setuid-script",
+                                       "grep-count",
+                                       "cut-vs-awk",
+                                       "uniq-adjacent"
+                                   ],
+                         "articles":  [
+
+                                      ],
+                         "evidence":  "app/tests/linux-expert-ru.md Skill fs-open-files says inode-versus-name while copytruncate-sparse primarily needs persistent offset and sparse allocation; pm-special claims understanding all setuid/setgid/sticky but only setuid-script tests it; txt-pipeline says compose pipelines while items select or interpret supplied commands.",
+                         "impact":  "Coverage metadata overclaims competence and can misattribute errors in prerequisite knowledge to primary skill mastery.",
+                         "before":  "fs-open-files | Учитывать, что открытый файл связан с inode, а не с именем; pm-special | Понимать действие специальных битов setuid, setgid и sticky; txt-pipeline | Составлять конвейеры ...",
+                         "after":  "For fs-open-files either use a separately justified skill fs-offset-allocation for copytruncate-sparse (\u0027Предсказывать запись через открытый файл после изменения его размера\u0027) or explicitly broaden/rejustify reusable competence and supporting map. Narrow pm-special statement to \u0027Предсказывать действие setuid при запуске исполняемого файла и скрипта в Linux\u0027. Use txt-pipeline \u0027Выбирать и объяснять конвейер обработки строк и полей\u0027 rather than claiming construction skill.",
+                         "verification":  "Keep consistent statements for each reused ID; update skill→card→article/prerequisite map. Explicitly list non-O_APPEND, offset persistence and allocation as prerequisites for sparse case; assess no other Skill statement claims practical mastery from a choice.",
+                         "sources":  [
+
+                                     ]
+                     },
+                     {
+                         "id":  "L-D14",
+                         "severity":  "P2",
+                         "kind":  "cross-item-answer-leakage",
+                         "cards":  [
+                                       "word-splitting",
+                                       "empty-test",
+                                       "umask-new",
+                                       "acl-mask",
+                                       "dig-vs-hosts",
+                                       "hosts-file"
+                                   ],
+                         "articles":  [
+                                          "shell-expansion",
+                                          "unix-permissions",
+                                          "posix-acl"
+                                      ],
+                         "evidence":  "shell-expansion reproduces exact f=my file.txt and [ -n $x ] -\u003e true case; unix-permissions repeats 027 -\u003e640/750 exact requested values; posix-acl repeats bob/rw then chmod640 -\u003er--. Article opened after one item can disclose another item\u0027s exact response. Notes :79 claims examples do not repeat answers literally. dig-vs-hosts question already names /etc/hosts and its role tested by hosts-file.",
+                         "impact":  "Subsequent success can reflect exposure to the exact answer rather than independent transfer; Appendix C/§2.4/§6 require meaningful distinct related items and no copied exact other-card answers.",
+                         "before":  "Exact assessed examples are repeated in shared articles and a question directly supplies another item\u0027s recall answer.",
+                         "after":  "Use genuinely different worked manifestations in shared articles: preserve expansion/quoting model but avoid one-argument -n case before empty-test; use another umask and derive bit clearing rather than duplicate 027 outputs; show mask restriction using a different operation/ACL setup rather than bob+chmod640. For hosts-file versus dig-vs-hosts either redesign one existing item to test a distinct inference or explicitly treat source-file recall after exposure as learned, not fresh independent diagnosis.",
+                         "verification":  "Re-read every incoming link to changed articles and compare question/material wording against all 66 cards for direct answer disclosure. Transfer through a general principle is desirable; changing only names/numbers is not enough to make new assessment evidence.",
+                         "sources":  [
+
+                                     ],
+                         "scope_note":  "Not a request to remove transferable theory. Distinguish legitimate teaching of a principle from copying another final item\u0027s same worked case."
+                     }
+                 ],
+    "minor_dispositions":  [
+                               {
+                                   "stage1_id":  "L-B5",
+                                   "result":  "P3 optional hardening, not blanket rejection",
+                                   "note":  "Defaults such as vendor cups unit, enabled timer, mount privilege and normal GNU utilities are conventional. Add concise premises where inexpensive. pipefail explicitly setting +o pipefail or saying default options removes real inherited-option dependence. find-print0 can use -type f and xargs -0 -r gzip -- without changing tested delimiter principle."
+                               },
+                               {
+                                   "id":  "L-M1",
+                                   "severity":  "P3",
+                                   "evidence":  "notes:79 says every article has 1–4 links; process-lifecycle has 5",
+                                   "correction":  "Replace claim with actual 1–5 or generated incoming counts."
+                               },
+                               {
+                                   "id":  "L-M2",
+                                   "severity":  "P3",
+                                   "evidence":  "inode-links says equal inode number means same file without filesystem qualification",
+                                   "correction":  "Say equal inode number within one filesystem; a device+inode pair identifies file across mounted filesystems."
+                               },
+                               {
+                                   "id":  "L-M3",
+                                   "severity":  "P3",
+                                   "evidence":  "process-lifecycle says exec preserves credentials without mentioning setuid/capability effects; special-bits covers them elsewhere",
+                                   "correction":  "Qualify ordinary exec without privilege-changing attributes; keep basic explanation accessible."
+                               },
+                               {
+                                   "id":  "L-M4",
+                                   "severity":  "P3",
+                                   "evidence":  "systemd-lifecycle table on-abnormal says signal without clean-signal qualification; preceding paragraph provides clean definition",
+                                   "correction":  "Use нечистый сигнал consistently with on-failure row."
+                               },
+                               {
+                                   "id":  "L-M5",
+                                   "severity":  "P3",
+                                   "evidence":  "path-mtu discusses DF for modern TCP then IPv6; IPv6 has no IPv4 DF bit",
+                                   "correction":  "Say IPv4 with DF; separately describe IPv6 router nonfragmentation and Packet Too Big."
+                               },
+                               {
+                                   "id":  "L-M6",
+                                   "severity":  "P3",
+                                   "evidence":  "notes\u0027 source list names manual pages and reported sandbox checks without runnable evidence files or stable URLs",
+                                   "correction":  "Preserve author attribution as reported, not independently reproduced. Add direct primary URLs and precise supported claims for current checked corrections."
+                               }
+                           ],
+    "range_topic_assessments":  [
+                                    {
+                                        "topic":  "shell",
+                                        "author_anchor_ladder":  [
+                                                                     "stdout-redirect",
+                                                                     "word-splitting",
+                                                                     "redirect-order",
+                                                                     "pipe-subshell",
+                                                                     "errexit-function"
+                                                                 ],
+                                        "reviewer_levels":  [
+                                                                1,
+                                                                2,
+                                                                2,
+                                                                3,
+                                                                4
+                                                            ],
+                                        "transitions":  "1→2 defensible recall to splitting. 2→3 author label changes but both familiar direct applications. 3→4 needs subshell inference, a plausible added demand. 4→5 author anchor tests a subtle context-suppression rule and function final status; strongest item, provisionally 4. Other L5 empty-test is 3 with visible options, not a comparable upper anchor.",
+                                        "range_result":  "L5 endpoint not established; exact labels judgement-dependent."
+                                    },
+                                    {
+                                        "topic":  "files",
+                                        "author_anchor_ladder":  [
+                                                                     "etc-config",
+                                                                     "hardlink-rm",
+                                                                     "symlink-relative",
+                                                                     "deleted-open",
+                                                                     "hidden-under-mount"
+                                                                 ],
+                                        "reviewer_levels":  [
+                                                                1,
+                                                                2,
+                                                                2,
+                                                                3,
+                                                                3
+                                                            ],
+                                        "transitions":  "1→2 recall to link lifetime application. Hard versus symbolic link are different supporting models, not self-evidently 2→3. Deleted-open combines space tools and unlink lifetime. Hidden bind is a standard technique supplied by its option; no extra synthesis required to choose it. copytruncate-sparse (4) is a better current upper anchor but still not forced L5.",
+                                        "range_result":  "Some progression, current full endpoint not established."
+                                    },
+                                    {
+                                        "topic":  "perms",
+                                        "author_anchor_ladder":  [
+                                                                     "rwx-read",
+                                                                     "umask-new",
+                                                                     "dir-x-no-r",
+                                                                     "setuid-script",
+                                                                     "acl-mask"
+                                                                 ],
+                                        "reviewer_levels":  [
+                                                                1,
+                                                                2,
+                                                                2,
+                                                                2,
+                                                                3
+                                                            ],
+                                        "transitions":  "umask adds bit application. Directory search/read is foundational familiar application. setuid-script is one documented implementation restriction; rarity does not establish greater reasoning than directory case. ACL mask applies one model after chmod. Upper items introduce ACL prerequisites, which must not be conflated with deeper rwx competence.",
+                                        "range_result":  "Upper 4–5 demand not demonstrated with options; one L5 invalid pending premise repair."
+                                    },
+                                    {
+                                        "topic":  "processes",
+                                        "author_anchor_ladder":  [
+                                                                     "kill-default",
+                                                                     "zombie",
+                                                                     "exec-builtin",
+                                                                     "loadavg-d-state",
+                                                                     "pid1-signal"
+                                                                 ],
+                                        "reviewer_levels":  [
+                                                                1,
+                                                                1,
+                                                                2,
+                                                                2,
+                                                                3
+                                                            ],
+                                        "transitions":  "First two are direct terminology recognition; exec is ordinary mechanism application. D-state case explicitly supplies blocked NFS tasks; select known load definition. PID1 directly selects special no-handler rule with namespace sender condition, not necessarily a short-task synthesis. sigpipe-pipefail (3) integrates more mechanisms but clues code141 and head narrow it strongly.",
+                                        "range_result":  "Substantive 4–5 endpoint not established, not just sparse counts."
+                                    },
+                                    {
+                                        "topic":  "systemd",
+                                        "author_anchor_ladder":  [
+                                                                     "enable-vs-start",
+                                                                     "daemon-reload",
+                                                                     "restart-on-failure",
+                                                                     "wants-after",
+                                                                     "requires-no-after"
+                                                                 ],
+                                        "reviewer_levels":  [
+                                                                1,
+                                                                2,
+                                                                2,
+                                                                2,
+                                                                3
+                                                            ],
+                                        "transitions":  "First transition is basic tool distinction to manager-cache application. Code zero policy is simpler than suggested L3. Requirement versus ordering is a standard mechanism, with explicit missing order clue. Requires without After distinguishes activation failure and stop propagation (3); not enough by itself for L5. simple-daemonize (3) combines known main-PID and group cleanup but distractors are weak.",
+                                        "range_result":  "Current 4–5 short-task challenge not established; repair correctness before reviewing progression."
+                                    },
+                                    {
+                                        "topic":  "network",
+                                        "author_anchor_ladder":  [
+                                                                     "ip-addr",
+                                                                     "route-lpm",
+                                                                     "dig-vs-hosts",
+                                                                     "ssh-local-forward",
+                                                                     "pmtu-blackhole"
+                                                                 ],
+                                        "reviewer_levels":  [
+                                                                1,
+                                                                2,
+                                                                2,
+                                                                2,
+                                                                3
+                                                            ],
+                                        "transitions":  "Recall to longest-prefix application is defensible. NSS versus dig and SSH endpoint direction are familiar separate mechanisms; independent prerequisite changes do not prove upward levels. PMTU diagnosis combines traffic-size symptoms, but alternatives DNS/blocked443 conflict directly with successful setup. rp-filter supplies strict setting and opposite route, making the remaining inference direct (3).",
+                                        "range_result":  "No currently compelling L4/L5 anchor with actual alternatives."
+                                    }
+                                ],
+    "repair_strategy":  {
+                            "minimal":  "Repair factual/premise defects, narrow overclaiming skill statements, correct notes/source provenance and declare limited-purpose status. Retain IDs for same underlying item.",
+                            "full_range_if_owner_requires":  "Substantively revise existing upper items rather than expand bank or relabel. Make competing options technically plausible under nearby conditions and require a decisive counterexample, control choice or multi-stage inference. Keep test time short and preserve foundational lower items.",
+                            "example_existing_anchor_directions":  [
+                                                                       "shell: revise an upper errexit item to compare two wrappers/call contexts and select the minimal explicit-status repair that preserves required output and failure behavior; distractors should each fail a concrete path.",
+                                                                       "files: make upper file case distinguish shared versus separate open descriptions, truncation and append under a specified event order, with plausible size/allocation predictions.",
+                                                                       "perms: provide complete competing ACL/default ACL and mode histories; ask for a minimal edit that grants bob write while preserving another named user\u0027s restriction, forcing mask and class precedence analysis.",
+                                                                       "processes: combine explicit PID1 signal handlers, process forwarding and reaping obligations; ask which change meets both graceful-stop and zombie criteria, avoiding unsupported Bash implicit handler assumptions.",
+                                                                       "systemd: give fixed activation failure/explicit-stop scenarios and ordering requirements; choose a small dependency/lifetime configuration meeting all outcomes, with Requires/BindsTo/order alternatives.",
+                                                                       "network: compare capture points, return routes and size-dependent failures; require discriminating test or counterexample separating source validation from PMTU and remote filtering under controlled conditions."
+                                                                   ],
+                            "warning":  "Directions are design proposals, not new verified cards or approval of future L5 ratings. Each rewritten final question and options needs solving and adjacent-anchor recheck."
+                        },
+    "documentation_impact":  {
+                                 "classification":  "Bank-local content and notes changes; no app API or implementation architecture change requested by this stage.",
+                                 "required":  "Update linux-expert.notes.md with actual independent review scope/revision, accepted/rejected findings, current limitations, corrected link counts, skill/prerequisite map and honest range outcome. Preserve original historical self-check claims as attributed author evidence rather than newly verified runtime results.",
+                                 "canonical_report":  "Owner integrates compact independent handoff into TASK_008 canonical REPORT; reviewer creates no mandatory sibling report.",
+                                 "other_context":  "Root owner decides bounded STATE/HISTORY/context deltas after integration; no full documentation audit requested."
+                             },
+    "source_urls":  {
+                        "acl":  "https://man7.org/linux/man-pages/man5/acl.5.html",
+                        "umask":  "https://man7.org/linux/man-pages/man2/umask.2.html",
+                        "systemd_unit":  "https://www.freedesktop.org/software/systemd/man/259/systemd.unit.html",
+                        "systemd_service":  "https://freedesktop.org/software/systemd/man/latest/systemd.service.html",
+                        "network_online":  "https://systemd.io/NETWORK_ONLINE/",
+                        "ssh":  "https://man.openbsd.org/ssh",
+                        "open":  "https://man7.org/linux/man-pages/man2/open.2.html",
+                        "truncate":  "https://man7.org/linux/man-pages/man2/truncate.2.html",
+                        "listen":  "https://man7.org/linux/man-pages/man2/listen.2.html",
+                        "nft":  "https://www.netfilter.org/projects/nftables/manpage.html",
+                        "coreutils":  "https://gnu.org/software/coreutils/manual/coreutils.pdf",
+                        "gawk":  "https://www.gnu.org/software/gawk/manual/gawk.pdf",
+                        "journald":  "https://www.freedesktop.org/software/systemd/man/254/journald.conf.html",
+                        "rp_filter":  "https://www.kernel.org/doc/html/latest/networking/ip-sysctl.html?highlight=rp_filter",
+                        "pid_namespaces":  "https://www.man7.org/linux/man-pages/man7/pid_namespaces.7.html",
+                        "ipv6":  "https://man7.org/linux/man-pages/man7/ipv6.7.html",
+                        "mount":  "https://man7.org/linux/man-pages/man8/mount.8.html"
+                    },
+    "limitations":  [
+                        "No statistical calibration, simulated users or Linux runtime acceptance.",
+                        "Primary documents checked for disputed assertions via browser. Some GNU manual direct fetches failed; available official search excerpts and source-level counterexamples were used for cut/CSV. Do not claim full manual fetch succeeded.",
+                        "Author sandbox experiments are reported in notes but were not reproduced or independently evidenced by this reviewer.",
+                        "Standalone app parser/import/rendering deferred to separate stage; technical formatting here is source-level inspection only.",
+                        "No app implementation read or modified. Only own scratch evidence written."
+                    ],
+    "card_coverage":  [
+                          {
+                              "id":  "stdout-redirect",
+                              "author_key":  "a",
+                              "frozen_choice":  "a",
+                              "key_agreement":  true,
+                              "author_level":  1,
+                              "blind_level":  1,
+                              "blind_status":  "solved",
+                              "skill":  "sh-streams | Понимать стандартные потоки, перенаправления и конвейеры",
+                              "articles":  [
+                                               "streams-redirection"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "word-splitting",
+                              "author_key":  "b",
+                              "frozen_choice":  "b",
+                              "key_agreement":  true,
+                              "author_level":  2,
+                              "blind_level":  2,
+                              "blind_status":  "conditional",
+                              "skill":  "sh-expansion | Предсказывать результат раскрытий и кавычек в bash",
+                              "articles":  [
+                                               "shell-expansion"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D04",
+                                               "L-D14"
+                                           ]
+                          },
+                          {
+                              "id":  "grep-count",
+                              "author_key":  "c",
+                              "frozen_choice":  "c",
+                              "key_agreement":  true,
+                              "author_level":  2,
+                              "blind_level":  1,
+                              "blind_status":  "solved",
+                              "skill":  "txt-pipeline | Составлять конвейеры из утилит обработки текста под задачу",
+                              "articles":  [
+                                               "text-pipelines"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D10",
+                                               "L-D13"
+                                           ]
+                          },
+                          {
+                              "id":  "redirect-order",
+                              "author_key":  "d",
+                              "frozen_choice":  "d",
+                              "key_agreement":  true,
+                              "author_level":  3,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "sh-streams | Понимать стандартные потоки, перенаправления и конвейеры",
+                              "articles":  [
+                                               "streams-redirection"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "cut-vs-awk",
+                              "author_key":  "c",
+                              "frozen_choice":  "c",
+                              "key_agreement":  true,
+                              "author_level":  3,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "txt-pipeline | Составлять конвейеры из утилит обработки текста под задачу",
+                              "articles":  [
+                                               "text-pipelines"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D10",
+                                               "L-D13"
+                                           ]
+                          },
+                          {
+                              "id":  "uniq-adjacent",
+                              "author_key":  "a",
+                              "frozen_choice":  "a",
+                              "key_agreement":  true,
+                              "author_level":  3,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "txt-pipeline | Составлять конвейеры из утилит обработки текста под задачу",
+                              "articles":  [
+                                               "text-pipelines"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D10",
+                                               "L-D13"
+                                           ]
+                          },
+                          {
+                              "id":  "pipefail",
+                              "author_key":  "b",
+                              "frozen_choice":  "b",
+                              "key_agreement":  true,
+                              "author_level":  3,
+                              "blind_level":  3,
+                              "blind_status":  "conditional",
+                              "skill":  "sh-exit-status | Интерпретировать коды возврата и поведение set -e в скриптах bash",
+                              "articles":  [
+                                               "exit-status-errexit"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "find-print0",
+                              "author_key":  "d",
+                              "frozen_choice":  "d",
+                              "key_agreement":  true,
+                              "author_level":  4,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "txt-filenames | Безопасно передавать произвольные имена файлов между командами",
+                              "articles":  [
+                                               "safe-filenames"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "pipe-subshell",
+                              "author_key":  "a",
+                              "frozen_choice":  "a",
+                              "key_agreement":  true,
+                              "author_level":  4,
+                              "blind_level":  3,
+                              "blind_status":  "solved",
+                              "skill":  "sh-subshell | Учитывать, в каком процессе выполняется часть команды и что она может изменить",
+                              "articles":  [
+                                               "subshells-environment"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "errexit-function",
+                              "author_key":  "c",
+                              "frozen_choice":  "c",
+                              "key_agreement":  true,
+                              "author_level":  5,
+                              "blind_level":  4,
+                              "blind_status":  "solved",
+                              "skill":  "sh-exit-status | Интерпретировать коды возврата и поведение set -e в скриптах bash",
+                              "articles":  [
+                                               "exit-status-errexit"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "pipe-basic",
+                              "author_key":  "c",
+                              "frozen_choice":  "c",
+                              "key_agreement":  true,
+                              "author_level":  1,
+                              "blind_level":  1,
+                              "blind_status":  "solved",
+                              "skill":  "sh-streams | Понимать стандартные потоки, перенаправления и конвейеры",
+                              "articles":  [
+                                               "streams-redirection"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "empty-test",
+                              "author_key":  "b",
+                              "frozen_choice":  "b",
+                              "key_agreement":  true,
+                              "author_level":  5,
+                              "blind_level":  3,
+                              "blind_status":  "solved",
+                              "skill":  "sh-expansion | Предсказывать результат раскрытий и кавычек в bash",
+                              "articles":  [
+                                               "shell-expansion"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D12",
+                                               "L-D14"
+                                           ]
+                          },
+                          {
+                              "id":  "etc-config",
+                              "author_key":  "c",
+                              "frozen_choice":  "c",
+                              "key_agreement":  true,
+                              "author_level":  1,
+                              "blind_level":  1,
+                              "blind_status":  "solved",
+                              "skill":  "fs-layout | Знать назначение основных каталогов и виртуальных файловых систем Linux",
+                              "articles":  [
+                                               "fhs-layout"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "proc-virtual",
+                              "author_key":  "d",
+                              "frozen_choice":  "d",
+                              "key_agreement":  true,
+                              "author_level":  2,
+                              "blind_level":  1,
+                              "blind_status":  "solved",
+                              "skill":  "fs-layout | Знать назначение основных каталогов и виртуальных файловых систем Linux",
+                              "articles":  [
+                                               "fhs-layout"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "hardlink-rm",
+                              "author_key":  "b",
+                              "frozen_choice":  "b",
+                              "key_agreement":  true,
+                              "author_level":  2,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "fs-links | Объяснять связь имён файлов, inode и ссылок",
+                              "articles":  [
+                                               "inode-links"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "symlink-relative",
+                              "author_key":  "b",
+                              "frozen_choice":  "b",
+                              "key_agreement":  true,
+                              "author_level":  3,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "fs-links | Объяснять связь имён файлов, inode и ссылок",
+                              "articles":  [
+                                               "inode-links"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "inode-exhaust",
+                              "author_key":  "a",
+                              "frozen_choice":  "a",
+                              "key_agreement":  true,
+                              "author_level":  3,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "fs-space | Диагностировать причины нехватки места в файловой системе",
+                              "articles":  [
+                                               "disk-space-diagnosis"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "deleted-open",
+                              "author_key":  "c",
+                              "frozen_choice":  "c",
+                              "key_agreement":  true,
+                              "author_level":  4,
+                              "blind_level":  3,
+                              "blind_status":  "solved",
+                              "skill":  "fs-open-files | Учитывать, что открытый файл связан с inode, а не с именем",
+                              "articles":  [
+                                               "open-files-inode",
+                                               "disk-space-diagnosis"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D07"
+                                           ]
+                          },
+                          {
+                              "id":  "mv-open-log",
+                              "author_key":  "d",
+                              "frozen_choice":  "d",
+                              "key_agreement":  true,
+                              "author_level":  4,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "fs-open-files | Учитывать, что открытый файл связан с inode, а не с именем",
+                              "articles":  [
+                                               "open-files-inode"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D07"
+                                           ]
+                          },
+                          {
+                              "id":  "hidden-under-mount",
+                              "author_key":  "a",
+                              "frozen_choice":  "a",
+                              "key_agreement":  true,
+                              "author_level":  5,
+                              "blind_level":  3,
+                              "blind_status":  "solved",
+                              "skill":  "fs-space | Диагностировать причины нехватки места в файловой системе",
+                              "articles":  [
+                                               "disk-space-diagnosis"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "df-basic",
+                              "author_key":  "d",
+                              "frozen_choice":  "d",
+                              "key_agreement":  true,
+                              "author_level":  1,
+                              "blind_level":  1,
+                              "blind_status":  "solved",
+                              "skill":  "fs-space | Диагностировать причины нехватки места в файловой системе",
+                              "articles":  [
+                                               "disk-space-diagnosis"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "copytruncate-sparse",
+                              "author_key":  "c",
+                              "frozen_choice":  "c",
+                              "key_agreement":  true,
+                              "author_level":  5,
+                              "blind_level":  4,
+                              "blind_status":  "solved",
+                              "skill":  "fs-open-files | Учитывать, что открытый файл связан с inode, а не с именем",
+                              "articles":  [
+                                               "open-files-inode"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D07",
+                                               "L-D13"
+                                           ]
+                          },
+                          {
+                              "id":  "rwx-read",
+                              "author_key":  "b",
+                              "frozen_choice":  "b",
+                              "key_agreement":  true,
+                              "author_level":  1,
+                              "blind_level":  1,
+                              "blind_status":  "solved",
+                              "skill":  "pm-basic | Определять доступ к файлу по владельцу, группе и битам прав",
+                              "articles":  [
+                                               "unix-permissions"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D01",
+                                               "L-D14"
+                                           ]
+                          },
+                          {
+                              "id":  "umask-new",
+                              "author_key":  "d",
+                              "frozen_choice":  "d",
+                              "key_agreement":  true,
+                              "author_level":  2,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "pm-basic | Определять доступ к файлу по владельцу, группе и битам прав",
+                              "articles":  [
+                                               "unix-permissions"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D01",
+                                               "L-D14"
+                                           ]
+                          },
+                          {
+                              "id":  "sudo-redirect",
+                              "author_key":  "c",
+                              "frozen_choice":  "c",
+                              "key_agreement":  true,
+                              "author_level":  2,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "pm-delegation | Выбирать способ передачи привилегий и понимать, к какому процессу они относятся",
+                              "articles":  [
+                                               "privilege-delegation",
+                                               "streams-redirection"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "dir-x-no-r",
+                              "author_key":  "a",
+                              "frozen_choice":  "a",
+                              "key_agreement":  true,
+                              "author_level":  3,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "pm-dir | Определять, какие операции разрешают права на каталог",
+                              "articles":  [
+                                               "dir-permissions"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "delete-readonly",
+                              "author_key":  "b",
+                              "frozen_choice":  "b",
+                              "key_agreement":  true,
+                              "author_level":  3,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "pm-dir | Определять, какие операции разрешают права на каталог",
+                              "articles":  [
+                                               "dir-permissions"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "capabilities",
+                              "author_key":  "d",
+                              "frozen_choice":  "d",
+                              "key_agreement":  true,
+                              "author_level":  3,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "pm-delegation | Выбирать способ передачи привилегий и понимать, к какому процессу они относятся",
+                              "articles":  [
+                                               "privilege-delegation"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "setuid-script",
+                              "author_key":  "b",
+                              "frozen_choice":  "b",
+                              "key_agreement":  true,
+                              "author_level":  4,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "pm-special | Понимать действие специальных битов setuid, setgid и sticky",
+                              "articles":  [
+                                               "special-bits"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D12",
+                                               "L-D13"
+                                           ]
+                          },
+                          {
+                              "id":  "group-relogin",
+                              "author_key":  "c",
+                              "frozen_choice":  "c",
+                              "key_agreement":  true,
+                              "author_level":  4,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "pm-credentials | Учитывать, что права процесса определяются его учётными данными, полученными при запуске",
+                              "articles":  [
+                                               "privilege-delegation"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D12"
+                                           ]
+                          },
+                          {
+                              "id":  "acl-mask",
+                              "author_key":  "d",
+                              "frozen_choice":  "d",
+                              "key_agreement":  true,
+                              "author_level":  5,
+                              "blind_level":  3,
+                              "blind_status":  "solved",
+                              "skill":  "pm-acl | Определять действующие права при наличии списков ACL",
+                              "articles":  [
+                                               "posix-acl"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D01",
+                                               "L-D12",
+                                               "L-D14"
+                                           ]
+                          },
+                          {
+                              "id":  "chmod-x",
+                              "author_key":  "c",
+                              "frozen_choice":  "c",
+                              "key_agreement":  true,
+                              "author_level":  1,
+                              "blind_level":  1,
+                              "blind_status":  "solved",
+                              "skill":  "pm-basic | Определять доступ к файлу по владельцу, группе и битам прав",
+                              "articles":  [
+                                               "unix-permissions"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D01",
+                                               "L-D14"
+                                           ]
+                          },
+                          {
+                              "id":  "default-acl-umask",
+                              "author_key":  "d",
+                              "frozen_choice":  "d",
+                              "key_agreement":  true,
+                              "author_level":  5,
+                              "blind_level":  3,
+                              "blind_status":  "conditional",
+                              "skill":  "pm-acl | Определять действующие права при наличии списков ACL",
+                              "articles":  [
+                                               "posix-acl",
+                                               "unix-permissions"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D01",
+                                               "L-D14"
+                                           ]
+                          },
+                          {
+                              "id":  "kill-default",
+                              "author_key":  "d",
+                              "frozen_choice":  "d",
+                              "key_agreement":  true,
+                              "author_level":  1,
+                              "blind_level":  1,
+                              "blind_status":  "solved",
+                              "skill":  "pr-signals | Выбирать сигнал и предсказывать реакцию процесса на него",
+                              "articles":  [
+                                               "signals"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "zombie",
+                              "author_key":  "c",
+                              "frozen_choice":  "c",
+                              "key_agreement":  true,
+                              "author_level":  2,
+                              "blind_level":  1,
+                              "blind_status":  "solved",
+                              "skill":  "pr-lifecycle | Объяснять жизненный цикл процесса: fork, exec, wait, завершение",
+                              "articles":  [
+                                               "process-lifecycle"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "free-available",
+                              "author_key":  "b",
+                              "frozen_choice":  "b",
+                              "key_agreement":  true,
+                              "author_level":  2,
+                              "blind_level":  1,
+                              "blind_status":  "solved",
+                              "skill":  "pr-resources | Интерпретировать показатели загрузки процессора и памяти",
+                              "articles":  [
+                                               "memory-and-load"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "sighup-ssh",
+                              "author_key":  "a",
+                              "frozen_choice":  "a",
+                              "key_agreement":  true,
+                              "author_level":  3,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "pr-signals | Выбирать сигнал и предсказывать реакцию процесса на него",
+                              "articles":  [
+                                               "signals"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "exec-builtin",
+                              "author_key":  "b",
+                              "frozen_choice":  "b",
+                              "key_agreement":  true,
+                              "author_level":  3,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "pr-lifecycle | Объяснять жизненный цикл процесса: fork, exec, wait, завершение",
+                              "articles":  [
+                                               "process-lifecycle"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "loadavg-d-state",
+                              "author_key":  "a",
+                              "frozen_choice":  "a",
+                              "key_agreement":  true,
+                              "author_level":  4,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "pr-resources | Интерпретировать показатели загрузки процессора и памяти",
+                              "articles":  [
+                                               "memory-and-load"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "oom-victim",
+                              "author_key":  "a",
+                              "frozen_choice":  "a",
+                              "key_agreement":  true,
+                              "author_level":  4,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "pr-resources | Интерпретировать показатели загрузки процессора и памяти",
+                              "articles":  [
+                                               "memory-and-load"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "pid1-signal",
+                              "author_key":  "b",
+                              "frozen_choice":  "b",
+                              "key_agreement":  true,
+                              "author_level":  5,
+                              "blind_level":  3,
+                              "blind_status":  "solved",
+                              "skill":  "pr-signals | Выбирать сигнал и предсказывать реакцию процесса на него",
+                              "articles":  [
+                                               "signals",
+                                               "process-lifecycle"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D12"
+                                           ]
+                          },
+                          {
+                              "id":  "ps-list",
+                              "author_key":  "d",
+                              "frozen_choice":  "d",
+                              "key_agreement":  true,
+                              "author_level":  1,
+                              "blind_level":  1,
+                              "blind_status":  "solved",
+                              "skill":  "pr-lifecycle | Объяснять жизненный цикл процесса: fork, exec, wait, завершение",
+                              "articles":  [
+                                               "process-lifecycle"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "sigpipe-pipefail",
+                              "author_key":  "c",
+                              "frozen_choice":  "c",
+                              "key_agreement":  true,
+                              "author_level":  5,
+                              "blind_level":  3,
+                              "blind_status":  "solved",
+                              "skill":  "pr-signals | Выбирать сигнал и предсказывать реакцию процесса на него",
+                              "articles":  [
+                                               "signals",
+                                               "exit-status-errexit"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "enable-vs-start",
+                              "author_key":  "b",
+                              "frozen_choice":  "b",
+                              "key_agreement":  true,
+                              "author_level":  1,
+                              "blind_level":  1,
+                              "blind_status":  "solved",
+                              "skill":  "sd-units | Управлять юнитами systemd: запуск, автозапуск и изменение конфигурации",
+                              "articles":  [
+                                               "systemd-units"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D05"
+                                           ]
+                          },
+                          {
+                              "id":  "daemon-reload",
+                              "author_key":  "d",
+                              "frozen_choice":  "d",
+                              "key_agreement":  true,
+                              "author_level":  2,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "sd-units | Управлять юнитами systemd: запуск, автозапуск и изменение конфигурации",
+                              "articles":  [
+                                               "systemd-units"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D05"
+                                           ]
+                          },
+                          {
+                              "id":  "restart-on-failure",
+                              "author_key":  "a",
+                              "frozen_choice":  "a",
+                              "key_agreement":  true,
+                              "author_level":  3,
+                              "blind_level":  2,
+                              "blind_status":  "conditional",
+                              "skill":  "sd-lifecycle | Предсказывать перезапуск и завершение процессов службы systemd",
+                              "articles":  [
+                                               "systemd-lifecycle"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D02"
+                                           ]
+                          },
+                          {
+                              "id":  "journal-volatile",
+                              "author_key":  "b",
+                              "frozen_choice":  "b",
+                              "key_agreement":  true,
+                              "author_level":  3,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "sd-journal | Работать с журналом systemd и понимать, где он хранится",
+                              "articles":  [
+                                               "journald"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D11"
+                                           ]
+                          },
+                          {
+                              "id":  "cgroup-kill",
+                              "author_key":  "c",
+                              "frozen_choice":  "c",
+                              "key_agreement":  true,
+                              "author_level":  3,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "sd-lifecycle | Предсказывать перезапуск и завершение процессов службы systemd",
+                              "articles":  [
+                                               "systemd-lifecycle"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "dropin-execstart",
+                              "author_key":  "a",
+                              "frozen_choice":  "a",
+                              "key_agreement":  true,
+                              "author_level":  4,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "sd-units | Управлять юнитами systemd: запуск, автозапуск и изменение конфигурации",
+                              "articles":  [
+                                               "systemd-units"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D05"
+                                           ]
+                          },
+                          {
+                              "id":  "wants-after",
+                              "author_key":  "c",
+                              "frozen_choice":  "c",
+                              "key_agreement":  true,
+                              "author_level":  4,
+                              "blind_level":  2,
+                              "blind_status":  "conditional",
+                              "skill":  "sd-deps | Различать зависимости требования и порядка между юнитами systemd",
+                              "articles":  [
+                                               "systemd-dependencies"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D03"
+                                           ]
+                          },
+                          {
+                              "id":  "requires-no-after",
+                              "author_key":  "b",
+                              "frozen_choice":  "b",
+                              "key_agreement":  true,
+                              "author_level":  5,
+                              "blind_level":  3,
+                              "blind_status":  "solved",
+                              "skill":  "sd-deps | Различать зависимости требования и порядка между юнитами systemd",
+                              "articles":  [
+                                               "systemd-dependencies"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D03",
+                                               "L-D12"
+                                           ]
+                          },
+                          {
+                              "id":  "journal-unit",
+                              "author_key":  "c",
+                              "frozen_choice":  "c",
+                              "key_agreement":  true,
+                              "author_level":  1,
+                              "blind_level":  1,
+                              "blind_status":  "solved",
+                              "skill":  "sd-journal | Работать с журналом systemd и понимать, где он хранится",
+                              "articles":  [
+                                               "journald"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D11"
+                                           ]
+                          },
+                          {
+                              "id":  "mask-unit",
+                              "author_key":  "d",
+                              "frozen_choice":  "d",
+                              "key_agreement":  true,
+                              "author_level":  2,
+                              "blind_level":  1,
+                              "blind_status":  "solved",
+                              "skill":  "sd-units | Управлять юнитами systemd: запуск, автозапуск и изменение конфигурации",
+                              "articles":  [
+                                               "systemd-units"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D05"
+                                           ]
+                          },
+                          {
+                              "id":  "timer-persistent",
+                              "author_key":  "c",
+                              "frozen_choice":  "c",
+                              "key_agreement":  true,
+                              "author_level":  3,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "sd-timers | Планировать периодические задания таймерами systemd",
+                              "articles":  [
+                                               "systemd-timers"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "simple-daemonize",
+                              "author_key":  "d",
+                              "frozen_choice":  "d",
+                              "key_agreement":  true,
+                              "author_level":  5,
+                              "blind_level":  3,
+                              "blind_status":  "solved",
+                              "skill":  "sd-lifecycle | Предсказывать перезапуск и завершение процессов службы systemd",
+                              "articles":  [
+                                               "systemd-lifecycle",
+                                               "process-lifecycle"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D12"
+                                           ]
+                          },
+                          {
+                              "id":  "ip-addr",
+                              "author_key":  "b",
+                              "frozen_choice":  "b",
+                              "key_agreement":  true,
+                              "author_level":  1,
+                              "blind_level":  1,
+                              "blind_status":  "solved",
+                              "skill":  "nw-config | Читать сетевую конфигурацию узла: адреса и маршруты",
+                              "articles":  [
+                                               "ip-routing"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "route-lpm",
+                              "author_key":  "c",
+                              "frozen_choice":  "c",
+                              "key_agreement":  true,
+                              "author_level":  2,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "nw-config | Читать сетевую конфигурацию узла: адреса и маршруты",
+                              "articles":  [
+                                               "ip-routing"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+
+                                           ]
+                          },
+                          {
+                              "id":  "listen-loopback",
+                              "author_key":  "d",
+                              "frozen_choice":  "d",
+                              "key_agreement":  true,
+                              "author_level":  2,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "nw-sockets | Диагностировать доступность сетевых служб: сокеты и фильтрация пакетов",
+                              "articles":  [
+                                               "sockets-filtering"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D08",
+                                               "L-D09"
+                                           ]
+                          },
+                          {
+                              "id":  "dig-vs-hosts",
+                              "author_key":  "d",
+                              "frozen_choice":  "d",
+                              "key_agreement":  true,
+                              "author_level":  3,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "nw-dns | Объяснять, как программы в Linux разрешают имена узлов",
+                              "articles":  [
+                                               "name-resolution"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D14"
+                                           ]
+                          },
+                          {
+                              "id":  "firewall-order",
+                              "author_key":  "c",
+                              "frozen_choice":  "c",
+                              "key_agreement":  true,
+                              "author_level":  3,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "nw-sockets | Диагностировать доступность сетевых служб: сокеты и фильтрация пакетов",
+                              "articles":  [
+                                               "sockets-filtering"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D08",
+                                               "L-D09"
+                                           ]
+                          },
+                          {
+                              "id":  "ssh-strictmodes",
+                              "author_key":  "b",
+                              "frozen_choice":  "b",
+                              "key_agreement":  true,
+                              "author_level":  3,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "nw-ssh | Настраивать SSH-доступ и перенаправление портов",
+                              "articles":  [
+                                               "ssh-access"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D06"
+                                           ]
+                          },
+                          {
+                              "id":  "ssh-local-forward",
+                              "author_key":  "a",
+                              "frozen_choice":  "a",
+                              "key_agreement":  true,
+                              "author_level":  4,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "nw-ssh | Настраивать SSH-доступ и перенаправление портов",
+                              "articles":  [
+                                               "ssh-access"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D06"
+                                           ]
+                          },
+                          {
+                              "id":  "pmtu-blackhole",
+                              "author_key":  "a",
+                              "frozen_choice":  "a",
+                              "key_agreement":  true,
+                              "author_level":  5,
+                              "blind_level":  3,
+                              "blind_status":  "solved",
+                              "skill":  "nw-path | Диагностировать проблемы прохождения пакетов по сетевому пути",
+                              "articles":  [
+                                               "path-mtu"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D12"
+                                           ]
+                          },
+                          {
+                              "id":  "hosts-file",
+                              "author_key":  "d",
+                              "frozen_choice":  "d",
+                              "key_agreement":  true,
+                              "author_level":  1,
+                              "blind_level":  1,
+                              "blind_status":  "solved",
+                              "skill":  "nw-dns | Объяснять, как программы в Linux разрешают имена узлов",
+                              "articles":  [
+                                               "name-resolution"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D14"
+                                           ]
+                          },
+                          {
+                              "id":  "dual-stack",
+                              "author_key":  "c",
+                              "frozen_choice":  "c",
+                              "key_agreement":  true,
+                              "author_level":  4,
+                              "blind_level":  2,
+                              "blind_status":  "solved",
+                              "skill":  "nw-sockets | Диагностировать доступность сетевых служб: сокеты и фильтрация пакетов",
+                              "articles":  [
+                                               "sockets-filtering"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D08",
+                                               "L-D09"
+                                           ]
+                          },
+                          {
+                              "id":  "rp-filter",
+                              "author_key":  "b",
+                              "frozen_choice":  "b",
+                              "key_agreement":  true,
+                              "author_level":  5,
+                              "blind_level":  3,
+                              "blind_status":  "solved",
+                              "skill":  "nw-path | Диагностировать проблемы прохождения пакетов по сетевому пути",
+                              "articles":  [
+                                               "ip-routing"
+                                           ],
+                              "reviewed":  [
+                                               "question",
+                                               "all options",
+                                               "key",
+                                               "hint",
+                                               "ordered article relevance",
+                                               "explanation",
+                                               "all error reviews",
+                                               "skill/prerequisites"
+                                           ],
+                              "findings":  [
+                                               "L-D08",
+                                               "L-D12"
+                                           ]
+                          }
+                      ],
+    "article_coverage":  [
+                             {
+                                 "id":  "streams-redirection",
+                                 "incoming_cards":  [
+                                                        "stdout-redirect",
+                                                        "redirect-order",
+                                                        "pipe-basic",
+                                                        "sudo-redirect"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+
+                                              ]
+                             },
+                             {
+                                 "id":  "shell-expansion",
+                                 "incoming_cards":  [
+                                                        "word-splitting",
+                                                        "empty-test"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+                                                  "L-D14"
+                                              ]
+                             },
+                             {
+                                 "id":  "exit-status-errexit",
+                                 "incoming_cards":  [
+                                                        "pipefail",
+                                                        "errexit-function",
+                                                        "sigpipe-pipefail"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+
+                                              ]
+                             },
+                             {
+                                 "id":  "subshells-environment",
+                                 "incoming_cards":  [
+                                                        "pipe-subshell"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+
+                                              ]
+                             },
+                             {
+                                 "id":  "text-pipelines",
+                                 "incoming_cards":  [
+                                                        "grep-count",
+                                                        "cut-vs-awk",
+                                                        "uniq-adjacent"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+                                                  "L-D10"
+                                              ]
+                             },
+                             {
+                                 "id":  "safe-filenames",
+                                 "incoming_cards":  [
+                                                        "find-print0"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+
+                                              ]
+                             },
+                             {
+                                 "id":  "fhs-layout",
+                                 "incoming_cards":  [
+                                                        "etc-config",
+                                                        "proc-virtual"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+
+                                              ]
+                             },
+                             {
+                                 "id":  "inode-links",
+                                 "incoming_cards":  [
+                                                        "hardlink-rm",
+                                                        "symlink-relative"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+
+                                              ]
+                             },
+                             {
+                                 "id":  "open-files-inode",
+                                 "incoming_cards":  [
+                                                        "deleted-open",
+                                                        "mv-open-log",
+                                                        "copytruncate-sparse"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+                                                  "L-D07"
+                                              ]
+                             },
+                             {
+                                 "id":  "disk-space-diagnosis",
+                                 "incoming_cards":  [
+                                                        "inode-exhaust",
+                                                        "deleted-open",
+                                                        "hidden-under-mount",
+                                                        "df-basic"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+
+                                              ]
+                             },
+                             {
+                                 "id":  "unix-permissions",
+                                 "incoming_cards":  [
+                                                        "rwx-read",
+                                                        "umask-new",
+                                                        "chmod-x",
+                                                        "default-acl-umask"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+                                                  "L-D01",
+                                                  "L-D14"
+                                              ]
+                             },
+                             {
+                                 "id":  "dir-permissions",
+                                 "incoming_cards":  [
+                                                        "dir-x-no-r",
+                                                        "delete-readonly"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+
+                                              ]
+                             },
+                             {
+                                 "id":  "special-bits",
+                                 "incoming_cards":  [
+                                                        "setuid-script"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+
+                                              ]
+                             },
+                             {
+                                 "id":  "privilege-delegation",
+                                 "incoming_cards":  [
+                                                        "sudo-redirect",
+                                                        "capabilities",
+                                                        "group-relogin"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+
+                                              ]
+                             },
+                             {
+                                 "id":  "posix-acl",
+                                 "incoming_cards":  [
+                                                        "acl-mask",
+                                                        "default-acl-umask"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+                                                  "L-D01",
+                                                  "L-D14"
+                                              ]
+                             },
+                             {
+                                 "id":  "signals",
+                                 "incoming_cards":  [
+                                                        "kill-default",
+                                                        "sighup-ssh",
+                                                        "pid1-signal",
+                                                        "sigpipe-pipefail"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+
+                                              ]
+                             },
+                             {
+                                 "id":  "process-lifecycle",
+                                 "incoming_cards":  [
+                                                        "zombie",
+                                                        "exec-builtin",
+                                                        "pid1-signal",
+                                                        "ps-list",
+                                                        "simple-daemonize"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+
+                                              ]
+                             },
+                             {
+                                 "id":  "memory-and-load",
+                                 "incoming_cards":  [
+                                                        "free-available",
+                                                        "loadavg-d-state",
+                                                        "oom-victim"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+
+                                              ]
+                             },
+                             {
+                                 "id":  "systemd-units",
+                                 "incoming_cards":  [
+                                                        "enable-vs-start",
+                                                        "daemon-reload",
+                                                        "dropin-execstart",
+                                                        "mask-unit"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+                                                  "L-D05"
+                                              ]
+                             },
+                             {
+                                 "id":  "systemd-dependencies",
+                                 "incoming_cards":  [
+                                                        "wants-after",
+                                                        "requires-no-after"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+                                                  "L-D03"
+                                              ]
+                             },
+                             {
+                                 "id":  "systemd-lifecycle",
+                                 "incoming_cards":  [
+                                                        "restart-on-failure",
+                                                        "cgroup-kill",
+                                                        "simple-daemonize"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+
+                                              ]
+                             },
+                             {
+                                 "id":  "journald",
+                                 "incoming_cards":  [
+                                                        "journal-volatile",
+                                                        "journal-unit"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+                                                  "L-D11"
+                                              ]
+                             },
+                             {
+                                 "id":  "systemd-timers",
+                                 "incoming_cards":  [
+                                                        "timer-persistent"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+
+                                              ]
+                             },
+                             {
+                                 "id":  "ip-routing",
+                                 "incoming_cards":  [
+                                                        "ip-addr",
+                                                        "route-lpm",
+                                                        "rp-filter"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+
+                                              ]
+                             },
+                             {
+                                 "id":  "sockets-filtering",
+                                 "incoming_cards":  [
+                                                        "listen-loopback",
+                                                        "firewall-order",
+                                                        "dual-stack"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+                                                  "L-D08",
+                                                  "L-D09"
+                                              ]
+                             },
+                             {
+                                 "id":  "name-resolution",
+                                 "incoming_cards":  [
+                                                        "dig-vs-hosts",
+                                                        "hosts-file"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+
+                                              ]
+                             },
+                             {
+                                 "id":  "ssh-access",
+                                 "incoming_cards":  [
+                                                        "ssh-strictmodes",
+                                                        "ssh-local-forward"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+                                                  "L-D06"
+                                              ]
+                             },
+                             {
+                                 "id":  "path-mtu",
+                                 "incoming_cards":  [
+                                                        "pmtu-blackhole"
+                                                    ],
+                                 "body_read":  "complete",
+                                 "figures":  "empty",
+                                 "relevance":  "all incoming links examined",
+                                 "findings":  [
+
+                                              ]
+                             }
+                         ]
+}

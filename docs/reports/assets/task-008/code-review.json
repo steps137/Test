@@ -1,0 +1,85 @@
+{
+  "reviewer": "independent code-critic",
+  "initial": {
+    "base": "16d4a75e8153e03cbbfc0e82950af6d6fd5ad527",
+    "revision": "5bf2c7ba9ef6c4f0c339d5217726a6c8eba7e77c",
+    "tests": {
+      "pass": 89,
+      "fail": 0
+    },
+    "findings": [
+      {
+        "id": "CR-1",
+        "severity": "P2",
+        "evidence": "src/shell.html:45-46; src/ui.js:422",
+        "impact": "Review hides bank-language selection",
+        "correction": "Keep language group outside practice-only hidden fields"
+      },
+      {
+        "id": "CR-2",
+        "severity": "P2",
+        "evidence": "src/ui.js:719",
+        "impact": "pagehide removes link href, losing native keyboard link semantics after bfcache",
+        "correction": "Restore href placeholder or repair on pageshow"
+      },
+      {
+        "id": "CR-3",
+        "severity": "P3",
+        "evidence": "tests/core.test.cjs:171",
+        "impact": "Filename self-equality cannot detect wrong config linkage",
+        "correction": "Derive expected filename from configuration"
+      }
+    ]
+  },
+  "recheck": {
+    "stage": "working source over HEAD 5bf2c7b, hash-bound",
+    "hashes": {
+      "src/ui.js": "45588566fbf1da9a08ad0b81203f8ed24837ee4580c2ab5d4332ca6b6e8c9101",
+      "src/shell.html": "4f3ea60ecabd0801aeb8d72da43363df8293a26ff412b1187cb3dcd0614f3c59",
+      "src/messages.js": "ecb392f7de7b48e812cba8f52e88e1801343d625f64e7ac3a6c8345319f947d7",
+      "tests/core.test.cjs": "cdbfabc348f3dfd346c46398b0b70a77dd1ba5debae57e775697fa5f115d0a76",
+      "tests/catalog.test.cjs": "f4a442dccfaf838f401e43481e5bc88cb7a3398a39d8f4e694d386a038e85c19"
+    },
+    "scope": "CR-1/2/3, localized metadata error and stale legacy-deck documentation",
+    "observed_tests": {
+      "catalog_focused": {
+        "pass": 7,
+        "fail": 0
+      },
+      "messages": {
+        "pass": 2,
+        "fail": 0
+      },
+      "independent_assertions": "PASS"
+    },
+    "findings_status": {
+      "CR-1": "OFFLINE_VERIFIED",
+      "CR-2": "OFFLINE_VERIFIED",
+      "CR-3": "OFFLINE_VERIFIED",
+      "metadata_error": "OFFLINE_VERIFIED",
+      "legacy_deck_docs": "STRUCTURALLY_VERIFIED"
+    },
+    "remaining_findings": [],
+    "not_verified": [
+      "Native bfcache return and Tab/Enter download",
+      "Rendered review-language control and keyboard switching",
+      "Final rebuilt HTML on later revision",
+      "Linux content"
+    ],
+    "limitations": "DOM mocks establish handler behavior, not native or rendered acceptance; context budget telemetry UNKNOWN"
+  },
+  "read_receipts": {
+    "encoding": "UTF-8",
+    "complete_before_tests": [
+      "code-style/SKILL.md",
+      "code-style-web/SKILL.md",
+      "code-testing/SKILL.md",
+      "qa-testing/SKILL.md",
+      "qa-testing/references/testing-core.md",
+      "code-testing/references/unit-regression.md",
+      "code-testing/references/js-ts.md",
+      "qa-testing/references/readonly-tools.md"
+    ]
+  },
+  "writes": "Owned .cache/task-008/code-review only"
+}

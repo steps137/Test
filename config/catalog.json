@@ -1,6 +1,38 @@
 [
-  {"id":"geometry","baseLanguage":"ru","files":["app/tests/geometry-ru.md"]},
-  {"id":"llm-agents","baseLanguage":"ru","files":["app/tests/llm-agents-ru.md"]},
-  {"id":"quantum-mechanics","baseLanguage":"ru","files":["app/tests/quantum-mechanics-ru.md"]},
-  {"id":"symmetry","baseLanguage":"ru","files":["app/tests/symmetry-ru.md"]}
+  {
+    "id": "geometry",
+    "baseLanguage": "ru",
+    "files": [
+      "app/tests/geometry-ru.md"
+    ]
+  },
+  {
+    "id": "llm-agents",
+    "baseLanguage": "ru",
+    "files": [
+      "app/tests/llm-agents-ru.md"
+    ]
+  },
+  {
+    "id": "quantum-mechanics",
+    "baseLanguage": "ru",
+    "files": [
+      "app/tests/quantum-mechanics-ru.md"
+    ]
+  },
+  {
+    "id": "symmetry",
+    "baseLanguage": "ru",
+    "files": [
+      "app/tests/symmetry-ru.md"
+    ]
+  },
+  {
+    "id": "linux-expert",
+    "baseLanguage": "ru",
+    "files": [
+      "app/tests/linux-expert-ru.md",
+      "app/tests/linux-expert-en.md"
+    ]
+  }
 ]

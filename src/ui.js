@@ -419,7 +419,10 @@
         write($('length-hint'),m('quotaHelp',[total]));
         write($('length'),m('quotaHelp',[total]),'title');
         $('review-help').hidden=!check;
+        write($('topic-help'),m(check?'reviewTopicHelp':'topicHelp'));
         $('practice-settings').hidden=check;
+        $('practice-quota').hidden=check;
+        $('practice-order').hidden=check;
         $('adaptation-help').hidden=check;
         write($('start'),m(check?'cardReview':'start'));
         $('start').disabled = !valid;
@@ -716,7 +719,7 @@
     });
     $('back').addEventListener('click',()=>{session=null; setup();});
     window.addEventListener('beforeunload',event=>{if(session && !session.done && session.mode!=='review') {event.preventDefault(); event.returnValue='';}});
-    window.addEventListener('pagehide',()=>{const context=audioContext; audioContext=null; if(context) void context.close().catch(()=>{});if(instructionUrl){URL.revokeObjectURL(instructionUrl);instructionUrl=null;$('author-instruction').removeAttribute('href');}});
+    window.addEventListener('pagehide',()=>{const context=audioContext; audioContext=null; if(context) void context.close().catch(()=>{});if(instructionUrl){URL.revokeObjectURL(instructionUrl);instructionUrl=null;$('author-instruction').href='#';}});
     for(const control of document.querySelectorAll('[data-ui-language]'))control.addEventListener('change',()=>setLanguage(control.value));
     setLanguage(language);
 })();

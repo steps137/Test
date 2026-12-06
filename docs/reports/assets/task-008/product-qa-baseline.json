@@ -1,0 +1,80 @@
+﻿{
+  "schema": "qa-checkpoint-1.0",
+  "task": "TASK_008",
+  "plan_id": "practice-review-linux-independent-acceptance-baseline",
+  "tester": "qa-tester; configured gpt-6-luna/high; effective runtime identity not exposed",
+  "tested_stage": {
+    "revision": "5bf2c7ba9ef6c4f0c339d5217726a6c8eba7e77c",
+    "artifact": "app/flashcards.html",
+    "sha256_before_after": "942511a729fd4b75242c0d116ad28cd366e98383fb5b68dd1cd20d4fce5da25a",
+    "bytes": 1296964,
+    "stage": "HEAD plus working tree; product artifact unchanged during baseline"
+  },
+  "scope": [
+    "Autonomous HTML practice setup, check mode and ordinary secrecy",
+    "Transactional v5 rejection and existing session preservation",
+    "UI score average with correct assisted, wrong and unknown answers",
+    "No-hint learning state, settings helper, modal structure/focus",
+    "Instruction Blob content, URL reuse and pagehide release",
+    "Responsive 360/768/1440 CSS-pixel states in light/dark theme"
+  ],
+  "risk_plan": [
+    {
+      "risk": "Wrong query branch leaks answer or applies review quota",
+      "channel": "Nimbalyst nim-preview browser interactions plus visible DOM/layout",
+      "state": "check=1 all six Linux topics; check=0 learning; debug=1&check=1 manual import"
+    },
+    {
+      "risk": "Score denominator or assisted answer is double-counted",
+      "channel": "Real UI actions on isolated pasted v6 fixture",
+      "state": "one card each at levels 2/5/4; assisted correct, wrong, unknown"
+    },
+    {
+      "risk": "Responsive overflow or modal body displaces heading",
+      "channel": "Browser viewport and measured rendered rectangles; author-captured screenshots inspected separately",
+      "state": "360, 768 and 1440; long English UI; 64-character card ID; long theory in both themes"
+    },
+    {
+      "risk": "Embedded author instruction incomplete or Blob lifecycle breaks reuse",
+      "channel": "Actual link click with disposable-page URL.createObjectURL interception and Blob.text()",
+      "state": "download name, MIME, normalized-source hash, repeated click, pagehide/recreation"
+    }
+  ],
+  "verified": [
+    "Initial catalog had five tests, subject ascending with matching aria-sort/indicator, and one header language selector.",
+    "check=1 loaded all six selected Linux topics as 66 review cards without quota; first question exposed the correct option; Previous was disabled at 1/66; next advanced to 2/66 and changed footer ID stdout-redirect to pipe-basic.",
+    "check=0 remained ordinary learning with no debug-correct marker or correct answer disclosure.",
+    "Pasting adaptive-cards-v5 returned a localized unsupported-version error while keeping Linux source, card ID and 1/66 review position.",
+    "A v6 three-topic fixture at levels 2/5/4 produced mean 0.7 from one assisted correct (2), one wrong (0), and one unknown (0); per-topic values were 2.0, 0.0, 0.0 and the summary showed one assisted correct plus two independent unanswered-correct outcomes without double-counting.",
+    "In ordinary learning the no-hint card showed Hint disabled, retained the Hint label, had blank title and no separate no-hint text.",
+    "Length helper used aria-describedby=length-hint; focusing the number field showed the helper and the computed plan total.",
+    "Hint, theory, explanation, paste and replacement-confirmation dialogs opened. All had a fixed heading, localized 44x44 close control, and no in-dialog language selector. Hint/theory close restored focus to their opener; confirm default focus was Cancel and Cancel preserved the existing session.",
+    "Long theory rendered in an 88dvh dialog with 1259px content in a 774px body; after body scrolling the heading stayed at the same viewport position.",
+    "At 360, 768 and 1440 CSS px measured document/body widths stayed within viewport. At 360 the action row wrapped, controls remained 44px high, and a 64-character ID used a 766px local footer scroller inside the 321px footer without widening the page.",
+    "The 360px review UI switched to English while keeping Russian bank content; switching to Night Ops preserved no-horizontal-overflow measurements.",
+    "The author-instruction link produced filename CARDS_INSTRUCTION.md and a text/markdown;charset=utf-8 Blob. Blob content was 95,989 characters / 109,859 UTF-8 bytes with FNV-1a64 eff895ed203fe926, matching the normalized docs/lib/CARDS_INSTRUCTION.md source. Repeated click reused one URL; synthetic pagehide revoked it, reset href to #, and the next click created a same-content Blob."
+  ],
+  "not_verified": [
+    "The actual downloaded file written to disk was not observable through the browser tool.",
+    "Native file picker/drop, real file:// launch, native keyboard/Escape, actual 200% zoom, audible sound, native window insets and assistive-technology behavior were not tested.",
+    "A screenshot from this tester's headless browser session was unavailable: screenshot tool returned Current display surface not available for capture. Author-captured screenshots were inspected as corroborating evidence, not represented as an independent capture.",
+    "The full 66-card ordering and final-card boundary were not traversed. A 1/1 manual-review fixture confirmed both arrows disabled at both boundaries only because it contained one card; full-bank ordering remains NOT_VERIFIED.",
+    "Unequal-sized topic groups, no-answer mean, early finish, full diagnosis scoring, and the exact broader UI score cases beyond the 2/5/4 fixture were not exercised.",
+    "All five dialogs were opened, but long-body scrolling was directly observed only in the theory dialog; Escape and full Tab/Shift+Tab trapping were not verified.",
+    "Linux subject correctness and EN semantic completeness were assigned to the separate critic; not duplicated here."
+  ],
+  "blocked": [],
+  "findings": [],
+  "evidence_refs": [
+    "Nimbalyst browser sessions: agent-browser:1796587625665-eb7b462ece5cf8 (1440, check=1), agent-browser:1796587934452-aa28e9279b46 (1440, check=0, score fixture), agent-browser:1796588308630-d716af1ee71b (360, debug=1&check=1, English and Night Ops), agent-browser:1796588708121-c38b0029cc103 (768, check=1), agent-browser:1796588748507-3dbd600864fdf8 (360, long-ID fixture), agent-browser:1796588541738-82722ff84619c8 (instruction Blob).",
+    "Author-captured and reviewer-inspected corroborating renders: docs/reports/assets/task-008/author-review-setup-narrow.png and docs/reports/assets/task-008/author-theory-scrolled-night.png.",
+    "Hash helper: .cache/task-008/qa/hash-instruction.cjs."
+  ],
+  "limitations": [
+    "Nimbalyst preview used nim-preview:// and was headless; version not rechecked in this block.",
+    "Blob fetch failed in nim-preview; direct Blob.text() after intercepting URL.createObjectURL was used instead.",
+    "No runtime call/token/lifecycle counters were exposed; no usage totals inferred.",
+    "No product files or repository index/HEAD were modified by this tester."
+  ],
+  "next_block": "Wait for the frozen final HTML hash, then recheck only changed helper/translation copy and the rebuilt instruction download/language smoke; do not carry baseline PASS onto the new hash without these checks."
+}

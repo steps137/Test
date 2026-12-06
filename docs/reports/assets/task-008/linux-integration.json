@@ -1,0 +1,16 @@
+{
+  "hashes": {
+    "app/tests/linux-expert-ru.md": "a09363c91d522ba22b9c9bae206b1c493e1cd7067a2f435f6eef4e707aec1728",
+    "app/tests/linux-expert-en.md": "b7537cc4165516f5b7edc790a8cd6124b2b6d34fa615e488abd803b351c77b52",
+    "app/tests/linux-expert.notes.md": "1e2cbec965b65edaa9aa9d3cafba7d9827dbfe48f8d391b2a11d87a8c5fb52ed"
+  },
+  "cards": 66,
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "logicalTests": 5,
+  "totalCards": 251,
+  "stage": "Initial registration before final semantic/translation corrections; hashes are historical, not the final artifact",
+  "supersededBy": "final-validation.json and linux-parity.json"
+}

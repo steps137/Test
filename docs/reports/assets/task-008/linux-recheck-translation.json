@@ -1,0 +1,252 @@
+﻿{
+    "task":  "TASK_008",
+    "stage":  "focused-RU-recheck-and-complete-EN-semantic-review",
+    "reviewer":  "linux_critic; independent subject reviewer",
+    "observed_base":  "5bf2c7ba9ef6c4f0c339d5217726a6c8eba7e77c",
+    "context_call_budget":  "UNKNOWN: host exposes no reliable remaining-context or call-budget metric; scope bounded to assigned bank review, no repeated blind stage or broad Linux research",
+    "assigned_start_hashes":  {
+                                  "ru":  "a09363c91d522ba22b9c9bae206b1c493e1cd7067a2f435f6eef4e707aec1728",
+                                  "en":  "b7537cc4165516f5b7edc790a8cd6124b2b6d34fa615e488abd803b351c77b52",
+                                  "notes":  "1e2cbec965b65edaa9aa9d3cafba7d9827dbfe48f8d391b2a11d87a8c5fb52ed"
+                              },
+    "final_hashes":  {
+                         "ru":  "b2a6411eafbb4edad37229027209200f3dc9227d0f3bd66933b0335939b0d118",
+                         "en":  "7ae502230258aba26169fb1accf536b4db6871edc662ce3537217eddb151ddc5",
+                         "notes":  "1e2cbec965b65edaa9aa9d3cafba7d9827dbfe48f8d391b2a11d87a8c5fb52ed"
+                     },
+    "scope":  {
+                  "ru":  "L-D01–11 accepted factual repairs, L-D13 skill changes, adjacent error-review corrections and current bodies of all 11 changed shared articles with their 32 incoming links to 31 distinct cards. Existing unchanged wording assessed against prior complete disclosed review; no repeat blind stage.",
+                  "en":  "Read every field of all 66 cards (questions, all options, keys, Skill, hints, ordered Theory links, explanations, each error review) and all 28 complete article bodies. Compared meaning with repaired RU, command conditions/literals and interpretation rather than ID equality alone.",
+                  "notes":  "Read changed current status, skill/prerequisite coverage, range discussion, evidence attribution and L-D14 prior-learning disposition.",
+                  "exclusions":  "No Linux commands run on data; no app source or runtime product acceptance; no new cards/ratings authored; no product/Git edits by reviewer."
+              },
+    "ru_recheck":  [
+                       {
+                           "id":  "L-D01",
+                           "status":  "CLOSED",
+                           "basis":  "Default ACL complete including rwx mask; report explicitly new; no competing named entries or access restrictions. Inherited mask intersection now supports d. posix-acl and unix-permissions incoming relevance retained."
+                       },
+                       {
+                           "id":  "L-D02",
+                           "status":  "CLOSED",
+                           "basis":  "Option a restricted to successful status zero; Type=simple and no success/restart overrides explicit. Signal exception preserved in explanation."
+                       },
+                       {
+                           "id":  "L-D03",
+                           "status":  "CLOSED",
+                           "basis":  "Enabled appropriately configured wait-online prerequisite now explicit; question asks missing ordering; article distinguishes startup ordering from ongoing monitoring."
+                       },
+                       {
+                           "id":  "L-D04",
+                           "status":  "CLOSED",
+                           "basis":  "Directory contains only named file; normal IFS/options and standard rm given. Separate missing filenames now guaranteed."
+                       },
+                       {
+                           "id":  "L-D05",
+                           "status":  "CLOSED",
+                           "basis":  "systemd-units differentiates ExecStart reset from nonresettable dependencies; all four incoming cards remain consistent. Adjacent dropin-execstart error d now scopes reset to ExecStart."
+                       },
+                       {
+                           "id":  "L-D06",
+                           "status":  "CLOSED",
+                           "basis":  "ssh-local-forward error c correctly assigns -R destination connection to SSH client; SSH article table agrees."
+                       },
+                       {
+                           "id":  "L-D07",
+                           "status":  "CLOSED",
+                           "basis":  "Hint asks offset persistence; explanation/article use kernel open file description and shared offsets, qualify sequential nonappend writer, permit explicit reopen/seek and preserve copytruncate loss caveat. Unsupported write-rate claim removed."
+                       },
+                       {
+                           "id":  "L-D08",
+                           "status":  "CLOSED",
+                           "basis":  "rp-filter explicitly excludes queue overflow; error c and sockets article distinguish accept queue from SYN backlog. Adjacent listen-loopback error a no longer rules out all queue overflow from Recv-Q alone."
+                       },
+                       {
+                           "id":  "L-D09",
+                           "status":  "CLOSED",
+                           "basis":  "Article scopes terminal verdict to considered INPUT chain and allows later-stage checks; three incoming links retain their intended mechanisms."
+                       },
+                       {
+                           "id":  "L-D10",
+                           "status":  "CLOSED",
+                           "basis":  "cut article excludes quoting and embedded delimiters/newlines and recommends actual CSV parser for general CSV."
+                       },
+                       {
+                           "id":  "L-D11",
+                           "status":  "CLOSED",
+                           "basis":  "journald forwarding is configuration-dependent, not a package-presence guarantee; adjacent journal-volatile error d fixed. Restored SystemMaxUse/SystemKeepFree/MaxRetentionSec teaching read in both final versions and semantically agrees."
+                       },
+                       {
+                           "id":  "L-D12",
+                           "status":  "ACCEPTED_LIMITATION",
+                           "basis":  "Notes explicitly limited-purpose and range NOT_ESTABLISHED; author labels preserved as historical judgement, independent provisional differences and prerequisites separated. No claim full upper range repaired or empirically calibrated."
+                       },
+                       {
+                           "id":  "L-D13",
+                           "status":  "CLOSED",
+                           "basis":  "txt-pipeline now selection/explanation, pm-special narrowed to setuid executable/script behavior, copytruncate-sparse gets fs-offset-allocation with notes prerequisite row. Both versions have 30 skill IDs."
+                       },
+                       {
+                           "id":  "L-D14",
+                           "status":  "PARTLY_FIXED_ACCEPTED_LIMITATION",
+                           "basis":  "Exact worked empty-test, umask027, bob+chmod640 and text-pipeline assessment reproductions replaced by generalized or different examples. Retained hosts-file/dig-vs-hosts distinction is pedagogically legitimate recall/application, but exposure can still supply the later recall answer. Owner explicitly retains that limitation and notes that app independent means unassisted-at-attempt, not never previously taught. Accept for limited practice; do not claim a newly blind diagnostic response after exposure."
+                       }
+                   ],
+    "review_findings":  [
+                            {
+                                "id":  "L-EN01",
+                                "severity":  "P3",
+                                "status":  "CLOSED",
+                                "evidence":  "app/tests/linux-expert-en.md:1289 and systemd-dependencies Requires table near :2270 on intermediate EN snapshot",
+                                "before":  "Explicitly stopping or restarting a propagates stopping to b; dependency table likewise only propagated stopping.",
+                                "impact":  "Drops corresponding restart outcome preserved in RU and systemd.unit.",
+                                "correction":  "Explicitly stopping or restarting a correspondingly stops or restarts b; corresponding table wording.",
+                                "verification":  "Both corrected card Explanation and shared dependency table read on final EN 7ae502...15ddc5; corresponding stop/restart outcomes preserved.",
+                                "sources":  [
+                                                "https://www.freedesktop.org/software/systemd/man/259/systemd.unit.html"
+                                            ]
+                            },
+                            {
+                                "id":  "L-EN02",
+                                "severity":  "P2",
+                                "status":  "CLOSED",
+                                "evidence":  "app/tests/linux-expert-en.md#dir-x-no-r Question",
+                                "before":  "bob, who is not root and has no ACL grants",
+                                "impact":  "RU excludes ACLs, whereas no ACL grants still allows a restrictive named ACL overriding ordinary mode permissions. This weakens prerequisite sufficiency.",
+                                "correction":  "bob is not root; no ACLs are configured (for the described paths).",
+                                "verification":  "Final EN dir-x-no-r states bob is not root and no ACLs are configured on these paths. This restores RU prerequisite; key a retained.",
+                                "sources":  [
+                                                "https://man7.org/linux/man-pages/man5/acl.5.html"
+                                            ]
+                            },
+                            {
+                                "id":  "L-EVID01",
+                                "severity":  "P3",
+                                "status":  "CLOSED",
+                                "evidence":  "docs/reports/assets/task-008/linux-repairs.json article after objects",
+                                "before":  "after.body contained repaired text but after.blocks retained pre-edit derived AST, including original global ACCEPT-final paragraph.",
+                                "impact":  "Durable before/after evidence was internally inconsistent; current bank source itself was correct.",
+                                "correction":  "Remove derived blocks from change log or regenerate them.",
+                                "verification":  "Re-read sockets-filtering after object\u0027s properties: id,title,body,illustrations; stale blocks removed. Current authored source authoritative."
+                            }
+                        ],
+    "semantic_review_notes":  [
+                                  "No other EN omission or change affecting solutions, options, prerequisites or linked teaching found in complete reading.",
+                                  "English occasionally sharpens an overbroad RU phrase without changing intended mechanism: ordinarily/eligible for OOM and permissions, kernel versus application memory for zombies, explicit IPv4/IPv6 PMTU distinction. These are compatible explanatory clarifications, not changed questions or keys.",
+                                  "All detected Cyrillic outside catalogue taxonomy is a retained program string/output literal (errexit-function, empty-test, exec-builtin, sigpipe-pipefail and article code examples). No untranslated narrative prose found.",
+                                  "Command flags, filenames, port/IP values, modes, signal names/numbers, exit statuses and literal shell outputs were checked during semantic reading. Comments translated; relevant executable command contents retained.",
+                                  "Three taxonomy fields deliberately retain Russian supplied catalogue names under author instruction; English title/topic titles/Skill prose and article content are translated.",
+                                  "Structural source comparison independently found 66 cards, 28 articles and 30 skills in each version with matching ordered IDs, levels, keys, option IDs, skill IDs and Theory lists; this supplements, not substitutes, semantic reading."
+                              ],
+    "article_ids_full_en_review":  [
+                                       "streams-redirection",
+                                       "shell-expansion",
+                                       "exit-status-errexit",
+                                       "subshells-environment",
+                                       "text-pipelines",
+                                       "safe-filenames",
+                                       "fhs-layout",
+                                       "inode-links",
+                                       "open-files-inode",
+                                       "disk-space-diagnosis",
+                                       "unix-permissions",
+                                       "dir-permissions",
+                                       "special-bits",
+                                       "privilege-delegation",
+                                       "posix-acl",
+                                       "signals",
+                                       "process-lifecycle",
+                                       "memory-and-load",
+                                       "systemd-units",
+                                       "systemd-dependencies",
+                                       "systemd-lifecycle",
+                                       "journald",
+                                       "systemd-timers",
+                                       "ip-routing",
+                                       "sockets-filtering",
+                                       "name-resolution",
+                                       "ssh-access",
+                                       "path-mtu"
+                                   ],
+    "topic_en_coverage":  {
+                              "shell":  12,
+                              "files":  10,
+                              "perms":  11,
+                              "processes":  10,
+                              "systemd":  12,
+                              "network":  11
+                          },
+    "incoming_rechecks":  {
+                              "shell-expansion":  [
+                                                      "word-splitting",
+                                                      "empty-test"
+                                                  ],
+                              "text-pipelines":  [
+                                                     "grep-count",
+                                                     "cut-vs-awk",
+                                                     "uniq-adjacent"
+                                                 ],
+                              "inode-links":  [
+                                                  "hardlink-rm",
+                                                  "symlink-relative"
+                                              ],
+                              "open-files-inode":  [
+                                                       "deleted-open",
+                                                       "mv-open-log",
+                                                       "copytruncate-sparse"
+                                                   ],
+                              "unix-permissions":  [
+                                                       "rwx-read",
+                                                       "umask-new",
+                                                       "chmod-x",
+                                                       "default-acl-umask"
+                                                   ],
+                              "posix-acl":  [
+                                                "acl-mask",
+                                                "default-acl-umask"
+                                            ],
+                              "process-lifecycle":  [
+                                                        "zombie",
+                                                        "exec-builtin",
+                                                        "pid1-signal",
+                                                        "ps-list",
+                                                        "simple-daemonize"
+                                                    ],
+                              "systemd-units":  [
+                                                    "enable-vs-start",
+                                                    "daemon-reload",
+                                                    "dropin-execstart",
+                                                    "mask-unit"
+                                                ],
+                              "systemd-dependencies":  [
+                                                           "wants-after",
+                                                           "requires-no-after"
+                                                       ],
+                              "journald":  [
+                                               "journal-volatile",
+                                               "journal-unit"
+                                           ],
+                              "sockets-filtering":  [
+                                                        "listen-loopback",
+                                                        "firewall-order",
+                                                        "dual-stack"
+                                                    ]
+                          },
+    "primary_sources":  "Previously checked primary sources retained from disclosed-result.json; no new broad source research or Linux execution required. systemd.unit and acl(5) support new translation observations.",
+    "documentation_impact":  "Bank-local notes now correctly separate author historical experiments, independent subject review, limited range and product acceptance. Change-log AST mismatch was corrected. Canonical TASK REPORT integration remains owner responsibility.",
+    "verdict":  "PASS: accepted factual and skill repairs rechecked; complete EN semantic translation passes after two local corrections. LIMITED-PURPOSE bank only: full adaptive range NOT_ESTABLISHED, retained prior-learning limitation explicitly accepted. No outstanding blocking subject/translation finding within this bounded scope.",
+    "limits":  [
+                   "Subject review is independent; translation was authored by main, not this reviewer.",
+                   "No empirical calibration or full 1-5 range acceptance.",
+                   "No fresh blindness after initial stage1; recheck is disclosed and targeted.",
+                   "No Linux runtime or parser/import/rendering acceptance claimed; source parity only.",
+                   "Prior P3 environment hardening suggestions remain optional and do not reopen accepted conventional defaults."
+               ],
+    "final_targeted_recheck":  [
+                                   "EN dir-x-no-r: no ACLs configured on described paths",
+                                   "EN requires-no-after Explanation: corresponding stop or restart",
+                                   "EN systemd-dependencies Requires table: corresponding stop/restart",
+                                   "RU/EN journald: size/age limit teaching restored and equivalent",
+                                   "Change-log after objects no longer contain stale blocks"
+                               ]
+}

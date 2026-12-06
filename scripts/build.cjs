@@ -81,6 +81,10 @@ function assemble() {
     }
     const files = JSON.parse(readText(path.join(root,'config/catalog.json')));
     const catalog = buildCatalog(files);
+    /** Escape data for an inline script without allowing imported text to close the element.
+     * @param {unknown} value - Build-time catalog or complete instruction text.
+     * @returns {string} JSON safe for the shell's inline script context.
+     */
     const serialize=value=>JSON.stringify(value).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029');
     html=html.replace('/* BUILD:CATALOG */',()=>serialize(catalog));
     html=html.replace('/* BUILD:INSTRUCTION */',()=>serialize(readText(path.join(root,'docs/lib/CARDS_INSTRUCTION.md'))));

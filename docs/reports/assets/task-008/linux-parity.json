@@ -1,0 +1,30 @@
+{
+  "hashes": {
+    "app/tests/linux-expert-ru.md": "b2a6411eafbb4edad37229027209200f3dc9227d0f3bd66933b0335939b0d118",
+    "app/tests/linux-expert-en.md": "7ae502230258aba26169fb1accf536b4db6871edc662ce3537217eddb151ddc5",
+    "app/tests/linux-expert.notes.md": "5a8570c30c4deb9f1538296e076aed400032e84220a66d571e96bfbb02cf1a35"
+  },
+  "structuralParity": "PASS",
+  "cards": 66,
+  "topics": 6,
+  "articles": 28,
+  "bashIniCodeParity": "PASS",
+  "codeFindings": [],
+  "cyrillicRemaining": [
+    "Компьютер",
+    "Работа с",
+    "Эксперт",
+    "после",
+    "проверка не прошла",
+    "конец",
+    "задан",
+    "пуст",
+    "завершился",
+    "Первая строка",
+    "дошли сюда",
+    "не выполнится",
+    "подготовка",
+    "сюда управление не вернётся"
+  ],
+  "scope": "Structure, bash/ini statements excluding translated comments, residual Cyrillic inventory. Semantic acceptance is separate independent critic evidence."
+}

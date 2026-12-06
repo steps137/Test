@@ -163,13 +163,13 @@ test('distributable is reproducible and embeds catalog metadata from validated s
  assert.equal(fs.readFileSync(path.join(root,'app/flashcards.html'),'utf8').replace(/\r\n?/g,'\n'),html);
  assert.ok(!/<script[^>]+src=|<link[^>]+href=["'](?!data:)|fetch\(/.test(html));
  const raw=html.match(/globalThis.FlashcardsCatalog = ([\s\S]*?);<\/script>/)[1];
- const catalog=JSON.parse(raw); const paths=JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8')).flatMap(entry=>entry.files);
+ const catalog=JSON.parse(raw); const config=JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8'));
  assert.equal(catalog.length,JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8')).length);
  for(let i=0;i<catalog.length;i++) {
   const variant=catalog[i].variants[catalog[i].baseLanguage];
   assert.equal(variant.source,fs.readFileSync(path.join(root,'app/tests',variant.filename),'utf8').replace(/\r\n?/g,'\n'));
   const parsed=core.parseDocument(variant.source); assert.deepEqual(catalog[i].metadata,parsed.metadata); assert.equal(catalog[i].count,parsed.cards.length);
-  assert.equal(variant.filename,variant.filename);
+  assert.equal(variant.filename,path.basename(config[i].files.find(file=>file.endsWith('-'+config[i].baseLanguage+'.md'))));
   assert.deepEqual(catalog[i].levels,[1,2,3,4,5].map(level=>parsed.cards.filter(card=>card.level===level).length));
   assert.equal(catalog[i].levels.reduce((a,b)=>a+b,0),catalog[i].count);
   for(const key of ['subject','topic','education_level'])assert.ok(catalog[i].metadata[key]);
