@@ -1,0 +1,105 @@
+{
+  "revision": "73b547aba881a9332cdf92a2f044807babc8179b",
+  "sha256": "9d8ac5384d5ff7bf079ba2e728692eb0bee9b82bc6bd805f5b35b1d893cbfee3",
+  "channel": "Nimbalyst nim-preview Chromium156/Electron45, DOM actions, not native",
+  "observations": {
+    "results": {
+      "summary": "Симметрия · Начальная школа. Answered 15 of 15 planned questions. Test completed. Independent: 15 (correct 15, errors 0, don’t know 0). With a hint: 0 (correct 0, errors 0, don’t know 0).",
+      "total": 15,
+      "unique": 15,
+      "trajectory": [
+        {
+          "id": "sym-on-axis",
+          "topic": "reflection",
+          "level": 1
+        },
+        {
+          "id": "sym-pair-test",
+          "topic": "reflection",
+          "level": 2
+        },
+        {
+          "id": "sym-tilted-pair",
+          "topic": "reflection",
+          "level": 3
+        },
+        {
+          "id": "sym-hidden-axis",
+          "topic": "reflection",
+          "level": 4
+        },
+        {
+          "id": "sym-forced-fourth-axis",
+          "topic": "reflection",
+          "level": 5
+        },
+        {
+          "id": "sym-half-turn",
+          "topic": "rotation",
+          "level": 1
+        },
+        {
+          "id": "sym-letter-turn",
+          "topic": "rotation",
+          "level": 2
+        },
+        {
+          "id": "sym-quarter-mark",
+          "topic": "rotation",
+          "level": 3
+        },
+        {
+          "id": "sym-turn-unknown",
+          "topic": "rotation",
+          "level": 4
+        },
+        {
+          "id": "sym-turn-board",
+          "topic": "rotation",
+          "level": 5
+        },
+        {
+          "id": "sym-border-pattern",
+          "topic": "symmetry-combinations",
+          "level": 1
+        },
+        {
+          "id": "sym-letter-axis",
+          "topic": "symmetry-combinations",
+          "level": 2
+        },
+        {
+          "id": "sym-complete-outline",
+          "topic": "symmetry-combinations",
+          "level": 3
+        },
+        {
+          "id": "sym-shape-axes",
+          "topic": "symmetry-combinations",
+          "level": 4
+        },
+        {
+          "id": "sym-undo-move",
+          "topic": "symmetry-combinations",
+          "level": 5
+        }
+      ],
+      "reviewOpen": true,
+      "authorLanguage": "ru",
+      "overview": "Симметрия · Начальная школа. Answered 15 of 15 planned questions. Test completed. Independent: 15 (correct 15, errors 0, don’t know 0). With a hint: 0 (correct 0, errors 0, don’t know 0)."
+    },
+    "diagnostic": {
+      "levelHidden": true,
+      "hintDisabled": true,
+      "theoryDisabled": true,
+      "explainDisabled": true,
+      "indicatorHidden": true,
+      "feedback": "Answer recorded. Review will be available at the end.",
+      "confirm": [
+        "Завершити проходження?",
+        "До підсумку увійдуть лише зафіксовані відповіді. Незавершене питання не враховується."
+      ],
+      "result": "Симметрия · Начальная школа. Дано відповідей: 1 з 3 запланованих питань. Тест завершено достроково. Самостійно: 1 (правильно 0, помилки 0, «Не знаю» 1). З підказкою: 0 (правильно 0, помилки 0, «Не знаю» 0)."
+    }
+  }
+}

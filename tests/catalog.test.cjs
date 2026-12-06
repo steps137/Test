@@ -138,12 +138,19 @@ test('import errors are structured and re-localize without replacing a prior ses
  n.get('ui-language').value='en';n.get('ui-language').dispatch('change');assert.match(n.get('import-error').textContent,/Could not load.*Line 1: expected/);assert.equal(JSON.stringify(ui.sessions[0]),before);
  n.get('ui-language').value='ua';n.get('ui-language').dispatch('change');assert.match(n.get('import-error').textContent,/Не вдалося.*Рядок 1/);
 });
+test('unstructured file failures with numeric DOMException codes are localized and preserve the active session',async()=>{
+ const ui=uiHarness(catalogFixtures()),n=ui.nodes;n.get('catalog-list').children[0].dispatch('click');await settle();n.get('settings').dispatch('submit');const before=JSON.stringify(ui.sessions[0]);
+ n.get('file').files=[{name:'unreadable-ru.md',size:10,arrayBuffer:()=>Promise.reject(Object.assign(new Error('private read error'),{code:8}))}];n.get('file').dispatch('change');await settle();
+ assert.equal(n.get('import-error').hidden,false);assert.match(n.get('import-error').textContent,/Не удалось прочитать или проверить файл/);
+ n.get('ui-language').value='en';n.get('ui-language').dispatch('change');assert.match(n.get('import-error').textContent,/The file could not be read or validated/);
+ assert.equal(JSON.stringify(ui.sessions[0]),before);
+});
 function catalogFixtures(){
  const source=fs.readFileSync(path.join(root,'tests/fixtures/legacy-v3.md'),'utf8');
  return [{subject:'Физика',topic:'Ядро',education_level:'Эксперт',title:'Тест 10',count:100},{subject:'Математика',topic:'Анализ',education_level:'Высшая школа',title:'Тест 2',count:2},{subject:'Математика',topic:'Алгебра',education_level:'Средняя школа',title:'Тест 1',count:10},{subject:'Математика',topic:'Алгебра',education_level:'Средняя школа',title:'Тест 1',count:10}].map((item,index)=>({metadata:item,count:item.count,filename:'test-'+index+'.md',levels:[item.count-2,0,1,0,1],source:source.replace('Геометрия — мини-пример','Набор '+index)}));
 }
 
-test('catalog handlers sort all nine columns both ways, keep stable ties, filter and count without import',()=>{
+test('catalog handlers sort all ten columns both ways, keep stable ties, filter and count without import',()=>{
  const catalog=catalogFixtures(),ui=uiHarness(catalog),rows=()=>ui.nodes.get('catalog-list').children;
  const collator=new Intl.Collator('ru',{numeric:true,sensitivity:'base'});
  for(const button of ui.sortButtons){

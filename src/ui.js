@@ -280,7 +280,7 @@
         } catch(error) {
             if(version!==importVersion) return false;
             const target=fromPaste && $('paste-dialog').open ? $('paste-error') : $('import-error');
-            write(target,m('loadError',[error?.code ? error : m('error.unexpected')]));
+            write(target,m('loadError',[messages.fromError(error)]));
             target.hidden=false; target.focus();
             write($('import-status'),m('retry'));
             fitPractice();

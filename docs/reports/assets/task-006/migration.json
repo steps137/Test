@@ -1,0 +1,28 @@
+{
+  "base": "95d65218ab2ad76beba375eab40d8244ef4e57f5",
+  "cards": 185,
+  "articles": 48,
+  "refs": 252,
+  "migrated": [
+    {
+      "file": "app/tests/geometry-ru.md",
+      "normalizedContentPreserved": true,
+      "sha256": "9d82bd3ee0aed3b7cc0923059f7392a2c688df568aa5158335fe7e1f17b71785"
+    },
+    {
+      "file": "app/tests/llm-agents-ru.md",
+      "normalizedContentPreserved": true,
+      "sha256": "5795f641170d4d3d7caa262b11edbfa1ef07ba5f058057ad9e990aba884e8124"
+    },
+    {
+      "file": "app/tests/quantum-mechanics-ru.md",
+      "normalizedContentPreserved": true,
+      "sha256": "8ceac84da937c08e1a6516c3f072d792b5d155294e6f5056531dc310acf7a5e8"
+    },
+    {
+      "file": "app/tests/symmetry-ru.md",
+      "normalizedContentPreserved": true,
+      "sha256": "0ba7a2c1d5761dfb97bb106668953fa3b3084f37142488a7bce6c8a81bcc40e2"
+    }
+  ]
+}

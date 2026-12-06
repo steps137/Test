@@ -329,13 +329,22 @@
      * @returns {Error} Error with code/params; no parser state is mutated.
      */
     function error(code,params=[]) {return Object.assign(new Error(translate(code,params,'ru')),descriptor(code,params));}
+    /** Normalize a caught failure without retaining browser internals or assuming its code is ours.
+     * @param {unknown} failure - Caught parser/file failure, including DOMException numeric codes.
+     * @returns {{code:string,params:Array}} Known validation descriptor or a generic read failure.
+     */
+    function fromError(failure) {
+        return typeof failure?.code==='string' && failure.code.startsWith('error.') && Object.hasOwn(strings,failure.code)
+            ? descriptor(failure.code,Array.isArray(failure.params)?failure.params:[])
+            : descriptor('error.unexpected');
+    }
     /** Format a caught failure; unstructured browser errors receive a localized generic message.
      * @param {unknown} failure - Caught parser/file failure.
      * @param {string} language - Interface language.
      * @returns {string} Safe user-facing error text.
      */
-    function formatError(failure,language) {return failure?.code&&Object.hasOwn(strings,failure.code)?translate(failure.code,failure.params,language):translate('error.unexpected',[],language);}
-    const api=Object.freeze({languages,htmlLanguage,initialLanguage,descriptor,translate,error,formatError});
+    function formatError(failure,language) {const message=fromError(failure);return translate(message.code,message.params,language);}
+    const api=Object.freeze({languages,htmlLanguage,initialLanguage,descriptor,translate,error,fromError,formatError});
     if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.FlashcardsMessages=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
 </script>
@@ -1604,7 +1613,7 @@
         } catch(error) {
             if(version!==importVersion) return false;
             const target=fromPaste && $('paste-dialog').open ? $('paste-error') : $('import-error');
-            write(target,m('loadError',[error?.code ? error : m('error.unexpected')]));
+            write(target,m('loadError',[messages.fromError(error)]));
             target.hidden=false; target.focus();
             write($('import-status'),m('retry'));
             fitPractice();

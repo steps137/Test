@@ -175,7 +175,7 @@ test('topic knowledge/streaks remain independent under mixed answers',()=>{
  assert.equal(s.summary().topics.find(t=>t.id==='triangles').correct,4);
 });
 
-test('adaptation clamps at both bounds, resets successful pairs, and summary keeps five zero groups',()=>{
+test('adaptation clamps after each answer and summary keeps five zero groups',()=>{
  const full={...deck,cards:Array.from({length:16},(_,i)=>({...deck.cards[0],id:'clamp-'+i,level:1+i%5})),topics:[{id:'triangles',title:'Треугольники',count:16}]};
  const s=new core.Session(full,{topicIds:['triangles'],length:16,mode:'learning'},random(1));
  const initial=s.summary();assert.deepEqual(initial.levels.map(group=>group.level),[1,2,3,4,5]);
