@@ -35,19 +35,15 @@
         $('footer-card').textContent=card ? 'ID карточки: '+card.id : '';
     }
 
-    /** Size practice to its content, capped at 780 CSS px and the available viewport.
-     * A 360 px viewport allowance keeps controls usable on short windows via page scrolling.
-     * Natural height is measured afresh so a shorter next question can shrink the frame.
+    /** Keep practice height stable between cards, capped at 780 CSS px.
+     * Reserve 48 px around the frame; preceding page sections remain accessible by scrolling.
+     * Short windows also scroll the page rather than shrink the frame below 460 px.
      */
     function fitPractice() {
         const frame=$('test');
         if(frame.hidden || !globalThis.innerHeight) return;
-        const maxHeight=780, minViewportSpace=360, bottomGap=24;
-        const top=frame.getBoundingClientRect().top+window.scrollY;
-        frame.style.height='auto';
-        const contentHeight=frame.getBoundingClientRect().height;
-        const availableHeight=Math.max(minViewportSpace,innerHeight-top-bottomGap);
-        frame.style.height=Math.min(contentHeight,availableHeight,maxHeight)+'px';
+        const maxHeight=780, minHeight=460, viewportGap=48;
+        frame.style.height=Math.min(maxHeight,Math.max(minHeight,innerHeight-viewportGap))+'px';
     }
 
     /** On narrow windows, put question and options in one scroll area above the same action footer.
