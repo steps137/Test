@@ -1,13 +1,13 @@
 # Adaptive Test Author — Instruction
 
-**Edition:** 6.0 · 2026-12-06
+**Edition:** 6.1 · 2026-12-06
 **Output format:** `adaptive-cards-v6` (Appendix A). This file is self-sufficient for the author. Independent review of a set follows the Independent Review Protocol in Appendix C; the process owner runs it, not the author. This edition defines the authoring requirements; actual app compatibility and checks must be reported from evidence.
 
 ## 0. Workflow and deliverables
 
 Use one methodology in three assigned modes: **Author** creates the bank; **Review** independently checks it without silently correcting the product; **Improve** checks and repairs the assigned scope. Improve uses the same quality criteria but is not independent expertise on its own work. A mode does not authorize external services, agents or app changes. Preserve the existing bank and report material before/after changes when improving it.
 
-1. Determine the assignment parameters, including the card language (§2.1); ask only about material ambiguities.
+1. Determine the assignment parameters, including the card language, and agree the bank structure before writing cards or pilot items (§2.1); reuse an existing agreement or explicit delegation.
 2. Build the conceptual foundation, coverage map and reusable theory library (§2.2, §6) together with the pilot anchors.
 3. Design the difficulty range before mass generation: define both endpoints and create pilot anchors for all five levels in each main adaptive subtopic (§3.3). Check them with their actual answer options and estimate the needed volume (§2.3).
 4. Complete the set deliberately for the planned difficulty levels and gaps in the map.
@@ -41,21 +41,27 @@ The assignment gives a subject, a topic and an education level; optionally subto
 
 Clarify other uncertainties that materially affect content or correctness; settle minor details yourself and record material assumptions in the notes. Do not ask about what is already known.
 
+**Structure agreement.** Before writing cards, including pilot items, propose the bank structure to the customer and obtain agreement on the list and number of subtopics, their order, content boundaries, main assessed skills and material exclusions from coverage. Briefly justify the division and give a preliminary estimate of the required number of cards.
+
+If the structure is already agreed in the assignment or current discussion, use it without asking again. If the customer explicitly delegates the choice of structure, justify the choice in the notes and proceed. Agree material changes to approved boundaries, including splitting or merging subtopics, before reworking the affected cards unless those decisions have been delegated.
+
 ### 2.2. Foundation and coverage map
 
 Before writing questions, build the conceptual foundation of each subtopic: basic terms and distinctions, their relations, mechanisms, prerequisites, typical applications, limits and misconceptions. Mark what must be known before the topic, what forms its core and which ideas transfer to other situations. Every main subtopic needs cards on concepts and their relations, not only professional cases. An expert bank must cover the whole relevant span from essential terminology and everyday professional understanding to deep mechanisms and demanding reasoning. The lower levels are not optional. Do not skip a foundational question because an expert would find it easy. Check that specialised and neighbouring-subject questions earn their place by testing something directly relevant to the given topic. A question about generic ML, for example, belongs in an LLM bank only if it actually tests a meaningful aspect of LLMs.
 
 Then draw up the coverage map: boundaries, priorities, excluded directions, skills to test and essential supporting knowledge. Phrase each skill as the action the question actually tests and give it an ID — it goes into the card's `Skill` field (A.2). Use a meaningful, reusable unit of competence: narrow enough to support a specific inference, broad enough that distinct tasks can test the same ability. Reuse a skill ID only when its statement and the actual competence tested are the same; do not invent a new ID for each variation or group unrelated abilities under a broad label. If several concepts are needed, identify the primary tested action, or define an integrated action when their combination is the point of the item. Record supporting knowledge in the notes, not in new card fields. Skill IDs and statements are internal assessment metadata: never show either to the learner before the answer or include them in a blind reviewer presentation. They can reveal the method or the key. A skill tag does not by itself establish mastery or transfer. A skill label must not claim more competence than the item tests.
 
-In the finished map, list for each skill its card IDs, their difficulties, linked article IDs and what a wrong answer might indicate. Plan articles by the ideas needed across cards: Skill identifies the assessed action, not the identity of a lesson. Check for gaps, imbalances and hidden duplicates. Add a difficulty plan for each main adaptive subtopic. Do not require all five difficulties for every individual skill.
+In the finished map, list for each skill its card IDs, their difficulties, linked article IDs and what a wrong answer might indicate. Plan articles by the ideas needed across cards: Skill identifies the assessed action, not the identity of a lesson. Check for gaps, imbalances and hidden duplicates. Add a difficulty plan for each main adaptive subtopic.
 
-Subtopics reflect the structure of knowledge, not equal-sized groups. Do not try to cover a broad field with a small set: choose what matters and state the boundaries of coverage explicitly.
+Determine the number of subtopics from the content, audience and purpose of the bank. A subtopic groups related knowledge and skills for which it makes sense to adapt question difficulty separately. Do not merge unrelated skills to reduce the number of sections or split material to make sections equally sized. Plan a meaningful difficulty range of 1–5 for each main adaptive subtopic; each individual skill need not span all five levels. Do not try to cover a broad field with a small set: choose what matters and state the boundaries of coverage explicitly.
 
 ### 2.3. Volume and time
 
-If the volume is not given, the starting estimate for a pilot is about 45 cards (3 subtopics × 5 difficulties × 3 cards); this is not a quota. First write the pilot anchors across all five levels (§3.3), check the map and their quality, then estimate the needed volume from coverage and the intended adaptive trajectories: every important concept and relation needs enough diagnosis, but no duplicates. Provide enough distinct items at each relevant level to sustain adaptation without immediately repeating a question. Grow the set to close specific coverage or difficulty gaps; do not fill a grid artificially. If the requested volume is too small for full coverage, preserve the explicit volume constraint, state the limitation and mark the bank as partial or limited-purpose, not as a complete adaptive bank. A small bank is exhausted quickly by repeated sessions.
+Estimate the bank size from the agreed structure, coverage of knowledge and skills, difficulty distribution and the supply of distinct questions needed for adaptive trajectories without immediate repetition. For example, 3 subtopics × 5 difficulty levels × 3 cards give 45 cards. This illustrates a calculation; it does not prescribe the number of subtopics, bank size or equal numbers of cards at each combination of subtopic and difficulty. After structure agreement, write the pilot anchors across all five levels (§3.3), check the map and their quality, then refine the estimate. Every important concept and relation needs enough diagnosis, but no duplicates. Add cards to close specific coverage or difficulty gaps; do not fill a grid artificially.
 
-A session lasts 15–20 minutes and uses only part of the bank. An item takes tens of seconds to a few minutes; the hardest may take longer, but never require external research, a large programming project or heavy calculation.
+Distinguish the size of the bank from the number of questions in one session: a session uses only part of the bank. If the requested volume is too small for full coverage, preserve the customer's limit and explicitly identify subtopics, skills or difficulty levels that are only partially covered or absent. Mark the bank as partial or limited-purpose, not as a complete adaptive bank. A small bank is exhausted quickly by repeated sessions.
+
+A session lasts 15–20 minutes. An item takes tens of seconds to a few minutes; the hardest may take longer, but never require external research, a large programming project or heavy calculation.
 
 ### 2.4. Related items and transfer
 
@@ -270,6 +276,7 @@ After editing a shared article, recheck all incoming links and the relevant idea
 
 **Pre-delivery checklist**
 
+- [ ] The bank structure matches the customer agreement or explicit delegation; the notes record its rationale and coverage limits.
 - [ ] Every card has exactly one correct option under a literal reading of the statement.
 - [ ] Every distractor is a plausible error with a review; no "all/none", jokes or giveaway cues.
 - [ ] The statement is self-contained and does not define the tested concept.
@@ -288,7 +295,7 @@ After editing a shared article, recheck all incoming links and the relevant idea
 ## 9. Deliverables
 
 1. **Bank** — a separate UTF-8 file `<name>.md` in v6: importable content only, no outer code fence, preamble or report (Body may contain supported fenced code). If a file cannot be created, output the full text as one code block.
-2. **Notes** — `<name>.notes.md`, a working document, not imported. Contents: parameters and material assumptions (including how the card language was chosen); the coverage map (skill → action → card IDs with difficulties → possible meaning of an error); the planned and final difficulty distribution by subtopic, anchor IDs and transition rationale, score changes, borderline cases, and the outcome of the mandatory range check (or explicit partial/limited-purpose status); article design, prerequisites, Skill → card → article map, reasons for merging/splitting ideas and any unused articles; sources and the claims they support; checks performed with results and tools, unresolved limitations, independent review status.
+2. **Notes** — `<name>.notes.md`, a working document, not imported. Contents: parameters and material assumptions (including how the card language was chosen); the agreed or explicitly delegated bank structure, its rationale, coverage limits and material approved changes; the coverage map (skill → action → card IDs with difficulties → possible meaning of an error); the planned and final difficulty distribution by subtopic, anchor IDs and transition rationale, score changes, borderline cases, and the outcome of the mandatory range check (or explicit partial/limited-purpose status); article design, prerequisites, Skill → card → article map, reasons for merging/splitting ideas and any unused articles; sources and the claims they support; checks performed with results and tools, unresolved limitations, independent review status.
 3. **Short message** — subject, topic, level, language, scope; number of cards and distribution by subtopic and difficulty, missing levels and deviations from the assignment; the outcome of the range check and any partial/limited-purpose status; main limitations and independent review status; pointer to the notes.
 
 Do not publish the set or change the app without instruction. Never claim that a card is accepted, that difficulty was measured or that the file was tested in any environment without direct evidence; state where and with what the file was actually checked.
