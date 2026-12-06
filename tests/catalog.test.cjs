@@ -4,16 +4,19 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {parseDocument,Session}=require('../src/core.js');
 const root=path.resolve(__dirname,'..');
 const files=JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8'));
-test('the catalog embeds exactly the four authorized migrated v5 banks',()=>{
+test('the catalog embeds exactly the four authorized migrated v6 banks',()=>{
  assert.deepEqual(files,['examples/geometry.md','examples/llm-agents.md','examples/quantum-mechanics.md','examples/symmetry.md']);
  const expected=[['Математика','Геометрия','Средняя школа'],['Компьютер','LLM и Агенты','Эксперт'],['Физика','Квантовая механика','Высшая школа'],['Математика','Симметрия','Начальная школа']];
  files.forEach((file,i)=>{
   const deck=parseDocument(fs.readFileSync(path.join(root,file),'utf8'));
-  assert.equal(deck.metadata.format,'adaptive-cards-v5');
+  assert.equal(deck.metadata.format,'adaptive-cards-v6');
   assert.deepEqual([deck.metadata.subject,deck.metadata.topic,deck.metadata.education_level],expected[i]);
   if(i===1) assert.ok(deck.cards.length>30,'LLM bank must grow beyond its original 30 cards');
   else assert.equal(deck.cards.length,[36,null,24,24][i]);
-  assert.ok(deck.cards.every(card=>card.skill?.id && card.skill.statement && card.theory && Array.isArray(card.illustrations)));
+  assert.ok(deck.cards.every(card=>card.skill?.id && card.skill.statement && card.theory===null && card.theoryRefs.length && Array.isArray(card.illustrations)));
+  const referenced=new Set(deck.cards.flatMap(card=>card.theoryRefs));
+  assert.equal(referenced.size,deck.theoryLibrary.length);
+  assert.ok(deck.theoryLibrary.every(article=>referenced.has(article.id)));
   const run=new Session(deck,{topicIds:deck.topics.map(t=>t.id),length:deck.cards.length,mode:'diagnostic'},()=>.37);
   while(!run.done){run.answer(null);run.next();}
   assert.equal(run.summary().total,deck.cards.length);
@@ -22,11 +25,12 @@ test('the catalog embeds exactly the four authorized migrated v5 banks',()=>{
  const llm=parseDocument(fs.readFileSync(path.join(root,files[1]),'utf8'));
  assert.deepEqual(llm.topics.map(t=>t.title),['LLM','Агентное программирование','Контекст и чат-боты']);
 });
-test('the canonical author instruction has importable complete v5 examples',()=>{
+test('the canonical author instruction has four importable complete v6 examples',()=>{
  const instruction=fs.readFileSync(path.join(root,'docs/lib/CARDS_INSTRUCTION.md'),'utf8').replace(/\r\n?/g,'\n');
- const examples=[...instruction.matchAll(/```markdown\n([\s\S]*?)\n```/g)];
- assert.ok(examples.length>0);
- for(const [,source]of examples){const deck=parseDocument(source);assert.equal(deck.metadata.format,'adaptive-cards-v5');assert.ok(deck.cards.length);}
+ const examples=[...instruction.matchAll(/````markdown\n([\s\S]*?)\n````/g)];
+ assert.equal(examples.length,4);
+ for(const [,source]of examples){const deck=parseDocument(source);assert.equal(deck.metadata.format,'adaptive-cards-v6');assert.ok(deck.cards.length);assert.ok(deck.theoryLibrary.length);}
+ assert.ok(examples.some(([,source])=>parseDocument(source).theoryLibrary.some(article=>article.illustrations.length>1)));
 });
 
 /** Exercise real UI event handlers against a minimal DOM; geometry/native input require browser QA.

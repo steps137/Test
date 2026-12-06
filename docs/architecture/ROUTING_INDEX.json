@@ -91,7 +91,7 @@
   "formats": [
     {
       "id": "markdown",
-      "label": "Markdown v5/v4/v3/v2",
+      "label": "Markdown v6/v5/v4/v3/v2",
       "aliases": []
     },
     {

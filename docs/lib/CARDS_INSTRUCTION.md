@@ -1,12 +1,14 @@
 # Adaptive Test Author — Instruction
 
-**Edition:** 5.5 · 2026-12-06
-**Output format:** `adaptive-cards-v5` (Appendix A). This file is self-sufficient for the author. Independent review of a set follows the Independent Review Protocol in Appendix C; the process owner runs it, not the author. This edition defines the authoring requirements; actual app compatibility and checks must be reported from evidence.
+**Edition:** 6.0 · 2026-12-06
+**Output format:** `adaptive-cards-v6` (Appendix A). This file is self-sufficient for the author. Independent review of a set follows the Independent Review Protocol in Appendix C; the process owner runs it, not the author. This edition defines the authoring requirements; actual app compatibility and checks must be reported from evidence.
 
 ## 0. Workflow and deliverables
 
+Use one methodology in three assigned modes: **Author** creates the bank; **Review** independently checks it without silently correcting the product; **Improve** checks and repairs the assigned scope. Improve uses the same quality criteria but is not independent expertise on its own work. A mode does not authorize external services, agents or app changes. Preserve the existing bank and report material before/after changes when improving it.
+
 1. Determine the assignment parameters, including the card language (§2.1); ask only about material ambiguities.
-2. Build the conceptual foundation and the coverage map (§2.2).
+2. Build the conceptual foundation, coverage map and reusable theory library (§2.2, §6) together with the pilot anchors.
 3. Design the difficulty range before mass generation: define both endpoints and create pilot anchors for all five levels in each main adaptive subtopic (§3.3). Check them with their actual answer options and estimate the needed volume (§2.3).
 4. Complete the set deliberately for the planned difficulty levels and gaps in the map.
 5. Compare and revise difficulty across the whole set; test the range against the mandatory acceptance criteria (§3.5).
@@ -45,7 +47,7 @@ Before writing questions, build the conceptual foundation of each subtopic: basi
 
 Then draw up the coverage map: boundaries, priorities, excluded directions, skills to test and essential supporting knowledge. Phrase each skill as the action the question actually tests and give it an ID — it goes into the card's `Skill` field (A.2). Use a meaningful, reusable unit of competence: narrow enough to support a specific inference, broad enough that distinct tasks can test the same ability. Reuse a skill ID only when its statement and the actual competence tested are the same; do not invent a new ID for each variation or group unrelated abilities under a broad label. If several concepts are needed, identify the primary tested action, or define an integrated action when their combination is the point of the item. Record supporting knowledge in the notes, not in new card fields. Skill IDs and statements are internal assessment metadata: never show either to the learner before the answer or include them in a blind reviewer presentation. They can reveal the method or the key. A skill tag does not by itself establish mastery or transfer. A skill label must not claim more competence than the item tests.
 
-In the finished map, list for each skill its card IDs, their difficulties and what a wrong answer might indicate. Check for gaps, imbalances and hidden duplicates. Add a difficulty plan for each main adaptive subtopic. Do not require all five difficulties for every individual skill.
+In the finished map, list for each skill its card IDs, their difficulties, linked article IDs and what a wrong answer might indicate. Plan articles by the ideas needed across cards: Skill identifies the assessed action, not the identity of a lesson. Check for gaps, imbalances and hidden duplicates. Add a difficulty plan for each main adaptive subtopic. Do not require all five difficulties for every individual skill.
 
 Subtopics reflect the structure of knowledge, not equal-sized groups. Do not try to cover a broad field with a small set: choose what matters and state the boundaries of coverage explicitly.
 
@@ -214,7 +216,19 @@ A card has three materials with different jobs: the hint points to the next step
 
 **Hint.** One or two sentences: recall a relation, consider a special case, isolate a quantity, rephrase, check an assumption. Leave the decisive step to the learner: do not name the answer, perform the key computation or give the tested definition. Check the hint together with the options — it must not reduce solving to matching words. If no useful hint is possible without revealing the answer, put `—`.
 
-**Theory.** A short self-contained piece of knowledge: the meaning of a concept, a mechanism, a key dependency, conditions and limits — usually one to three paragraphs depending on the audience. Do not stop at a rule's name or a bare formula, and do not retell the statement. Theory may reveal the answer directly — it is shown after the attempt — but do not make it part of the statement when the rule is what is tested.
+### Theory — a reusable library of educational articles
+
+Theory is a library inside the same bank. Each article has a stable local ID, a meaningful title, a formatted Body and its own Figures (A.7). A card's Theory field contains ordered references, not copied prose. Different cards, skills, difficulties and subtopics can use the same article; one card can need several articles. Design the library with the conceptual foundation and anchors. Identify semantic repetition and missing links, not just equal strings. Do not create one article per Skill or numerical variation. Split an extension only when it has a distinct learning purpose; minimising article count must not reduce explanatory sufficiency.
+
+Assume the reader has the bank's basic preparation, but may not know or may misunderstand this particular idea. Start from an accessible foothold, define unfamiliar terms and restore the missing connections. An article must make sense without the originating question or its options and without requiring an unseen article. Give brief prerequisite support or sufficient ordered references at card level. Do not copy exact answers of other cards using their numbers and wording.
+
+Explain the idea through a connected account: its meaning, a useful representation, how or why it works, how to apply it, and material conditions or limits where needed. These are resources for reasoning, not mandatory identical subheadings. A bare definition, formula, named rule or retold solution is insufficient when the learner needs a missing connection. Use a worked example, comparison, consequence or counterexample when it adds understanding; every article need not use every device. Mathematical constructions and short derivations, scientific models and their conditions, or engineering information flows should match the subject and audience. Do not introduce advanced prerequisites for decoration.
+
+Illustrations participate in reasoning. Squares on the sides of a right triangle show the meaning of Pythagoras; a valid rearrangement or short derivation additionally explains its basis. Do not call a picture of the claim a proof. Place each local figure where the text uses it, explain the important objects and relationships in prose, and check the actual rendering. Several figures may support successive steps of one article.
+
+Use connected short paragraphs, meaningful subheadings, selective emphasis, useful lists/tables, formulas and code only as supported by A.7. Composition follows the idea. Length is determined by a sufficient explanation of one idea: do not pad it, and do not omit essential transitions merely for brevity. There is no word or paragraph quota. Technical size limits protect import/rendering and are not pedagogical targets.
+
+Hint, Explanation and Errors keep their individual jobs. The solution remains understandable without opening the library; theory is optional and independently opened. Reading is not evidence of mastery: instructional benefit requires independent application in a new situation. Global libraries across banks, article version histories and prerequisite graphs are outside this format.
 
 **Solution (`Explanation` field).** Show why the key follows from the conditions: for a calculation, the essential intermediate values; for a conceptual item, the decisive argument, applicability condition or counterexample. Do not skip important steps or belabour the obvious. The solution is understandable without the theory but does not repeat it. End with the answer — a number with units or a clear statement — without referring to an option's letter, position or ID: options are shuffled.
 
@@ -226,13 +240,13 @@ The test of instructional quality is whether the person can, after the materials
 
 ## 7. Illustrations
 
-Use a figure when it helps pose the task, show essential relations or explain the solution. It tests subject knowledge, not the ability to parse a cluttered composition: keep only what is needed. One figure per target; gather related parts into its `shapes`.
+Use a figure when it helps pose the task, show essential relations or explain the solution. It tests subject knowledge, not the ability to parse a cluttered composition: keep only what is needed. One figure per card target; gather related parts into its `shapes`. An article can contain several local figures at separate explicit positions (A.7).
 
 **Legibility.** Design for a reference area of 300 × 300 CSS pixels; the whole figure block is at most 300 px tall. On a wider field the figure scales proportionally within that height, but everything essential must be readable in the reference area without zooming or scrolling; never stretch or crop essentials. Use the actual rendered scale for label spacing: the 0…100 coordinate field is not necessarily mapped to 300 px, because a renderer may crop the viewport to the occupied geometry or use a smaller graphic area. The current app limits the graphic area to 210 × 260 CSS px and keeps label text at 14 CSS px. As a preliminary estimate only, a full 100-unit field drawn at 300 px gives 3 px per unit; this estimate cannot guarantee fit. At scale s CSS px per coordinate unit, a measured text width w and height h require at least w/s and h/s coordinate units, plus margins. If measurement or preview is unavailable, use short labels, generous spacing and record the unverified rendering; do not treat a character-count rule as visual verification. Figures inside options are narrower: check them at the actual option width and limit labels to a few characters. Lines, points and arrows do not merge; labels do not cover anything significant; margins do not eat the useful area; proportions fit the content. If a figure is illegible at the needed size, simplify it or choose another representation.
 
 **Accuracy.** Positions, labels, quantities and notation agree with the statement and the key. Coordinates of exact constructions are checked; build reflections and rotations with the format's operations from the source figure. If sizes or angles cannot be judged from the figure, say "not to scale" in the question and state the needed numbers explicitly. For a graph, give the meaning of the axes, the range, units and scale when the answer depends on them.
 
-**Placement.** A figure belongs to the question, an option, the hint, the theory, the solution or an error review; constructions that reveal the solution belong only to materials shown after the attempt. Option figures are bound to option IDs and survive shuffling. The `description` field is the accessible description: it names the visible essential objects and relations without hinting at the answer. Essential data belong in the question or option text and in figure labels.
+**Placement.** A card figure belongs to the question, an option, the hint, the solution or an error review; theory illustrations belong to the article and are placed within its Body; constructions that reveal the solution belong only to materials shown after the attempt. Option figures are bound to option IDs and survive shuffling. The `description` field is the accessible description: it names the visible essential objects and relations without hinting at the answer. Essential data belong in the question or option text and in figure labels.
 
 **Colour.** Use colour to distinguish objects, groups, states or relations. If colour is part of the statement, show it directly: red as `red`, blue as `blue` (not `accent`, whose hue depends on the theme). Duplicate colour with labels, shape or line style, preserving the mathematical meaning. Colours are consistent across the card's figures, distinguishable in light and dark themes, and do not reveal the answer in the question or options.
 
@@ -246,11 +260,11 @@ Review the set as a subject expert, as a test designer and as a test taker.
 
 **Sources.** Check expert, contested and changeable claims against primary sources — original papers, official documentation, normative definitions, materials by the authors of methods, university courses; check the version when the answer depends on it. Basic mathematical rules may be checked by derivation. Never invent references, quotes, data or checks. If there is no reliable basis, replace the item or drop it with a stated reason; do not fill a quota with doubtful cards.
 
-**Methodology.** Questions are meaningful, within the level and varied; distractors are plausible. Try to guess the answer without knowing the tested principle. Hints do not reveal the answer; theory and solutions transfer. The comparative difficulty review and mandatory range check covered the whole set (§3.5).
+**Methodology.** Questions are meaningful, within the level and varied; distractors are plausible. Try to guess the answer without knowing the tested principle. Hints do not reveal the answer; the linked articles and solutions transfer. Read every article independently, check sufficient explanation and every incoming card link, remove avoidable semantic duplication, and distinguish an illustration from a proof. The comparative difficulty review and mandatory range check covered the whole set (§3.5).
 
-**Technical.** Format, field order, IDs, key and review references, skills, scores, formulas, limits, subject colours, card distribution, single card language. If a v5 parser is available, run the whole file through it; its absence is a limitation, not a passed check. Syntactic compatibility does not prove correctness.
+**Technical.** Format, field order, IDs, key and review references, skills, scores, formulas, limits, subject colours, card distribution, single card language. If a v6 parser is available, run the whole file through it; its absence is a limitation, not a passed check. Syntactic compatibility does not prove correctness.
 
-After editing a card, recheck its key, options, materials and affected relative difficulty; after substantial rework, compare the anchors again.
+After editing a shared article, recheck all incoming links and the relevant ideas for every linked card. After editing a card, recheck its key, options, materials and affected relative difficulty; after substantial rework, compare the anchors again.
 
 **Independent review** follows Appendix C and is not replaced by self-checking. Never call it done without an actual result; if it did not happen, the set's status is "author self-check; no independent review".
 
@@ -260,31 +274,32 @@ After editing a card, recheck its key, options, materials and affected relative 
 - [ ] Every distractor is a plausible error with a review; no "all/none", jokes or giveaway cues.
 - [ ] The statement is self-contained and does not define the tested concept.
 - [ ] The hint does not take the decisive step, the theory transfers, the solution never cites an option letter.
+- [ ] Each card has sufficient ordered local article references; every article is self-contained and adequately explained, with all figures placed and checked.
 - [ ] Every card has a meaningful skill; the coverage map in the notes matches the file, covers the conceptual foundation and excludes irrelevant specialised content.
 - [ ] The difficulty range was designed before full generation; anchors were checked against the final cards and scores compared within and across subtopics.
 - [ ] A full adaptive bank passes all four mandatory range criteria (§3.5); all five levels and all adjacent transitions are justified for each main adaptive subtopic. Otherwise the deficiency is explicit and the bank is not labelled full or ready for a full adaptive pilot.
 - [ ] Figures: labels sized by the rule, descriptions do not reveal the answer, colours from the statement are `red`/`blue`.
 - [ ] The whole bank is in one card language, confirmed or recorded as an assumption.
-- [ ] The file passed the v5 parser, or the notes say no parser was available.
+- [ ] The file passed the v6 parser, or the notes say no parser was available.
 - [ ] The notes and message separate "did" from "verified".
 
 **Limits of inference from answers.** A correct choice confirms solving this item with these options — not solving it without options, not practical skill, not mastery of the topic. A wrong choice suggests difficulty but does not establish its cause. Distinguish an independent answer, an answer after a hint and solving a new item after studying the materials. A short test does not precisely measure the overall boundary of knowledge.
 
 ## 9. Deliverables
 
-1. **Bank** — a separate UTF-8 file `<name>.md` in v5: importable content only, no code fences, preambles or reports. If a file cannot be created, output the full text as one code block.
-2. **Notes** — `<name>.notes.md`, a working document, not imported. Contents: parameters and material assumptions (including how the card language was chosen); the coverage map (skill → action → card IDs with difficulties → possible meaning of an error); the planned and final difficulty distribution by subtopic, anchor IDs and transition rationale, score changes, borderline cases, and the outcome of the mandatory range check (or explicit partial/limited-purpose status); sources and the claims they support; checks performed with results and tools, unresolved limitations, independent review status.
+1. **Bank** — a separate UTF-8 file `<name>.md` in v6: importable content only, no outer code fence, preamble or report (Body may contain supported fenced code). If a file cannot be created, output the full text as one code block.
+2. **Notes** — `<name>.notes.md`, a working document, not imported. Contents: parameters and material assumptions (including how the card language was chosen); the coverage map (skill → action → card IDs with difficulties → possible meaning of an error); the planned and final difficulty distribution by subtopic, anchor IDs and transition rationale, score changes, borderline cases, and the outcome of the mandatory range check (or explicit partial/limited-purpose status); article design, prerequisites, Skill → card → article map, reasons for merging/splitting ideas and any unused articles; sources and the claims they support; checks performed with results and tools, unresolved limitations, independent review status.
 3. **Short message** — subject, topic, level, language, scope; number of cards and distribution by subtopic and difficulty, missing levels and deviations from the assignment; the outcome of the range check and any partial/limited-purpose status; main limitations and independent review status; pointer to the notes.
 
 Do not publish the set or change the app without instruction. Never claim that a card is accepted, that difficulty was measured or that the file was tested in any environment without direct evidence; state where and with what the file was actually checked.
 
-# Appendix A. Format adaptive-cards-v5
+# Appendix A. Format adaptive-cards-v6
 
-v5 differs from v4 by English field headings, the `Skill` field, the removal of `caption`, the `\$` escape, labels accepting colour only, and the label text limit reduced from 32 to 24 characters. All five metadata fields are mandatory for v5, including user imports; v4 retains its original optional catalogue metadata for user imports. Importing requires a v5 parser. Field headings and reserved labels are fixed English format tokens and stay unchanged whatever the card language.
+V6 extends strict v5 with a local Theory Library, ordered article references and safe Markdown only in article Body. It retains English headings, Skill, all five metadata fields, the literal-dollar escape, v5 vector primitives and label restrictions. Old text does not acquire Markdown. A v6 parser is required. Field headings and reserved labels are fixed English tokens whatever the card language.
 
 ## A.1. File and metadata
 
-UTF-8 Markdown, at most 2 MiB. The first non-empty line is `---`, then flat metadata and a closing `---`. Required: `title`, `format: adaptive-cards-v5`, `subject`, `topic`, `education_level`. A value is a string of 1–200 characters: plain (no leading YAML special characters, no `: ` or ` #`), a JSON string in double quotes, or a single-quoted string with inner quotes doubled. No duplicates, unknown keys, comments, nesting, tags, anchors or multiline values. Keys are case-sensitive.
+UTF-8 Markdown, at most 2 MiB. The first non-empty line is `---`, then flat metadata and a closing `---`. Required: `title`, `format: adaptive-cards-v6`, `subject`, `topic`, `education_level`. A value is a string of 1–200 characters: plain (no leading YAML special characters, no `: ` or ` #`), a JSON string in double quotes, or a single-quoted string with inner quotes doubled. No duplicates, unknown keys, comments, nesting, tags, anchors or multiline values. Keys are case-sensitive.
 
 ## A.2. Topics and cards
 
@@ -299,7 +314,7 @@ Card fields, strictly in this order:
 | `### Options` | 2–6 lines `id \| text`; ID unique in the card, text 1–2000 characters; option texts are distinct after trimming. |
 | `### Answer` | One line: the ID of an existing option. |
 | `### Hint` | Text up to 12000 characters, or exactly `—` (no hint). |
-| `### Theory` | Non-empty text up to 12000 characters. |
+| `### Theory` | One line of 1–8 unique local article IDs, separated by exactly `, `, in reading order. |
 | `### Explanation` | Non-empty text, 1–12000 characters. |
 | `### Errors` | For each and only each wrong option, one line `id \| review` (1–2000 characters). |
 | `### Figures` | A strict JSON array (A.4); `[]` if there are no figures. |
@@ -308,15 +323,15 @@ The record separator is the first ` | `; later vertical bars are text. In multil
 
 ## A.3. Text and formulas
 
-Text is shown literally: HTML, Markdown and links are not processed. Mathematics goes in `$...$` (inline) or `$$...$$` (display); do not mix them within one formula. A literal dollar sign in text is `\$`, for example `Cost: \$5`. This escape is processed only in v5 ordinary text, outside formulas; inside formulas the listed math commands remain the only supported commands. Legacy versions keep their original dollar-delimiter semantics. A formula is non-empty, up to 1000 characters, nesting depth up to 20.
+Card text is shown literally: HTML, Markdown and links are not processed. Article Body follows A.7. Mathematics goes in `$...$` (inline) or `$$...$$` (display); do not mix them within one formula. A literal dollar sign in text is `\$`, for example `Cost: \$5`. This escape is processed in v6/v5 ordinary text, outside formulas; inside formulas the listed math commands remain the only supported commands. Legacy versions keep their original dollar-delimiter semantics. A formula is non-empty, up to 1000 characters, nesting depth up to 20.
 
-Supported: digits, Latin and Cyrillic letters, ordinary math symbols, groups `{...}`, superscript `^` and subscript `_` (at most one of each per atom; argument is an atom or a group), and the commands `\frac{}{}`, `\sqrt{}`, `\text{}` (plain text without braces or commands), `\pi`, `\alpha`, `\beta`, `\gamma`, `\theta`, `\Delta`, `\cdot`, `\times`, `\div`, `\pm`, `\le`, `\ge`, `\ne`, `\approx`, `\circ`, `\angle`, `\triangle`, `\infty`, `\parallel`, `\perp`, and spaces `\,` and `\;`. Write functions such as sin as plain text. An unknown command, empty argument or group, unpaired delimiter, extra braces, repeated sub- or superscript, or missing argument invalidates the whole document. Examples: `$S=\frac{ah}{2}$`, `$c=\sqrt{a^2+b^2}$`, `$$C=2\pi r$$`.
+Supported: digits, Latin and Cyrillic letters, ordinary math symbols, groups `{...}`, superscript `^` and subscript `_` (at most one of each per atom; argument is an atom or a group), and the commands `\frac{}{}`, `\sqrt{}`, `\text{}` (plain text without braces or commands), `\pi`, `\alpha`, `\beta`, `\gamma`, `\theta`, `\Delta`, `\cdot`, `\times`, `\div`, `\pm`, `\le`, `\ge`, `\ne`, `\approx`, `\circ`, `\angle`, `\triangle`, `\infty`, `\parallel`, `\perp`, plus `\vert` in v6 only, and spaces `\,` and `\;`. Write functions such as sin as plain text. An unknown command, empty argument or group, unpaired delimiter, extra braces, repeated sub- or superscript, or missing argument invalidates the whole document. Examples: `$S=\frac{ah}{2}$`, `$c=\sqrt{a^2+b^2}$`, `$$C=2\pi r$$`.
 
 ## A.4. Figures
 
 The figures block is one JSON array per card: up to 100000 characters, nesting depth up to 12, no comments, duplicate keys, fences or introductory text; 0–15 figures.
 
-A figure object has exactly `id`, `target`, `description`, `shapes`. `id` and `target` are unique within the card. Targets: `question`, `option:<id>`, `hint` (only if the hint is not `—`), `theory`, `explanation`, `error:<wrong option id>`. Question and option figures are shown with the item; the others only with their material. `description` is single-line text of 1–240 characters. Figure text contains no `<`, `>`, control characters, line breaks, HTML, URLs or code.
+A figure object has exactly `id`, `target`, `description`, `shapes`. `id` and `target` are unique within the card. Targets: `question`, `option:<id>`, `hint` (only if the hint is not `—`), `explanation`, `error:<wrong option id>`. Question and option figures are shown with the item; the others only with their material. `description` is single-line text of 1–240 characters. Figure text contains no `<`, `>`, control characters, line breaks, HTML, URLs or code.
 
 `shapes` holds 1–80 shapes with IDs unique in the figure. Coordinates run 0…100, x to the right, y up; a point is `[x,y]` of two finite numbers.
 
@@ -338,22 +353,40 @@ Constructions: `{"id":…,"type":"reflect","source":…,"axis":[[x1,y1],[x2,y2]]
 
 ## A.5. Compatibility
 
-The app reads strict v2 (difficulty 1–3, no hint, theory or figures), v3 (1–5, mandatory literal hint, `—` is ordinary text; no theory or figures) and v4 (like v5 but without a skill field, with a mandatory figure `caption`, without `\$`, and labels accept `dashed` and `strokeWidth` and up to 32 text characters; catalogue metadata remains optional for user imports). All older formats use Russian field headings (`Вопрос`, `Варианты`, `Ответ`, `Подсказка`, `Теория`, `Объяснение`, `Ошибки`, `Иллюстрации`). New banks are created in v5. Do not relabel older banks automatically: moving to v5 is a content revision that assigns skills. A reworked item keeps its ID; a replacement item gets a new one. Never convert old scores arithmetically — re-rate them by meaning.
+The app also reads strict v5: literal card Theory, no library or article references, and card figure target `theory` is valid; its Markdown stays literal and `\vert` is unsupported. V5 keeps English fields and mandatory metadata/Skill. The app reads strict v2 (difficulty 1–3, no hint, theory or figures), v3 (1–5, mandatory literal hint, `—` is ordinary text; no theory or figures) and v4 (like v5 but without a skill field, with a mandatory figure `caption`, without `\$`, and labels accept `dashed` and `strokeWidth` and up to 32 text characters; catalogue metadata remains optional for user imports). V2–v4 use Russian field headings (`Вопрос`, `Варианты`, `Ответ`, `Подсказка`, `Теория`, `Объяснение`, `Ошибки`, `Иллюстрации`). New banks are created in v6. Do not relabel older banks automatically: moving from v2–v4 to v6 assigns skills and designs articles; moving from v5 designs the article library. A reworked item keeps its ID; a replacement item gets a new one. Never convert old scores arithmetically — re-rate them by meaning.
 
 ## A.6. Display of materials
 
-The v5 app contract is as follows; claim implementation or acceptance only after checking the actual app. In learning mode the hint is available before answering and after a wrong or unknown answer; after a correct submitted answer it is disabled. Theory and solution are available after the attempt. In diagnostic mode materials appear only in the results. Opening an available hint before submission marks the current attempt as assisted, while leaving the selected option, current score, target difficulty and success streak unchanged. On submission, an assisted answer is included in attempted/correct/wrong/unknown totals and visibly identified, but excluded from the separate independent-answer statistics; it neither raises nor lowers target difficulty nor changes the existing success streak. An independent wrong/unknown answer retains the normal downward adaptation. Opening materials after an answer or in results never changes that recorded answer's independence. These attempt rules apply across supported bank versions; the v5 file does not store a learner's attempt state. Skill IDs/statements are not rendered before answering, and skill-based related-item selection is not required by this format. The hint window shows only the hint and its figure; the theory window only the theory and its figures, without the question. If the app rejects a file, do not guess a fix: report the exact error and confirm the schema with the app owner.
+The v6 app contract is as follows; claim implementation or acceptance only after checking the actual app. In learning mode the hint is available before answering and after a wrong or unknown answer; after a correct submitted answer it is disabled. Theory and solution are available after the attempt. In diagnostic mode materials appear only in the results. Opening an available hint before submission marks the current attempt as assisted, while leaving the selected option, current score, target difficulty and success streak unchanged. On submission, an assisted answer is included in attempted/correct/wrong/unknown totals and visibly identified, but excluded from the separate independent-answer statistics; it neither raises nor lowers target difficulty nor changes the existing success streak. An independent wrong/unknown answer retains the normal downward adaptation. Opening materials after an answer or in results never changes that recorded answer's independence. These attempt rules apply across supported bank versions; the bank file does not store a learner's attempt state. Skill IDs/statements are not rendered before answering, and skill-based related-item selection is not required by this format. The hint window shows only the hint and its figure; the theory window opens one article directly or shows an ordered list for several links, with a return-to-list route. Titles and content are absent from DOM until access is allowed. Article navigation, closing and reopening leave the answer and adaptation unchanged. Legacy v5/v4 show their own literal theory and figures, without the question. If the app rejects a file, do not guess a fix: report the exact error and confirm the schema with the app owner.
+
+## A.7. Theory Library and Body grammar
+
+After the final card, write exactly one terminal section `# Theory Library`. It contains 1–200 articles. Each article has `## article-id | Title` (title 1–200 characters), then exactly `### Body`, its text, `### Figures`, and a strict JSON array. No topic or card follows the library. Article IDs use the normal ID grammar and are unique in a separate article namespace. References are local, ordered and duplicate-free. Resolve every reference after reading the entire document; any failure rejects the bank before active state changes. Unused articles are permitted but must be justified in notes.
+
+Body has 1–12000 characters. The existing 2 MiB whole-file, formula and figure limits remain. Up to 4000 AST nodes (the parser's block/inline records and arrays), inline emphasis depth 4, 200 articles and 8 references per card are technical bounds, not recommended lesson lengths. An article owns up to 15 figures. Each figure has exactly `id, description, shapes`, without target/caption, and uses A.4 geometry. IDs are unique inside the article, not across the whole bank. Use a standalone line `![figure:local-id]` to place each figure exactly once. Unknown, repeated or missing placements are errors. Card target theory is forbidden in v6; legacy v5 retains it.
+
+Supported Body Markdown is deliberately bounded:
+
+- Blank-line-separated paragraphs; ordinary newlines within a paragraph become spaces. Internal headings are only `#### Title`, `##### Title`, `###### Title`.
+- Paired `**strong**` and `*emphasis*`; unmatched markers are literal. Runs of three or more stars are literal; nested emphasis uses separate markers with text between them. Code and formulas are opaque to emphasis.
+- Flat bullet lines `- text` or numbered lines starting at `1. text` and continuing consecutively. No indented or nested blocks.
+- Quotes use `> text`; consecutive quote lines form one block. Nested quotes are rejected.
+- Tables have outer pipes on every row: `| A | B |`, a same-width separator `| --- | --- |`, then equal-width data rows. At most 20 columns and 200 data rows. Alignment colons are unsupported. A literal pipe cannot occur inside a cell, even in code; use the supported formula command `\vert` where suitable.
+- Inline code uses one pair of backticks on one line, with nonempty content. Fenced code opens with at least three identical backticks or tildes and an optional simple language name (letters/digits/hyphens). Its closing fence is exactly the same delimiter, without text. Everything inside is literal, including dollars, headings and figure markers. Code is never executed.
+- Formulas use A.3, with display formulas allowed to span lines. Code/figure/heading markers inside a formula do not become structure; invalid math is still rejected. Outside code, malformed formula delimiters reject the document.
+
+Article field markers and headers inside fenced code or a display formula do not terminate Body. The exact unprotected `### Figures` ends it. Other structural headings #–###, `---`, malformed fences/tables/figure markers and nested/indented blocks are rejected. Unsupported inline syntax, links, remote images and raw HTML remain literal text: no HTML/SVG/CSS parsing, clickable resource or external request is created. Content uses only permitted DOM nodes and validated formulas/vectors. Errors identify the article/card and a line or Body-relative location; they preserve the previously active bank, answers and source name. Tables, code and long formulas scroll within the dialog.
 
 # Appendix B. Samples
 
-Three complete banks of different levels (one set, one level). The card language here is Russian while the format tokens are English: tokens never follow the card language. These are samples of syntax and quality, not ready-made sets. The sample keys are justified by direct calculation or reasoning from the stated conditions. Figure rendering was not verified.
+Four complete syntax banks of different levels (one set, one level). The card language here is Russian while the format tokens are English: tokens never follow the card language. These are samples of syntax and quality, not ready-made sets. The sample keys are justified by direct calculation or reasoning from the stated conditions. Actual rendered verification is reported separately from import checks. These tiny examples do not meet the volume/range requirements of a full bank.
 
 ## B.1. Middle school: calculation with a figure
 
-```markdown
+````markdown
 ---
-title: "Геометрия — образец v5"
-format: adaptive-cards-v5
+title: "Геометрия — образец v6"
+format: adaptive-cards-v6
 subject: "Математика"
 topic: "Геометрия"
 education_level: "Средняя школа"
@@ -374,7 +407,7 @@ b
 ### Hint
 Рассмотрите треугольник, на который диагональ делит квадрат. Какие его стороны равны?
 ### Theory
-Площадь квадрата равна квадрату стороны. Диагональ делит квадрат на два прямоугольных треугольника с равными катетами, и по теореме Пифагора квадрат диагонали равен сумме квадратов двух сторон, то есть удвоенной площади. Поэтому площадь квадрата — половина квадрата диагонали, и длину стороны вычислять не нужно.
+square-area, pythagorean-theorem
 ### Explanation
 Обозначим сторону через a. По теореме Пифагора $10^2=a^2+a^2$, откуда $a^2=100/2=50$. Площадь квадрата равна 50 см².
 ### Errors
@@ -383,14 +416,61 @@ c | Такой результат получается, если принять 
 d | Множитель $\sqrt{2}$ связывает длины диагонали и стороны; для их квадратов, то есть площадей, нужен множитель 2.
 ### Figures
 [{"id":"square-picture","target":"question","description":"Квадрат с диагональю, соединяющей противоположные вершины; у диагонали подпись 10 см.","shapes":[{"id":"frame","type":"polygon","points":[[20,20],[80,20],[80,80],[20,80]],"strokeWidth":2.5},{"id":"diagonal","type":"line","from":[20,20],"to":[80,80],"color":"accent"},{"id":"length","type":"label","at":[42,60],"text":"10 см"}]}]
-```
+
+# Theory Library
+## square-area | Площадь квадрата и его диагональ
+### Body
+Площадь измеряет, сколько единичных квадратов покрывает фигуру. У квадрата со стороной $a$ в каждом ряду $a$ единиц и столько же рядов, поэтому $S=a^2$. Для нецелых сторон тот же смысл сохраняется при дроблении единицы.
+
+Диагональ соединяет противоположные вершины. Она делит квадрат на два равных прямоугольных треугольника, у каждого оба катета равны стороне квадрата. Поэтому квадрат диагонали равен сумме двух одинаковых квадратов стороны: $d^2=2a^2$, откуда $S=\frac{d^2}{2}$. Величина $d$ — длина, $S$ — площадь; их нельзя подменять друг другом.
+
+| Что известно | Что вычисляем |
+| --- | --- |
+| Сторона $a$ | $S=a^2$ |
+| Диагональ $d$ | $S=d^2/2$ |
+
+Например, при диагонали 8 мм площадь равна 32 квадратным миллиметрам. Это не общая формула площади прямоугольника: его стороны могут быть различными, и одна диагональ не определяет площадь.
+### Figures
+[]
+
+## pythagorean-theorem | Почему складываются квадраты катетов
+### Body
+Прямой угол — угол в четверть оборота. Стороны, которые его образуют, называют **катетами**; противоположную сторону — **гипотенузой**. Обозначим катеты $a,b$, гипотенузу $c$.
+
+#### Сначала смысл, затем основание
+На каждой стороне можно построить квадрат. Теорема Пифагора говорит, что сумма площадей двух квадратов на катетах равна площади квадрата на гипотенузе: $a^2+b^2=c^2$. Квадраты на рисунке показывают, какие площади сравниваются. Сам рисунок ещё не доказывает равенство.
+
+![figure:squares]
+
+Для обоснования уложим четыре одинаковых прямоугольных треугольника в квадрат со стороной $a+b$. Между ними остаётся квадрат: его стороны равны $c$, а углы прямые, поскольку два острых угла исходного треугольника вместе дают прямой угол.
+
+![figure:dissection]
+
+Площадь большого квадрата равна $(a+b)^2$. Четыре треугольника занимают $4\cdot\frac{ab}{2}=2ab$. Поэтому оставшаяся площадь $c^2=(a+b)^2-2ab=a^2+b^2$. Теперь равенство следует из подсчёта одной и той же площади двумя способами.
+
+#### Как применять и когда остановиться
+Если катеты равны 7 и 24, квадрат гипотенузы равен $49+576=625$, а сама длина равна 25. Для неизвестного катета нужно вычесть из $c^2$ квадрат известного катета и лишь затем извлечь корень.
+
+- Сначала найдите прямой угол и гипотенузу.
+- Сопоставьте обозначения с рисунком, а не с порядком чисел.
+- Проверьте единицы: квадрат длины имеет единицы площади.
+
+> Равенство квадратов относится к прямоугольному треугольнику. Для произвольного треугольника этой предпосылки нет.
+
+| Неизвестная сторона | Первое действие |
+| --- | --- |
+| Гипотенуза $c$ | Сложить $a^2+b^2$ |
+| Катет $b$ | Вычесть $c^2-a^2$ |
+### Figures
+[{"id":"squares","description":"Квадраты на катетах a, b и гипотенузе c прямоугольного треугольника.","shapes":[{"id":"triangle","type":"polygon","color":"ink","dashed":false,"strokeWidth":1.5,"fill":"none","points":[[40,40],[64,40],[40,72]]},{"id":"a-square","type":"polygon","color":"blue","dashed":false,"strokeWidth":1.5,"fill":"none","points":[[40,40],[64,40],[64,16],[40,16]]},{"id":"b-square","type":"polygon","color":"red","dashed":false,"strokeWidth":1.5,"fill":"none","points":[[40,40],[40,72],[8,72],[8,40]]},{"id":"c-square","type":"polygon","color":"ink","dashed":false,"strokeWidth":1.5,"fill":"soft","points":[[64,40],[40,72],[72,96],[96,64]]},{"id":"a-name","type":"label","color":"blue","at":[52,28],"text":"a²"},{"id":"b-name","type":"label","color":"red","at":[24,56],"text":"b²"},{"id":"c-name","type":"label","color":"ink","at":[68,68],"text":"c²"}]},{"id":"dissection","description":"Четыре равных треугольника в большом квадрате оставляют в центре квадрат на гипотенузе.","shapes":[{"id":"outer","type":"polygon","color":"ink","dashed":false,"strokeWidth":1.5,"fill":"none","points":[[15,15],[85,15],[85,85],[15,85]]},{"id":"inner","type":"polygon","color":"ink","dashed":false,"strokeWidth":1.5,"fill":"soft","points":[[45,15],[85,45],[55,85],[15,55]]},{"id":"left-name","type":"label","color":"ink","at":[30,9],"text":"a"},{"id":"right-name","type":"label","color":"ink","at":[65,9],"text":"b"},{"id":"center-name","type":"label","color":"ink","at":[50,50],"text":"c²"}]}]
+````
 
 ## B.2. Expert: conceptual item on model selection
 
-```markdown
+````markdown
 ---
-title: "Оценка моделей — образец v5"
-format: adaptive-cards-v5
+title: "Оценка моделей — образец v6"
+format: adaptive-cards-v6
 subject: "Компьютер"
 topic: "Машинное обучение"
 education_level: "Эксперт"
@@ -411,9 +491,7 @@ a
 ### Hint
 Какую роль отложенная выборка сыграла в этом процессе: только измерения или ещё и выбора?
 ### Theory
-Выбор модели по измеренному качеству на конечной выборке использует информацию этой выборки даже без обучения на ней весов. Если оценки содержат случайные ошибки, отбор по максимуму может предпочитать варианты, которым повезло со случайными особенностями данных. Это один из источников оптимистического смещения оценки качества («проклятие победителя»). Его величина зависит от неопределённости оценок, различий между моделями и зависимости их ошибок; она не обязана расти при каждом добавлении конфигурации. Например, копии одной модели дают одинаковые оценки и не создают дополнительного эффекта отбора.
-
-Для независимой оценки именно выбранной модели зафиксируйте её и используйте новую репрезентативную выборку, не участвовавшую в отборе. Вложенная перекрёстная проверка может оценивать процедуру обучения и выбора, но не заменяет автоматически независимую оценку конкретного уже обученного экземпляра.
+selection-evaluation
 ### Explanation
 Результаты на отложенной выборке определили, какую конфигурацию выбрали. Поэтому эта выборка не является независимой от решения о выборе модели. Значение 0,91 может содержать эффект отбора по случайным особенностям данных; из условия нельзя установить величину или знак ошибки этой конкретной оценки. Для поставленной цели нужна новая независимая проверка фиксированной модели. Значение 0,91 — оценка на данных отбора, а не результат такой проверки.
 ### Errors
@@ -422,16 +500,27 @@ c | Эффект отбора не требует, чтобы конфигура
 d | Здесь оценивают фиксированную обученную модель, а не гипотетическую модель, обученную на большем числе примеров. Недостаток обучающих данных не устанавливает, что оценка 0,91 занижена.
 ### Figures
 []
-```
+
+# Theory Library
+## selection-evaluation | Почему отбор меняет независимость оценки
+### Body
+Оценка качества на конечной выборке содержит случайную составляющую. Если выбрать максимум из многих оценок, можно предпочесть вариант, которому повезло именно на этих данных. Это похоже на отбор самого удачного результата из повторных шумных измерений: часть преимущества может относиться к шуму, а не к объекту.
+
+Выбор модели по измеренному качеству на конечной выборке использует информацию этой выборки даже без обучения на ней весов. Если оценки содержат случайные ошибки, отбор по максимуму может предпочитать варианты, которым повезло со случайными особенностями данных. Это один из источников оптимистического смещения оценки качества («проклятие победителя»). Его величина зависит от неопределённости оценок, различий между моделями и зависимости их ошибок; она не обязана расти при каждом добавлении конфигурации. Например, копии одной модели дают одинаковые оценки и не создают дополнительного эффекта отбора.
+
+Для независимой оценки именно выбранной модели зафиксируйте её и используйте новую репрезентативную выборку, не участвовавшую в отборе. Вложенная перекрёстная проверка может оценивать процедуру обучения и выбора, но не заменяет автоматически независимую оценку конкретного уже обученного экземпляра.
+### Figures
+[]
+````
 
 ## B.3. Primary school: colours from the statement
 
 The top circles are coloured as in the statement and labelled К and С; the bottom ones are unfilled and marked "?". The figure reveals neither the bottom colouring nor the answer.
 
-```markdown
+````markdown
 ---
-title: "Симметрия — цветной образец v5"
-format: adaptive-cards-v5
+title: "Симметрия — цветной образец v6"
+format: adaptive-cards-v6
 subject: "Математика"
 topic: "Симметрия"
 education_level: "Начальная школа"
@@ -452,7 +541,7 @@ c
 ### Hint
 Сначала найдите, куда при пол-обороте попадает каждый верхний кружок. Потом подумайте, какие линии делят квадрат пополам так, что угловые кружки переходят в угловые.
 ### Theory
-Поворот и отражение — разные движения: узор может совпадать с собой при повороте и не иметь некоторых осей. У цветного узора ось должна переводить каждый кружок в кружок того же цвета, поэтому осей бывает меньше, чем у той же фигуры без раскраски. У квадрата без раскраски четыре оси: две через середины противоположных сторон и две диагонали.
+whole-pattern, mirror, turn
 ### Explanation
 При пол-обороте верхний левый кружок попадает на место нижнего правого, поэтому нижний правый красный; верхний правый попадает на место нижнего левого, поэтому нижний левый синий. Вертикальная линия меняет местами верхние кружки — красный и синий, значит, она не ось. Горизонтальная меняет местами красный верхний левый и синий нижний левый — тоже не ось. Диагональ из верхнего левого угла в нижний правый оставляет на месте оба красных и меняет местами два синих — это ось. Другая диагональ оставляет на месте оба синих и меняет местами два красных — тоже ось. Осей симметрии две.
 ### Errors
@@ -461,15 +550,205 @@ b | Одна диагональ найдена верно, но вторая д�
 d | Четыре оси у квадрата без учёта цвета. Вертикальная и горизонтальная линии меняют местами красный и синий кружки, поэтому осями цветного узора не являются.
 ### Figures
 [{"id":"colors","target":"question","description":"Четыре кружка в углах квадрата: верхний левый красный с меткой К, верхний правый синий с меткой С, нижние два не закрашены и отмечены знаком вопроса.","shapes":[{"id":"ul","type":"circle","center":[30,70],"radius":9,"strokeWidth":2.5,"color":"red","fill":"red"},{"id":"ur","type":"circle","center":[70,70],"radius":9,"strokeWidth":2.5,"color":"blue","fill":"blue"},{"id":"ll","type":"circle","center":[30,30],"radius":9,"strokeWidth":2.5},{"id":"lr","type":"circle","center":[70,30],"radius":9,"strokeWidth":2.5},{"id":"red-mark","type":"label","at":[30,86],"text":"К"},{"id":"blue-mark","type":"label","at":[70,86],"text":"С"},{"id":"unknown-l","type":"label","at":[30,30],"text":"?"},{"id":"unknown-r","type":"label","at":[70,30],"text":"?"}]}]
-```
 
+# Theory Library
+## whole-pattern | Симметрия относится ко всему узору
+### Body
+Когда говорят «рисунок совпал», совпасть должны все важные признаки: контур, положение частей, цвет, отверстия и метки. Пустой квадрат и такой же квадрат с рисунком внутри могут иметь разное число симметрий. Название фигуры или буквы не заменяет проверку её точного начертания.
+
+Удобно выбирать одну заметную деталь и искать, куда она обязана перейти. При отражении ищут зеркальную пару; при половине оборота — противоположное место относительно центра. Если там другая деталь или другой цвет, совпадения нет, даже если внешний контур подошёл.
+
+#### Как достраивать без лишних деталей
+Отметьте все места, в которые переходят уже имеющиеся части при каждом требуемом движении. Добавляйте недостающие пары, затем проверьте добавленные детали теми же движениями. Некоторые точки уже лежат на оси или в центре: для них не нужна новая отдельная копия в том же месте. Это помогает найти наименьшее дополнение.
+
+В симметричном ряду сравнивают места на одинаковом расстоянии от середины. Центральный рисунок также должен совпадать с собственным отражением. Если по краям стоят одинаковые картинки, а середина не подходит, весь ряд ещё не симметричен.
+
+Осевая и поворотная симметрия — разные требования. Узор может совпасть после половины оборота, но не после отражения, или наоборот. Если нужны две симметрии, проверяют обе отдельно. Для разноцветного узора переносить только форму без цвета нельзя, когда цвет включён в условие.
+### Figures
+[]
+
+## mirror | Как найти зеркальную пару
+### Body
+Представьте зеркало, стоящее на клетчатом листе. Точка и её отражение находятся по разные стороны зеркала, но одинаково далеко от него. Если соединить их, зеркало пересечёт этот отрезок посередине и под прямым углом. Так можно проверить пару, даже если рисунок выглядит необычно.
+
+![figure:mirror-pair]
+
+На рисунке A и B — зеркальная пара относительно линии l. Пунктир показывает одинаковое расстояние до зеркала. При вертикальном зеркале точка остаётся в том же ряду, но меняется левая и правая сторона. При горизонтальном зеркале сохраняется место по горизонтали, а верх меняется с низом. Точка прямо на зеркале остаётся на месте: расстояние до него равно нулю.
+
+#### От одной точки к фигуре
+Чтобы отразить узор, находят пару для каждой его точки или клетки. Размеры, длины и соседство сохраняются. Но отражение не является обычным сдвигом: у стрелки, буквы или ступеньки может поменяться направление «лево–право».
+
+Например, если клетка стоит на три клетки выше горизонтального зеркала, её пара будет на три клетки ниже в том же столбце. Сначала определите зеркало, затем считайте расстояние поперёк него. При наклонном зеркале считать только строки или только столбцы недостаточно: одинаковым должно быть кратчайшее расстояние до линии.
+
+**Ось симметрии** — такое зеркало, которое совмещает весь узор с ним самим. Равенство двух площадей по сторонам линии ещё не доказывает этого. Проверьте каждую характерную деталь и границу, а не только одну удачно совпавшую точку.
+### Figures
+[{"id":"mirror-pair","description":"Точки A и B на одинаковом расстоянии по разные стороны вертикального зеркала l.","shapes":[{"id":"axis","type":"line","color":"ink","dashed":false,"strokeWidth":1.5,"from":[50,15],"to":[50,85]},{"id":"a","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[25,55]},{"id":"b","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[75,55.000000000000014]},{"id":"distance","type":"line","color":"ink","dashed":true,"strokeWidth":1.5,"from":[25,55],"to":[75,55]},{"id":"an","type":"label","color":"ink","at":[25,66],"text":"A"},{"id":"bn","type":"label","color":"ink","at":[75,66],"text":"B"},{"id":"ln","type":"label","color":"ink","at":[55,90],"text":"l"}]}]
+
+## turn | Поворот: центр, направление и часть оборота
+### Body
+При повороте каждая точка движется вокруг одного **центра** и остаётся от него на прежнем расстоянии. Сам центр остаётся неподвижным. Поэтому перед поворотом нужно знать три вещи: центр, направление и величину поворота. Без них команда «поверни» не определяет новый рисунок.
+
+![figure:turn-pair]
+
+На рисунке A поворачивается вокруг O на четверть оборота против часовой стрелки и попадает в B. Пунктирные отрезки OA и OB равны. Конец отрезка нельзя просто сдвинуть вверх: поворачивается его направление, а не только место на листе.
+
+#### Части полного круга
+Четверть оборота — один из четырёх одинаковых поворотов, из которых получается полный круг. Половина — два таких поворота. При половине оборота образ лежит напротив исходной точки, а центр — посередине между ними. Если поменять местами центр и движущуюся точку, получится другое место: эти роли не взаимозаменяемы.
+
+Несколько поворотов вокруг одного центра удобно выполнять по очереди, следя за одной меткой. Два поворота на четверть в одну сторону дают половину. Если направления разные, один поворот может отменить другой. Для разных центров это простое сложение частей оборота уже не описывает всё движение.
+
+Фигура имеет поворотную симметрию, когда после указанного поворота совпадает со своим прежним местом. Совпадение одного контура недостаточно, если внутри есть цвет или метка. Проверять надо весь рисунок.
+### Figures
+[{"id":"turn-pair","description":"Поворот точки A вокруг O на четверть оборота против часовой стрелки приводит к точке B.","shapes":[{"id":"o","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,50]},{"id":"a","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[80,50]},{"id":"b","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,80]},{"id":"oa","type":"line","color":"ink","dashed":true,"strokeWidth":1.5,"from":[50,50],"to":[80,50]},{"id":"ob","type":"line","color":"ink","dashed":true,"strokeWidth":1.5,"from":[50,50],"to":[50,80]},{"id":"arc","type":"arc","color":"ink","dashed":false,"strokeWidth":1.5,"center":[50,50],"radius":20,"start":0,"end":90},{"id":"on","type":"label","color":"ink","at":[43,43],"text":"O"},{"id":"an","type":"label","color":"ink","at":[86,50],"text":"A"},{"id":"bn","type":"label","color":"ink","at":[50,90],"text":"B"}]}]
+````
+
+
+## B.4. Shared identity, ordered articles and literal code
+
+Two distinct cards share one article; the second opens two articles in a specified order. Two figures appear at successive reasoning steps. The other article includes a table and code that resembles the bank grammar.
+
+````markdown
+---
+title: Общая теория — пример
+format: adaptive-cards-v6
+subject: Математика
+topic: Геометрия
+education_level: Средняя школа
+---
+# triangles | Прямоугольные треугольники
+## hypotenuse | 2
+### Skill
+find-hypotenuse | Найти гипотенузу по катетам
+### Question
+Катеты прямоугольного треугольника равны 9 и 12 см. Какова гипотенуза?
+### Options
+a | 15 см
+b | 21 см
+### Answer
+a
+### Hint
+Сравните квадраты длин.
+### Theory
+pythagorean-theorem
+### Explanation
+Квадрат гипотенузы $9^2+12^2=225$, поэтому длина равна 15 см.
+### Errors
+b | Сумма катетов — длина ломаной, а не гипотенузы.
+### Figures
+[]
+## square-diagonal | 3
+### Skill
+square-area-diagonal | Найти площадь квадрата по диагонали
+### Question
+Диагональ квадрата равна 6 см. Какова его площадь?
+### Options
+a | 18 квадратных сантиметров
+b | 36 квадратных сантиметров
+### Answer
+a
+### Hint
+Диагональ делит квадрат на два прямоугольных треугольника.
+### Theory
+square-area, pythagorean-theorem
+### Explanation
+Если сторона $a$, то $2a^2=6^2$. Площадь квадрата $a^2=18$ квадратных сантиметров.
+### Errors
+b | Квадрат диагонали вдвое больше площади квадрата.
+### Figures
+[]
+# Theory Library
+## pythagorean-theorem | Почему складываются квадраты катетов
+### Body
+Прямой угол — угол в четверть оборота. Стороны, которые его образуют, называют **катетами**; противоположную сторону — **гипотенузой**. Обозначим катеты $a,b$, гипотенузу $c$.
+
+#### Сначала смысл, затем основание
+На каждой стороне можно построить квадрат. Теорема Пифагора говорит, что сумма площадей двух квадратов на катетах равна площади квадрата на гипотенузе: $a^2+b^2=c^2$. Квадраты на рисунке показывают, какие площади сравниваются. Сам рисунок ещё не доказывает равенство.
+
+![figure:squares]
+
+Для обоснования уложим четыре одинаковых прямоугольных треугольника в квадрат со стороной $a+b$. Между ними остаётся квадрат: его стороны равны $c$, а углы прямые, поскольку два острых угла исходного треугольника вместе дают прямой угол.
+
+![figure:dissection]
+
+Площадь большого квадрата равна $(a+b)^2$. Четыре треугольника занимают $4\cdot\frac{ab}{2}=2ab$. Поэтому оставшаяся площадь $c^2=(a+b)^2-2ab=a^2+b^2$. Теперь равенство следует из подсчёта одной и той же площади двумя способами.
+
+#### Как применять и когда остановиться
+Если катеты равны 5 и 12, квадрат гипотенузы равен $25+144=169$, а сама длина равна 13. Для неизвестного катета нужно вычесть из $c^2$ квадрат известного катета и лишь затем извлечь корень.
+
+- Сначала найдите прямой угол и гипотенузу.
+- Сопоставьте обозначения с рисунком, а не с порядком чисел.
+- Проверьте единицы: квадрат длины имеет единицы площади.
+
+> Равенство квадратов относится к прямоугольному треугольнику. Для произвольного треугольника этой предпосылки нет.
+
+| Неизвестная сторона | Первое действие |
+| --- | --- |
+| Гипотенуза $c$ | Сложить $a^2+b^2$ |
+| Катет $b$ | Вычесть $c^2-a^2$ |
+
+#### Буквальный пример записи
+Это текстовый образец данных. Он показывает, что код внутри статьи не исполняется и не превращает свои маркеры в заголовки или рисунки.
+
+```text
+### Figures
+# Theory Library
+![figure:absent]
+$not-a-formula
+```
+### Figures
+[
+ {"id":"squares","description":"Квадраты на катетах a, b и гипотенузе c прямоугольного треугольника.","shapes":[
+  {"id":"triangle","type":"polygon","points":[[40,40],[64,40],[40,72]]},
+  {"id":"a-square","type":"polygon","points":[[40,40],[64,40],[64,16],[40,16]],"color":"blue"},
+  {"id":"b-square","type":"polygon","points":[[40,40],[40,72],[8,72],[8,40]],"color":"red"},
+  {"id":"c-square","type":"polygon","points":[[64,40],[40,72],[72,96],[96,64]],"fill":"soft"},
+  {"id":"a-name","type":"label","at":[52,28],"text":"a²","color":"blue"},
+  {"id":"b-name","type":"label","at":[24,56],"text":"b²","color":"red"},
+  {"id":"c-name","type":"label","at":[68,68],"text":"c²"}
+ ]},
+ {"id":"dissection","description":"Четыре равных треугольника в большом квадрате оставляют в центре квадрат на гипотенузе.","shapes":[
+  {"id":"outer","type":"polygon","points":[[15,15],[85,15],[85,85],[15,85]]},
+  {"id":"inner","type":"polygon","points":[[45,15],[85,45],[55,85],[15,55]],"fill":"soft"},
+  {"id":"left-name","type":"label","at":[30,9],"text":"a"},
+  {"id":"right-name","type":"label","at":[65,9],"text":"b"},
+  {"id":"center-name","type":"label","at":[50,50],"text":"c²"}
+ ]}
+]
+## square-area | Площадь квадрата и его диагональ
+### Body
+Площадь измеряет, сколько единичных квадратов покрывает фигуру. У квадрата со стороной $a$ в каждом ряду $a$ единиц и столько же рядов, поэтому $S=a^2$. Для нецелых сторон тот же смысл сохраняется при дроблении единицы.
+
+Диагональ соединяет противоположные вершины. Она делит квадрат на два равных прямоугольных треугольника, у каждого оба катета равны стороне квадрата. Поэтому квадрат диагонали равен сумме двух одинаковых квадратов стороны: $d^2=2a^2$, откуда $S=\frac{d^2}{2}$. Величина $d$ — длина, $S$ — площадь; их нельзя подменять друг другом.
+
+| Что известно | Что вычисляем |
+| --- | --- |
+| Сторона $a$ | $S=a^2$ |
+| Диагональ $d$ | $S=d^2/2$ |
+
+Например, при диагонали 10 мм площадь равна 50 квадратным миллиметрам. Это не общая формула площади прямоугольника: его стороны могут быть различными, и одна диагональ не определяет площадь.
+
+#### Буквальный код формата
+Строки ниже — образец данных, а не исполняемые команды. Внутри code формулы и структурные маркеры остаются буквальными, как и inline code `![figure:absent] $x$`.
+
+```text
+### Figures
+# Theory Library
+## not-an-article | Literal
+![figure:absent]
+$not-a-formula
+<script>literal</script>
+```
+### Figures
+[]
+````
 
 # Appendix C. Independent Review Protocol
 
 The process owner arranges review by a reviewer who did not author the bank. Author self-check, an independent review and product acceptance are separate results. This protocol defines the minimum review sequence and does not authorize launching agents or services by itself.
 
-1. Freeze the complete bank and record its revision or content hash, assignment, audience, language and intended use. Prepare a separate blind presentation without damaging the importable file: topic IDs/titles, card IDs, questions, options with their IDs, and only question/option figures with their accessible descriptions. Exclude difficulty scores, skill IDs/statements, keys, hints, theory, solutions, error reviews, notes containing answers, and post-attempt figures. Provide the assignment and this instruction to the reviewer. Mark any previously seen items; reviewing them again is not a new blind solution.
+1. Freeze the complete bank and record its revision or content hash, assignment, audience, language and intended use. Prepare a separate blind presentation without damaging the importable file: topic IDs/titles, card IDs, questions, options with their IDs, and only question/option figures with their accessible descriptions. Exclude difficulty scores, skill IDs/statements, keys, hints, article references/IDs/titles, the entire Theory Library, solutions, error reviews, notes containing answers, and post-attempt figures. Provide the assignment and this instruction to the reviewer. Mark any previously seen items; reviewing them again is not a new blind solution.
 2. Before receiving the complete bank, the reviewer solves every blind item and fixes their own answer, ambiguity findings, necessary preparation and provisional difficulty with the actual options visible. An uncertain or unsolved item is recorded as such. A frozen first-stage result must precede disclosure of keys or author ratings.
-3. Then disclose the complete bank and notes. Check the unique key, every distractor, teaching materials, figure meaning, sources, skill scope and supporting prerequisites. Compare ratings within and across subtopics and test all mandatory range criteria in §3.5. Distinguish a difference in judgement from a demonstrable defect; reviewer agreement is not empirical calibration.
-4. The owner resolves findings on substantive evidence, records accepted and rejected findings with reasons, and has affected items rechecked after changes. Recheck adjacent difficulty anchors when content changes affect the ladder; a local fix does not automatically require repeating all unchanged items. Preserve the reviewed revision and the exact scope of each recheck.
-5. Report the actual result and remaining gaps. A successful format import is not subject review, and a subject review is not rendered product acceptance. If no independent review occurred, retain the status “author self-check; no independent review”.
+3. Then disclose the complete bank and notes. Check the unique key, every distractor, teaching materials, all articles and incoming links, prerequisite sufficiency, avoidable semantic duplicates, placement/meaning of figures, supported formatting, sources, skill scope and supporting prerequisites. Compare ratings within and across subtopics and test all mandatory range criteria in §3.5. Distinguish a difference in judgement from a demonstrable defect; reviewer agreement is not empirical calibration.
+4. In Improve mode, use these same disclosed quality criteria to repair the assigned scope, preserving IDs except for substantively new items and recording reasons for changes. Such repair is self-improvement; independent claims still require a different reviewer. A change to one shared article requires rechecking every incoming link.
+5. The owner resolves findings on substantive evidence, records accepted and rejected findings with reasons, and has affected items rechecked after changes. Recheck adjacent difficulty anchors when content changes affect the ladder; a local fix does not automatically require repeating all unchanged items. Preserve the reviewed revision and the exact scope of each recheck.
+6. Report the actual result and remaining gaps. A successful format import is not subject review, and a subject review is not rendered product acceptance. If no independent review occurred, retain the status “author self-check; no independent review”.
