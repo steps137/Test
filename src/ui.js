@@ -56,7 +56,7 @@
         if(question.parentElement!==destination) {
             const focused=document.activeElement, restoreFocus=question.contains(focused);
             destination.prepend(question);
-            if(restoreFocus) focused.focus();
+            if(restoreFocus) focused.focus({preventScroll:true});
         }
         fitPractice();
     }
@@ -85,7 +85,7 @@
         }
     }
 
-    /** Switch the primary screen and focus its heading.
+    /** Switch the primary screen and focus its heading without scrolling during practice.
      * @param {string} screen - empty/setup/test/results.
      * @param {string} heading - Optional focus destination ID.
      */
@@ -94,7 +94,7 @@
         document.querySelector('.intro').hidden = ['test','results'].includes(screen);
         renderIdentity(screen==='test' ? session.current.card : null);
         fitPractice();
-        if (heading) $(heading).focus();
+        if (heading) $(heading).focus({preventScroll:screen==='test'});
     }
 
 
@@ -137,7 +137,7 @@
         } catch { /* Visual feedback and session progress do not depend on audio. */ }
     }
 
-    /** Show shape and accessible text only for learning; no answer key enters diagnostic DOM.
+    /** Show and focus learning feedback without scrolling; no key enters diagnostic DOM.
      * @param {string} outcome - Committed correct/wrong/unknown result.
      */
     function showAnswerIndicator(outcome) {
@@ -146,7 +146,7 @@
         glyph.setAttribute('aria-hidden','true');
         indicator.className='answer-indicator '+outcome;
         indicator.replaceChildren(glyph,element('span',outcome==='unknown' ? 'Ответ: не знаю' : outcomes[outcome],'sr-only'));
-        indicator.hidden=false; indicator.focus();
+        indicator.hidden=false; indicator.focus({preventScroll:true});
     }
 
     /** Open a single native modal and remember its initiating control.
@@ -434,7 +434,7 @@
         if(session.mode==='diagnostic') {
             $('feedback').hidden=false;
             $('answer-status').textContent='Ответ принят. Разбор будет доступен после завершения.';
-            $('answer-status').focus();
+            $('answer-status').focus({preventScroll:true});
         } else {
             showAnswerIndicator(record.outcome);
             if(record.outcome!=='unknown') void playAnswerSound(record.outcome);
