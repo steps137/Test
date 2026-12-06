@@ -1,0 +1,51 @@
+{
+  "task": "TASK_006",
+  "reviewer": "/root/qa_task006",
+  "role": "qa-tester",
+  "fork_turns": "none",
+  "runtime_identity": "UNKNOWN",
+  "criteria_source": "docs/tasks/TASK_006_00_adaptive_multilingual_practice.md",
+  "revision": "3c00d5db1050e457900687eb7b0ff6c83d3e6523",
+  "sha256": "aa1b3908ad7dc7423add2b7b374e28bfff36df56baae346c29ecd07eb3e0bc06",
+  "stages": [
+    {
+      "revision": "73b547a",
+      "scope": "headless baseline, five-level trajectory, locale/state, viewport geometry, independent reading of saved visual snapshots"
+    },
+    {
+      "revision": "e318e4a",
+      "scope": "final-build API quotas/random/adaptation/help/finish; synthetic multilingual catalog and fallback; diagnostic and assisted UI; file-read and malformed-import failures; language initialization/persistence; bounded autonomy inspection"
+    },
+    {
+      "revision": "3c00d5d",
+      "scope": "targeted catalog accessible-name language recheck and neighboring selection smoke"
+    }
+  ],
+  "findings": [
+    {
+      "id": "catalog-author-language",
+      "status": "CLOSED",
+      "evidence": "aria-label authored title; lang uk remains across UI en/ru; caption localizes; click loads base ua",
+      "limit": "Actual screen-reader pronunciation NOT_VERIFIED"
+    }
+  ],
+  "mandatory_not_verified": [
+    "native file://",
+    "native keyboard",
+    "actual browser zoom 200%",
+    "system file picker",
+    "physical drop",
+    "audible sound"
+  ],
+  "owner_decision": {
+    "answer": "Сохранить PARTIAL",
+    "respondedBy": "desktop",
+    "respondedAt": 1796577198516
+  },
+  "overall": "PARTIAL",
+  "limits": [
+    "Production en/ua translations outside task scope; multilingual behavior tested using synthetic fixtures.",
+    "Source/build tests by implementer are not counted as independent QA.",
+    "Visual snapshots from baseline 73b547a; later changes limited to file-error normalization and catalog accessible name."
+  ]
+}
