@@ -19,6 +19,7 @@ function validate(shapes) {return vector.validateIllustrations([{...baseDiagram,
 
 test('v4 imports separate theory, empty illustrations, all targets and v4-only absent hint',()=>{
  const card=core.parseDocument(document()).cards[0];
+ assert.equal(card.skill,null);
  assert.equal(card.theory,'Треугольник имеет три стороны.');assert.deepEqual(card.illustrations,[]);
  const diagrams=['question','option:a','option:b','hint','theory','explanation','error:b'].map((target,index)=>({...baseDiagram,id:'drawing-'+index,target}));
  assert.equal(core.parseDocument(document(diagrams)).cards[0].illustrations.length,7);

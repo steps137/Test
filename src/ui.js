@@ -79,7 +79,7 @@
      * @param {string} text - Literal text and supported formulas.
      */
     function renderPart(container,card,target,text) {
-        renderContent(container,text);
+        renderContent(container,text,deck.metadata.format);
         for(const diagram of card.illustrations || []) {
             if(diagram.target===target) renderDiagram(container,diagram);
         }
@@ -380,11 +380,12 @@
         show('test','question-heading');
     }
 
-    /** Open only the separately authored hint; selection and Session are left untouched.
+    /** Open only the separately authored hint; pre-answer learning use marks assistance.
      * @param {object} card - Current or reviewed card with a nonempty hint.
      */
     function hint(card) {
         if(!card?.hint) return;
+        if(session && !session.done && session.current?.card===card) session.markHintUsed();
         renderPart($('hint-body'),card,'hint',card.hint);
         openModal('hint-dialog',$('hint-close'));
     }
@@ -460,6 +461,7 @@
     function renderResults() {
         const summary = session.summary();
         $('results-count').textContent = `${deck.title}. Отвечено ${summary.total} из ${summary.planned} запланированных вопросов. ${summary.total < summary.planned ? 'Тест завершён досрочно.' : 'Тест завершён.'}`;
+        $('results-count').textContent += ` Самостоятельно: ${summary.independent.total} (верно ${summary.independent.correct}, ошибки ${summary.independent.wrong}, «Не знаю» ${summary.independent.unknown}). С подсказкой: ${summary.assisted.total} (верно ${summary.assisted.correct}, ошибки ${summary.assisted.wrong}, «Не знаю» ${summary.assisted.unknown}).`;
         $('score').replaceChildren();
         for (const [value,label] of [[summary.correct,'Верно'],[summary.wrong,'Ошибки'],[summary.unknown,'Не знаю']]) {
             const card = element('div','','score-item'); card.append(element('strong',String(value)),element('span',label)); $('score').append(card);
@@ -468,7 +470,8 @@
         $('level-results').replaceChildren(...summary.levels.filter(item=>item.total>0).map(item=>metric({...item,title:String(item.level)})));
         $('recommendations').replaceChildren();
         for (const item of summary.topics) {
-            const text = !item.total ? `${item.title}: не проверено. Выделите вопросы для этой подтемы в новом тесте.` : item.wrong + item.unknown ? `${item.title}: повторите решения ${item.wrong + item.unknown} вопросов с ошибками или «Не знаю», затем потренируйтесь на новых карточках.` : `${item.title}: в этой выборке ${item.correct} из ${item.total} верно. Для более широкого охвата попробуйте новые вопросы.`;
+            const independent = item.independent;
+            const text = !independent.total ? `${item.title}: самостоятельно не проверено. Выделите вопросы для этой подтемы в новом тесте.` : independent.wrong + independent.unknown ? `${item.title}: повторите решения ${independent.wrong + independent.unknown} самостоятельных вопросов с ошибками или «Не знаю», затем потренируйтесь на новых карточках.` : `${item.title}: самостоятельно в этой выборке ${independent.correct} из ${independent.total} верно. Для более широкого охвата попробуйте новые вопросы.`;
             $('recommendations').append(element('li',text));
         }
         $('review').replaceChildren();
@@ -476,7 +479,7 @@
         session.records.forEach((record,index)=>{
             const details = element('details','','review-item');
             const topic = deck.topics.find(item=>item.id===record.card.topicId);
-            details.append(element('summary',`${index+1}. ${topic.title} · ${record.card.level}/5 · ${outcomes[record.outcome]}`));
+            details.append(element('summary',`${index+1}. ${topic.title} · ${record.card.level}/5 · ${outcomes[record.outcome]} · ${record.independent ? 'Самостоятельно' : 'С подсказкой'}`));
             const question = element('div','','rich question-text'); renderPart(question,record.card,'question',record.card.question); details.append(question);
             const selected = element('p','','rich');
             if (record.choice === null) selected.textContent='Ваш ответ: «Не знаю».';

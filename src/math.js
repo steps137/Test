@@ -6,10 +6,11 @@
 
     /** Parse one bounded expression into a DOM-independent tree.
      * @param {string} source - Restricted LaTeX, up to 1000 characters.
+     * @param {string} format - Card format; v5 also rejects an empty text command argument.
      * @returns {object} MathML-shaped tree.
      * @throws {Error} On unsupported syntax, missing arguments or excessive nesting.
      */
-    function parseFormula(source) {
+    function parseFormula(source, format = 'adaptive-cards-v4') {
         if (!source.trim() || source.length > 1000) throw new Error('Формула пуста или длиннее 1000 символов.');
         let pos = 0;
         const space = () => { while (/\s/.test(source[pos] || '') && pos < source.length) pos++; };
@@ -49,6 +50,7 @@
                     const end = source.indexOf('}', pos);
                     if (end < 0 || /[{}\\]/.test(source.slice(pos, end))) throw new Error('В text нужен простой текст без вложенных команд.');
                     const value = source.slice(pos, end); pos = end + 1;
+                    if (format === 'adaptive-cards-v5' && !value.trim()) throw new Error('Пустой аргумент text в формуле.');
                     return node('mtext', [], value);
                 }
                 if (!Object.hasOwn(symbols, name)) throw new Error(`Команда \\${name} не поддерживается.`);
@@ -96,33 +98,39 @@
 
     /** Split text and validate all formula spans; unmatched dollars are errors.
      * @param {string} text - Plain text with $inline$ or $$display$$ expressions.
+     * @param {string} format - Card format; only adaptive-cards-v5 decodes plain-text \\$.
      * @returns {Array<object>} Text and parsed math spans.
      * @throws {Error} On malformed delimiters or unsupported formulas.
      */
-    function splitContent(text) {
+    function splitContent(text, format = 'adaptive-cards-v4') {
         const parts = [];
-        let pos = 0;
+        let pos = 0, plain = '';
         while (pos < text.length) {
-            const start = text.indexOf('$', pos);
-            if (start < 0) { parts.push({text:text.slice(pos)}); break; }
-            if (start > pos) parts.push({text:text.slice(pos, start)});
+            if (format === 'adaptive-cards-v5' && text[pos] === '\\' && text[pos+1] === '$') {
+                plain += '$'; pos += 2; continue;
+            }
+            if (text[pos] !== '$') { plain += text[pos++]; continue; }
+            const start = pos;
+            if (plain) { parts.push({text:plain}); plain = ''; }
             const display = text[start + 1] === '$';
             const delimiter = display ? '$$' : '$';
             const end = text.indexOf(delimiter, start + delimiter.length);
             if (end < 0) throw new Error('Непарные разделители $ или $$ в тексте.');
             const source = text.slice(start + delimiter.length, end);
             if (source.includes('$')) throw new Error('Смешаны разделители формул.');
-            parts.push({source, display, tree:parseFormula(source)});
+            parts.push({source, display, tree:parseFormula(source,format)});
             pos = end + delimiter.length;
         }
+        if (plain) parts.push({text:plain});
         return parts;
     }
 
     /** Replace a container with safe text and MathML nodes; document stays caller-owned.
      * @param {HTMLElement} element - Destination container.
      * @param {string} text - Already validated content; validated again defensively.
+     * @param {string} format - Card format; omitted retains legacy dollar semantics.
      */
-    function renderContent(element, text) {
+    function renderContent(element, text, format = 'adaptive-cards-v4') {
         const doc = element.ownerDocument;
         const ns = 'http://www.w3.org/1998/Math/MathML';
         /** Materialize a whitelisted tree without parsing HTML.
@@ -136,7 +144,7 @@
             return result;
         }
         element.replaceChildren();
-        for (const part of splitContent(text)) {
+        for (const part of splitContent(text,format)) {
             if (!part.tree) { element.append(doc.createTextNode(part.text)); continue; }
             const wrapper = doc.createElement('span'); wrapper.className = part.display ? 'formula display' : 'formula';
             const math = doc.createElementNS(ns,'math');

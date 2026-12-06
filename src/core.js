@@ -1,4 +1,4 @@
-/** Strict v4/v3/v2 card import and adaptive sessions; no DOM, persistence or network. */
+/** Strict v5/v4/v3/v2 card import and adaptive sessions; no DOM, persistence or network. */
 (function (root) {
     'use strict';
     const math = typeof module !== 'undefined' && module.exports ? require('./math.js') : root.FlashcardsMath;
@@ -8,9 +8,9 @@
     const cardPattern = new RegExp('^## (' + ID + ') \\| ([1-5])$');
     const optionPattern = new RegExp('^(' + ID + ') \\| (.+)$');
 
-    /** Parse an entire v4 or strict legacy v3/v2 document before caller state changes.
+    /** Parse an entire v5 or strict legacy v4/v3/v2 document before caller state changes.
      * @param {string} source - UTF-8-decoded text, at most 2 MiB encoded.
-     * @returns {{title:string,metadata:object,topics:Array<object>,cards:Array<object>}} Validated deck; theory is null and illustrations empty in legacy versions.
+     * @returns {{title:string,metadata:object,topics:Array<object>,cards:Array<object>}} Validated deck; skill is {id,statement} in v5 and null in legacy versions. V2/v3 have null theory and empty illustrations.
      * @throws {Error} With a line/card location for malformed metadata, structure or formulas, including unsupported v1.
      */
     function parseDocument(source) {
@@ -18,7 +18,7 @@
         const lines = source.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').split('\n');
         let pos = 0;
         const deck = {title:'',metadata:{},topics:[],cards:[]};
-        const topicIds = new Set(), cardIds = new Set();
+        const topicIds = new Set(), cardIds = new Set(), skills = new Map();
         const fail = message => { throw new Error('Строка ' + Math.min(pos + 1, lines.length) + ': ' + message); };
         const skip = () => { while (pos < lines.length && !lines[pos].trim()) pos++; };
         const take = expected => { skip(); if (lines[pos] !== expected) fail('ожидается «' + expected + '».'); pos++; };
@@ -32,7 +32,10 @@
             const start = pos;
             while (pos < lines.length && lines[pos] !== until) {
                 const line = lines[pos].trim();
-                if (/^#{1,6}(?:\s|$)/.test(line) || /^(?:Вопрос:|Варианты:|Объяснение:|Ошибки:|Ответ:.*|Формат:.*|---)$/.test(line) || (hasHint && /^Подсказка:/.test(line)) || (isV4 && /^(?:Теория:|Иллюстрации:)/.test(line)) || new RegExp('^(?:- )?' + ID + ' \\| ').test(line)) {
+                const reserved = isV5
+                    ? /^(?:Skill:|Question:|Options:|Answer:|Hint:|Theory:|Explanation:|Errors:|Figures:|Format:|---)/.test(line)
+                    : /^(?:Вопрос:|Варианты:|Объяснение:|Ошибки:|Ответ:.*|Формат:.*|---)$/.test(line) || (hasHint && /^Подсказка:/.test(line)) || (isV4 && /^(?:Теория:|Иллюстрации:)/.test(line));
+                if (/^#{1,6}(?:\s|$)/.test(line) || reserved || new RegExp('^(?:- )?' + ID + ' \\| ').test(line)) {
                     fail('зарезервированная структурная строка внутри ' + marker + '. Ожидается «' + until + '».');
                 }
                 pos++;
@@ -82,8 +85,12 @@
         }
         take('---');
         if (!deck.metadata.title || !deck.metadata.format) fail('нужны метаполя title и format.');
-        if (!['adaptive-cards-v2','adaptive-cards-v3','adaptive-cards-v4'].includes(deck.metadata.format)) fail('версия ' + deck.metadata.format + ' не поддерживается; нужен adaptive-cards-v4, adaptive-cards-v3 или adaptive-cards-v2. Для v1 требуется преобразование.');
+        if (!['adaptive-cards-v2','adaptive-cards-v3','adaptive-cards-v4','adaptive-cards-v5'].includes(deck.metadata.format)) fail('версия ' + deck.metadata.format + ' не поддерживается; нужен adaptive-cards-v5, adaptive-cards-v4, adaptive-cards-v3 или adaptive-cards-v2. Для v1 требуется преобразование.');
+        const isV5 = deck.metadata.format === 'adaptive-cards-v5';
         const isV4 = deck.metadata.format === 'adaptive-cards-v4';
+        const hasFigures = isV4 || isV5;
+        if (isV5 && [...allowed].some(key=>!deck.metadata[key])) fail('для v5 нужны title, format, subject, topic и education_level.');
+        const field = name => '### ' + (isV5 ? name : {Question:'Вопрос',Options:'Варианты',Answer:'Ответ',Hint:'Подсказка',Theory:'Теория',Explanation:'Объяснение',Errors:'Ошибки',Figures:'Иллюстрации'}[name]);
         const hasHint = deck.metadata.format !== 'adaptive-cards-v2';
         const maxLevel = hasHint ? 5 : 3;
         deck.title = deck.metadata.title; skip();
@@ -105,33 +112,42 @@
             if (level > maxLevel) fail('уровень карточки для ' + deck.metadata.format + ' должен быть от 1 до ' + maxLevel + '.');
             if (cardIds.has(id)) fail('повтор ID карточки ' + id + '.');
             pos++;
-            const question = block('### Вопрос','### Варианты'); take('### Варианты');
+            let skill = null;
+            if (isV5) {
+                take(field('Skill')); skip();
+                const match = optionPattern.exec(lines[pos] || '');
+                if (!match || !match[2].trim() || match[2].length > 200) fail('Skill: нужна одна строка «id | утверждение» длиной 1–200 символов.');
+                skill = {id:match[1],statement:match[2].trim()};
+                if (skills.has(skill.id) && skills.get(skill.id) !== skill.statement) fail('Skill ' + skill.id + ': утверждение должно совпадать во всём наборе.');
+                skills.set(skill.id,skill.statement); pos++;
+            }
+            const question = block(field('Question'),field('Options')); take(field('Options'));
             const options = entries(6);
             if (options.length < 2 || new Set(options.map(item=>item.text)).size !== options.length) fail('карточка ' + id + ': нужны 2–6 различных вариантов.');
-            take('### Ответ'); skip();
+            take(field('Answer')); skip();
             const answer = lines[pos];
             if (!new RegExp('^' + ID + '$').test(answer || '') || !options.some(item=>item.id===answer)) fail('карточка ' + id + ': ответ должен ссылаться на существующий ID.');
             pos++;
-            const rawHint = hasHint ? block('### Подсказка',isV4?'### Теория':'### Объяснение') : null;
-            const hint = isV4 && rawHint === '—' ? null : rawHint;
-            const theory = isV4 ? block('### Теория','### Объяснение') : null;
-            const explanation = block('### Объяснение','### Ошибки'); take('### Ошибки');
+            const rawHint = hasHint ? block(field('Hint'),hasFigures?field('Theory'):field('Explanation')) : null;
+            const hint = hasFigures && rawHint === '—' ? null : rawHint;
+            const theory = hasFigures ? block(field('Theory'),field('Explanation')) : null;
+            const explanation = block(field('Explanation'),field('Errors')); take(field('Errors'));
             const errors = entries(5);
             const wrongIds = options.filter(item=>item.id!==answer).map(item=>item.id);
             if (errors.length !== wrongIds.length || errors.some(item=>!wrongIds.includes(item.id))) fail('карточка ' + id + ': нужно пояснение каждого неверного варианта и только его.');
             let illustrations = [];
-            if (isV4) {
-                take('### Иллюстрации');
+            if (hasFigures) {
+                take(field('Figures'));
                 const start = pos;
                 while (pos < lines.length && !lines[pos].startsWith('#')) pos++;
                 try {
-                    illustrations = vector.parseIllustrations(lines.slice(start,pos).join('\n').trim(),{optionIds:options.map(item=>item.id),wrongIds,hasHint:hint!==null});
+                    illustrations = vector.parseIllustrations(lines.slice(start,pos).join('\n').trim(),{optionIds:options.map(item=>item.id),wrongIds,hasHint:hint!==null,format:deck.metadata.format});
                 } catch (error) { fail('карточка ' + id + ': ' + error.message); }
             }
             try {
-                [question,...(hint === null ? [] : [hint]),...(theory === null ? [] : [theory]),explanation,...options.map(item=>item.text),...errors.map(item=>item.text)].forEach(text=>math.splitContent(text));
+                [question,...(hint === null ? [] : [hint]),...(theory === null ? [] : [theory]),explanation,...options.map(item=>item.text),...errors.map(item=>item.text)].forEach(text=>math.splitContent(text,deck.metadata.format));
             } catch (error) { fail('карточка ' + id + ': ' + error.message); }
-            deck.cards.push({id,topicId:topic.id,level,question,options,answer,hint,theory,explanation,errors,illustrations});
+            deck.cards.push({id,topicId:topic.id,level,skill,question,options,answer,hint,theory,explanation,errors,illustrations});
             topic.count++; cardIds.add(id); skip();
             if (deck.cards.length > 2000) fail('больше 2000 карточек.');
         }
@@ -186,13 +202,23 @@
             const candidates = remaining.filter(card => card.topicId === topic.id);
             const levels = [...new Set(candidates.map(card => card.level))].sort((a,b) => Math.abs(a-target)-Math.abs(b-target) || a-b);
             const card = shuffle(candidates.filter(item => item.level === levels[0]),this.random)[0];
-            this.current = {card,options:shuffle(card.options,this.random),answered:false,target};
+            this.current = {card,options:shuffle(card.options,this.random),answered:false,target,hintUsed:false};
             this.seen.add(card.id); this.states[topic.id].asked++;
         }
 
-        /** Commit an answer exactly once and adapt the current topic.
+        /** Mark a pre-answer learning hint without changing score, target or streak.
+         * After an answer or in results this is a no-op, preserving recorded independence.
+         * @returns {boolean} Whether the current unanswered card is assisted.
+         */
+        markHintUsed() {
+            if (this.mode !== 'learning' || this.done || !this.current || this.current.answered || !this.current.card.hint) return false;
+            this.current.hintUsed = true;
+            return true;
+        }
+
+        /** Commit an answer exactly once; only independent answers adapt the current topic.
          * @param {string|null} choice - Stable option ID, or null for “don't know”.
-         * @returns {object} Answer record with actual card, outcome and before/after targets.
+         * @returns {object} Answer record with card, outcome, before/after targets and hintUsed/independent flags; assisted answers preserve level and streak.
          * @throws {Error} On duplicate commit, invalid choice or completed session.
          */
         answer(choice) {
@@ -201,11 +227,12 @@
             if (choice !== null && !card.options.some(option => option.id === choice)) throw new Error('Неизвестный вариант ответа.');
             const state = this.states[card.topicId], before = state.level;
             const outcome = choice === null ? 'unknown' : choice === card.answer ? 'correct' : 'wrong';
-            if (outcome === 'correct') {
+            const hintUsed = this.current.hintUsed, independent = !hintUsed;
+            if (independent && outcome === 'correct') {
                 state.streak++;
                 if (state.streak === 2) { state.level = Math.min(5,state.level + 1); state.streak = 0; }
-            } else { state.level = Math.max(1,state.level - 1); state.streak = 0; }
-            const record = {card,choice,outcome,before,after:state.level};
+            } else if (independent) { state.level = Math.max(1,state.level - 1); state.streak = 0; }
+            const record = {card,choice,outcome,before,after:state.level,hintUsed,independent};
             this.records.push(record); this.current.answered = true;
             return record;
         }
@@ -223,13 +250,14 @@
         finish() { this.done = true; this.current = null; }
 
         /** Aggregate actual answers, including selected but untested topics.
-         * @returns {object} Counts and topic/actual-level groups 1–5, including zeros; no inferred mastery scores.
+         * @returns {object} Total outcome counts and separate independent/assisted count objects, also on each topic/actual-level group 1–5 including zeros; no inferred mastery scores.
          */
         summary() {
             const counts = records => ({total:records.length,correct:records.filter(r=>r.outcome==='correct').length,wrong:records.filter(r=>r.outcome==='wrong').length,unknown:records.filter(r=>r.outcome==='unknown').length});
-            return {...counts(this.records),planned:this.length,
-                topics:this.topics.map(topic=>({...topic,...counts(this.records.filter(r=>r.card.topicId===topic.id))})),
-                levels:[1,2,3,4,5].map(level=>({level,...counts(this.records.filter(r=>r.card.level===level))}))};
+            const statistics = records => ({...counts(records),independent:counts(records.filter(record=>record.independent)),assisted:counts(records.filter(record=>!record.independent))});
+            return {...statistics(this.records),planned:this.length,
+                topics:this.topics.map(topic=>({...topic,...statistics(this.records.filter(r=>r.card.topicId===topic.id))})),
+                levels:[1,2,3,4,5].map(level=>({level,...statistics(this.records.filter(r=>r.card.level===level))}))};
         }
     }
     const api = Object.freeze({parseDocument,shuffle,Session});

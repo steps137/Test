@@ -2,7 +2,7 @@
   "schema_version": 1,
   "catalog": {
     "id": "flashcards",
-    "revision": "task-002-02-practice-ui-colors",
+    "revision": "task-002-03-cards-v5",
     "completeness": "partial"
   },
   "modules": [
@@ -73,7 +73,7 @@
   "formats": [
     {
       "id": "markdown",
-      "label": "Markdown v4/v3/v2",
+      "label": "Markdown v5/v4/v3/v2",
       "aliases": []
     },
     {
@@ -111,7 +111,7 @@
     {
       "id": "card-import",
       "kind": "tool",
-      "summary": "Строгий импорт adaptive-cards-v4/v3/v2 с теорией и векторными данными",
+      "summary": "Строгий импорт adaptive-cards-v5/v4/v3/v2 с Skill, теорией и векторами",
       "owner": "core",
       "related": [
         "math",
@@ -120,7 +120,7 @@
       "contracts": [
         "docs/contracts/card-format.md"
       ],
-      "evidence_revision": "task-002-02-practice-ui-colors",
+      "evidence_revision": "task-002-03-cards-v5",
       "freshness": "CURRENT",
       "aliases": [
         "загрузка"
@@ -146,10 +146,11 @@
         "readiness": "candidate",
         "verification_refs": [
           "tests/core.test.cjs",
-          "tests/v4.test.cjs"
+          "tests/v4.test.cjs",
+          "tests/v5.test.cjs"
         ],
         "limitations": [
-          "V4 с теорией/рисунками; прежние v3/v2 сохраняют смысл; без полного YAML"
+          "V5 Skill скрыт до ответа; legacy сохраняет схему; без полного YAML"
         ]
       }
     },
@@ -162,7 +163,7 @@
       "contracts": [
         "docs/contracts/card-format.md"
       ],
-      "evidence_revision": "task-001-v1",
+      "evidence_revision": "task-002-03-cards-v5",
       "freshness": "CURRENT",
       "aliases": [
         "формулы"
@@ -205,7 +206,7 @@
       "contracts": [
         "docs/spec/flashcards.md"
       ],
-      "evidence_revision": "task-002-02-practice-ui-colors",
+      "evidence_revision": "task-002-03-cards-v5",
       "freshness": "CURRENT",
       "aliases": [
         "тест"
@@ -246,7 +247,7 @@
       "contracts": [
         "docs/contracts/vector-format.md"
       ],
-      "evidence_revision": "task-002-02-practice-ui-colors",
+      "evidence_revision": "task-002-03-cards-v5",
       "freshness": "CURRENT",
       "aliases": [],
       "categories": [
@@ -285,7 +286,7 @@
       "contracts": [
         "docs/contracts/vector-format.md"
       ],
-      "evidence_revision": "task-002-02-practice-ui-colors",
+      "evidence_revision": "task-002-03-cards-v5",
       "freshness": "CURRENT",
       "aliases": [],
       "categories": [

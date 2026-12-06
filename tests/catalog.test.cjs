@@ -4,16 +4,16 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {parseDocument,Session}=require('../src/core.js');
 const root=path.resolve(__dirname,'..');
 const files=JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8'));
-test('the catalog embeds exactly the four authorized complete v4 banks',()=>{
+test('the catalog embeds exactly the four authorized migrated v5 banks',()=>{
  assert.deepEqual(files,['examples/geometry.md','examples/llm-agents.md','examples/quantum-mechanics.md','examples/symmetry.md']);
  const expected=[['Математика','Геометрия','Средняя школа'],['Компьютер','LLM и Агенты','Эксперт'],['Физика','Квантовая механика','Высшая школа'],['Математика','Симметрия','Начальная школа']];
  files.forEach((file,i)=>{
   const deck=parseDocument(fs.readFileSync(path.join(root,file),'utf8'));
-  assert.equal(deck.metadata.format,'adaptive-cards-v4');
+  assert.equal(deck.metadata.format,'adaptive-cards-v5');
   assert.deepEqual([deck.metadata.subject,deck.metadata.topic,deck.metadata.education_level],expected[i]);
   if(i===1) assert.ok(deck.cards.length>30,'LLM bank must grow beyond its original 30 cards');
   else assert.equal(deck.cards.length,[36,null,24,24][i]);
-  assert.ok(deck.cards.every(card=>card.theory && Array.isArray(card.illustrations)));
+  assert.ok(deck.cards.every(card=>card.skill?.id && card.skill.statement && card.theory && Array.isArray(card.illustrations)));
   const run=new Session(deck,{topicIds:deck.topics.map(t=>t.id),length:deck.cards.length,mode:'diagnostic'},()=>.37);
   while(!run.done){run.answer(null);run.next();}
   assert.equal(run.summary().total,deck.cards.length);
@@ -22,11 +22,11 @@ test('the catalog embeds exactly the four authorized complete v4 banks',()=>{
  const llm=parseDocument(fs.readFileSync(path.join(root,files[1]),'utf8'));
  assert.deepEqual(llm.topics.map(t=>t.title),['LLM','Агентное программирование','Контекст и чат-боты']);
 });
-test('the canonical author instruction has an importable full v4 example',()=>{
+test('the canonical author instruction has importable complete v5 examples',()=>{
  const instruction=fs.readFileSync(path.join(root,'docs/lib/CARDS_INSTRUCTION.md'),'utf8').replace(/\r\n?/g,'\n');
  const examples=[...instruction.matchAll(/```markdown\n([\s\S]*?)\n```/g)];
  assert.ok(examples.length>0);
- for(const [,source]of examples){const deck=parseDocument(source);assert.equal(deck.metadata.format,'adaptive-cards-v4');assert.ok(deck.cards.length);}
+ for(const [,source]of examples){const deck=parseDocument(source);assert.equal(deck.metadata.format,'adaptive-cards-v5');assert.ok(deck.cards.length);}
 });
 
 /** Exercise real UI event handlers against a minimal DOM; geometry/native input require browser QA.
@@ -35,7 +35,7 @@ test('the canonical author instruction has an importable full v4 example',()=>{
  * @returns {object} Controls, sort buttons, events and observed sessions.
  */
 function uiHarness(catalog,responsive=false) {
- const vm=require('node:vm'),nodes=new Map(),sessions=[],sortButtons=[];
+ const vm=require('node:vm'),nodes=new Map(),sessions=[],sortButtons=[],renderCalls=[];
  const shell=fs.readFileSync(path.join(root,'src/shell.html'),'utf8');
  let doc;
  class Node {
@@ -76,10 +76,10 @@ function uiHarness(catalog,responsive=false) {
  class ObservedSession extends Session{constructor(deck,settings){super(deck,settings,()=>0);sessions.push(this);}}
  let parseCalls=0;
  const events={};let narrow=false;
- const sandbox={document:doc,window:{addEventListener(type,handler){events[type]=handler;}},location:{search:''},URLSearchParams,TextEncoder,TextDecoder,Intl,Option:class extends Node{constructor(text,value){super('option');this.textContent=text;this.value=value;}},FlashcardsCore:{parseDocument(source){parseCalls++;return parseDocument(source);},Session:ObservedSession},FlashcardsMath:{renderContent(node,text){node.textContent=text;node.replaceChildren();}},FlashcardsVectorRenderer:{renderDiagram(node,diagram){const figure=new Node('figure');figure.diagram=diagram;node.append(figure);}},FlashcardsCatalog:catalog};
+ const sandbox={document:doc,window:{addEventListener(type,handler){events[type]=handler;}},location:{search:''},URLSearchParams,TextEncoder,TextDecoder,Intl,Option:class extends Node{constructor(text,value){super('option');this.textContent=text;this.value=value;}},FlashcardsCore:{parseDocument(source){parseCalls++;return parseDocument(source);},Session:ObservedSession},FlashcardsMath:{renderContent(node,text,format){renderCalls.push({text,format});node.textContent=text;node.replaceChildren();}},FlashcardsVectorRenderer:{renderDiagram(node,diagram){const figure=new Node('figure');figure.diagram=diagram;node.append(figure);}},FlashcardsCatalog:catalog};
  if(responsive)sandbox.matchMedia=()=>({matches:narrow});
  vm.runInNewContext(fs.readFileSync(path.join(root,'src/ui.js'),'utf8'),sandbox);
- return {nodes,sortButtons,sessions,doc,mode,resize(isNarrow){narrow=isNarrow;events.resize();},choose(value){answer={value};nodes.get('answer-form').dispatch('change');},get parseCalls(){return parseCalls;}};
+ return {nodes,sortButtons,sessions,renderCalls,doc,mode,resize(isNarrow){narrow=isNarrow;events.resize();},choose(value){answer={value};nodes.get('answer-form').dispatch('change');},get parseCalls(){return parseCalls;}};
 }
 const settle=async()=>{for(let i=0;i<8;i++)await Promise.resolve();};
 function catalogFixtures(){
@@ -190,12 +190,44 @@ test('hint shows only its own text and diagram and preserves the pending answer'
  const withHint=theoryFixture().replaceAll('"id":"theory","target":"theory"','"id":"hint","target":"hint"');
  n.get('paste').value=withHint;n.get('paste-form').dispatch('submit');await settle();
  n.get('length').value=2;n.get('settings').dispatch('submit');const active=ui.sessions[0];
- const choice=active.current.options[1].id;ui.choose(choice);const snapshot=JSON.stringify(active);
+ const choice=active.current.options[1].id;ui.choose(choice);const before=active.summary(),state={...active.states.topic};
  n.get('hint').dispatch('click');
  assert.equal(n.has('hint-question'),false);assert.equal(n.get('hint-body').textContent,'Ориентир');
  assert.deepEqual(n.get('hint-body').children.map(node=>node.diagram.target),['hint']);
- assert.equal(JSON.stringify(active),snapshot);n.get('hint-close').dispatch('click');
- n.get('answer-form').dispatch('submit');assert.equal(active.records[0].choice,choice);
+ assert.equal(active.current.hintUsed,true);assert.deepEqual(active.summary(),before);assert.deepEqual(active.states.topic,state);n.get('hint-close').dispatch('click');
+ n.get('answer-form').dispatch('submit');assert.equal(active.records[0].choice,choice);assert.equal(active.records[0].independent,false);
+});
+
+test('v5 UI passes format to every rendered material, hides Skill and reports assisted answers separately',async()=>{
+ const tokens={Вопрос:'Question',Варианты:'Options',Ответ:'Answer',Подсказка:'Hint',Теория:'Theory',Объяснение:'Explanation',Ошибки:'Errors',Иллюстрации:'Figures'};
+ const source=theoryFixture().replace('adaptive-cards-v4','adaptive-cards-v5').replace('format: adaptive-cards-v5','format: adaptive-cards-v5\nsubject: Математика\ntopic: Геометрия\neducation_level: Школа')
+  .replace(/### ([^\n]+)/g,(_,name)=>'### '+tokens[name])
+  .replaceAll('### Question','### Skill\nsecret-skill | Секретное проверяемое умение\n### Question')
+  .replaceAll(',"caption":"Прежняя подпись"','')
+  .replaceAll('Текст только задачи',String.raw`Задача \$5`)
+  .replaceAll('a | Верный',String.raw`a | Верный \$1`)
+  .replaceAll('b | Ошибка',String.raw`b | Ошибка \$2`)
+  .replaceAll('Ориентир',String.raw`Ориентир \$3`)
+  .replaceAll('Текст только теории',String.raw`Теория \$4`)
+  .replaceAll('Полное решение',String.raw`Решение \$6`)
+  .replaceAll('b | Разбор',String.raw`b | Разбор \$7`);
+ const ui=uiHarness(catalogFixtures()),n=ui.nodes;
+ n.get('paste').value=source;n.get('paste-form').dispatch('submit');await settle();
+ n.get('length').value=2;n.get('settings').dispatch('submit');const active=ui.sessions[0];
+ assert.ok(ui.renderCalls.every(call=>call.format==='adaptive-cards-v5'));
+ assert.ok(ui.renderCalls.every(call=>!call.text.includes('secret-skill')&&!call.text.includes('Секретное')));
+ ui.choose('b');n.get('hint').dispatch('click');n.get('hint-close').dispatch('click');n.get('answer-form').dispatch('submit');
+ assert.equal(active.records[0].independent,false);const snapshot=JSON.stringify(active);
+ n.get('hint').dispatch('click');assert.equal(JSON.stringify(active),snapshot);n.get('hint-close').dispatch('click');
+ n.get('theory').dispatch('click');n.get('theory-close').dispatch('click');n.get('explain').dispatch('click');n.get('explanation-close').dispatch('click');
+ n.get('answer-form').dispatch('submit');ui.choose('a');n.get('answer-form').dispatch('submit');assert.equal(active.records[1].independent,true);
+ n.get('answer-form').dispatch('submit');
+ assert.match(n.get('results-count').textContent,/Самостоятельно: 1 \(верно 1/);assert.match(n.get('results-count').textContent,/С подсказкой: 1 \(верно 0, ошибки 1/);
+ assert.match(n.get('review').children[0].children[0].textContent,/С подсказкой/);assert.match(n.get('review').children[1].children[0].textContent,/Самостоятельно/);
+ assert.match(n.get('recommendations').children[0].textContent,/самостоятельно в этой выборке 1 из 1 верно/);
+ const finished=JSON.stringify(active),actions=n.get('review').children[1].children.find(node=>node.className==='actions');actions.children[0].dispatch('click');assert.equal(JSON.stringify(active),finished);n.get('hint-close').dispatch('click');
+ assert.ok(ui.renderCalls.every(call=>call.format==='adaptive-cards-v5'));
+ for(const text of [String.raw`Задача \$5`,String.raw`Верный \$1`,String.raw`Ошибка \$2`,String.raw`Ориентир \$3`,String.raw`Теория \$4`,String.raw`Решение \$6`,String.raw`Разбор \$7`])assert.ok(ui.renderCalls.some(call=>call.text===text),text);
 });
 
 test('footer identity changes only with successful import and follows author IDs across topics',async()=>{

@@ -32,7 +32,7 @@ test('geometry retains 36 distinct source tasks across its three topics',()=>{
  assert.equal(new Set(deck.cards.map(card=>card.id)).size,36);
  for(const card of deck.cards)assert.ok(card.level>=1 && card.level<=5);
 });
-test('legacy instruction fixture remains an importable complete file',()=>{assert.equal(core.parseDocument(instructionMini).cards.length,2);});
+test('legacy instruction fixture remains an importable complete file',()=>{const legacy=core.parseDocument(instructionMini);assert.equal(legacy.cards.length,2);assert.ok(legacy.cards.every(card=>card.skill===null));assert.ok(core.parseDocument(mini).cards.every(card=>card.skill===null));});
 
 test('BOM, CRLF and blank separators remain compatible',()=>{assert.equal(core.parseDocument('\uFEFF\n'+mini.replaceAll('\n','\r\n')).cards.length,2);});
 

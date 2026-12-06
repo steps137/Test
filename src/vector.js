@@ -61,16 +61,19 @@
 
     /** Normalize one primitive and check its complete geometry inside the 0…100 square.
      * @param {object} shape - Untrusted primitive.
+     * @param {boolean} isV5 - Enforce v5 label key and length restrictions.
      * @returns {object} Fresh primitive with default styling made explicit.
      */
-    function primitive(shape) {
+    function primitive(shape, isV5 = false) {
         const fields = {point:['at'],line:['from','to'],arrow:['from','to'],polygon:['points'],polyline:['points'],circle:['center','radius'],arc:['center','radius','start','end'],label:['at','text'],axes:['origin','x','y']};
         if (!Object.hasOwn(fields,shape.type)) fail('неизвестный тип фигуры.');
         const fillable = ['polygon','circle'].includes(shape.type);
-        keys(shape,['id','type',...fields[shape.type]],['color','dashed','strokeWidth',...(fillable?['fill']:[])]);
-        const result = {id:identifier(shape.id),type:shape.type,color:shape.color === undefined?'ink':shape.color,dashed:shape.dashed === undefined?false:shape.dashed,strokeWidth:shape.strokeWidth === undefined?1.5:shape.strokeWidth};
-        if (![1,1.5,2.5].includes(result.strokeWidth)) fail('strokeWidth должен быть числом 1, 1.5 или 2.5 CSS px.');
-        if (!COLORS.includes(result.color) || typeof result.dashed !== 'boolean') fail('неверный цвет или dashed.');
+        const labelV5 = isV5 && shape.type === 'label';
+        keys(shape,['id','type',...fields[shape.type]],['color',...(!labelV5?['dashed','strokeWidth']:[]),...(fillable?['fill']:[])]);
+        const result = {id:identifier(shape.id),type:shape.type,color:shape.color === undefined?'ink':shape.color};
+        if (!labelV5) { result.dashed = shape.dashed === undefined?false:shape.dashed; result.strokeWidth = shape.strokeWidth === undefined?1.5:shape.strokeWidth; }
+        if (!labelV5 && ![1,1.5,2.5].includes(result.strokeWidth)) fail('strokeWidth должен быть числом 1, 1.5 или 2.5 CSS px.');
+        if (!COLORS.includes(result.color) || (!labelV5 && typeof result.dashed !== 'boolean')) fail('неверный цвет или dashed.');
         if (fillable) { result.fill = shape.fill === undefined?'none':shape.fill; if (!['none','soft','red','blue'].includes(result.fill)) fail('неверная заливка.'); }
         for (const name of ['at','from','to','center','origin']) if (fields[shape.type].includes(name)) result[name] = point(shape[name]);
         if (shape.type === 'line' || shape.type === 'arrow') {
@@ -91,7 +94,7 @@
             }
         }
         if (shape.type === 'label') {
-            result.text = text(shape.text,32);
+            result.text = text(shape.text,isV5?24:32);
             // Labels use CSS-sized text. Actual text extents still need rendered author/QA checks.
             if (result.at.some(value=>value < 5 || value > 95)) fail('подпись требует отступа 5 от края.');
         }
@@ -108,9 +111,10 @@
     /** Resolve an earlier shape through an exact reflection or rotation, without expressions.
      * @param {object} input - Construction record.
      * @param {Map<string,object>} previous - Earlier normalized primitives in this diagram.
+     * @param {boolean} isV5 - Retain the schema restrictions when revalidating the result.
      * @returns {object} Validated transformed primitive; text remains upright.
      */
-    function construct(input, previous) {
+    function construct(input, previous, isV5 = false) {
         const reflection = input.type === 'reflect';
         keys(input,['id','type','source',...(reflection?['axis']:['center','angle'])]);
         identifier(input.source);
@@ -136,21 +140,22 @@
             const start=angleOf(reflection?source.end:source.start), sweep=source.end-source.start;
             output.start=((start%360)+360)%360; output.end=output.start+sweep;
         }
-        return primitive(output);
+        return primitive(output,isV5);
     }
 
     /** Validate diagrams and card-local references; never mutates input or card/session state.
      * @param {unknown} value - JSON array of zero to 15 diagram records.
-     * @param {{optionIds:Array<string>,wrongIds:Array<string>,hasHint:boolean}} context - Stable IDs and hint availability.
+     * @param {{optionIds:Array<string>,wrongIds:Array<string>,hasHint:boolean,format?:string}} context - Stable IDs, hint availability and optional format (defaults to legacy v4).
      * @returns {Array<object>} Fresh diagrams containing only normalized primitives.
      * @throws {Error} On any unknown field, unsafe text, invalid target, geometry or resource bound.
      */
     function validateIllustrations(value, context) {
+        const isV5 = context.format === 'adaptive-cards-v5';
         if (!Array.isArray(value) || value.length > 15) fail('ожидается массив до 15 рисунков.');
         const allowed = new Set(['question','theory','explanation',...(context.hasHint?['hint']:[]),...context.optionIds.map(id=>'option:'+id),...context.wrongIds.map(id=>'error:'+id)]);
         const ids = new Set(), targets = new Set();
         return value.map(diagram=>{
-            keys(diagram,['id','target','description','caption','shapes']);
+            keys(diagram,['id','target','description',...(!isV5?['caption']:[]),'shapes']);
             const id=identifier(diagram.id);
             if (ids.has(id) || targets.has(diagram.target) || !allowed.has(diagram.target)) fail('повтор ID/цели или неизвестная цель рисунка.');
             ids.add(id); targets.add(diagram.target);
@@ -160,10 +165,10 @@
                 if (!shape || typeof shape !== 'object' || Array.isArray(shape)) fail('ожидается объект фигуры.');
                 const shapeId=identifier(shape.id);
                 if (previous.has(shapeId)) fail('повтор ID фигуры.');
-                const normalized=['reflect','rotate'].includes(shape.type)?construct(shape,previous):primitive(shape);
+                const normalized=['reflect','rotate'].includes(shape.type)?construct(shape,previous,isV5):primitive(shape,isV5);
                 previous.set(shapeId,normalized); return normalized;
             });
-            return {id,target:diagram.target,description:text(diagram.description,240),caption:text(diagram.caption,60),shapes};
+            return {id,target:diagram.target,description:text(diagram.description,240),...(!isV5?{caption:text(diagram.caption,60)}:{}),shapes};
         });
     }
     const api=Object.freeze({parseIllustrations,validateIllustrations});
