@@ -100,7 +100,7 @@ V1 и неизвестные версии запрещены. Перенос н�
 
 `math.parseFormula(source,format='adaptive-cards-v4')`, `splitContent(text,format='adaptive-cards-v4')` и `renderContent(element,text,format='adaptive-cards-v4')` принимают версию. Векторный context принимает format с legacy v4 по умолчанию. UI использует фактическое deck.metadata.format.
 
-Состояние помощи относится к попытке, не к файлу. `Session.markHintUsed()` отмечает доступную подсказку до ответа обучения и возвращает true; в диагностике, после ответа/завершения или без подсказки — false без изменений. Record получает hintUsed/independent. Summary сохраняет общие счётчики и добавляет independent/assisted `{total,correct,wrong,unknown}` для всего прохождения, каждой темы и уровня. Ответ с помощью не меняет сложность и серию. Подробности показа — [UI Contract](ui.md).
+Состояние помощи относится к попытке, не к файлу. `Session.markHintUsed()` отмечает доступную подсказку до ответа обучения и возвращает true; в диагностике, после ответа/завершения или без подсказки — false без изменений. Record получает hintUsed/independent. Summary сохраняет общие счётчики и добавляет independent/assisted `{total,correct,wrong,unknown}` для всего прохождения, каждой темы и уровня. Ответ с помощью не меняет сложность. Подробности показа — [UI Contract](ui.md).
 
 ## Языковые версии и ошибки импорта
 

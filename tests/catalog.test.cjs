@@ -145,6 +145,14 @@ test('unstructured file failures with numeric DOMException codes are localized a
  n.get('ui-language').value='en';n.get('ui-language').dispatch('change');assert.match(n.get('import-error').textContent,/The file could not be read or validated/);
  assert.equal(JSON.stringify(ui.sessions[0]),before);
 });
+test('catalog accessible names retain the author language when the UI language differs',()=>{
+ const source=fs.readFileSync(path.join(root,'tests/fixtures/multilingual-ua.md'),'utf8'),deck=parseDocument(source);
+ const group={id:'small',baseLanguage:'ua',languages:['ua'],metadata:deck.metadata,count:5,levels:[1,1,1,1,1],variants:{ua:{source,filename:'small-ua.md'}}};
+ const ui=uiHarness([group],false,['en']),row=ui.nodes.get('catalog-list').children[0];
+ assert.equal(row.lang,'uk');assert.equal(row.attributes['aria-label'],deck.title);
+ ui.nodes.get('ui-language').value='ru';ui.nodes.get('ui-language').dispatch('change');
+ assert.equal(row.lang,'uk');assert.equal(row.attributes['aria-label'],deck.title);
+});
 function catalogFixtures(){
  const source=fs.readFileSync(path.join(root,'tests/fixtures/legacy-v3.md'),'utf8');
  return [{subject:'Физика',topic:'Ядро',education_level:'Эксперт',title:'Тест 10',count:100},{subject:'Математика',topic:'Анализ',education_level:'Высшая школа',title:'Тест 2',count:2},{subject:'Математика',topic:'Алгебра',education_level:'Средняя школа',title:'Тест 1',count:10},{subject:'Математика',topic:'Алгебра',education_level:'Средняя школа',title:'Тест 1',count:10}].map((item,index)=>({metadata:item,count:item.count,filename:'test-'+index+'.md',levels:[item.count-2,0,1,0,1],source:source.replace('Геометрия — мини-пример','Набор '+index)}));

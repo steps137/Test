@@ -350,7 +350,8 @@
         }
         for(const item of matches) {
             const row=element('tr','','catalog-entry'); row.tabIndex=0;
-            write(row,m('selectTest',[item.metadata.title]),'aria-label');
+            row.setAttribute('aria-label',item.metadata.title);
+            row.lang=messages.htmlLanguage(item.baseLanguage);
             for(const value of [item.metadata.subject,item.metadata.topic,item.metadata.education_level,(item.languages||[]).join(', '),item.count,...item.levels]) {
                 const cell=element('td',typeof value==='number'?m('number',[value]):value);
                 if(typeof value==='string')cell.lang=messages.htmlLanguage(item.baseLanguage);row.append(cell);

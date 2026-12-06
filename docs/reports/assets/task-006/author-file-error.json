@@ -1,0 +1,20 @@
+{
+  "revision": "e318e4a9400a69f11ab660599d4224adfb9b9b76",
+  "sha256": "90c177891a6ecdac93c6e7d5cf829d36c7bf36d06613badbafe46707cf07dc28",
+  "channel": "nim-preview headless, synthetic File failure, not native picker",
+  "observations": {
+    "url": "nim-preview://443a5c4167656e74735c54657374/app/flashcards.html?final006=e318e4a",
+    "syntheticFileFailure": true,
+    "code": 8,
+    "en": "Could not load the test. The file could not be read or validated.",
+    "ua": "Не вдалося завантажити тест. Не вдалося прочитати або перевірити файл.",
+    "ru": "Не удалось загрузить набор. Не удалось прочитать или проверить файл.",
+    "errorVisible": true,
+    "questionPreserved": true,
+    "idPreserved": true,
+    "choicePreserved": true,
+    "source": "Тест: geometry-ru.md",
+    "language": "ru",
+    "answerStillWorks": true
+  }
+}
