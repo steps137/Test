@@ -63,7 +63,7 @@ test('renderer creates only fixed SVG tags and literal accessible text; labels s
  const figure=renderer.renderDiagram(container,diagram),plot=figure.children[0],svg=plot.children[0],label=plot.children[1];
  assert.equal(container.children[0],figure);assert.equal(figure.attributes['aria-label'],diagram.description);
  assert.equal(svg.namespace,'http://www.w3.org/2000/svg');assert.equal(svg.children[0].tag,'polygon');
- assert.equal(label.textContent,'C');assert.match(label.style.cssText,/14px/);assert.equal(figure.children.length,1);
+ assert.equal(label.textContent,'C');assert.match(label.style.cssText,/700 17px/);assert.equal(figure.children.length,1);
  assert.match(figure.style.cssText,/margin:6px auto/);assert.equal(svg.children[0].attributes['stroke-width'],'1.5');
  assert.equal(svg.attributes.viewBox,'10 8 80 82');
  assert.ok(!JSON.stringify(figure.attributes).includes('onclick'));

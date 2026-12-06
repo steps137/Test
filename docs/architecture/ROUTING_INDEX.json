@@ -2,7 +2,7 @@
   "schema_version": 1,
   "catalog": {
     "id": "flashcards",
-    "revision": "task-008-practice-review",
+    "revision": "task-009-symmetry-readability",
     "completeness": "partial"
   },
   "modules": [
@@ -328,7 +328,7 @@
       "contracts": [
         "docs/contracts/vector-format.md"
       ],
-      "evidence_revision": "task-003-shared-theory",
+      "evidence_revision": "task-009-symmetry-readability",
       "freshness": "CURRENT",
       "aliases": [],
       "categories": [

@@ -42,7 +42,8 @@
     }
 
     /** Append one validated diagram. Caller owns/removes the returned figure; no listeners or observers.
-     * Labels are positioned plain-text HTML overlays so they stay 14 CSS px as the SVG scales.
+     * Main diagrams fit 320 × 320 CSS px; answer options fit 132 × 132 CSS px.
+     * Plain-text overlays keep bold labels at 17 CSS px (14 in options) as geometry scales.
      * @param {Element} container - DOM container to append to, without clearing existing content.
      * @param {object} diagram - Normalized result of FlashcardsVector validation; do not pass raw JSON.
      * @returns {HTMLElement} Appended figure, cropped to occupied geometry without changing proportions.
@@ -51,9 +52,11 @@
         const doc=container.ownerDocument, figure=doc.createElement('figure'),plot=doc.createElement('div');
         const frame=bounds(diagram.shapes);
         figure.className='vector-diagram';
-        figure.style.cssText='margin:6px auto;max-width:300px;max-height:288px;display:flex;justify-content:center;white-space:normal';
+        figure.style.cssText='margin:6px auto;max-width:100%;display:flex;justify-content:center;white-space:normal';
         plot.className='vector-plot';
-        const width=Math.min(210,260*frame.width/frame.height);
+        const option=typeof diagram.target==='string' && diagram.target.startsWith('option:');
+        const size=option ? 132 : 320;
+        const width=Math.min(size,size*frame.width/frame.height);
         plot.style.cssText='position:relative;width:100%;max-width:'+width+'px;aspect-ratio:'+frame.width+'/'+frame.height+';flex:none';
         figure.setAttribute('role','img'); figure.setAttribute('aria-label',diagram.description);
         const svg=doc.createElementNS(NS,'svg');
@@ -68,7 +71,7 @@
             if (shape.type==='label') {
                 const label=doc.createElement('span'); label.textContent=shape.text;label.setAttribute('aria-hidden','true');
                 label.className='vector-label';
-                label.style.cssText='position:absolute;transform:translate(-50%,-50%);font:14px/1.2 system-ui,sans-serif;white-space:nowrap;pointer-events:none';
+                label.style.cssText='position:absolute;transform:translate(-50%,-50%);font:700 '+(option ? 14 : 17)+'px/1.2 system-ui,sans-serif;background:var(--surface, white);padding:0 2px;white-space:nowrap;pointer-events:none';
                 label.style.left=((shape.at[0]-frame.left)/frame.width*100)+'%';label.style.top=((y(shape.at[1])-frame.top)/frame.height*100)+'%';
                 label.style.color=palette[shape.color];plot.append(label);
             } else if (shape.type==='point') node(svg,'circle',{...attrs,cx:shape.at[0],cy:y(shape.at[1]),r:1.5,fill:palette[shape.color]});

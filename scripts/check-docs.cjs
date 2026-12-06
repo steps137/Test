@@ -13,6 +13,7 @@ files.push('docs/tasks/TASK_003_00_shared_theory.md','docs/reports/REPORT_003_00
 files.push('docs/tasks/TASK_004_00_symmetry_rework.md','docs/reports/REPORT_004_00_symmetry_rework.md');
 files.push('docs/tasks/TASK_007_00_test_notes_colocation.md','docs/reports/REPORT_007_00_test_notes_colocation.md');
 files.push('docs/tasks/TASK_008_00_practice_review_linux.md','docs/reports/REPORT_008_00_practice_review_linux.md');
+files.push('docs/tasks/TASK_009_00_symmetry_readability.md','docs/reports/REPORT_009_00_symmetry_readability.md');
 const failures=[];let links=0;
 
 /** Exclude fenced examples using their actual delimiter, preserving inner shorter fences.
