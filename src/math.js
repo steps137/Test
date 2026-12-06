@@ -6,7 +6,7 @@
 
     /** Parse one bounded expression into a DOM-independent tree.
      * @param {string} source - Restricted LaTeX, up to 1000 characters.
-     * @param {string} format - Card format; v5 also rejects an empty text command argument.
+     * @param {string} format - Card format; v6/v5 reject empty text arguments, and only v6 adds the vert command.
      * @returns {object} MathML-shaped tree.
      * @throws {Error} On unsupported syntax, missing arguments or excessive nesting.
      */
@@ -99,7 +99,7 @@
 
     /** Split text and validate all formula spans; unmatched dollars are errors.
      * @param {string} text - Plain text with $inline$ or $$display$$ expressions.
-     * @param {string} format - Card format; only adaptive-cards-v5 decodes plain-text \\$.
+     * @param {string} format - Card format; v6/v5 decode plain-text \\$, legacy versions retain their delimiter semantics.
      * @returns {Array<object>} Text and parsed math spans.
      * @throws {Error} On malformed delimiters or unsupported formulas.
      */

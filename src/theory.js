@@ -28,6 +28,7 @@
                 flush(); const delimiter=source[pos+1]==='$'?'$$':'$', end=source.indexOf(delimiter,pos+delimiter.length);
                 if (end < 0) throw new Error('непарные разделители формулы.');
                 const value=source.slice(pos,end+delimiter.length);
+                if (value.includes('![figure:')) throw new Error('вставка рисунка недопустима внутри формулы; используйте отдельную строку вне формулы.');
                 math.splitContent(value,FORMAT);
                 nodes.push({type:'math',text:value}); pos=end+delimiter.length; continue;
             }

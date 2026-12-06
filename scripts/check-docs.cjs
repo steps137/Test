@@ -8,13 +8,28 @@ files.push('docs/lib/CARDS_INSTRUCTION.md','docs/research/coverage-geometry.md',
 files.push('docs/tasks/TASK_002_01_methodology_llm_ui.md','docs/reports/REPORT_002_01_methodology_llm_ui.md');
 files.push('docs/tasks/TASK_002_02_practice_ui_colors.md','docs/reports/REPORT_002_02_practice_ui_colors.md');
 files.push('docs/tasks/TASK_002_03_cards_v5.md','docs/reports/REPORT_002_03_cards_v5.md',...JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8')).map(file=>file.replace(/\.md$/,'.notes.md')));
+files.push('docs/tasks/TASK_003_00_shared_theory.md','docs/reports/REPORT_003_00_shared_theory.md');
 const failures=[];let links=0;
+
+/** Exclude fenced examples using their actual delimiter, preserving inner shorter fences.
+ * @param {string} text - Complete UTF-8 Markdown document.
+ * @returns {{prose:string,closed:boolean}} Text outside fences and whether the last fence closed.
+ */
+function fencedProse(text) {
+ let fence=null;const prose=[];
+ for(const line of text.split(/\r?\n/)){
+  const marker=/^(`{3,}|~{3,})(.*)$/.exec(line);
+  if(fence){if(marker && marker[1]===fence && !marker[2].trim())fence=null;continue;}
+  if(marker){fence=marker[1];continue;}
+  prose.push(line);
+ }
+ return {prose:prose.join('\n'),closed:fence===null};
+}
 for(const file of files){
  const full=path.join(root,file);const text=fs.readFileSync(full,'utf8');
  if(text.includes('\uFFFD'))failures.push(`${file}: replacement character`);
  if(!/^# .+/m.test(text))failures.push(`${file}: missing heading`);
- const fences=text.match(/^```/gm)||[];if(fences.length%2)failures.push(`${file}: unpaired code fence`);
- const prose=text.replace(/^```[^\n]*\n[\s\S]*?^```/gm,'');
+ const {prose,closed}=fencedProse(text);if(!closed)failures.push(`${file}: unpaired code fence`);
  for(const match of prose.matchAll(/\[[^\]]*\]\(([^\s)]+)(?:\s+"[^"]*")?\)/g)){
   const target=match[1].split('#')[0];if(!target||/^[a-z]+:/i.test(target))continue;links++;
   if(!fs.existsSync(path.resolve(path.dirname(full),decodeURIComponent(target))))failures.push(`${file}: missing ${target}`);

@@ -68,6 +68,16 @@ test('malformed Markdown and resource limits fail deterministically',()=>{
  assert.doesNotThrow(()=>theory.parseBody('Price: \\$8; $x$.',[]));
 });
 
+test('figure markers inside single/multiline math reject before bank acceptance; code remains literal',()=>{
+ for(const body of ['$![figure:ghost]$','$$\n![figure:ghost]\n$$']) {
+  assert.throws(()=>theory.parseBody(body,[]),/вставка рисунка/);
+  const start=source.indexOf('### Body\n')+9,end=source.indexOf(']\n## square-area',start)+1;
+  assert.throws(()=>parse(source.slice(0,start)+body+'\n### Figures\n[]'+source.slice(end)),/статья pythagorean-theorem/);
+ }
+ assert.doesNotThrow(()=>theory.parseBody('`$$ ![figure:ghost] $$`',[]));
+ assert.doesNotThrow(()=>theory.parseBody('```\n$$\n![figure:ghost]\n$$\n```',[]));
+});
+
 test('code/math are opaque to emphasis and display-block detection (independent review regressions)',()=>{
  assert.deepEqual(theory.parseBody('`$$`\n#### Heading',[]).map(b=>b.type),['p','heading']);
  assert.deepEqual(theory.parseBody('`$$`\n```text\nhello\n```',[]).map(b=>b.type),['p','pre']);

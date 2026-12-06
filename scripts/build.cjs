@@ -1,4 +1,4 @@
-/** Assemble standalone HTML and catalog from validated local v4/v3/v2 files; no network/dependencies. */
+/** Assemble standalone HTML and catalog from validated local v6–v2 files; no network/dependencies. */
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
