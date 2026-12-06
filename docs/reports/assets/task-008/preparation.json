@@ -1,0 +1,44 @@
+{
+  "task": "TASK_008",
+  "status": "PREPARED",
+  "base": "b685d0cabd9105c9f28b2e52fbf8e9a539a6ccdb",
+  "ownerDecision": {
+    "source": "Nimbalyst PromptForUserInput",
+    "respondedBy": "desktop",
+    "respondedAt": 1796583492320,
+    "answers": {
+      "score_rule": "answered_with_help",
+      "topic_order": "label_only",
+      "check_scope": "all",
+      "independent_review": "allow",
+      "launch": "new_chat"
+    }
+  },
+  "userInputSha256": {
+    "app/tests/linux-expert-ru.md": "337b806ee9e5f7c46ce7ad4ccbc63427706af74c69f98178cdc9ab2b16dc2390",
+    "app/tests/linux-expert.notes.md": "c19e4d139df6a5d02e11bbc32734d081ddfbda13f7a7452e008f71e69566d107"
+  },
+  "bankStructuralCheck": {
+    "parser": "src/core.js parseDocument",
+    "cards": 66,
+    "topics": 6,
+    "articles": 28,
+    "independentSubjectReview": "NOT_RUN"
+  },
+  "productTrackedDelta": [],
+  "implementation": "NOT_STARTED",
+  "agentsLaunched": [],
+  "preparationChecks": {
+    "newDocuments": 3,
+    "localLinks": 27,
+    "names": "PASS",
+    "commonHeaders": "PASS",
+    "failures": []
+  },
+  "existingDocumentationCheck": {
+    "documents": 47,
+    "localLinks": 631,
+    "routingCapabilities": 8,
+    "failures": []
+  }
+}
