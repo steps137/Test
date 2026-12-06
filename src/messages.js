@@ -20,6 +20,7 @@
         catalogRegion:['Ready-made test table','Таблиця готових тестів','Таблица готовых тестов'],
         catalogCaption:['Choose a test row with a click, Enter or Space. Headers sort the table.','Виберіть рядок тесту натисканням, Enter або пробілом. Заголовки сортують таблицю.','Выберите строку теста нажатием, Enter или пробелом. Заголовки сортируют таблицу.'],
         difficulty:['Difficulty {0}','Складність {0}','Сложность {0}'],
+        subtopics:['Subtopics','Підтем','Подтем'],
         emptyTitle:['Start with a ready-made test','Почніть із готового прикладу','Начните с готового примера'],
         emptyHelp:['Expand “Ready-made tests” and choose a test, or load your own file. Difficulty adapts to your answers in each subtopic.','Розкрийте «Готові тести» та виберіть тест або завантажте власний файл. Складність змінюватиметься за відповідями в кожній підтемі.','Раскройте «Готовые тесты» и выберите набор. Или загрузите свой файл. Сложность подстроится под ответы в каждой подтеме.'],
         authorBefore:['For your own topic, give ChatGPT the ','Для власної теми передайте ChatGPT ','Для своей темы передайте ChatGPT '],

@@ -2,7 +2,7 @@
 (function () {
     'use strict';
     const {parseDocument,Session,CardReview} = globalThis.FlashcardsCore;
-    const {renderContent} = globalThis.FlashcardsMath;
+    const {renderContent} = globalThis.FlashcardsTheoryRenderer;
     const {renderDiagram} = globalThis.FlashcardsVectorRenderer;
     const $ = id => document.getElementById(id);
     const messages = globalThis.FlashcardsMessages;
@@ -120,11 +120,11 @@
      * @param {HTMLElement} container - Owned field container, replaced in place.
      * @param {object} card - Validated card, with stable illustration targets.
      * @param {string} target - question, option:id, hint, theory, explanation or error:id.
-     * @param {string} text - Literal text and supported formulas.
+     * @param {string} text - v6 prose, literal Markdown code and supported formulas.
      */
     function renderPart(container,card,target,text) {
         container.lang=messages.htmlLanguage(testLanguage);
-        renderContent(container,text,deck.metadata.format);
+        renderContent(container,text);
         for(const diagram of card.illustrations || []) {
             if(diagram.target===target) renderDiagram(container,diagram);
         }
@@ -337,7 +337,7 @@
         const matches=catalog.filter(item=>(!subject || item.metadata.subject===subject) && (!$('filter-topic').value || item.metadata.topic===$('filter-topic').value) && (!$('filter-level').value || item.metadata.education_level===$('filter-level').value));
         if(catalogSort) matches.sort((a,b)=>{
             const {key,direction}=catalogSort;
-            const result=key==='count' ? a.count-b.count : /^level-[1-5]$/.test(key) ? a.levels[Number(key.at(-1))-1]-b.levels[Number(key.at(-1))-1] : key==='languages' ? catalogCollator.compare((a.languages||[]).join(','),(b.languages||[]).join(',')) : catalogCollator.compare(a.metadata[key],b.metadata[key]);
+            const result=key==='count' ? a.count-b.count : key==='topicCount' ? a.topicCount-b.topicCount : /^level-[1-5]$/.test(key) ? a.levels[Number(key.at(-1))-1]-b.levels[Number(key.at(-1))-1] : key==='languages' ? catalogCollator.compare((a.languages||[]).join(','),(b.languages||[]).join(',')) : catalogCollator.compare(a.metadata[key],b.metadata[key]);
             return result*direction || catalog.indexOf(a)-catalog.indexOf(b);
         });
         write($('catalog-count'),m('sets',[matches.length]));
@@ -349,13 +349,13 @@
         $('catalog-list').replaceChildren();
         if(!matches.length) {
             const row=element('tr'),cell=element('td',m('noMatches'),'muted');
-            cell.colSpan=10; row.append(cell); $('catalog-list').append(row);
+            cell.colSpan=11; row.append(cell); $('catalog-list').append(row);
         }
         for(const item of matches) {
             const row=element('tr','','catalog-entry'); row.tabIndex=0;
             row.setAttribute('aria-label',item.metadata.title);
             row.lang=messages.htmlLanguage(item.baseLanguage);
-            for(const value of [item.metadata.subject,item.metadata.topic,item.metadata.education_level,(item.languages||[]).join(', '),item.count,...item.levels]) {
+            for(const value of [item.metadata.subject,item.metadata.topic,item.metadata.education_level,(item.languages||[]).join(', '),item.topicCount,item.count,...item.levels]) {
                 const cell=element('td',typeof value==='number'?m('number',[value]):value);
                 if(typeof value==='string')cell.lang=messages.htmlLanguage(item.baseLanguage);row.append(cell);
             }

@@ -6,6 +6,66 @@
     const FORMAT = 'adaptive-cards-v6';
     const ID = '[a-z][a-z0-9-]{0,63}';
 
+    /** Recognize a Markdown code opening; closing uses the exact marker alone.
+     * @param {string} line - One complete source line without its newline.
+     * @returns {{marker:string,language:string}|null} Safe language identifier and marker.
+     */
+    function codeFence(line) {
+        const match=/^(`{3,}|~{3,})[ \t]*([a-zA-Z0-9_+#.-]*)[ \t]*$/.exec(line);
+        return match ? {marker:match[1],language:match[2]} : null;
+    }
+
+    /** Parse code in card fields while retaining ordinary text and formula semantics.
+     * @param {string} source - Validated-size field; code is literal, never evaluated.
+     * @returns {Array<object>} Text, inline code and fenced code segments in source order.
+     * @throws {Error} For unclosed code or malformed formulas outside code.
+     */
+    function parseContent(source) {
+        const result=[], lines=source.split('\n');
+        let plain=[];
+        const flush=()=>{
+            const text=plain.join('\n');plain=[];
+            let pos=0,start=0;
+            while(pos<text.length) {
+                if(text[pos]==='\\' && text[pos+1]==='$'){pos+=2;continue;}
+                if(text[pos]==='$') {
+                    const delimiter=text[pos+1]==='$'?'$$':'$',end=text.indexOf(delimiter,pos+delimiter.length);
+                    if(end<0)throw messages.error('error.math_14',[]);
+                    pos=end+delimiter.length;continue;
+                }
+                if(text[pos]!=='`'){pos++;continue;}
+                const marker=/^`+/.exec(text.slice(pos))[0];
+                if(pos>start){const value=text.slice(start,pos);math.splitContent(value,FORMAT);result.push({type:'text',text:value});}
+                let end=pos+marker.length;
+                while(end<text.length) {
+                    if(text[end]==='\n')throw messages.error('error.theory_02',[]);
+                    if(text[end]==='`'){
+                        const run=/^`+/.exec(text.slice(end))[0];
+                        if(run===marker)break;
+                        end+=run.length;
+                    } else end++;
+                }
+                if(end===text.length || end===pos+marker.length)throw messages.error('error.theory_02',[]);
+                result.push({type:'code',text:text.slice(pos+marker.length,end)});
+                pos=end+marker.length;start=pos;
+            }
+            if(start<text.length){const value=text.slice(start);math.splitContent(value,FORMAT);result.push({type:'text',text:value});}
+        };
+        for(let pos=0;pos<lines.length;pos++) {
+            const fence=codeFence(lines[pos]);
+            if(!fence){
+                if(/^[ \t]*(?:`{3,}|~{3,})/.test(lines[pos]))throw messages.error('error.theory_11',[]);
+                plain.push(lines[pos]);continue;
+            }
+            // Block spacing belongs to the renderer; avoid stray text-only blank nodes.
+            flush();const start=++pos;
+            while(pos<lines.length && lines[pos].trimEnd()!==fence.marker)pos++;
+            if(pos===lines.length)throw messages.error('error.theory_07',[]);
+            result.push({type:'pre',text:lines.slice(start,pos).join('\n'),language:fence.language});
+        }
+        flush();return result;
+    }
+
     /** Read inline code, formulas and emphasis before interpreting ordinary text.
      * @param {string} source - One inline span (paragraphs can contain newlines).
      * @returns {Array<object>} Whitelisted inline nodes; unknown markup remains text.
@@ -77,9 +137,9 @@
         let fence=null, display=false;
         for (let i=start;i<lines.length;i++) {
             const line=lines[i];
-            if (fence) { if (line===fence) fence=null; continue; }
-            const opening=/^(`{3,}|~{3,})([a-zA-Z0-9-]*)$/.exec(line);
-            if (!display && opening) { fence=opening[1]; continue; }
+            if (fence) { if (line.trimEnd()===fence) fence=null; continue; }
+            const opening=codeFence(line);
+            if (!display && opening) { fence=opening.marker; continue; }
             if (!display && line==='### Figures') return i;
             // Inline code is opaque, including dollars. Escaped dollars do not delimit math.
             display=displayAfter(line,display);
@@ -105,12 +165,12 @@
             while (pos<lines.length) {
                 const line=lines[pos];
                 if (!line.trim()) {pos++;continue;}
-                const fence=/^(`{3,}|~{3,})([a-zA-Z0-9-]*)$/.exec(line);
+                const fence=codeFence(line);
                 if (fence) {
                     const start=++pos;
-                    while (pos<lines.length && lines[pos]!==fence[1]) pos++;
+                    while (pos<lines.length && lines[pos].trimEnd()!==fence.marker) pos++;
                     if (pos===lines.length) fail(messages.descriptor("error.theory_07",[]));
-                    blocks.push({type:'pre',text:lines.slice(start,pos).join('\n')}); pos++; continue;
+                    blocks.push({type:'pre',text:lines.slice(start,pos).join('\n'),language:fence.language}); pos++; continue;
                 }
                 if (/^[ \t]/.test(line)) fail(messages.descriptor("error.theory_08",[]));
                 const figure=new RegExp('^!\\[figure:('+ID+')\\]$').exec(line);
@@ -168,7 +228,7 @@
             return blocks;
         } catch (error) { if (error.code==='error.bodyLocation') throw error; fail(error); }
     }
-    const api=Object.freeze({parseBody,bodyEnd});
+    const api=Object.freeze({parseBody,bodyEnd,parseContent,codeFence});
     if (typeof module!=='undefined' && module.exports) module.exports=api;
     else root.FlashcardsTheory=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

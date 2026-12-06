@@ -31,7 +31,7 @@ test('the catalog embeds five authorized v6 tests, including Linux ru/en and rev
 });
 test('the canonical author instruction has four importable complete v6 examples',()=>{
  const instruction=fs.readFileSync(path.join(root,'docs/lib/CARDS_INSTRUCTION.md'),'utf8').replace(/\r\n?/g,'\n');
- const examples=[...instruction.matchAll(/````markdown\n([\s\S]*?)\n````/g)];
+ const examples=[...instruction.matchAll(/````markdown\n([\s\S]*?)\n````/g)].filter(([,source])=>source.startsWith('---\n'));
  assert.equal(examples.length,4);
  for(const [,source]of examples){const deck=parseDocument(source);assert.equal(deck.metadata.format,'adaptive-cards-v6');assert.ok(deck.cards.length);assert.ok(deck.theoryLibrary.length);}
  assert.ok(examples.some(([,source])=>parseDocument(source).theoryLibrary.some(article=>article.illustrations.length>1)));
@@ -67,7 +67,7 @@ function uiHarness(catalog,responsive=false,browserLanguages=['ru'],search='') {
  }
  for(const match of shell.matchAll(/<([a-z0-9]+)\b[^>]*\bid="([^"]+)"[^>]*>/g))nodes.set(match[2],new Node(match[1]));
  nodes.get('question-grid').append(nodes.get('question-panel'));nodes.get('question-panel').append(nodes.get('question-text'),nodes.get('answer-indicator'));
- for(const key of ['subject','topic','education_level','languages','count','level-1','level-2','level-3','level-4','level-5']){
+ for(const key of ['subject','topic','education_level','languages','topicCount','count','level-1','level-2','level-3','level-4','level-5']){
   const th=new Node('th'),button=new Node('button'),arrow=new Node('span');button.dataset.catalogSort=key;arrow.className='sort-direction';button.append(arrow);th.append(button);sortButtons.push(button);
  }
  const intro=new Node('section'),mode=new Node('input');mode.value='learning';
@@ -90,7 +90,7 @@ function uiHarness(catalog,responsive=false,browserLanguages=['ru'],search='') {
  class ObservedSession extends Session{constructor(deck,settings){super(deck,settings,()=>0);sessions.push(this);}}
  let parseCalls=0;
  const events={},blobs=[],revoked=[];let narrow=false;
- const sandbox={document:doc,navigator:{languages:browserLanguages},FlashcardsMessages:require('../src/messages.js'),window:{addEventListener(type,handler){events[type]=handler;}},location:{search},URLSearchParams,TextEncoder,TextDecoder,Intl,Option:class extends Node{constructor(text,value){super('option');this.textContent=text;this.value=value;}},FlashcardsCore:{parseDocument(source){parseCalls++;return parseDocument(source);},Session:ObservedSession,CardReview},FlashcardsMath:{renderContent(node,text,format){renderCalls.push({text,format});node.textContent=text;node.replaceChildren();}},FlashcardsVectorRenderer:{renderDiagram(node,diagram){const figure=new Node('figure');figure.diagram=diagram;node.append(figure);}},FlashcardsTheoryRenderer:{renderArticle(node,article){renderCalls.push({text:article.body.replace(/\n!\[figure:[^\]]+\]/g,''),format:'adaptive-cards-v6'});node.textContent=article.body.replace(/\n!\[figure:[^\]]+\]/g,'');node.replaceChildren();for(const diagram of article.illustrations){const figure=new Node('figure');figure.diagram=diagram;node.append(figure);}}},FlashcardsCatalog:catalog};
+ const sandbox={document:doc,navigator:{languages:browserLanguages},FlashcardsMessages:require('../src/messages.js'),window:{addEventListener(type,handler){events[type]=handler;}},location:{search},URLSearchParams,TextEncoder,TextDecoder,Intl,Option:class extends Node{constructor(text,value){super('option');this.textContent=text;this.value=value;}},FlashcardsCore:{parseDocument(source){parseCalls++;return parseDocument(source);},Session:ObservedSession,CardReview},FlashcardsMath:{renderContent(node,text,format){renderCalls.push({text,format});node.textContent=text;node.replaceChildren();}},FlashcardsVectorRenderer:{renderDiagram(node,diagram){const figure=new Node('figure');figure.diagram=diagram;node.append(figure);}},FlashcardsTheoryRenderer:{renderContent(node,text){sandbox.FlashcardsMath.renderContent(node,text,'adaptive-cards-v6');},renderArticle(node,article){renderCalls.push({text:article.body.replace(/\n!\[figure:[^\]]+\]/g,''),format:'adaptive-cards-v6'});node.textContent=article.body.replace(/\n!\[figure:[^\]]+\]/g,'');node.replaceChildren();for(const diagram of article.illustrations){const figure=new Node('figure');figure.diagram=diagram;node.append(figure);}}},FlashcardsCatalog:catalog};
  sandbox.AudioContext=class {constructor(){this.state='running';this.currentTime=0;this.destination={};}createOscillator(){tones++;return {frequency:{},connect(){},start(){},stop(){},disconnect(){}};}createGain(){return {gain:{setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){}},connect(){},disconnect(){}};}close(){return Promise.resolve();}};
  sandbox.Blob=Blob;sandbox.FlashcardsInstruction='Complete UTF-8 instruction: Україна';sandbox.URL={createObjectURL(blob){blobs.push(blob);return 'blob:fixture-'+blobs.length;},revokeObjectURL(url){revoked.push(url);}};
  if(responsive)sandbox.matchMedia=()=>({matches:narrow});
@@ -212,18 +212,18 @@ test('catalog accessible names retain the author language when the UI language d
 });
 function catalogFixtures(){
  const source=require('./fixture-v6.cjs').practice();
- return [{subject:'Физика',topic:'Ядро',education_level:'Эксперт',title:'Тест 10',count:100},{subject:'Математика',topic:'Анализ',education_level:'Высшая школа',title:'Тест 2',count:2},{subject:'Математика',topic:'Алгебра',education_level:'Средняя школа',title:'Тест 1',count:10},{subject:'Математика',topic:'Алгебра',education_level:'Средняя школа',title:'Тест 1',count:10}].map((item,index)=>({metadata:item,count:item.count,filename:'test-'+index+'.md',levels:[item.count-2,0,1,0,1],source:source.replace('Геометрия — мини-пример','Набор '+index)}));
+ return [{subject:'Физика',topic:'Ядро',education_level:'Эксперт',title:'Тест 10',count:100},{subject:'Математика',topic:'Анализ',education_level:'Высшая школа',title:'Тест 2',count:2},{subject:'Математика',topic:'Алгебра',education_level:'Средняя школа',title:'Тест 1',count:10},{subject:'Математика',topic:'Алгебра',education_level:'Средняя школа',title:'Тест 1',count:10}].map((item,index)=>({metadata:item,topicCount:[12,2,10,10][index],count:item.count,filename:'test-'+index+'.md',levels:[item.count-2,0,1,0,1],source:source.replace('Геометрия — мини-пример','Набор '+index)}));
 }
 
-test('catalog handlers sort all ten columns both ways, keep stable ties, filter and count without import',()=>{
+test('catalog handlers sort all eleven columns both ways, keep stable ties, filter and count without import',()=>{
  const catalog=catalogFixtures(),ui=uiHarness(catalog),rows=()=>ui.nodes.get('catalog-list').children;
  const collator=new Intl.Collator('ru',{numeric:true,sensitivity:'base'});
  for(const button of ui.sortButtons){
   const key=button.dataset.catalogSort;
   for(const direction of (key==='subject'?[-1,1]:[1,-1])){
    button.dispatch('click');
-   const expected=[...catalog].sort((a,b)=>(key==='count'?a.count-b.count:key.startsWith('level-')?a.levels[Number(key.at(-1))-1]-b.levels[Number(key.at(-1))-1]:key==='languages'?collator.compare((a.languages||[]).join(','),(b.languages||[]).join(',')):collator.compare(a.metadata[key],b.metadata[key]))*direction||catalog.indexOf(a)-catalog.indexOf(b));
-   assert.deepEqual(rows().map(row=>row.children.map(cell=>cell.textContent)),expected.map(item=>[item.metadata.subject,item.metadata.topic,item.metadata.education_level,(item.languages||[]).join(', '),String(item.count),...item.levels.map(String)]));
+   const expected=[...catalog].sort((a,b)=>(key==='count'?a.count-b.count:key==='topicCount'?a.topicCount-b.topicCount:key.startsWith('level-')?a.levels[Number(key.at(-1))-1]-b.levels[Number(key.at(-1))-1]:key==='languages'?collator.compare((a.languages||[]).join(','),(b.languages||[]).join(',')):collator.compare(a.metadata[key],b.metadata[key]))*direction||catalog.indexOf(a)-catalog.indexOf(b));
+   assert.deepEqual(rows().map(row=>row.children.map(cell=>cell.textContent)),expected.map(item=>[item.metadata.subject,item.metadata.topic,item.metadata.education_level,(item.languages||[]).join(', '),String(item.topicCount),String(item.count),...item.levels.map(String)]));
    assert.equal(button.parentElement.attributes['aria-sort'],direction===1?'ascending':'descending');
   }
  }
@@ -234,7 +234,7 @@ test('catalog handlers sort all ten columns both ways, keep stable ties, filter 
  assert.equal(ui.nodes.get('filter-topic').value,'','changing subject clears an unavailable topic');
  assert.equal(rows().length,3);assert.equal(ui.nodes.get('catalog-count').textContent,'Наборов: 3');
  ui.nodes.get('filter-level').value='Эксперт';ui.nodes.get('filter-level').dispatch('change');
- assert.equal(ui.nodes.get('catalog-count').textContent,'Наборов: 0');assert.equal(rows()[0].children[0].colSpan,10);
+ assert.equal(ui.nodes.get('catalog-count').textContent,'Наборов: 0');assert.equal(rows()[0].children[0].colSpan,11);
  ui.nodes.get('filter-reset').dispatch('click');assert.equal(rows().length,4);
  assert.equal(ui.sortButtons.at(-1).parentElement.attributes['aria-sort'],'descending');
 });

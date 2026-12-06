@@ -2,7 +2,6 @@
 (function (root) {
     'use strict';
     const messages = typeof module !== 'undefined' && module.exports ? require('./messages.js') : root.FlashcardsMessages;
-    const math = typeof module !== 'undefined' && module.exports ? require('./math.js') : root.FlashcardsMath;
     const vector = typeof module !== 'undefined' && module.exports ? require('./vector.js') : root.FlashcardsVector;
     const theoryParser = typeof module !== 'undefined' && module.exports ? require('./theory.js') : root.FlashcardsTheory;
     const ID = '[a-z][a-z0-9-]{0,63}';
@@ -32,7 +31,12 @@
         function block(marker, until) {
             take(marker);
             const start = pos;
-            while (pos < lines.length && lines[pos] !== until) {
+            let fence=null;
+            while (pos < lines.length) {
+                if(fence){if(lines[pos].trimEnd()===fence)fence=null;pos++;continue;}
+                if(lines[pos]===until)break;
+                const opening=theoryParser.codeFence(lines[pos]);
+                if(opening){fence=opening.marker;pos++;continue;}
                 const line = lines[pos].trim();
                 const reserved = /^(?:Skill:|Question:|Options:|Answer:|Hint:|Theory:|Explanation:|Errors:|Figures:|Format:|---)/.test(line);
                 if (/^#{1,6}(?:\s|$)/.test(line) || reserved || new RegExp('^(?:- )?' + ID + ' \\| ').test(line)) {
@@ -44,7 +48,7 @@
             if (!value || value.length > 12000) fail(messages.descriptor('error.block',[marker]));
             return value;
         }
-        /** Read unique one-line option/error records, allowing blank separators.
+        /** Read unique option/error records with multiline code-aware continuations.
          * @param {number} max - Maximum allowed entries.
          * @returns {Array<{id:string,text:string}>} Valid entries before the next heading.
          */
@@ -52,11 +56,24 @@
             const result = [], ids = new Set();
             skip();
             while (pos < lines.length && !lines[pos].startsWith('#')) {
-                const match = optionPattern.exec(lines[pos]);
+                const recordPattern=new RegExp('^(' + ID + ') \\|(?: (.*))?$');
+                const match = recordPattern.exec(lines[pos]);
                 if (!match) fail(messages.descriptor("error.core_04",[]));
                 if (ids.has(match[1])) fail(messages.descriptor("error.core_05",[match[1]]));
-                if (!match[2].trim() || match[2].length > 2000) fail(messages.descriptor("error.core_06",[]));
-                result.push({id:match[1],text:match[2].trim()}); ids.add(match[1]); pos++; skip();
+                const content=[match[2]||''];pos++;
+                let fence=null;
+                while(pos<lines.length) {
+                    const line=lines[pos];
+                    if(fence){content.push(line);if(line.trimEnd()===fence)fence=null;pos++;continue;}
+                    if(line.startsWith('#') || recordPattern.test(line))break;
+                    const opening=theoryParser.codeFence(line);
+                    if(opening)fence=opening.marker;
+                    else if(/^(?:#{1,6}(?:\s|$)|---|(?:Skill|Question|Options|Answer|Hint|Theory|Explanation|Errors|Figures|Format):)/.test(line.trim()) || new RegExp('^(?:- )?' + ID + ' \\| ').test(line.trim()))fail(messages.descriptor('error.core_04',[]));
+                    content.push(line);pos++;
+                }
+                const text=content.join('\n').trim();
+                if (!text || text.length > 2000) fail(messages.descriptor("error.core_06",[]));
+                result.push({id:match[1],text}); ids.add(match[1]); skip();
                 if (result.length > max) fail(messages.descriptor("error.core_07",[max]));
             }
             return result;
@@ -145,7 +162,7 @@
                 } catch (error) { fail(messages.descriptor("error.core_31",[id,error])); }
             }
             try {
-                [question,...(hint === null ? [] : [hint]),...(theory === null ? [] : [theory]),explanation,...options.map(item=>item.text),...errors.map(item=>item.text)].forEach(text=>math.splitContent(text,deck.metadata.format));
+                [question,...(hint === null ? [] : [hint]),explanation,...options.map(item=>item.text),...errors.map(item=>item.text)].forEach(text=>theoryParser.parseContent(text));
             } catch (error) { fail(messages.descriptor("error.core_32",[id,error])); }
             deck.cards.push({id,topicId:topic.id,level,skill,question,options,answer,hint,theory,theoryRefs,explanation,errors,illustrations});
             topic.count++; cardIds.add(id); skip();

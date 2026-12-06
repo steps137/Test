@@ -1,6 +1,34 @@
 /** Materialize validated v6 article blocks through fixed DOM tags; owns no application state. */
 (function (root) {
     'use strict';
+    /** Append literal code in the page theme; language is descriptive metadata only.
+     * @param {HTMLElement} container - Owned destination.
+     * @param {object} block - Validated code segment with text and optional language.
+     */
+    function appendCode(container,block) {
+        const doc=container.ownerDocument, code=doc.createElement('code');
+        code.textContent=block.text;
+        if(block.language)code.dataset.language=block.language;
+        if(block.type==='code'){container.append(code);return;}
+        const pre=doc.createElement('pre');pre.tabIndex=0;pre.append(code);container.append(pre);
+    }
+
+    /** Render card text, code and formulas through fixed safe DOM nodes.
+     * @param {HTMLElement} container - Caller-owned field, replaced in place.
+     * @param {string} text - v6 card content; validated defensively before changing DOM.
+     */
+    function renderContent(container,text) {
+        const parts=root.FlashcardsTheory.parseContent(text),doc=container.ownerDocument;
+        container.replaceChildren();container.classList.add('card-content');
+        for(const [index,part] of parts.entries()) {
+            if(part.type!=='text'){appendCode(container,part);continue;}
+            // The block margin supplies blank-line separation without duplicating source newlines.
+            let prose=part.text;
+            if(parts[index-1]?.type==='pre')prose=prose.replace(/^\n+/,'');
+            if(parts[index+1]?.type==='pre')prose=prose.replace(/\n+$/,'');
+            const span=doc.createElement('span');root.FlashcardsMath.renderContent(span,prose,'adaptive-cards-v6');container.append(span);
+        }
+    }
     /** Replace an article container, preserving the caller's ownership of its lifecycle.
      * @param {HTMLElement} container - Destination in the active document.
      * @param {object} article - Validated parseDocument theoryLibrary entry, never raw imported data.
@@ -41,11 +69,11 @@
             const tag=block.type==='heading'?'h'+block.level:{p:'p',quote:'blockquote',pre:'pre',ul:'ul',ol:'ol'}[block.type];
             if (!tag) throw new Error('Unknown article block');
             const element=make(tag);
-            if (block.type==='pre') {const code=make('code');code.textContent=block.text;element.append(code);element.tabIndex=0;element.setAttribute('aria-label','Пример кода');}
+            if (block.type==='pre') {appendCode(container,block);continue;}
             else if (block.items) for(const item of block.items){const li=make('li');appendInline(li,item);element.append(li);}
             else appendInline(element,block.children);
             container.append(element);
         }
     }
-    root.FlashcardsTheoryRenderer=Object.freeze({renderArticle});
+    root.FlashcardsTheoryRenderer=Object.freeze({renderArticle,renderContent});
 })(typeof globalThis!=='undefined'?globalThis:this);

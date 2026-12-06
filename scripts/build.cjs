@@ -13,7 +13,7 @@ function readText(file) {return fs.readFileSync(file,'utf8').replace(/\r\n?/g,'\
 
 /** Load an allowlisted local deck and derive the complete catalog record.
  * @param {string} file - Relative app/tests/*.md path from the catalog configuration.
- * @returns {{source:string,filename:string,metadata:object,count:number,levels:Array<number>}} Validated record; levels indexes 0–4 count actual difficulties 1–5.
+ * @returns {{source:string,filename:string,metadata:object,topicCount:number,count:number,levels:Array<number>}} Validated record; levels indexes 0–4 count actual difficulties 1–5.
  * @throws {Error} For unsafe/missing paths, malformed cards or incomplete catalog metadata.
  */
 function readCatalogEntry(file) {
@@ -27,7 +27,7 @@ function readCatalogEntry(file) {
     const deck=parseDocument(source);
     for(const key of ['subject','topic','education_level']) if(!deck.metadata[key]) throw new Error(file+': catalog requires '+key);
     const levels=[1,2,3,4,5].map(level=>deck.cards.filter(card=>card.level===level).length);
-    return {source,filename:path.basename(file),metadata:deck.metadata,count:deck.cards.length,levels,deck};
+    return {source,filename:path.basename(file),metadata:deck.metadata,topicCount:deck.topics.length,count:deck.cards.length,levels,deck};
 }
 
 /** Project only invariants a translation must preserve; authored prose is deliberately absent.
@@ -64,7 +64,7 @@ function buildCatalog(config,read=readCatalogEntry) {
             if(JSON.stringify(structure(variant.deck))!==signature) throw new Error('Translation structure differs: '+variant.filename);
             delete variant.deck;
         }
-        return {id:entry.id,baseLanguage:entry.baseLanguage,languages:languages.filter(lang=>variants[lang]),metadata:base.metadata,count:base.count,levels:base.levels,variants};
+        return {id:entry.id,baseLanguage:entry.baseLanguage,languages:languages.filter(lang=>variants[lang]),metadata:base.metadata,topicCount:base.topicCount,count:base.count,levels:base.levels,variants};
     });
 }
 

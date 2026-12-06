@@ -1,6 +1,6 @@
 # Adaptive Test Author — Instruction
 
-**Edition:** 6.2 · 2026-12-06
+**Edition:** 6.3 · 2026-12-07
 **Output format:** `adaptive-cards-v6` (Appendix A). This file is self-sufficient for the author. Independent review of a set follows the Independent Review Protocol in Appendix C; the process owner runs it, not the author. This edition defines the authoring requirements; actual app compatibility and checks must be reported from evidence.
 
 ## 0. Workflow and deliverables
@@ -322,19 +322,52 @@ Card fields, strictly in this order:
 |---|---|
 | `### Skill` | One line `skill-id \| skill statement` (statement 1–200 characters). Within a bank, all cards with the same skill-id carry an identical statement. IDs are scoped to that bank; matching IDs in separate banks do not establish equivalent competence. Neither ID nor statement is shown before answering. |
 | `### Question` | Non-empty multiline text, 1–12000 characters. |
-| `### Options` | 2–6 lines `id \| text`; ID unique in the card, text 1–2000 characters; option texts are distinct after trimming. |
+| `### Options` | 2–6 records `id \| text`, with optional multiline continuations; ID unique in the card, text 1–2000 characters; option texts are distinct after trimming. |
 | `### Answer` | One line: the ID of an existing option. |
 | `### Hint` | Text up to 12000 characters, or exactly `—` (no hint). |
 | `### Theory` | One line of 1–8 unique local article IDs, separated by exactly `, `, in reading order. |
 | `### Explanation` | Non-empty text, 1–12000 characters. |
-| `### Errors` | For each and only each wrong option, one line `id \| review` (1–2000 characters). |
+| `### Errors` | For each and only each wrong option, one record `id \| review`, with optional multiline continuations (1–2000 characters). |
 | `### Figures` | A strict JSON array (A.4); `[]` if there are no figures. |
 
-The record separator is the first ` | `; later vertical bars are text. In multiline fields a line must not start with a Markdown heading, `---`, a record `id | text` (including with a leading `- `), or the reserved labels `Skill:`, `Question:`, `Options:`, `Answer:`, `Hint:`, `Theory:`, `Explanation:`, `Errors:`, `Figures:`, `Format:`. No extra fields or stray text.
+The record separator is the first ` | ` (or ` |` at the end of an empty record header); later vertical bars are text. In Options and Errors an unprotected record header starts the next entry. Outside fenced code, a line in a multiline field must not start with a Markdown heading, `---`, a record `id | text` (including with a leading `- `), or the reserved labels `Skill:`, `Question:`, `Options:`, `Answer:`, `Hint:`, `Theory:`, `Explanation:`, `Errors:`, `Figures:`, `Format:`. No extra fields or stray text.
 
-## A.3. Text and formulas
+## A.3. Text, code and formulas
 
-Card text is shown literally: HTML, Markdown and links are not processed. Article Body follows A.7. Mathematics goes in `$...$` (inline) or `$$...$$` (display); do not mix them within one formula. A literal dollar sign in text is `\$`, for example `Cost: \$5`. This escape is processed in v6/v5 ordinary text, outside formulas; inside formulas the listed math commands remain the only supported commands. Legacy versions keep their original dollar-delimiter semantics. A formula is non-empty, up to 1000 characters, nesting depth up to 20.
+Question, Options, Hint, Explanation and Errors support code spans and fenced code blocks in addition to formulas. Other card Markdown, raw HTML and links remain literal text. Article Body follows A.7.
+
+Use inline backticks for short commands, paths and variable names: `echo $HOME`. To include backticks themselves, surround the fragment with a longer matching run, for example ``echo `date` `` (the spaces here are literal). Inline code cannot span lines. For a script, command sequence or output, use a fenced code block on separate lines. Put a blank line before and after the block to separate it from prose; preserve all meaningful indentation and line breaks:
+
+````markdown
+What does this program print?
+
+```py
+print(2+2)
+```
+
+Explain the result.
+````
+
+Use at least three backticks or tildes. The closing fence must have exactly the same character and length, with no language or other text; trailing spaces are allowed. An optional language identifier follows the opening fence, with or without spaces: `py`, `python`, `bash`, `sh`, `text`, `c++`, etc. It may contain only ASCII letters, digits, `_`, `+`, `#`, `.`, `-`. The identifier is retained as code metadata; it does not execute code or guarantee coloured syntax highlighting. Blocks are monospaced, separated from prose and scroll locally when long. Do not use screenshots instead of selectable code.
+
+Within code, `$`, backslashes, `<script>`, Markdown headings and record-like lines are entirely literal: **do not escape `$` as `\$`**. An unclosed fence or inline code span rejects the import. Surround literal backticks with a longer delimiter when needed. Outside code, mathematical formulas and dollar escaping follow the rules below.
+
+For an option or error review, write the record ID once, then continue its text on subsequent lines. An empty first line after `id |` is allowed when code follows. The next record or field heading ends the entry outside code. For example:
+
+````markdown
+### Options
+a |
+
+```bash
+grep ERROR app.log | wc -l
+```
+
+b | `wc -l app.log`
+````
+
+The first example's pipe is shell code; it does not create another option. Multiline records keep the 2000-character limit, including Markdown markers. Use the same presentation for all options of a similar kind so formatting does not reveal the key.
+
+Mathematics goes in `$...$` (inline) or `$$...$$` (display); do not mix them within one formula. A literal dollar sign outside code or formulas is `\$`, for example `Cost: \$5`. Inside formulas only the listed math commands are supported. A formula is non-empty, up to 1000 characters, nesting depth up to 20.
 
 Supported: digits, Latin and Cyrillic letters, ordinary math symbols, groups `{...}`, superscript `^` and subscript `_` (at most one of each per atom; argument is an atom or a group), and the commands `\frac{}{}`, `\sqrt{}`, `\text{}` (plain text without braces or commands), `\pi`, `\alpha`, `\beta`, `\gamma`, `\theta`, `\Delta`, `\cdot`, `\times`, `\div`, `\pm`, `\le`, `\ge`, `\ne`, `\approx`, `\circ`, `\angle`, `\triangle`, `\infty`, `\parallel`, `\perp`, plus `\vert` in v6 only, and spaces `\,` and `\;`. Write functions such as sin as plain text. An unknown command, empty argument or group, unpaired delimiter, extra braces, repeated sub- or superscript, or missing argument invalidates the whole document. Examples: `$S=\frac{ah}{2}$`, `$c=\sqrt{a^2+b^2}$`, `$$C=2\pi r$$`.
 
@@ -364,17 +397,17 @@ Constructions: `{"id":…,"type":"reflect","source":…,"axis":[[x1,y1],[x2,y2]]
 
 ## A.5. Compatibility
 
-The app also reads strict v5: literal card Theory, no library or article references, and card figure target `theory` is valid; its Markdown stays literal and `\vert` is unsupported. V5 keeps English fields and mandatory metadata/Skill. The app reads strict v2 (difficulty 1–3, no hint, theory or figures), v3 (1–5, mandatory literal hint, `—` is ordinary text; no theory or figures) and v4 (like v5 but without a skill field, with a mandatory figure `caption`, without `\$`, and labels accept `dashed` and `strokeWidth` and up to 32 text characters; catalogue metadata remains optional for user imports). V2–v4 use Russian field headings (`Вопрос`, `Варианты`, `Ответ`, `Подсказка`, `Теория`, `Объяснение`, `Ошибки`, `Иллюстрации`). New banks are created in v6. Do not relabel older banks automatically: moving from v2–v4 to v6 assigns skills and designs articles; moving from v5 designs the article library. A reworked item keeps its ID; a replacement item gets a new one. Never convert old scores arithmetically — re-rate them by meaning.
+The app accepts only `adaptive-cards-v6`; earlier and future format versions are rejected before replacing the active test. Do not relabel older banks automatically: moving from v2–v4 to v6 assigns skills and designs articles; moving from v5 designs the article library. A reworked item keeps its ID; a replacement item gets a new one. Never convert old scores arithmetically — re-rate them by meaning. Code markup extends v6 without changing existing plain-text cards; it does not make older formats importable.
 
 ## A.6. Display of materials
 
-The v6 app contract is as follows; claim implementation or acceptance only after checking the actual app. In learning mode the hint is available before answering and after a wrong or unknown answer; after a correct submitted answer it is disabled. Theory and solution are available after the attempt. In diagnostic mode materials appear only in the results. Opening an available hint before submission marks the current attempt as assisted, while leaving the selected option, current score, target difficulty and success streak unchanged. On submission, an assisted answer is included in attempted/correct/wrong/unknown totals and visibly identified, but excluded from the separate independent-answer statistics; it neither raises nor lowers target difficulty nor changes the existing success streak. An independent wrong/unknown answer retains the normal downward adaptation. Opening materials after an answer or in results never changes that recorded answer's independence. These attempt rules apply across supported bank versions; the bank file does not store a learner's attempt state. Skill IDs/statements are not rendered before answering, and skill-based related-item selection is not required by this format. The hint window shows only the hint and its figure; the theory window opens one article directly or shows an ordered list for several links, with a return-to-list route. Titles and content are absent from DOM until access is allowed. Article navigation, closing and reopening leave the answer and adaptation unchanged. Legacy v5/v4 show their own literal theory and figures, without the question. If the app rejects a file, do not guess a fix: report the exact error and confirm the schema with the app owner.
+The v6 app contract is as follows; claim implementation or acceptance only after checking the actual app. In learning mode the hint is available before answering and after a wrong or unknown answer; after a correct submitted answer it is disabled. Theory and solution are available after the attempt. In diagnostic mode materials appear only in the results. Opening an available hint before submission marks the current attempt as assisted, while leaving the selected option, current score, target difficulty and success streak unchanged. On submission, an assisted answer is included in attempted/correct/wrong/unknown totals and visibly identified, but excluded from the separate independent-answer statistics; it neither raises nor lowers target difficulty nor changes the existing success streak. An independent wrong/unknown answer retains the normal downward adaptation. Opening materials after an answer or in results never changes that recorded answer's independence. These attempt rules apply across supported bank versions; the bank file does not store a learner's attempt state. Skill IDs/statements are not rendered before answering, and skill-based related-item selection is not required by this format. The hint window shows only the hint and its figure; the theory window opens one article directly or shows an ordered list for several links, with a return-to-list route. Titles and content are absent from DOM until access is allowed. Article navigation, closing and reopening leave the answer and adaptation unchanged. If the app rejects a file, do not guess a fix: report the exact error and confirm the schema with the app owner.
 
 ## A.7. Theory Library and Body grammar
 
 After the final card, write exactly one terminal section `# Theory Library`. It contains 1–200 articles. Each article has `## article-id | Title` (title 1–200 characters), then exactly `### Body`, its text, `### Figures`, and a strict JSON array. No topic or card follows the library. Article IDs use the normal ID grammar and are unique in a separate article namespace. References are local, ordered and duplicate-free. Resolve every reference after reading the entire document; any failure rejects the bank before active state changes. Unused articles are permitted but must be justified in notes.
 
-Body has 1–12000 characters. The existing 2 MiB whole-file, formula and figure limits remain. Up to 4000 AST nodes (the parser's block/inline records and arrays), inline emphasis depth 4, 200 articles and 8 references per card are technical bounds, not recommended lesson lengths. An article owns up to 15 figures. Each figure has exactly `id, description, shapes`, without target/caption, and uses A.4 geometry. IDs are unique inside the article, not across the whole bank. Use a standalone line `![figure:local-id]` to place each figure exactly once. Unknown, repeated or missing placements are errors. Card target theory is forbidden in v6; legacy v5 retains it.
+Body has 1–12000 characters. The existing 2 MiB whole-file, formula and figure limits remain. Up to 4000 AST nodes (the parser's block/inline records and arrays), inline emphasis depth 4, 200 articles and 8 references per card are technical bounds, not recommended lesson lengths. An article owns up to 15 figures. Each figure has exactly `id, description, shapes`, without target/caption, and uses A.4 geometry. IDs are unique inside the article, not across the whole bank. Use a standalone line `![figure:local-id]` to place each figure exactly once. Unknown, repeated or missing placements are errors. Card target theory is forbidden in v6.
 
 Supported Body Markdown is deliberately bounded:
 
@@ -383,7 +416,7 @@ Supported Body Markdown is deliberately bounded:
 - Flat bullet lines `- text` or numbered lines starting at `1. text` and continuing consecutively. No indented or nested blocks.
 - Quotes use `> text`; consecutive quote lines form one block. Nested quotes are rejected.
 - Tables have outer pipes on every row: `| A | B |`, a same-width separator `| --- | --- |`, then equal-width data rows. At most 20 columns and 200 data rows. Alignment colons are unsupported. A literal pipe cannot occur inside a cell, even in code; use the supported formula command `\vert` where suitable.
-- Inline code uses one pair of backticks on one line, with nonempty content. Fenced code opens with at least three identical backticks or tildes and an optional simple language name (letters/digits/hyphens). Its closing fence is exactly the same delimiter, without text. Everything inside is literal, including dollars, headings and figure markers. Code is never executed.
+- Article inline code uses one pair of backticks on one line, with nonempty content. Fenced code follows A.3, with the optional language identifier and matching closing delimiter. Everything inside is literal, including dollars, headings and figure markers. Code is never executed.
 - Formulas use A.3, with display formulas allowed to span lines. Figure-placement markers inside a formula are rejected; other code/heading-like characters do not become document structure and remain subject to formula validation. Outside code, malformed formula delimiters reject the document.
 
 Article field markers and headers inside fenced code or a display formula do not terminate Body. The exact unprotected `### Figures` ends it. Other structural headings #–###, `---`, malformed fences/tables/figure markers and nested/indented blocks are rejected. Unsupported inline syntax, links, remote images and raw HTML remain literal text: no HTML/SVG/CSS parsing, clickable resource or external request is created. Content uses only permitted DOM nodes and validated formulas/vectors. Errors identify the article/card and a line or Body-relative location; they preserve the previously active bank, answers and source name. Tables, code and long formulas scroll within the dialog.

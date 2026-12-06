@@ -2,7 +2,7 @@
   "schema_version": 1,
   "catalog": {
     "id": "flashcards",
-    "revision": "task-009-symmetry-readability",
+    "revision": "task-010-code-formatting",
     "completeness": "partial"
   },
   "modules": [
@@ -160,7 +160,7 @@
       "contracts": [
         "docs/contracts/card-format.md"
       ],
-      "evidence_revision": "task-008-practice-review",
+      "evidence_revision": "task-010-code-formatting",
       "freshness": "CURRENT",
       "aliases": [
         "загрузка"
@@ -188,7 +188,8 @@
           "tests/core.test.cjs",
           "tests/v4.test.cjs",
           "tests/v5.test.cjs",
-          "tests/v6.test.cjs"
+          "tests/v6.test.cjs",
+          "tests/task010.test.cjs"
         ],
         "limitations": [
           "Только v6; без полного YAML"
@@ -361,7 +362,7 @@
     {
       "id": "theory",
       "kind": "tool",
-      "summary": "Ограниченный Markdown и локальные вставки рисунков",
+      "summary": "Ограниченный Markdown статей и буквальная разметка кода карточек",
       "owner": "theory",
       "related": [
         "math"
@@ -369,7 +370,7 @@
       "contracts": [
         "docs/contracts/card-format.md"
       ],
-      "evidence_revision": "task-003-shared-theory",
+      "evidence_revision": "task-010-code-formatting",
       "freshness": "CURRENT",
       "aliases": [],
       "categories": [
@@ -392,7 +393,8 @@
         },
         "readiness": "candidate",
         "verification_refs": [
-          "tests/v6.test.cjs"
+          "tests/v6.test.cjs",
+          "tests/task010.test.cjs"
         ],
         "limitations": [
           "Нативная приёмка отделяется от исходных проверок"
@@ -411,7 +413,7 @@
       "contracts": [
         "docs/contracts/card-format.md"
       ],
-      "evidence_revision": "task-003-shared-theory",
+      "evidence_revision": "task-010-code-formatting",
       "freshness": "CURRENT",
       "aliases": [],
       "categories": [
@@ -434,7 +436,8 @@
         },
         "readiness": "candidate",
         "verification_refs": [
-          "tests/v6.test.cjs"
+          "tests/v6.test.cjs",
+          "tests/task010.test.cjs"
         ],
         "limitations": [
           "Нативная приёмка отделяется от исходных проверок"

@@ -11,7 +11,11 @@ education_level: "Эксперт"
 sh-streams | Understand standard streams, redirection and pipelines
 ### Question
 In bash, the following command was run:
+
+```bash
 ls /etc > list.txt
+```
+
 The file list.txt did not exist beforehand. What happened to the command's output?
 ### Options
 a | The normal output of ls was written to list.txt; any error messages would still have appeared in the terminal
@@ -21,15 +25,15 @@ d | The normal output of ls was appended to list.txt; had the file contained dat
 ### Answer
 a
 ### Hint
-A program has separate streams for normal output and error messages. Which does > affect when no descriptor number precedes it?
+A program has separate streams for normal output and error messages. Which does `>` affect when no descriptor number precedes it?
 ### Theory
 streams-redirection
 ### Explanation
-The notation > list.txt is short for 1> list.txt. Before starting ls, the shell opens list.txt for writing, creating it or truncating it to zero length, and installs it as descriptor 1, standard output. Descriptor 2, standard error, remains connected to the terminal. Answer: only standard output from ls goes into the file; errors would go to the terminal.
+The notation `>` list.txt is short for `1>` list.txt. Before starting ls, the shell opens list.txt for writing, creating it or truncating it to zero length, and installs it as descriptor 1, standard output. Descriptor 2, standard error, remains connected to the terminal. Answer: only standard output from ls goes into the file; errors would go to the terminal.
 ### Errors
-b | That would require > list.txt 2>&1 or &> list.txt. A lone > refers only to descriptor 1; errors are written to descriptor 2.
-c | Passing one program's output to another program's input uses the pipe operator |. After >, the shell treats the word as a filename.
-d | Appending uses >>. A single > truncates an existing file to zero length before writing.
+b | That would require `>` list.txt `2>&1` or `&>` list.txt. A lone `>` refers only to descriptor 1; errors are written to descriptor 2.
+c | Passing one program's output to another program's input uses the pipe operator `|`. After `>`, the shell treats the word as a filename.
+d | Appending uses `>>`. A single `>` truncates an existing file to zero length before writing.
 ### Figures
 []
 ## word-splitting | 2
@@ -37,8 +41,12 @@ d | Appending uses >>. A single > truncates an existing file to zero length befo
 sh-expansion | Predict bash expansion and quoting results
 ### Question
 The current directory contains only the regular file ‘my file.txt’ and the user has write and search permissions on the directory. Bash uses its default options and IFS; rm is the standard utility, with no alias or function overriding it. These commands are run:
+
+```bash
 f="my file.txt"
-rm \$f
+rm $f
+```
+
 What happens?
 ### Options
 a | rm deletes ‘my file.txt’: the entire variable value becomes one argument
@@ -52,9 +60,9 @@ What does bash do with the result of an unquoted variable expansion?
 ### Theory
 shell-expansion
 ### Explanation
-After parameter expansion, bash performs word splitting: unquoted expansion results are split on IFS characters, by default space, tab and newline. ‘my file.txt’ becomes two words. rm tries to remove my and file.txt, reports an error for each, and leaves ‘my file.txt’ intact. The correct quoted form is rm "\$f". Answer: rm receives two arguments and cannot find those files.
+After parameter expansion, bash performs word splitting: unquoted expansion results are split on IFS characters, by default space, tab and newline. ‘my file.txt’ becomes two words. rm tries to remove my and file.txt, reports an error for each, and leaves ‘my file.txt’ intact. The correct quoted form is `rm "$f"`. Answer: rm receives two arguments and cannot find those files.
 ### Errors
-a | Double quotes would preserve the value as one argument: rm "\$f". Without quotes, the expansion result undergoes word splitting.
+a | Double quotes would preserve the value as one argument: `rm "$f"`. Without quotes, the expansion result undergoes word splitting.
 c | Single quotes or a backslash before the dollar sign suppress expansion. Here, \$f is unquoted and expands.
 d | The quoted assignment is valid; its space is part of the value. The problem occurs later when the variable is used without quotes.
 ### Figures
@@ -65,10 +73,10 @@ txt-pipeline | Select and explain a pipeline processing lines and fields
 ### Question
 You need the number of lines in app.log that contain the substring ERROR. Which command prints that number?
 ### Options
-a | grep -v ERROR app.log | wc -l
-b | grep ERROR app.log | wc -w
-c | grep ERROR app.log | wc -l
-d | wc -l app.log | grep ERROR
+a | `grep -v ERROR app.log | wc -l`
+b | `grep ERROR app.log | wc -w`
+c | `grep ERROR app.log | wc -l`
+d | `wc -l app.log | grep ERROR`
 ### Answer
 c
 ### Hint
@@ -76,7 +84,7 @@ Follow the pipeline step by step: what does the first command output, and what d
 ### Theory
 text-pipelines
 ### Explanation
-grep prints each matching line once, however many matches that line contains. wc -l counts its input lines. Thus the number of lines output by grep is the required count. grep -c ERROR app.log gives the same result. Answer: grep ERROR app.log | wc -l.
+grep prints each matching line once, however many matches that line contains. wc -l counts its input lines. Thus the number of lines output by grep is the required count. grep -c ERROR app.log gives the same result. Answer: grep ERROR app.log `|` wc -l.
 ### Errors
 a | The -v option inverts selection, counting lines that do not contain ERROR.
 b | wc -w counts words across the matching lines. A line containing several words contributes more than one.
@@ -88,7 +96,11 @@ d | wc -l app.log prints a single ‘count filename’ line. grep searches that 
 sh-streams | Understand standard streams, redirection and pipelines
 ### Question
 The command cmd writes data to standard output and messages to standard error. In interactive bash it is started as:
+
+```bash
 cmd 2>&1 > out.txt
+```
+
 Where do error messages go?
 ### Options
 a | Into out.txt along with normal output
@@ -98,15 +110,15 @@ d | To the terminal, while normal output goes into out.txt
 ### Answer
 d
 ### Hint
-Redirections are processed left to right. What does descriptor 1 refer to when 2>&1 is processed?
+Redirections are processed left to right. What does descriptor 1 refer to when `2>&1` is processed?
 ### Theory
 streams-redirection
 ### Explanation
-2>&1 duplicates the destination that descriptor 1 refers to at that moment. Initially descriptor 1 refers to the terminal, so descriptor 2 is also connected there. Then > out.txt redirects only descriptor 1; descriptor 2 stays on the terminal. To collect both streams in the file, use cmd > out.txt 2>&1 instead. Answer: errors go to the terminal and normal output goes into out.txt.
+`2>&1` duplicates the destination that descriptor 1 refers to at that moment. Initially descriptor 1 refers to the terminal, so descriptor 2 is also connected there. Then `>` out.txt redirects only descriptor 1; descriptor 2 stays on the terminal. To collect both streams in the file, use cmd `>` out.txt `2>&1` instead. Answer: errors go to the terminal and normal output goes into out.txt.
 ### Errors
-a | That happens with the reverse order, > out.txt 2>&1. Here 2>&1 first copies descriptor 1's previous destination, the terminal; subsequently redirecting 1 does not affect 2.
-b | 2>&1 duplicates descriptor 1 onto descriptor 2 rather than discarding a stream. Discarding errors uses 2>/dev/null.
-c | The & after > denotes a descriptor number rather than a filename. The notation 2>1 would create a file named ‘1’.
+a | That happens with the reverse order, `>` out.txt `2>&1`. Here `2>&1` first copies descriptor 1's previous destination, the terminal; subsequently redirecting 1 does not affect 2.
+b | `2>&1` duplicates descriptor 1 onto descriptor 2 rather than discarding a stream. Discarding errors uses `2>/dev/null`.
+c | The & after `>` denotes a descriptor number rather than a filename. The notation 2`>`1 would create a file named ‘1’.
 ### Figures
 []
 ## cut-vs-awk | 3
@@ -118,10 +130,10 @@ alice   42  admin
 bob 7   dev
 You need the second field of each line: 42 and 7. Which command produces them?
 ### Options
-a | cut -f2 users.txt
-b | cut -d' ' -f2 users.txt
-c | awk '{print \$2}' users.txt
-d | sed 's/ .*//' users.txt
+a | `cut -f2 users.txt`
+b | `cut -d' ' -f2 users.txt`
+c | `awk '{print $2}' users.txt`
+d | `sed 's/ .*//' users.txt`
 ### Answer
 c
 ### Hint
@@ -129,7 +141,7 @@ How does each utility define a field when several delimiters occur consecutively
 ### Theory
 text-pipelines
 ### Explanation
-With its default field separator, awk splits on runs of spaces and tabs and skips leading whitespace. Therefore \$2 is the second nonempty field: 42 and 7. cut counts each delimiter separately and does not collapse repetitions. Answer: awk '{print \$2}' users.txt.
+With its default field separator, awk splits on runs of spaces and tabs and skips leading whitespace. Therefore \$2 is the second nonempty field: 42 and 7. cut counts each delimiter separately and does not collapse repetitions. Answer: `awk '{print $2}' users.txt`.
 ### Errors
 a | By default cut uses tabs. There are no tabs here, and cut prints lines without its delimiter unchanged, producing the original lines.
 b | cut treats every space as a delimiter, creating empty fields between consecutive spaces. The first line's second field is empty; the second line's is 7.
@@ -141,13 +153,17 @@ d | This substitution removes everything from the first space to the end, leavin
 txt-pipeline | Select and explain a pipeline processing lines and fields
 ### Question
 To find the most frequent IP addresses in a web log where the address is the first field, an administrator runs:
+
+```bash
 cut -d' ' -f1 access.log | uniq -c | sort -rn | head
+```
+
 The same address appears several times with small counts. Why?
 ### Options
 a | uniq merges only adjacent identical lines, and its input was not sorted
-b | sort -rn compares text, so identical addresses do not merge
+b | `sort -rn compares text, so identical addresses do not merge`
 c | head stops the pipeline before uniq can finish counting duplicates
-d | cut extracts the first field incorrectly if later fields contain quotation marks
+d | `cut extracts the first field incorrectly if later fields contain quotation marks`
 ### Answer
 a
 ### Hint
@@ -155,7 +171,7 @@ What does uniq remember about previously read lines?
 ### Theory
 text-pipelines
 ### Explanation
-uniq compares a line only with the preceding one and merges consecutive duplicates. Interleaved requests from different addresses create many short groups, each with its own count. First sort the lines so equal addresses become adjacent: cut -d' ' -f1 access.log | sort | uniq -c | sort -rn | head. Answer: uniq received an unsorted stream.
+uniq compares a line only with the preceding one and merges consecutive duplicates. Interleaved requests from different addresses create many short groups, each with its own count. First sort the lines so equal addresses become adjacent: cut -d' ' -f1 access.log `|` sort `|` uniq -c `|` sort -rn `|` head. Answer: uniq received an unsorted stream.
 ### Errors
 b | The -n option numerically compares the start of each line, the count. Duplicate addresses arose earlier at uniq; sorting neither creates them nor has to merge them.
 c | uniq outputs a group after it ends, with the full group's count. head only discards lines beyond the tenth; it does not alter counts.
@@ -167,10 +183,14 @@ d | The first field is the address before the first space. Quotation marks later
 sh-exit-status | Interpret exit statuses and set -e behavior in bash scripts
 ### Question
 The script is run as bash script.sh:
+
+```bash
 set +o pipefail
 set -e
 grep foo /nonexistent | sort > result.txt
 echo done
+```
+
 /nonexistent does not exist. After grep's error message, what does the script print to standard output, and what is its exit status?
 ### Options
 a | Nothing: set -e stops the script after grep fails, with exit status 2
@@ -184,7 +204,7 @@ What is a pipeline's exit status when pipefail is disabled?
 ### Theory
 exit-status-errexit
 ### Explanation
-Without pipefail, a pipeline has the exit status of its last command. sort successfully processes empty input and returns 0, so the pipeline succeeds and set -e does not trigger. echo prints done, and the script returns its last command's status, 0. With set -o pipefail the pipeline would return grep's status 2 and the script would stop. Answer: done and status 0.
+Without pipefail, a pipeline has the exit status of its last command. sort successfully processes empty input and returns 0, so the pipeline succeeds and `set -e` does not trigger. echo prints done, and the script returns its last command's status, 0. With set -o pipefail the pipeline would return grep's status 2 and the script would stop. Answer: done and status 0.
 ### Errors
 a | That is the behavior with set -eo pipefail. Without pipefail, failure of any pipeline command except the last does not affect its status.
 c | Empty input is not an error for sort: it produces empty output and exits with status 0.
@@ -197,10 +217,10 @@ txt-filenames | Pass arbitrary filenames safely between commands
 ### Question
 A directory can contain files with any Linux-valid names, including spaces and newline characters. All files whose names end in .log must be compressed with gzip. Which pipeline handles all such names correctly?
 ### Options
-a | find . -name '*.log' | xargs gzip
-b | find . -name '*.log' | xargs -d '\n' gzip
+a | `find . -name '*.log' | xargs gzip`
+b | `find . -name '*.log' | xargs -d '\n' gzip`
 c | find . -name '*.log' | while read -r f; do gzip "\$f"; done
-d | find . -name '*.log' -print0 | xargs -0 gzip
+d | `find . -name '*.log' -print0 | xargs -0 gzip`
 ### Answer
 d
 ### Hint
@@ -208,7 +228,7 @@ Which bytes cannot occur in a Linux filename?
 ### Theory
 safe-filenames
 ### Explanation
-Only / and the null byte are forbidden within a filename. With -print0, find terminates each name with a null byte, and xargs -0 splits only at that byte. Boundaries remain unambiguous with spaces, quotes and newlines. An equally robust alternative without a pipe is find . -name '*.log' -exec gzip {} +. Answer: find . -name '*.log' -print0 | xargs -0 gzip.
+Only / and the null byte are forbidden within a filename. With -print0, find terminates each name with a null byte, and xargs -0 splits only at that byte. Boundaries remain unambiguous with spaces, quotes and newlines. An equally robust alternative without a pipe is find . -name '*.log' -exec gzip {} +. Answer: find . -name '*.log' -print0 `|` xargs -0 gzip.
 ### Errors
 a | By default xargs splits on whitespace and also interprets quotes and backslashes. A name such as ‘a b.log’ becomes two nonexistent arguments.
 b | Spaces are now safe, but a newline inside a name still splits it into two arguments.
@@ -220,9 +240,13 @@ c | read reads up to a newline, so a name containing one becomes two nonexistent
 sh-subshell | Identify the process executing a command component and the state it can change
 ### Question
 The script is run as bash script.sh, using bash 5 with default options:
+
+```bash
 count=0
-printf 'a\nb\nc\n' | while read -r line; do count=\$((count+1)); done
-echo "\$count"
+printf 'a\nb\nc\n' | while read -r line; do count=$((count+1)); done
+echo "$count"
+```
+
 What does the final command print?
 ### Options
 a | 0
@@ -232,11 +256,11 @@ d | An empty line: count becomes undefined
 ### Answer
 a
 ### Hint
-In which process does a while loop to the right of | execute?
+In which process does a while loop to the right of `|` execute?
 ### Theory
 subshells-environment
 ### Explanation
-By default bash executes each pipeline command in a separate subshell. The loop increments its copy of count three times, and that copy disappears when the subshell exits. In the main shell count remains 0. Supply the loop without a pipe, for example done < <(printf ...), or enable shopt -s lastpipe: in a script with job control disabled, the last pipeline command then runs in the current shell. Answer: 0.
+By default bash executes each pipeline command in a separate subshell. The loop increments its copy of count three times, and that copy disappears when the subshell exits. In the main shell count remains 0. Supply the loop without a pipe, for example done `<` `<`(printf ...), or enable shopt -s lastpipe: in a script with job control disabled, the last pipeline command then runs in the current shell. Answer: 0.
 ### Errors
 b | A value of 1 would mean one iteration in the main shell. There are three iterations, but all modify a subshell's copy.
 c | The loop executes three times, but modifies the pipeline subshell's copy of count. The parent shell does not receive that value.
@@ -248,6 +272,8 @@ d | count is defined as 0 in the main shell and is unchanged there. A subshell c
 sh-exit-status | Interpret exit statuses and set -e behavior in bash scripts
 ### Question
 The script is run as bash script.sh using bash 5:
+
+```bash
 set -e
 check() {
   false
@@ -255,6 +281,8 @@ check() {
 }
 check || echo "проверка не прошла"
 echo "конец"
+```
+
 What does the script print?
 ### Options
 a | Nothing: it exits at false
@@ -264,15 +292,15 @@ d | ‘после false’, ‘проверка не прошла’, then ‘к
 ### Answer
 c
 ### Hint
-Consider the context in which the function is called and whether set -e applies to commands executed by that call.
+Consider the context in which the function is called and whether `set -e` applies to commands executed by that call.
 ### Theory
 exit-status-errexit
 ### Explanation
-The command on the left of || runs in a context where set -e is ignored. The bash documentation extends this to all commands in the called function's body. Thus false does not stop check, echo prints ‘после false’, and the function returns its last command's status, 0. The right-hand side of || is skipped; ‘конец’ follows. In practice, set -e does not protect functions called as conditions in if or while, after !, or on the left of && or ||; such functions must check errors explicitly. Answer: ‘после false’, then ‘конец’.
+The command on the left of `||` runs in a context where `set -e` is ignored. The bash documentation extends this to all commands in the called function's body. Thus false does not stop check, echo prints ‘после false’, and the function returns its last command's status, 0. The right-hand side of `||` is skipped; ‘конец’ follows. In practice, `set -e` does not protect functions called as conditions in if or while, after !, or on the left of && or `||`; such functions must check errors explicitly. Answer: ‘после false’, then ‘конец’.
 ### Errors
-a | That would happen if check were called on its own line. On the left of ||, set -e is ignored throughout the call, including its body.
-b | The right-hand side of || runs only if the function returns nonzero. This function returns 0 from its last command, echo.
-d | The || branch requires a nonzero function status, but the function's final command succeeds, returning 0.
+a | That would happen if check were called on its own line. On the left of `||`, `set -e` is ignored throughout the call, including its body.
+b | The right-hand side of `||` runs only if the function returns nonzero. This function returns 0 from its last command, echo.
+d | The `||` branch requires a nonzero function status, but the function's final command succeeds, returning 0.
 ### Figures
 []
 ## pipe-basic | 1
@@ -296,7 +324,7 @@ The vertical bar creates a pipeline: the shell connects cmd1's standard output t
 ### Errors
 a | Conditional execution on success uses &&. A pipeline starts both commands without waiting for the first command's final status.
 b | Sequential execution without a condition uses ; or a newline. Pipeline commands run concurrently and communicate through a pipe.
-d | Writing to a file uses >. After | comes a command to execute, not a filename.
+d | Writing to a file uses `>`. After `|` comes a command to execute, not a filename.
 ### Figures
 []
 ## empty-test | 5
@@ -304,8 +332,12 @@ d | Writing to a file uses >. After | comes a command to execute, not a filename
 sh-expansion | Predict bash expansion and quoting results
 ### Question
 The script is run as bash script.sh:
+
+```bash
 dir=""
-if [ -n \$dir ]; then echo "задан"; else echo "пуст"; fi
+if [ -n $dir ]; then echo "задан"; else echo "пуст"; fi
+```
+
 What does it print?
 ### Options
 a | пуст
@@ -380,10 +412,14 @@ c | For a sparse file, ls -l reports the full logical size; du shows smaller all
 fs-links | Explain relationships between filenames, inodes and links
 ### Question
 In an empty directory, these commands are run:
+
+```bash
 echo hello > a
 ln a b
 rm a
 cat b
+```
+
 What does the final command print?
 ### Options
 a | A ‘No such file or directory’ error for b
@@ -409,7 +445,11 @@ d | Only a symbolic link created with ln -s can become dangling this way. ln wit
 fs-links | Explain relationships between filenames, inodes and links
 ### Question
 A user is in /home/u, which contains data.txt, and runs:
+
+```bash
 ln -s data.txt /tmp/link
+```
+
 /tmp/data.txt does not exist. The user then runs cat /tmp/link. What happens?
 ### Options
 a | cat prints /home/u/data.txt: the relative target is remembered relative to the directory where ln ran
@@ -471,7 +511,7 @@ When does the kernel release a file's blocks after its last directory name is re
 ### Theory
 open-files-inode, disk-space-diagnosis
 ### Explanation
-rm removed only the name. The service keeps the file open, so its inode and blocks remain allocated: df counts them, whereas du traverses names and cannot see them. Close the descriptor by restarting the service, or truncate through /proc/PID/fd/N, for example : > /proc/PID/fd/N. lsof +L1 lists open files with zero links. Answer: find the descriptor and truncate through /proc, or restart the service.
+rm removed only the name. The service keeps the file open, so its inode and blocks remain allocated: df counts them, whereas du traverses names and cannot see them. Close the descriptor by restarting the service, or truncate through /proc/PID/fd/N, for example : `>` /proc/PID/fd/N. lsof +L1 lists open files with zero links. Answer: find the descriptor and truncate through /proc, or restart the service.
 ### Errors
 a | sync flushes modified data but does not close files. The inode remains referenced while the descriptor is open.
 b | Running fsck on a filesystem mounted for writing is unsafe. These blocks are not lost: they belong to an open file.
@@ -532,10 +572,10 @@ fs-space | Diagnose causes of filesystem space exhaustion
 ### Question
 Which command reports the size, used space and free space for each mounted filesystem?
 ### Options
-a | du -sh /
-b | free -h
-c | lsblk
-d | df -h
+a | `du -sh /`
+b | `free -h`
+c | `lsblk`
+d | `df -h`
 ### Answer
 d
 ### Hint
@@ -630,13 +670,17 @@ c | A directory requests 777, retaining owner and group x. Without x, those user
 pm-delegation | Select a privilege-delegation method and identify the process receiving it
 ### Question
 A user authorized by sudo to run any command enters:
+
+```bash
 sudo echo "nameserver 10.0.0.53" > /etc/resolv.conf
+```
+
 and gets ‘Permission denied’. Why?
 ### Options
 a | sudo grants root read access only; writing in /etc requires su
 b | sudo cannot run echo because it is a shell builtin
 c | The user's unprivileged shell performs > before starting sudo
-d | sudo clears environment variables, so echo loses access to standard output
+d | `sudo clears environment variables, so echo loses access to standard output`
 ### Answer
 c
 ### Hint
@@ -644,7 +688,7 @@ Which process opens /etc/resolv.conf for writing, and under which user's credent
 ### Theory
 privilege-delegation, streams-redirection
 ### Explanation
-The shell that reads the command processes redirections. Running as the ordinary user, it tries to open /etc/resolv.conf before starting sudo, and the kernel refuses. sudo would elevate only echo, which does not need to open that file itself. Alternatives include echo "nameserver 10.0.0.53" | sudo tee /etc/resolv.conf, or executing the whole command through sudo sh -c. Answer: the user's unprivileged shell performs the redirection.
+The shell that reads the command processes redirections. Running as the ordinary user, it tries to open /etc/resolv.conf before starting sudo, and the kernel refuses. sudo would elevate only echo, which does not need to open that file itself. Alternatives include echo "nameserver 10.0.0.53" `|` sudo tee /etc/resolv.conf, or executing the whole command through sudo sh -c. Answer: the user's unprivileged shell performs the redirection.
 ### Errors
 a | sudo runs a command with the target user's full credentials, root here, including write privileges. The issue is which process opens the file, not a read-only form of elevation.
 b | sudo could run the external /usr/bin/echo. Execution is never reached because the shell fails to open the file first.
@@ -803,10 +847,10 @@ alice creates deploy.sh starting with #!/bin/bash. ls -l shows:
 -rw-r--r-- 1 alice alice 812 deploy.sh
 ./deploy.sh reports ‘Permission denied’. Which command lets alice run it that way?
 ### Options
-a | chown alice deploy.sh
-b | chmod u+w deploy.sh
-c | chmod u+x deploy.sh
-d | chmod 400 deploy.sh
+a | `chown alice deploy.sh`
+b | `chmod u+w deploy.sh`
+c | `chmod u+x deploy.sh`
+d | `chmod 400 deploy.sh`
 ### Answer
 c
 ### Hint
@@ -814,7 +858,7 @@ Which permission bit allows execution as a program, and does the owner have it?
 ### Theory
 unix-permissions
 ### Explanation
-Execution by pathname requires x in the applicable permission triplet. alice owns the file and has rw-, without x. chmod u+x adds owner execute permission; ./deploy.sh then runs through the #! interpreter. Without changing mode she could also run bash deploy.sh, executing bash and merely reading the script. Answer: chmod u+x deploy.sh.
+Execution by pathname requires x in the applicable permission triplet. alice owns the file and has rw-, without x. chmod u+x adds owner execute permission; ./deploy.sh then runs through the #! interpreter. Without changing mode she could also run bash deploy.sh, executing bash and merely reading the script. Answer: `chmod u+x deploy.sh`.
 ### Errors
 a | alice already owns the file. Assigning the same owner does not change its permissions.
 b | alice already has write permission, which does not permit execution. The missing bit is x.
@@ -951,9 +995,13 @@ d | Losing a parent does not itself terminate a process. It is adopted by init o
 pr-lifecycle | Explain process lifetime: fork, exec, wait and exit
 ### Question
 A wrapper runs as bash wrapper.sh:
+
+```bash
 echo "start"
 exec /usr/bin/myapp --config /etc/myapp.conf
 echo "myapp завершился"
+```
+
 What is true of its final line with ordinary bash settings?
 ### Options
 a | It runs after myapp exits
@@ -1055,7 +1103,7 @@ Which command lists all system processes, with their PIDs and the users they run
 a | jobs
 b | lsof
 c | who
-d | ps aux
+d | `ps aux`
 ### Answer
 d
 ### Hint
@@ -1063,7 +1111,7 @@ One command shows only the current shell's jobs, another open files, and another
 ### Theory
 process-lifecycle
 ### Explanation
-ps aux lists system processes, including those without a controlling terminal, with USER, PID, CPU/memory usage, state and command line. The System V-style equivalent is ps -ef. Answer: ps aux.
+`ps aux` lists system processes, including those without a controlling terminal, with USER, PID, CPU/memory usage, state and command line. The System V-style equivalent is ps -ef. Answer: `ps aux`.
 ### Errors
 a | jobs is a shell builtin showing only jobs launched by that shell.
 b | lsof lists open files and the processes holding them, rather than a complete process listing.
@@ -1075,8 +1123,12 @@ c | who reports logged-in users and terminals, not processes.
 pr-signals | Choose signals and predict process responses
 ### Question
 A bash script using set -eo pipefail contains:
-first=\$(generate_report | head -n 1)
-echo "Первая строка: \$first"
+
+```bash
+first=$(generate_report | head -n 1)
+echo "Первая строка: $first"
+```
+
 generate_report prints hundreds of thousands of lines. Sometimes the script exits on the assignment with status 141 and never runs echo. Why?
 ### Options
 a | head returned an error because it did not read all input
@@ -1090,7 +1142,7 @@ What happens when a process writes to a pipe whose reader has exited? How does b
 ### Theory
 signals, exit-status-errexit
 ### Explanation
-head reads one line and exits, closing the read end. A subsequent write by generate_report to the readerless pipe causes SIGPIPE, signal 13, whose default action terminates it. bash reports 128 + 13 = 141. Without pipefail the pipeline would return head's 0; with it, the assignment returns 141 and set -e exits. Timing matters: with small enough output, the writer may finish into the pipe buffer before head exits. Answer: SIGPIPE combined with pipefail.
+head reads one line and exits, closing the read end. A subsequent write by generate_report to the readerless pipe causes SIGPIPE, signal 13, whose default action terminates it. bash reports 128 + 13 = 141. Without pipefail the pipeline would return head's 0; with it, the assignment returns 141 and `set -e` exits. Timing matters: with small enough output, the writer may finish into the pipe buffer before head exits. Answer: SIGPIPE combined with pipefail.
 ### Errors
 a | head may stop after one line and return 0 without consuming all input. The writer supplies the nonzero status here.
 b | Bash variables have no fixed-size buffer. Status 141, 128 + 13, denotes termination by signal 13, SIGPIPE.
@@ -1223,8 +1275,12 @@ d | Membership in the service cgroup, not UID, determines the scope. Other servi
 sd-units | Manage systemd units: startup, enablement and configuration changes
 ### Question
 To change a packaged service's command without editing /usr/lib/systemd/system/app.service, an administrator creates /etc/systemd/system/app.service.d/override.conf:
+
+```bash
 [Service]
 ExecStart=/usr/bin/app --new-flag
+```
+
 After daemon-reload, this simple service fails to start: systemd reports more than one ExecStart. How should the drop-in be fixed?
 ### Options
 a | Precede the new command with an empty ExecStart= assignment to reset the original command list
@@ -1300,9 +1356,9 @@ sd-journal | Use the systemd journal and understand its storage
 Which command shows messages nginx wrote to the systemd journal?
 ### Options
 a | dmesg | grep nginx
-b | systemctl cat nginx
-c | journalctl -u nginx
-d | systemctl list-units nginx
+b | `systemctl cat nginx`
+c | `journalctl -u nginx`
+d | `systemctl list-units nginx`
 ### Answer
 c
 ### Hint
@@ -1310,7 +1366,7 @@ Which utility reads the journal, and how does it select one unit's entries?
 ### Theory
 journald
 ### Explanation
-journalctl reads systemd-journald's journal. -u filters the specified unit, including its output and systemd startup/stop messages. Common additions include -b for this boot, -f to follow, and --since for time filtering. Answer: journalctl -u nginx.
+journalctl reads systemd-journald's journal. -u filters the specified unit, including its output and systemd startup/stop messages. Common additions include -b for this boot, -f to follow, and --since for time filtering. Answer: `journalctl -u nginx`.
 ### Errors
 a | dmesg shows the kernel ring buffer. Ordinary service messages do not go there.
 b | systemctl cat displays the unit definition and drop-ins, not logs.
@@ -1323,10 +1379,10 @@ sd-units | Manage systemd units: startup, enablement and configuration changes
 ### Question
 cups must be impossible to activate manually, at boot or as another service's dependency. Which command achieves that?
 ### Options
-a | systemctl stop cups
-b | systemctl disable cups
-c | systemctl disable --now cups
-d | systemctl mask cups
+a | `systemctl stop cups`
+b | `systemctl disable cups`
+c | `systemctl disable --now cups`
+d | `systemctl mask cups`
 ### Answer
 d
 ### Hint
@@ -1334,7 +1390,7 @@ Disabling automatic activation and prohibiting any activation are different. Whi
 ### Theory
 systemd-units
 ### Explanation
-systemctl mask links the unit name to /dev/null, making systemd refuse activation manually, at boot, through a dependency or a socket. This is stronger than disable. Add --now to stop an already running unit; systemctl unmask reverses masking. Answer: systemctl mask cups.
+systemctl mask links the unit name to /dev/null, making systemd refuse activation manually, at boot, through a dependency or a socket. This is stronger than disable. Add --now to stop an already running unit; systemctl unmask reverses masking. Answer: `systemctl mask cups`.
 ### Errors
 a | stop stops it now but allows a later manual start and boot activation if enabled.
 b | disable removes enablement links but does not prohibit manual or dependency activation.
@@ -1396,10 +1452,10 @@ nw-config | Read host addresses and routing configuration
 ### Question
 Which iproute2 command shows IP addresses assigned to the host's network interfaces?
 ### Options
-a | ip route show
-b | ip addr show
-c | ip neigh show
-d | ss -tln
+a | `ip route show`
+b | `ip addr show`
+c | `ip neigh show`
+d | `ss -tln`
 ### Answer
 b
 ### Hint
@@ -1407,11 +1463,11 @@ Each ip subcommand handles a type of object. Which object is needed here?
 ### Theory
 ip-routing
 ### Explanation
-ip addr show, abbreviated ip a, lists interface state and assigned IPv4/IPv6 addresses with prefix lengths. Answer: ip addr show.
+`ip addr show`, abbreviated ip a, lists interface state and assigned IPv4/IPv6 addresses with prefix lengths. Answer: `ip addr show`.
 ### Errors
-a | ip route show lists routes: where packets for different networks are sent. Interface addresses appear only incidentally as source addresses in some routes.
-c | ip neigh show lists ARP/NDP neighbors, mapping nearby IP addresses to MAC addresses, rather than the host's own interface addresses.
-d | ss -tln lists listening TCP sockets. Their bound addresses do not constitute the interface configuration.
+a | `ip route show` lists routes: where packets for different networks are sent. Interface addresses appear only incidentally as source addresses in some routes.
+c | `ip neigh show` lists ARP/NDP neighbors, mapping nearby IP addresses to MAC addresses, rather than the host's own interface addresses.
+d | `ss -tln` lists listening TCP sockets. Their bound addresses do not constitute the interface configuration.
 ### Figures
 []
 ## route-lpm | 2
@@ -1526,7 +1582,7 @@ nw-ssh | Configure SSH access and port forwarding
 ### Question
 alice adds her public key to ~/.ssh/authorized_keys, but sshd still asks for a password. Its log says ‘Authentication refused: bad ownership or modes for directory /home/alice’. The home directory is drwxrwxrwx. Which change fixes this without weakening server security?
 ### Options
-a | Set StrictModes no in sshd_config
+a | `Set StrictModes no in sshd_config`
 b | Remove group and others write permission on the home directory, for example chmod 755 /home/alice
 c | Make authorized_keys executable with chmod 700 ~/.ssh/authorized_keys
 d | Generate a new key pair on the server: sshd rejects keys created elsewhere
