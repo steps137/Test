@@ -2,7 +2,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
 const core=require('../src/core.js'),math=require('../src/math.js'),vector=require('../src/vector.js');
-const format='adaptive-cards-v5';
+const format='adaptive-cards-v6';
 const context={optionIds:['a','b'],wrongIds:['b'],hasHint:true,format};
 const diagram={id:'drawing',target:'question',description:'Две точки.',shapes:[{id:'point',type:'point',at:[30,40]},{id:'name',type:'label',at:[40,50],text:'A',color:'red'}]};
 
@@ -11,7 +11,7 @@ const diagram={id:'drawing',target:'question',description:'Две точки.',s
  * @returns {string} Source accepted only by the v5 schema.
  */
 function document(figures=[]) {
- return '---\ntitle: V5\nformat: adaptive-cards-v5\nsubject: Математика\ntopic: Геометрия\neducation_level: Школа\n---\n# topic | Тема\n## card | 3\n### Skill\nidentify | Различать фигуры\n### Question\nКакова фигура?\n### Options\na | Треугольник\nb | Круг\n### Answer\na\n### Hint\nПосчитайте стороны.\n### Theory\nТреугольник имеет три стороны.\n### Explanation\nТри стороны образуют треугольник.\n### Errors\nb | У круга нет сторон.\n### Figures\n'+JSON.stringify(figures)+'\n';
+ return '---\ntitle: V6\nformat: adaptive-cards-v6\nsubject: Математика\ntopic: Геометрия\neducation_level: Школа\n---\n# topic | Тема\n## card | 3\n### Skill\nidentify | Различать фигуры\n### Question\nКакова фигура?\n### Options\na | Треугольник\nb | Круг\n### Answer\na\n### Hint\nПосчитайте стороны.\n### Theory\ntriangle-basics\n### Explanation\nТри стороны образуют треугольник.\n### Errors\nb | У круга нет сторон.\n### Figures\n'+JSON.stringify(figures)+'\n# Theory Library\n## triangle-basics | Треугольник\n### Body\nТреугольник имеет три стороны.\n### Figures\n[]\n';
 }
 
 /** Apply a negative mutation, proving the intended valid fragment actually exists.
@@ -35,7 +35,7 @@ test('v5 requires all metadata and rejects unknown/duplicate keys, mixed version
  for(const key of ['title','format','subject','topic','education_level']) {
   const source=document().replace(new RegExp('^'+key+': .*\n','m'),'');assert.throws(()=>core.parseDocument(source));
  }
- for(const [before,after] of [['subject: Математика','subject: Математика\nsubject: Другое'],['topic: Геометрия','topic: Геометрия\nother: text'],['adaptive-cards-v5','adaptive-cards-v4'],['### Question','### Вопрос'],['### Skill\nidentify | Различать фигуры\n',''],['### Skill','### Skill:'],['### Skill','Skill:'],['### Hint','### Theory'],['### Question','### Question\n### Question']]) assert.throws(()=>core.parseDocument(changed(before,after)),/Строка/);
+ for(const [before,after] of [['subject: Математика','subject: Математика\nsubject: Другое'],['topic: Геометрия','topic: Геометрия\nother: text'],['adaptive-cards-v6','adaptive-cards-v5'],['### Question','### Вопрос'],['### Skill\nidentify | Различать фигуры\n',''],['### Skill','### Skill:'],['### Skill','Skill:'],['### Hint','### Theory'],['### Question','### Question\n### Question']]) assert.throws(()=>core.parseDocument(changed(before,after)),/Строка/);
  for(const level of [0,6,-1,1.5])assert.throws(()=>core.parseDocument(changed('## card | 3','## card | '+level)));
  assert.throws(()=>core.parseDocument(document()+'stray'));
 });
@@ -44,15 +44,16 @@ test('skill is one strict ID/statement record, bounded and identical across a ba
  for(const skill of ['', 'Identify | text','a_b | text','- identify | text','identify|text','identify | ', 'identify | '+ 'x'.repeat(201),'identify | text\nsecond | extra','identify | text\nstray']) assert.throws(()=>core.parseDocument(changed('identify | Различать фигуры',skill)));
  const source=changed('identify | Различать фигуры','identify | '+ 'x'.repeat(200));
  assert.equal(core.parseDocument(source).cards[0].skill.statement.length,200);
- const second=document().slice(document().indexOf('## card')).replace('## card |','## second |');
- assert.equal(core.parseDocument(document()+second).cards.length,2);
- assert.throws(()=>core.parseDocument(document()+second.replace('Различать фигуры','Другой смысл')),/Skill identify/);
- assert.equal(core.parseDocument(document()+second.replace('identify |','other |')).cards.length,2);
+ const second=document().slice(document().indexOf('## card'),document().indexOf('# Theory Library')).replace('## card |','## second |');
+ const append=extra=>document().replace('# Theory Library',extra+'# Theory Library');
+ assert.equal(core.parseDocument(append(second)).cards.length,2);
+ assert.throws(()=>core.parseDocument(append(second.replace('Различать фигуры','Другой смысл'))),/Skill identify/);
+ assert.equal(core.parseDocument(append(second.replace('identify |','other |'))).cards.length,2);
  assert.equal(core.parseDocument(changed('Различать фигуры','Различать | фигуры')).cards[0].skill.statement,'Различать | фигуры');
 });
 
 test('v5 prose rejects every reserved prefix, structural line and empty/oversized field',()=>{
- for(const field of ['Question','Hint','Theory','Explanation']) {
+ for(const field of ['Question','Hint','Explanation']) {
   for(const line of ['Skill: text','Question: text','Options: text','Answer: a','Hint: text','Theory: text','Explanation: text','Errors: text','Figures: []','Format: adaptive-cards-v5','---extra','# topic','###### heading','a | stray','- a | stray']) {
    assert.throws(()=>core.parseDocument(changed('### '+field+'\n','### '+field+'\n'+line+'\n')),undefined,field+': '+line);
   }
@@ -73,7 +74,7 @@ test('escaped dollars are plain text only in v5 and retain literal backslashes o
  assert.equal(math.splitContent(String.raw`\$5$`)[1].source,'5');
  for(const bad of ['$x', '$$x$', '$x$$', '$$$x$$$', String.raw`$x\$$`,String.raw`$\text{}$`])assert.throws(()=>math.splitContent(bad,format),undefined,bad);
  assert.doesNotThrow(()=>math.splitContent(String.raw`$\text{}$`));
- for(const field of ['Какова фигура?','Треугольник','Круг','Посчитайте стороны.','Треугольник имеет три стороны.','Три стороны образуют треугольник.','У круга нет сторон.']) assert.doesNotThrow(()=>core.parseDocument(changed(field,String.raw`Cost: \$5 and $x^2$`)));
+ for(const field of ['Какова фигура?','Треугольник','Круг','Посчитайте стороны.','Три стороны образуют треугольник.','У круга нет сторон.']) assert.doesNotThrow(()=>core.parseDocument(changed(field,String.raw`Cost: \$5 and $x^2$`)));
 });
 
 test('v5 renderContent decodes dollars and emits safe literal text plus MathML',()=>{
@@ -102,8 +103,8 @@ test('v5 figures omit caption; label limits/styles are versioned and constructio
 });
 
 test('v5 figure linkage, strict JSON and failed last-card import preserve a prior session',()=>{
- const targets=['question','option:a','option:b','hint','theory','explanation','error:b'];
- assert.equal(core.parseDocument(document(targets.map((target,i)=>({...diagram,id:'drawing-'+i,target})))).cards[0].illustrations.length,7);
+ const targets=['question','option:a','option:b','hint','explanation','error:b'];
+ assert.equal(core.parseDocument(document(targets.map((target,i)=>({...diagram,id:'drawing-'+i,target})))).cards[0].illustrations.length,6);
  for(const target of ['option:missing','error:a','error:missing','Hint'])assert.throws(()=>core.parseDocument(document([{...diagram,target}])));
  assert.throws(()=>core.parseDocument(document([{...diagram,target:'hint'}]).replace('Посчитайте стороны.','—')));
  for(const figures of [[diagram,{...diagram,id:'second'}],[diagram,{...diagram,target:'theory'}],[{...diagram,onclick:'run()'}],[{...diagram,shapes:[{...diagram.shapes[0],at:[101,0]}]}]]) assert.throws(()=>core.parseDocument(document(figures)));

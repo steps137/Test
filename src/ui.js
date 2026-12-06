@@ -1,7 +1,7 @@
 /** Page controller: transactional file import, accessible controls and disposable in-memory sessions. */
 (function () {
     'use strict';
-    const {parseDocument,Session} = globalThis.FlashcardsCore;
+    const {parseDocument,Session,CardReview} = globalThis.FlashcardsCore;
     const {renderContent} = globalThis.FlashcardsMath;
     const {renderDiagram} = globalThis.FlashcardsVectorRenderer;
     const $ = id => document.getElementById(id);
@@ -13,12 +13,14 @@
     let deck = null, session = null, importVersion = 0, cancelConfirmation = null, sourceName = '';
     let testGroup = null, testLanguage = null;
     let audioContext = null;
+    let instructionUrl = null;
     const debugParam = new URLSearchParams(location.search).get('debug');
     const debug = debugParam === '1';
+    const check = new URLSearchParams(location.search).get('check') === '1';
     const catalog = globalThis.FlashcardsCatalog;
     const modalTriggers = new WeakMap();
     let catalogCollator = new Intl.Collator(messages.htmlLanguage(language),{numeric:true,sensitivity:'base'});
-    let catalogSort = null, pendingCatalogItem = null;
+    let catalogSort = {key:'subject',direction:1}, pendingCatalogItem = null;
 
     /** Update a safe text property or attribute, retaining only weak references for later localization.
      * @param {HTMLElement} node - Existing owned text/attribute target; input nodes are never replaced.
@@ -134,7 +136,6 @@
      */
     function show(screen,heading) {
         for (const id of ['empty','setup','test','results']) $(id).hidden = id !== screen;
-        document.querySelector('.intro').hidden = ['test','results'].includes(screen);
         renderIdentity(screen==='test' ? session.current.card : null);
         fitPractice();
         if (heading) $(heading).focus({preventScroll:screen==='test'});
@@ -235,6 +236,7 @@
             function finish(accepted) {
                 $('confirm-ok').removeEventListener('click',accept);
                 $('confirm-cancel').removeEventListener('click',cancel);
+                $('confirm-close').removeEventListener('click',cancel);
                 dialog.removeEventListener('cancel',escape);
                 cancelConfirmation=null; closeModal('confirm-dialog'); resolve(accepted);
             }
@@ -243,6 +245,7 @@
             cancelConfirmation=cancel;
             $('confirm-ok').addEventListener('click',accept);
             $('confirm-cancel').addEventListener('click',cancel);
+            $('confirm-close').addEventListener('click',cancel);
             dialog.addEventListener('cancel',escape);
             openModal('confirm-dialog',$('confirm-cancel'));
         });
@@ -411,12 +414,17 @@
         const ids = selectedTopics();
         const length = $('length').valueAsNumber;
         const selected=deck.topics.filter(topic=>ids.includes(topic.id));
-        const valid = ids.length > 0 && Number.isSafeInteger(length) && length >= 1;
+        const valid = ids.length > 0 && (check || Number.isSafeInteger(length) && length >= 1);
         const total=valid?selected.reduce((sum,topic)=>sum+Math.min(length,topic.count),0):0;
         write($('length-hint'),m('quotaHelp',[total]));
+        write($('length'),m('quotaHelp',[total]),'title');
+        $('review-help').hidden=!check;
+        $('practice-settings').hidden=check;
+        $('adaptation-help').hidden=check;
+        write($('start'),m(check?'cardReview':'start'));
         $('start').disabled = !valid;
         const limited=selected.filter(topic=>topic.count<length);
-        const warning = !ids.length ? m('selectTopic') : !valid ? m('invalidQuota') : limited.length ? m('limited',[limited.map(topic=>topic.title+': '+new Intl.NumberFormat(messages.htmlLanguage(language)).format(topic.count)).join('; ')]) : '';
+        const warning = !ids.length ? m('selectTopic') : !valid ? m('invalidQuota') : !check && limited.length ? m('limited',[limited.map(topic=>topic.title+': '+new Intl.NumberFormat(messages.htmlLanguage(language)).format(topic.count)).join('; ')]) : '';
         write($('settings-warning'),warning); $('settings-warning').hidden = !warning;
     }
 
@@ -424,22 +432,26 @@
     /** Render one question, with answer hints only under the explicit debug policy. */
     function renderQuestion() {
         const {card,options}=session.current;
+        const reviewing=session.mode==='review';
+        const position=reviewing?session.index:session.records.length;
         write($('theory-title'),m('theory')); $('theory-body').classList.remove('theory-article');
         for(const id of ['hint-body','theory-body','explanation-question','explanation-body']) $(id).replaceChildren();
         $('answer-scroll').scrollTop=0; $('question-text').scrollTop=0;
-        write($('test-mode'),session.mode==='learning' ? m('learning') : m('diagnostic'));
-        write($('position'),m('position',[session.records.length+1,session.length]));
-        $('progress').max=session.length; $('progress').value=session.records.length;
+        write($('test-mode'),m(reviewing?'cardReview':session.mode==='learning'?'learning':'diagnostic'));
+        write($('finish'),m(reviewing?'exitReview':'finish'));
+        write($('position'),m(reviewing?'reviewPosition':'position',[position+1,session.length]));
+        $('progress').max=session.length; $('progress').value=reviewing?position+1:position;
+        write($('progress'),m(reviewing?'reviewProgress':'answeredProgress'),'aria-label');
         write($('question-topic'),deck.topics.find(topic=>topic.id===card.topicId).title);
         $('question-topic').lang=messages.htmlLanguage(testLanguage);
         $('question-level').hidden=session.mode==='diagnostic';
-        write($('question-level'),session.mode==='learning' ? card.level+'/5' : '');
-        write($('question-heading'),m('questionNumber',[session.records.length+1]));
+        write($('question-level'),session.mode!=='diagnostic' ? card.level+'/5' : '');
+        write($('question-heading'),m('questionNumber',[position+1]));
         renderPart($('question-text'),card,'question',card.question);
-        $('options').replaceChildren(); $('answers').disabled=false;
+        $('options').replaceChildren(); $('answers').disabled=reviewing;
         for(const option of options) {
             const label=element('label','','option');
-            if(debug && option.id===card.answer) label.classList.add('debug-correct');
+            if((debug || reviewing) && option.id===card.answer) label.classList.add('debug-correct');
             const input=element('input'); input.type='radio'; input.name='answer'; input.value=option.id;
             const content=element('span','','rich'); renderPart(content,card,'option:'+option.id,option.text);
             label.append(input,content); $('options').append(label);
@@ -448,13 +460,17 @@
         $('explain').disabled=true; write($('explain'),session.mode==='diagnostic' ? m('diagnosticExplain') : m('firstAnswer'),'title');
         $('hint').disabled=session.mode==='diagnostic' || !card.hint;
         write($('hint'),session.mode==='diagnostic' ? m('diagnosticHint') : card.hint ? '' : m('noHint'),'title');
-        $('hint-unavailable').hidden=session.mode!=='learning' || Boolean(card.hint);
-        $('hint').setAttribute('aria-describedby','hint-unavailable');
         $('theory').disabled=true;
         write($('theory'),!hasTheory(card) ? m('noTheory') : session.mode==='diagnostic' ? m('diagnosticTheory') : m('firstAnswer'),'title');
         $('answer-indicator').hidden=true; $('answer-indicator').replaceChildren();
         write($('answer-status'),'');
         $('feedback').hidden=true;
+        $('submit-answer').hidden=reviewing; $('unknown').hidden=reviewing;
+        $('previous-card').hidden=!reviewing; $('next-card').hidden=!reviewing;
+        if(reviewing) {
+            $('previous-card').disabled=session.index===0; $('next-card').disabled=session.index===session.length-1;
+            for(const id of ['hint','theory','explain']) {$(id).disabled=false;write($(id),'','title');}
+        } else if(session.mode==='learning' && !card.hint) write($('hint'),'','title');
         show('test','question-heading');
     }
 
@@ -462,9 +478,11 @@
      * @param {object} card - Current or reviewed card with a nonempty hint.
      */
     function hint(card) {
-        if(!card?.hint) return;
-        if(session && !session.done && session.current?.card===card) session.markHintUsed();
-        renderPart($('hint-body'),card,'hint',card.hint);
+        if(!card) return;
+        if(!card.hint && session?.mode!=='review')return;
+        if(session && session.mode!=='review' && !session.done && session.current?.card===card) session.markHintUsed();
+        if(card.hint)renderPart($('hint-body'),card,'hint',card.hint);
+        else write($('hint-body'),m('noHint'));
         openModal('hint-dialog',$('hint-close'));
     }
 
@@ -472,7 +490,10 @@
      * @param {object} card - Answered/reviewed card with a nonempty theory.
      */
     function theory(card) {
-        if(!hasTheory(card)) return;
+        if(!hasTheory(card)) {
+            if(session?.mode==='review') {write($('theory-title'),m('theory'));write($('theory-body'),m('noTheory'));openModal('theory-dialog',$('theory-close'));}
+            return;
+        }
         const body=$('theory-body'), title=$('theory-title'), dialog=$('theory-dialog');
         body.classList.remove('theory-article');
         if (!card.theoryRefs?.length) {
@@ -487,7 +508,7 @@
                     const li=element('li'), button=element('button',article.title,'secondary');button.type='button';
                     button.addEventListener('click',()=>{showArticle(article,button);});li.append(button);links.append(li);
                 });
-                body.append(intro,links);dialog.scrollTop=0;
+                body.append(intro,links);body.scrollTop=0;
             }
             /** Render a validated article, with a return route when several are linked.
              * @param {object} article - Library entry already checked during import.
@@ -501,7 +522,7 @@
                     const back=element('button',m('materialBack'),'secondary');back.type='button';
                     back.addEventListener('click',()=>{list();const index=articles.indexOf(article);body.querySelectorAll('button')[index].focus();});body.prepend(back);
                 }
-                dialog.scrollTop=0;
+                body.scrollTop=0;
                 if (origin) {title.tabIndex=-1;title.focus({preventScroll:true});}
             }
             if(articles.length===1) showArticle(articles[0],null);else list();
@@ -535,7 +556,7 @@
      * @param {string|null} choice - Stable option ID or explicit unknown.
      */
     function submit(choice) {
-        if(!session || session.done || session.current.answered) return;
+        if(!session || session.done || session.mode==='review' || session.current.answered) return;
         const record=session.answer(choice);
         $('answers').disabled=true; $('unknown').disabled=true;
         $('submit-answer').disabled=false; write($('submit-answer'),m('next'));
@@ -566,6 +587,7 @@
         const title = element('div','','metric-title');
         const authorTitle=element('strong',item.title);authorTitle.lang=messages.htmlLanguage(testLanguage);
         title.append(authorTitle,element('span',item.total ? m('metric',[item.correct,item.total]) : m('untested'))); box.append(title);
+        box.append(element('small',m('averageScoreValue',[m('scoreNumber',[item.averageScore])])));
         if (item.total) {
             const bar = element('div','','bar'); bar.setAttribute('aria-hidden','true');
             const fill = element('div','','bar-fill'); fill.style.width = `${100*item.correct/item.total}%`; bar.append(fill); box.append(bar);
@@ -580,6 +602,7 @@
         const resultTitle=element('span',deck.title);resultTitle.lang=messages.htmlLanguage(testLanguage);
         $('results-count').replaceChildren(resultTitle,element('span',m('resultSummary',[m('resultCount',['',summary.total,summary.planned,m(summary.total<summary.planned?'finishedEarly':'finished')]),m('independenceCount',[summary.independent.total,summary.independent.correct,summary.independent.wrong,summary.independent.unknown,summary.assisted.total,summary.assisted.correct,summary.assisted.wrong,summary.assisted.unknown])])));
         $('score').replaceChildren();
+        const average=element('div','','score-item');average.append(element('strong',m('scoreNumber',[summary.averageScore])),element('span',m('averageScore')));$('score').append(average);
         for (const [value,label] of [[summary.correct,m('correct')],[summary.wrong,m('errors')],[summary.unknown,m('unknown')]]) {
             const card = element('div','','score-item'); card.append(element('strong',m('number',[value])),element('span',label)); $('score').append(card);
         }
@@ -640,9 +663,15 @@
     $('filter-reset').addEventListener('click',()=>{for(const id of ['filter-subject','filter-topic','filter-level']) $(id).value=''; renderCatalog();});
     renderCatalog();
     $('file-open').addEventListener('click',()=>$('file').click());
+    // Reuse at most one URL while this page is visible; pagehide releases it, including bfcache.
+    $('author-instruction').addEventListener('click',()=>{
+        instructionUrl=instructionUrl || URL.createObjectURL(new Blob([globalThis.FlashcardsInstruction],{type:'text/markdown;charset=utf-8'}));
+        $('author-instruction').href=instructionUrl;
+    });
     $('file').addEventListener('change',()=>{if($('file').files.length) importFiles($('file').files); $('file').value='';});
     $('paste-open').addEventListener('click',()=>{ $('paste-error').hidden=true; openModal('paste-dialog',$('paste')); });
     $('paste-cancel').addEventListener('click',()=>closeModal('paste-dialog'));
+    $('paste-close').addEventListener('click',()=>closeModal('paste-dialog'));
     $('paste-form').addEventListener('submit',event=>{event.preventDefault(); void importDeck(Promise.resolve($('paste').value),m('pastedText'),true);});
     $('explanation-close').addEventListener('click',()=>closeModal('explanation-dialog'));
     $('hint-close').addEventListener('click',()=>closeModal('hint-dialog'));
@@ -666,26 +695,28 @@
     $('settings').addEventListener('change',updateSettings);
     $('settings').addEventListener('submit',event=>{
         event.preventDefault(); updateSettings(); if($('start').disabled) return;
-        session=new Session(deck,{topicIds:selectedTopics(),perTopic:$('length').valueAsNumber,order:$('order').value,mode:document.querySelector('input[name=mode]:checked').value}); renderQuestion();
+        session=check ? new CardReview(deck,selectedTopics()) : new Session(deck,{topicIds:selectedTopics(),perTopic:$('length').valueAsNumber,order:$('order').value,mode:document.querySelector('input[name=mode]:checked').value}); renderQuestion();
     });
-    $('answer-form').addEventListener('change',()=>{if(session && !session.current.answered) $('submit-answer').disabled=!document.querySelector('input[name=answer]:checked');});
+    $('answer-form').addEventListener('change',()=>{if(session && session.mode!=='review' && !session.current.answered) $('submit-answer').disabled=!document.querySelector('input[name=answer]:checked');});
     $('answer-form').addEventListener('submit',event=>{
-        event.preventDefault(); if(!session || session.done) return;
+        event.preventDefault(); if(!session || session.done || session.mode==='review') return;
         if(session.current.answered) {session.next(); if(session.done) renderResults(); else renderQuestion();}
         else {const input=document.querySelector('input[name=answer]:checked'); if(input) submit(input.value);}
     });
     $('unknown').addEventListener('click',()=>submit(null));
-    $('hint').addEventListener('click',()=>{if(session && !session.done && session.mode==='learning' && (!session.current.answered || session.records.at(-1)?.outcome!=='correct')) hint(session.current.card);});
-    $('explain').addEventListener('click',()=>{if(session?.current?.answered && session.mode==='learning') explain(session.records.at(-1));});
-    $('theory').addEventListener('click',()=>{if(session?.current?.answered && session.mode==='learning') theory(session.current.card);});
+    for(const [id,direction]of [['previous-card',-1],['next-card',1]])$(id).addEventListener('click',()=>{if(session?.mode==='review' && session.move(direction))renderQuestion();});
+    $('hint').addEventListener('click',()=>{if(session && !session.done && (session.mode==='review' || session.mode==='learning' && (!session.current.answered || session.records.at(-1)?.outcome!=='correct'))) hint(session.current.card);});
+    $('explain').addEventListener('click',()=>{if(session?.mode==='review')explain({card:session.current.card});else if(session?.current?.answered && session.mode==='learning') explain(session.records.at(-1));});
+    $('theory').addEventListener('click',()=>{if(session?.mode==='review' || session?.current?.answered && session.mode==='learning') theory(session.current.card);});
     $('finish').addEventListener('click',async()=>{
         const active=session;
+        if(active?.mode==='review') {session=null;setup(true);show('setup','deck-title');return;}
         const accepted=await confirmAction(m('finishTitle'),m('finishMessage'));
         if(accepted && session===active && session && !session.done) {session.finish(); renderResults();}
     });
     $('back').addEventListener('click',()=>{session=null; setup();});
-    window.addEventListener('beforeunload',event=>{if(session && !session.done) {event.preventDefault(); event.returnValue='';}});
-    window.addEventListener('pagehide',()=>{const context=audioContext; audioContext=null; if(context) void context.close().catch(()=>{});});
+    window.addEventListener('beforeunload',event=>{if(session && !session.done && session.mode!=='review') {event.preventDefault(); event.returnValue='';}});
+    window.addEventListener('pagehide',()=>{const context=audioContext; audioContext=null; if(context) void context.close().catch(()=>{});if(instructionUrl){URL.revokeObjectURL(instructionUrl);instructionUrl=null;$('author-instruction').removeAttribute('href');}});
     for(const control of document.querySelectorAll('[data-ui-language]'))control.addEventListener('change',()=>setLanguage(control.value));
     setLanguage(language);
 })();

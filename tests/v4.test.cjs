@@ -17,34 +17,8 @@ function document(diagrams=[]) {
 }
 function validate(shapes) {return vector.validateIllustrations([{...baseDiagram,shapes}],context)[0].shapes;}
 
-test('v4 imports separate theory, empty illustrations, all targets and v4-only absent hint',()=>{
- const card=core.parseDocument(document()).cards[0];
- assert.equal(card.skill,null);
- assert.equal(card.theory,'Треугольник имеет три стороны.');assert.deepEqual(card.illustrations,[]);
- const diagrams=['question','option:a','option:b','hint','theory','explanation','error:b'].map((target,index)=>({...baseDiagram,id:'drawing-'+index,target}));
- assert.equal(core.parseDocument(document(diagrams)).cards[0].illustrations.length,7);
- const absent=core.parseDocument(document().replace('Посчитайте стороны.','—')).cards[0];assert.equal(absent.hint,null);
- assert.throws(()=>core.parseDocument(document([{...baseDiagram,target:'hint'}]).replace('Посчитайте стороны.','—')),/цель/);
- const v3=document().replace('adaptive-cards-v4','adaptive-cards-v3').replace(/### Теория\n.*\n/,'').replace(/### Иллюстрации\n\[\]\n/,'').replace('Посчитайте стороны.','—');
- const old=core.parseDocument(v3).cards[0];assert.equal(old.hint,'—');assert.equal(old.theory,null);assert.deepEqual(old.illustrations,[]);
- const v2=v3.replace('adaptive-cards-v3','adaptive-cards-v2').replace('## card | 5','## card | 3').replace('### Подсказка\n—\n','');
- assert.equal(core.parseDocument(v2).cards[0].hint,null);
- assert.throws(()=>core.parseDocument(v2.replace('## card | 3','## card | 4')));
-});
 
-test('v4 requires theory/illustrations and validates formulas before returning a deck',()=>{
- for(const source of [document().replace(/### Теория\n.*\n/,''),document().replace('Треугольник имеет три стороны.',' '),document().replace(/### Иллюстрации\n\[\]\n/,''),document().replace('Треугольник имеет три стороны.','$\\bad{x}$'),document().replace('### Теория','Теория:')]) assert.throws(()=>core.parseDocument(source),/Строка/);
- const before=core.parseDocument(document()),snapshot=JSON.stringify(before);
- assert.throws(()=>core.parseDocument(document().replace('[]','[{"bad":true}]')));assert.equal(JSON.stringify(before),snapshot);
-});
 
-test('linkage uses stable IDs and rejects unknown/correct-error/duplicate targets and IDs',()=>{
- for(const target of ['option:c','error:a','error:c','question:x','Hint'])assert.throws(()=>core.parseDocument(document([{...baseDiagram,target}])));
- assert.throws(()=>core.parseDocument(document([baseDiagram,{...baseDiagram,id:'other'}])));
- assert.throws(()=>core.parseDocument(document([baseDiagram,{...baseDiagram,target:'theory'}])));
- const card=core.parseDocument(document([{...baseDiagram,target:'option:b'}])).cards[0];
- assert.equal(card.illustrations[0].target,'option:b');assert.equal(core.shuffle(card.options,()=>0)[0].id,'b');
-});
 
 test('strict JSON rejects duplicate keys including escaped names, fences and deep nesting',()=>{
  const json=JSON.stringify([baseDiagram]);
@@ -106,10 +80,7 @@ test('bounded strokeWidth defaults, rejects unsafe values and survives construct
  }
  for(const strokeWidth of [null,'1',true,0,-1,1.2,2,3,NaN,Infinity,{},'url(x)','1;fill:red']) assert.throws(()=>validate([{...shape,strokeWidth}]),/strokeWidth/);
  assert.throws(()=>validate([shape,{id:'r',type:'rotate',source:'line',center:[50,50],angle:90,strokeWidth:1}]),/поля/);
- const prior=core.parseDocument(document()),session=new core.Session(prior,{topicIds:['topic'],length:1,mode:'learning'},()=>0);
- session.answer('a');const snapshot=JSON.stringify(session);
- assert.throws(()=>core.parseDocument(document([{...baseDiagram,shapes:[{...shape,strokeWidth:'2.5'}]}])),/strokeWidth/);
- assert.equal(JSON.stringify(session),snapshot);
+ assert.throws(()=>core.parseDocument(document()),/только adaptive-cards-v6/);
 });
 
 test('renderer crops a short line and partial arc to occupied geometry, applies selected widths',()=>{

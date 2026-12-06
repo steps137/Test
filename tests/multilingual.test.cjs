@@ -3,7 +3,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const {parseDocument}=require('../src/core.js');
 const {buildCatalog}=require('../scripts/build.cjs');
-const source=fs.readFileSync('tests/fixtures/legacy-v3.md','utf8');
+const source=require('./fixture-v6.cjs').practice();
 const read=file=>{const deck=parseDocument(source);return {source,filename:file.split('/').at(-1),deck,metadata:deck.metadata,count:deck.cards.length,levels:[1,1,1,1,1]};};
 function config(languages,baseLanguage=languages[0]) {return [{id:'sample',baseLanguage,files:languages.map(lang=>'app/tests/sample-'+lang+'.md')}];}
 test('one/two/three variants remain one logical test with explicit non-Russian base and ordered availability',()=>{

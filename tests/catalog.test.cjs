@@ -1,7 +1,7 @@
 /** Current deliverable acceptance: exact bank composition and author-format compatibility. */
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {parseDocument,Session}=require('../src/core.js');
+const {parseDocument,Session,CardReview}=require('../src/core.js');
 const root=path.resolve(__dirname,'..');
 const files=JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8')).flatMap(entry=>entry.files);
 test('the catalog embeds exactly the four authorized v6 banks including revised symmetry',()=>{
@@ -42,15 +42,16 @@ test('the canonical author instruction has four importable complete v6 examples'
  * @param {boolean} responsive - Enable media-query/resize behavior with simulated native reparent blur.
  * @returns {object} Controls, sort buttons, events and observed sessions.
  */
-function uiHarness(catalog,responsive=false,browserLanguages=['ru']) {
+function uiHarness(catalog,responsive=false,browserLanguages=['ru'],search='') {
  const vm=require('node:vm'),nodes=new Map(),sessions=[],sortButtons=[],renderCalls=[];let tones=0;
  const shell=fs.readFileSync(path.join(root,'src/shell.html'),'utf8');
  let doc;
  class Node {
-  constructor(tag='div'){this.tagName=tag;this.children=[];this.attributes={};this.dataset={};this.listeners={};this.hidden=false;this.value='';this.style={};this.className='';this.isConnected=true;this.classList={add:()=>{},remove:()=>{}};}
+  constructor(tag='div'){this.tagName=tag;this.children=[];this.attributes={};this.dataset={};this.listeners={};this.hidden=false;this.value='';this.style={};this.className='';this.isConnected=true;this.classList={add:name=>{this.className+=' '+name;},remove:name=>{this.className=this.className.split(' ').filter(item=>item!==name).join(' ');}};}
   append(...nodes){for(const node of nodes){this.children.push(node);node.parentElement=this;}}
   prepend(node){const parent=node.parentElement;if(parent)parent.children.splice(parent.children.indexOf(node),1);if(node.contains(doc.activeElement))doc.activeElement=null;this.children.unshift(node);node.parentElement=this;}
   replaceChildren(...nodes){this.children=[];this.append(...nodes);}
+  removeAttribute(key){delete this.attributes[key];}
   setAttribute(key,value){this.attributes[key]=String(value);}
   addEventListener(type,handler){(this.listeners[type]??=[]).push(handler);}
   removeEventListener(type,handler){this.listeners[type]=(this.listeners[type]||[]).filter(item=>item!==handler);}
@@ -89,13 +90,54 @@ function uiHarness(catalog,responsive=false,browserLanguages=['ru']) {
  class ObservedSession extends Session{constructor(deck,settings){super(deck,settings,()=>0);sessions.push(this);}}
  let parseCalls=0;
  const events={};let narrow=false;
- const sandbox={document:doc,navigator:{languages:browserLanguages},FlashcardsMessages:require('../src/messages.js'),window:{addEventListener(type,handler){events[type]=handler;}},location:{search:''},URLSearchParams,TextEncoder,TextDecoder,Intl,Option:class extends Node{constructor(text,value){super('option');this.textContent=text;this.value=value;}},FlashcardsCore:{parseDocument(source){parseCalls++;return parseDocument(source);},Session:ObservedSession},FlashcardsMath:{renderContent(node,text,format){renderCalls.push({text,format});node.textContent=text;node.replaceChildren();}},FlashcardsVectorRenderer:{renderDiagram(node,diagram){const figure=new Node('figure');figure.diagram=diagram;node.append(figure);}},FlashcardsCatalog:catalog};
+ const sandbox={document:doc,navigator:{languages:browserLanguages},FlashcardsMessages:require('../src/messages.js'),window:{addEventListener(type,handler){events[type]=handler;}},location:{search},URLSearchParams,TextEncoder,TextDecoder,Intl,Option:class extends Node{constructor(text,value){super('option');this.textContent=text;this.value=value;}},FlashcardsCore:{parseDocument(source){parseCalls++;return parseDocument(source);},Session:ObservedSession,CardReview},FlashcardsMath:{renderContent(node,text,format){renderCalls.push({text,format});node.textContent=text;node.replaceChildren();}},FlashcardsVectorRenderer:{renderDiagram(node,diagram){const figure=new Node('figure');figure.diagram=diagram;node.append(figure);}},FlashcardsTheoryRenderer:{renderArticle(node,article){renderCalls.push({text:article.body.replace(/\n!\[figure:[^\]]+\]/g,''),format:'adaptive-cards-v6'});node.textContent=article.body.replace(/\n!\[figure:[^\]]+\]/g,'');node.replaceChildren();for(const diagram of article.illustrations){const figure=new Node('figure');figure.diagram=diagram;node.append(figure);}}},FlashcardsCatalog:catalog};
  sandbox.AudioContext=class {constructor(){this.state='running';this.currentTime=0;this.destination={};}createOscillator(){tones++;return {frequency:{},connect(){},start(){},stop(){},disconnect(){}};}createGain(){return {gain:{setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){}},connect(){},disconnect(){}};}close(){return Promise.resolve();}};
  if(responsive)sandbox.matchMedia=()=>({matches:narrow});
  vm.runInNewContext(fs.readFileSync(path.join(root,'src/ui.js'),'utf8'),sandbox);
  return {nodes,sortButtons,sessions,renderCalls,doc,mode,resize(isNarrow){narrow=isNarrow;events.resize();},choose(value){answer={value};nodes.get('answer-form').dispatch('change');},get parseCalls(){return parseCalls;},get tones(){return tones;}};
 }
 const settle=async()=>{for(let i=0;i<8;i++)await Promise.resolve();};
+
+test('initial catalog is subject ascending with matching indicator and locale comparator',()=>{
+ const catalog=catalogFixtures(),ui=uiHarness(catalog),button=ui.sortButtons[0];
+ assert.equal(button.parentElement.attributes['aria-sort'],'ascending');assert.equal(button.children[0].textContent,' ↑');
+ const expected=[...catalog].sort((a,b)=>new Intl.Collator('ru',{numeric:true,sensitivity:'base'}).compare(a.metadata.subject,b.metadata.subject));
+ assert.deepEqual(ui.nodes.get('catalog-list').children.map(row=>row.attributes['aria-label']),expected.map(item=>item.metadata.title));
+});
+
+test('exact check query isolates review navigation, materials, absent hint and exit from practice statistics',async()=>{
+ for(const query of ['?check=1','?debug=1&check=1']) {
+  const ui=uiHarness(catalogFixtures(),false,['ru'],query),n=ui.nodes;
+  n.get('paste').value=theoryFixture('—');n.get('paste-form').dispatch('submit');await settle();
+  n.get('length').value=0;n.get('order').value='random';n.get('settings').dispatch('submit');
+  assert.equal(ui.sessions.length,0);assert.equal(n.get('test-mode').textContent,'Проверка карточек');
+  assert.equal(n.get('previous-card').disabled,true);assert.equal(n.get('next-card').disabled,false);
+  assert.equal(n.get('submit-answer').hidden,true);assert.equal(n.get('unknown').hidden,true);
+  assert.ok(n.get('options').children.some(node=>node.className.includes('debug-correct')));
+  const first=n.get('footer-card').textContent;n.get('hint').dispatch('click');assert.equal(n.get('hint-dialog').open,true);assert.match(n.get('hint-body').textContent,/не предусмотрена/);n.get('hint-close').dispatch('click');
+  for(const id of ['theory','explain']) {n.get(id).dispatch('click');assert.equal(n.get(id==='explain'?'explanation-dialog':'theory-dialog').open,true);n.get(id==='explain'?'explanation-close':'theory-close').dispatch('click');}
+  n.get('next-card').dispatch('click');assert.notEqual(n.get('footer-card').textContent,first);assert.equal(n.get('next-card').disabled,true);
+  n.get('next-card').dispatch('click');n.get('previous-card').dispatch('click');assert.equal(n.get('footer-card').textContent,first);
+  assert.equal(ui.tones,0);assert.equal(ui.sessions.length,0);n.get('finish').dispatch('click');assert.equal(n.get('setup').hidden,false);assert.equal(n.get('results').hidden,true);
+ }
+});
+
+test('absent, zero and unknown check values preserve ordinary answer gating and conceal the key',async()=>{
+ for(const query of ['','?check=0','?check=true','?check=2']) {
+  const ui=uiHarness(catalogFixtures(),false,['ru'],query),n=ui.nodes;
+  n.get('paste').value=theoryFixture('—');n.get('paste-form').dispatch('submit');await settle();n.get('settings').dispatch('submit');
+  assert.equal(ui.sessions.length,1);assert.equal(n.get('submit-answer').hidden,false);assert.equal(n.get('previous-card').hidden,true);
+  assert.ok(!n.get('options').children.some(node=>node.className.includes('debug-correct')));assert.equal(n.get('hint').disabled,true);assert.equal(n.has('hint-unavailable'),false);
+  assert.equal(n.get('hint').title,'');assert.equal(n.get('explain').disabled,true);assert.equal(n.get('theory').disabled,true);
+ }
+});
+
+test('confirmation cross cancels replacement and quota tooltip remains associated and updates with settings',async()=>{
+ const ui=uiHarness(catalogFixtures()),n=ui.nodes;
+ n.get('catalog-list').children[0].dispatch('click');await settle();n.get('length').value=1;n.get('settings').dispatch('change');
+ assert.match(n.get('length-hint').textContent,/Всего запланировано: 2/);n.get('settings').dispatch('submit');const before=JSON.stringify(ui.sessions[0]);
+ n.get('paste').value=theoryFixture();n.get('paste-form').dispatch('submit');await settle();assert.equal(n.get('confirm-dialog').open,true);n.get('confirm-close').dispatch('click');await settle();assert.equal(JSON.stringify(ui.sessions[0]),before);assert.equal(n.get('confirm-dialog').open,false);
+});
 
 test('UI language changes preserve pending choice, Session, focus, scrolling and open materials',async()=>{
  const ui=uiHarness(catalogFixtures()),n=ui.nodes;
@@ -154,7 +196,7 @@ test('catalog accessible names retain the author language when the UI language d
  assert.equal(row.lang,'uk');assert.equal(row.attributes['aria-label'],deck.title);
 });
 function catalogFixtures(){
- const source=fs.readFileSync(path.join(root,'tests/fixtures/legacy-v3.md'),'utf8');
+ const source=require('./fixture-v6.cjs').practice();
  return [{subject:'Физика',topic:'Ядро',education_level:'Эксперт',title:'Тест 10',count:100},{subject:'Математика',topic:'Анализ',education_level:'Высшая школа',title:'Тест 2',count:2},{subject:'Математика',topic:'Алгебра',education_level:'Средняя школа',title:'Тест 1',count:10},{subject:'Математика',topic:'Алгебра',education_level:'Средняя школа',title:'Тест 1',count:10}].map((item,index)=>({metadata:item,count:item.count,filename:'test-'+index+'.md',levels:[item.count-2,0,1,0,1],source:source.replace('Геометрия — мини-пример','Набор '+index)}));
 }
 
@@ -163,7 +205,7 @@ test('catalog handlers sort all ten columns both ways, keep stable ties, filter 
  const collator=new Intl.Collator('ru',{numeric:true,sensitivity:'base'});
  for(const button of ui.sortButtons){
   const key=button.dataset.catalogSort;
-  for(const direction of [1,-1]){
+  for(const direction of (key==='subject'?[-1,1]:[1,-1])){
    button.dispatch('click');
    const expected=[...catalog].sort((a,b)=>(key==='count'?a.count-b.count:key.startsWith('level-')?a.levels[Number(key.at(-1))-1]-b.levels[Number(key.at(-1))-1]:key==='languages'?collator.compare((a.languages||[]).join(','),(b.languages||[]).join(',')):collator.compare(a.metadata[key],b.metadata[key]))*direction||catalog.indexOf(a)-catalog.indexOf(b));
    assert.deepEqual(rows().map(row=>row.children.map(cell=>cell.textContent)),expected.map(item=>[item.metadata.subject,item.metadata.topic,item.metadata.education_level,(item.languages||[]).join(', '),String(item.count),...item.levels.map(String)]));
@@ -204,7 +246,7 @@ test('hint gates on committed correct learning outcome, resets next question and
  const ui=uiHarness(catalogFixtures()),n=ui.nodes;
  n.get('paste').value=catalogFixtures()[0].source;n.get('paste-form').dispatch('submit');await settle();
  n.get('length').value=2;n.get('settings').dispatch('submit');const active=ui.sessions[0];
- assert.equal(n.get('theory').disabled,true);assert.equal(n.get('theory').title,'В этом наборе нет отдельной теории.');
+ assert.equal(n.get('theory').disabled,true);assert.equal(n.get('theory').title,'Сначала ответьте или нажмите «Не знаю».');
  ui.choose(active.current.card.answer);assert.equal(n.get('hint').disabled,false);
  n.get('answer-form').dispatch('submit');assert.equal(n.get('hint').disabled,true);
  n.get('answer-form').dispatch('submit');assert.equal(n.get('hint').disabled,false);
@@ -217,10 +259,11 @@ test('hint gates on committed correct learning outcome, resets next question and
  * @param {string} hint - Hint text, including the absent-hint marker.
  * @returns {string} Complete valid bank independent of production content.
  */
-function theoryFixture(hint='Ориентир'){
- const diagram=target=>({id:target,target,description:'Описание '+target,caption:'Прежняя подпись',shapes:[{id:'p',type:'point',at:[50,50]}]});
- const card=id=>'## '+id+' | 3\n### Вопрос\nТекст только задачи\n### Варианты\na | Верный\nb | Ошибка\n### Ответ\na\n### Подсказка\n'+hint+'\n### Теория\nТекст только теории\n### Объяснение\nПолное решение\n### Ошибки\nb | Разбор\n### Иллюстрации\n'+JSON.stringify([diagram('question'),diagram('theory')])+'\n';
- return '---\ntitle: Теория\nformat: adaptive-cards-v4\n---\n# topic | Тема\n'+card('one')+card('two');
+function theoryFixture(hint='Ориентир',withHint=false){
+ const diagram=target=>({id:target,target,description:'Описание '+target,shapes:[{id:'p',type:'point',at:[50,50]}]});
+ const card=id=>'## '+id+' | 3\n### Skill\nsecret-skill | Секретное проверяемое умение\n### Question\nТекст только задачи\n### Options\na | Верный\nb | Ошибка\n### Answer\na\n### Hint\n'+hint+'\n### Theory\narticle\n### Explanation\nПолное решение\n### Errors\nb | Разбор\n### Figures\n'+JSON.stringify([diagram('question'),...(withHint?[diagram('hint')]:[])])+'\n';
+ const {target,...articleFigure}=diagram('theory');
+ return '---\ntitle: Теория\nformat: adaptive-cards-v6\nsubject: Математика\ntopic: Геометрия\neducation_level: Школа\n---\n# topic | Тема\n'+card('one')+card('two')+'# Theory Library\n## article | Статья\n### Body\nТекст только теории\n![figure:theory]\n### Figures\n'+JSON.stringify([articleFigure])+'\n';
 }
 
 test('theory dialog from learning and results contains only theory and its own diagram; absent hint stays disabled',async()=>{
@@ -231,34 +274,32 @@ test('theory dialog from learning and results contains only theory and its own d
  const active=ui.sessions[0];ui.choose(active.current.card.answer);n.get('answer-form').dispatch('submit');
  const snapshot=JSON.stringify(active);n.get('theory').dispatch('click');
  assert.equal(n.get('theory-body').textContent,'Текст только теории');
- assert.deepEqual(n.get('theory-body').children.map(node=>node.diagram.target),['theory']);
+ assert.deepEqual(n.get('theory-body').children.map(node=>node.diagram.id),['theory']);
  assert.equal(n.has('theory-question'),false);assert.equal(JSON.stringify(active),snapshot);
  n.get('theory-close').dispatch('click');n.get('answer-form').dispatch('submit');
  const review=n.get('review').children[0],actions=review.children.find(node=>node.className==='actions');
  assert.equal(actions.children[0].disabled,false,'results keep hints even after correct answers');
- actions.children[1].dispatch('click');assert.equal(n.get('theory-body').textContent,'Текст только теории');assert.equal(n.get('theory-body').children[0].diagram.target,'theory');
+ actions.children[1].dispatch('click');assert.equal(n.get('theory-body').textContent,'Текст только теории');assert.equal(n.get('theory-body').children[0].diagram.id,'theory');
  n.get('theory-close').dispatch('click');
- catalog[1].source=theoryFixture('—');n.get('catalog-list').children[1].dispatch('click');await settle();
- n.get('length').value=2;n.get('settings').dispatch('submit');assert.equal(n.get('hint').disabled,true);assert.equal(n.get('hint-unavailable').hidden,false);
+ catalog[1].source=theoryFixture('—');n.get('catalog-list').children[0].dispatch('click');await settle();
+ n.get('length').value=2;n.get('settings').dispatch('submit');assert.equal(n.get('hint').disabled,true);assert.equal(n.has('hint-unavailable'),false);
 });
 
 test('newer catalog selection supersedes an earlier unresolved selection without applying its deck',async()=>{
  const ui=uiHarness(catalogFixtures()),n=ui.nodes,rows=n.get('catalog-list').children;
  n.get('catalog').open=true;rows[0].dispatch('keydown',{key:'Enter'});rows[1].dispatch('keydown',{key:' '});await settle();
- assert.equal(ui.parseCalls,1);assert.equal(n.get('deck-title').textContent,'Набор 1');assert.equal(n.get('catalog').open,false);
+ assert.equal(ui.parseCalls,1);assert.equal(n.get('deck-title').textContent,'Набор 2');assert.equal(n.get('catalog').open,false);
 });
 
-test('legacy v2 import keeps absent hint and theory unavailable in learning',async()=>{
+test('legacy import is rejected before replacing the current practice',async()=>{
  const ui=uiHarness(catalogFixtures()),n=ui.nodes;
- n.get('paste').value=catalogFixtures()[0].source.replace('adaptive-cards-v3','adaptive-cards-v2').replace(/### Подсказка\r?\n[\s\S]*?(?=### Объяснение)/g,'');
- n.get('paste-form').dispatch('submit');await settle();n.get('length').value=2;n.get('settings').dispatch('submit');
- assert.equal(n.get('hint').disabled,true);assert.equal(n.get('hint-unavailable').hidden,false);assert.equal(n.get('theory').disabled,true);
- n.get('unknown').dispatch('click');assert.equal(n.get('hint').disabled,true);assert.equal(n.get('theory').disabled,true);
+ n.get('catalog-list').children[0].dispatch('click');await settle();n.get('settings').dispatch('submit');const snapshot=JSON.stringify(ui.sessions[0]);
+ n.get('paste').value=catalogFixtures()[0].source.replace('adaptive-cards-v6','adaptive-cards-v2');n.get('paste-form').dispatch('submit');await settle();
+ assert.match(n.get('import-error').textContent,/только adaptive-cards-v6/);assert.equal(JSON.stringify(ui.sessions[0]),snapshot);assert.equal(n.get('confirm-dialog').open,undefined);
 });
-
 test('hint shows only its own text and diagram and preserves the pending answer',async()=>{
  const ui=uiHarness(catalogFixtures()),n=ui.nodes;
- const withHint=theoryFixture().replaceAll('"id":"theory","target":"theory"','"id":"hint","target":"hint"');
+ const withHint=theoryFixture('Ориентир',true);
  n.get('paste').value=withHint;n.get('paste-form').dispatch('submit');await settle();
  n.get('length').value=2;n.get('settings').dispatch('submit');const active=ui.sessions[0];
  const choice=active.current.options[1].id;ui.choose(choice);const before=active.summary(),state={...active.states.topic};
@@ -269,12 +310,8 @@ test('hint shows only its own text and diagram and preserves the pending answer'
  n.get('answer-form').dispatch('submit');assert.equal(active.records[0].choice,choice);assert.equal(active.records[0].independent,false);
 });
 
-test('v5 UI passes format to every rendered material, hides Skill and reports assisted answers separately',async()=>{
- const tokens={Вопрос:'Question',Варианты:'Options',Ответ:'Answer',Подсказка:'Hint',Теория:'Theory',Объяснение:'Explanation',Ошибки:'Errors',Иллюстрации:'Figures'};
- const source=theoryFixture().replace('adaptive-cards-v4','adaptive-cards-v5').replace('format: adaptive-cards-v5','format: adaptive-cards-v5\nsubject: Математика\ntopic: Геометрия\neducation_level: Школа')
-  .replace(/### ([^\n]+)/g,(_,name)=>'### '+tokens[name])
-  .replaceAll('### Question','### Skill\nsecret-skill | Секретное проверяемое умение\n### Question')
-  .replaceAll(',"caption":"Прежняя подпись"','')
+test('v6 UI passes format to every rendered material, hides Skill and reports assisted answers separately',async()=>{
+ const source=theoryFixture()
   .replaceAll('Текст только задачи',String.raw`Задача \$5`)
   .replaceAll('a | Верный',String.raw`a | Верный \$1`)
   .replaceAll('b | Ошибка',String.raw`b | Ошибка \$2`)
@@ -285,7 +322,7 @@ test('v5 UI passes format to every rendered material, hides Skill and reports as
  const ui=uiHarness(catalogFixtures()),n=ui.nodes;
  n.get('paste').value=source;n.get('paste-form').dispatch('submit');await settle();
  n.get('length').value=2;n.get('settings').dispatch('submit');const active=ui.sessions[0];
- assert.ok(ui.renderCalls.every(call=>call.format==='adaptive-cards-v5'));
+ assert.ok(ui.renderCalls.every(call=>call.format==='adaptive-cards-v6'));
  assert.ok(ui.renderCalls.every(call=>!call.text.includes('secret-skill')&&!call.text.includes('Секретное')));
  ui.choose('b');n.get('hint').dispatch('click');n.get('hint-close').dispatch('click');n.get('answer-form').dispatch('submit');
  assert.equal(active.records[0].independent,false);const snapshot=JSON.stringify(active);
@@ -298,22 +335,22 @@ test('v5 UI passes format to every rendered material, hides Skill and reports as
  assert.match(n.get('review').children[0].children[0].children.map(node=>node.textContent).join(''),/С подсказкой/);assert.match(n.get('review').children[1].children[0].children.map(node=>node.textContent).join(''),/Самостоятельно/);
  assert.match(n.get('recommendations').children[0].children.map(node=>node.textContent).join(''),/самостоятельно в этой выборке 1 из 1 верно/);
  const finished=JSON.stringify(active),actions=n.get('review').children[1].children.find(node=>node.className==='actions');actions.children[0].dispatch('click');assert.equal(JSON.stringify(active),finished);n.get('hint-close').dispatch('click');
- assert.ok(ui.renderCalls.every(call=>call.format==='adaptive-cards-v5'));
+ assert.ok(ui.renderCalls.every(call=>call.format==='adaptive-cards-v6'));
  for(const text of [String.raw`Задача \$5`,String.raw`Верный \$1`,String.raw`Ошибка \$2`,String.raw`Ориентир \$3`,String.raw`Теория \$4`,String.raw`Решение \$6`,String.raw`Разбор \$7`])assert.ok(ui.renderCalls.some(call=>call.text===text),text);
 });
 
 test('footer identity changes only with successful import and follows author IDs across topics',async()=>{
  const catalog=catalogFixtures(),ui=uiHarness(catalog),n=ui.nodes;
  n.get('catalog-list').children[0].dispatch('click');await settle();
- assert.equal(n.get('footer-test').textContent,'Тест: test-0.md');assert.equal(n.get('footer-card').textContent,'');
+ assert.equal(n.get('footer-test').textContent,'Тест: test-1.md');assert.equal(n.get('footer-card').textContent,'');
  n.get('length').value=2;n.get('settings').dispatch('submit');const active=ui.sessions[0];
- assert.equal(n.get('footer-card').textContent,'ID карточки: '+active.current.card.id);
+ assert.equal(n.get('footer-card').textContent,'Карточка: '+active.current.card.id);
  n.get('unknown').dispatch('click');const identity=n.get('footer-test').textContent,card=n.get('footer-card').textContent;
  n.get('catalog-list').children[1].dispatch('click');await settle();n.get('confirm-cancel').dispatch('click');await settle();
  assert.equal(n.get('footer-test').textContent,identity);assert.equal(n.get('footer-card').textContent,card);
  n.get('paste').value='invalid';n.get('paste-form').dispatch('submit');await settle();
  assert.equal(n.get('footer-test').textContent,identity);assert.equal(n.get('footer-card').textContent,card);
- n.get('answer-form').dispatch('submit');assert.equal(n.get('footer-card').textContent,'ID карточки: '+active.current.card.id);
+ n.get('answer-form').dispatch('submit');assert.equal(n.get('footer-card').textContent,'Карточка: '+active.current.card.id);
  n.get('unknown').dispatch('click');n.get('answer-form').dispatch('submit');assert.equal(n.get('footer-card').textContent,'');
  n.get('paste').value=catalog[0].source;n.get('paste-form').dispatch('submit');await settle();
  const pasted=n.get('footer-test').textContent;assert.match(pasted,/^Тест: text-[0-9a-f]{16}-[0-9]+$/);

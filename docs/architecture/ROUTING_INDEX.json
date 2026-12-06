@@ -2,7 +2,7 @@
   "schema_version": 1,
   "catalog": {
     "id": "flashcards",
-    "revision": "task-006-multilingual",
+    "revision": "task-008-practice-review",
     "completeness": "partial"
   },
   "modules": [
@@ -102,7 +102,7 @@
   "formats": [
     {
       "id": "markdown",
-      "label": "Markdown v6/v5/v4/v3/v2",
+      "label": "Markdown v6",
       "aliases": []
     },
     {
@@ -150,7 +150,7 @@
     {
       "id": "card-import",
       "kind": "tool",
-      "summary": "Строгий импорт v6–v2 с общей библиотекой, Skill и векторами",
+      "summary": "Строгий импорт только v6 с общей библиотекой, Skill и векторами",
       "owner": "core",
       "related": [
         "math",
@@ -160,7 +160,7 @@
       "contracts": [
         "docs/contracts/card-format.md"
       ],
-      "evidence_revision": "task-003-shared-theory",
+      "evidence_revision": "task-008-practice-review",
       "freshness": "CURRENT",
       "aliases": [
         "загрузка"
@@ -191,7 +191,7 @@
           "tests/v6.test.cjs"
         ],
         "limitations": [
-          "V5 Skill скрыт до ответа; legacy сохраняет схему; без полного YAML"
+          "Только v6; без полного YAML"
         ]
       }
     },

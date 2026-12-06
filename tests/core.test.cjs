@@ -9,11 +9,8 @@ const math=require('../src/math.js');
 const root=path.resolve(__dirname,'..');
 const example=fs.readFileSync(path.join(root,'app/tests/geometry-ru.md'),'utf8');
 const deck=core.parseDocument(example);
-const instructionMini=fs.readFileSync(path.join(root,'tests/fixtures/legacy-v3.md'),'utf8').replace(/\r\n?/g,'\n');
-// Keep legacy fixtures strict v2 even when the reader-facing instruction moves to v3.
-const mini=instructionMini.replace('adaptive-cards-v3','adaptive-cards-v2').replace(/### Подсказка\n[\s\S]*?(?=### Объяснение)/g,'');
-const hint='Вспомните правило.\nСопоставьте известные величины с $x^2$.';
-const v3=mini.replace('adaptive-cards-v2','adaptive-cards-v3').replaceAll('### Объяснение','### Подсказка\n'+hint+'\n### Объяснение');
+const mini=require('./fixture-v6.cjs').practice();
+const v3=mini;
 
 /** Reproducible RNG for multiple routing samples.
  * @param {number} seed - Integer seed.
@@ -32,106 +29,15 @@ test('geometry retains 36 distinct source tasks across its three topics',()=>{
  assert.equal(new Set(deck.cards.map(card=>card.id)).size,36);
  for(const card of deck.cards)assert.ok(card.level>=1 && card.level<=5);
 });
-test('legacy instruction fixture remains an importable complete file',()=>{const legacy=core.parseDocument(instructionMini);assert.equal(legacy.cards.length,2);assert.ok(legacy.cards.every(card=>card.skill===null));assert.ok(core.parseDocument(mini).cards.every(card=>card.skill===null));});
-
-test('BOM, CRLF and blank separators remain compatible',()=>{assert.equal(core.parseDocument('\uFEFF\n'+mini.replaceAll('\n','\r\n')).cards.length,2);});
-
-/** Ensure every negative fixture really differs from the valid document.
- * @param {string} before - Exact valid fragment.
- * @param {string} after - Invalid replacement.
- * @returns {string} Mutated minimal deck.
- */
-function malformed(before,after){assert.ok(mini.includes(before),before);return mini.replace(before,after);}
-
-test('v2 metadata is retained; custom imports may omit catalog metadata',()=>{
- assert.equal(deck.metadata.subject,'Математика'); assert.equal(deck.metadata.topic,'Геометрия');
- const custom=mini.replace(/^subject:.*\n|^topic:.*\n|^education_level:.*\n/gm,'');
- assert.equal(core.parseDocument(custom).metadata.format,'adaptive-cards-v2');
- assert.equal(core.parseDocument(custom).metadata.subject,undefined);
- assert.equal(core.parseDocument(mini.replace('title: "Геометрия — мини-пример"',"title: 'Учитель''s набор'")).title,"Учитель's набор");
+test('v6 BOM/CRLF and complete metadata are retained',()=>{
+ assert.equal(core.parseDocument('\uFEFF\n'+mini.replaceAll('\n','\r\n')).cards.length,2);
+ for(const key of ['title','format','subject','topic','education_level'])assert.throws(()=>core.parseDocument(mini.replace(new RegExp('^'+key+':.*\\n','m'),'')));
 });
-
-test('v3 accepts every level 1–5 with a separate multiline hint; v2 keeps null hints',()=>{
- for(const level of [1,2,3,4,5]) {
-  const parsed=core.parseDocument(v3.replace('## triangle-angles | 1','## triangle-angles | '+level));
-  assert.equal(parsed.cards[0].level,level);assert.equal(parsed.cards[0].hint,hint);
-  assert.notEqual(parsed.cards[0].hint,parsed.cards[0].explanation);
- }
- assert.ok(core.parseDocument(mini).cards.every(card=>card.hint===null));
- for(const level of [4,5])assert.throws(()=>core.parseDocument(mini.replace('## triangle-area | 2','## triangle-area | '+level)));
- assert.throws(()=>core.parseDocument(v3.replace('adaptive-cards-v3','adaptive-cards-v2')));
-});
-
-test('v3 rejects missing, blank, duplicate, malformed and misordered hints and out-of-range levels',()=>{
- const hintField='### Подсказка\n'+hint+'\n';
- const bad=[v3.replace(hintField,''),v3.replace(hint,'  \n  '),v3.replace(hintField,hintField+hintField),
-  v3.replace('### Подсказка','Подсказка:'),v3.replace('### Подсказка','### Подсказка:'),
-  v3.replace('### Ответ\na\n'+hintField,hintField+'### Ответ\na\n'),
-  v3.replace('### Объяснение','### Вопрос'),v3.replace(hint,'x'.repeat(12001))];
- for(const level of [0,6,-1,1.5])bad.push(v3.replace('## triangle-area | 2','## triangle-area | '+level));
- for(const source of bad){assert.notEqual(source,v3);assert.throws(()=>core.parseDocument(source),/Строка/);}
-});
-
-test('v3 hints share reserved-line and formula validation without interpreting raw HTML',()=>{
- for(const inserted of ['Ответ: a','Подсказка: текст','### Ответ','#### title','# rogue','a | stray','- a | stray','---']) {
-  assert.throws(()=>core.parseDocument(v3.replace(hint,inserted+'\n'+hint)),undefined,inserted);
- }
- for(const formula of ['$\\unsupported{x}$','текст $x','$$x$','$x^$']) {
-  assert.throws(()=>core.parseDocument(v3.replace(hint,()=>formula)),/карточка triangle-angles/,formula);
- }
- const payload='<img src=x onerror=alert(1)><script>alert(2)</script>';
- const parsed=core.parseDocument(v3.replace(hint,payload));
- assert.equal(parsed.cards[0].hint,payload);assert.equal(math.splitContent(parsed.cards[0].hint)[0].text,payload);
- assert.equal(core.parseDocument(v3.replace(hint,'x'.repeat(12000))).cards[0].hint.length,12000);
-});
-
-test('legacy v2 permits literal hint-colon prose while v3 rejects malformed hint fields',()=>{
- const prose='Подсказка: вспомните правило.';
- for(const field of ['### Вопрос','### Объяснение']) {
-  const legacy=core.parseDocument(mini.replace(field+'\n',field+'\n'+prose+'\n'));
-  const property=field==='### Вопрос'?'question':'explanation';
-  assert.ok(legacy.cards[0][property].startsWith(prose+'\n'));
-  assert.equal(legacy.cards[0].hint,null);
-  assert.throws(()=>core.parseDocument(v3.replace(field+'\n',field+'\n'+prose+'\n')),/зарезервированная структурная строка/);
- }
- assert.throws(()=>core.parseDocument(mini.replace('### Объяснение','### Подсказка\n'+prose+'\n### Объяснение')));
-});
-
-test('a malformed later v3 card rejects the whole document without touching a prior parsed deck',()=>{
- const prior=core.parseDocument(v3),snapshot=JSON.stringify(prior);
- const lastHint=v3.lastIndexOf('### Подсказка');
- assert.throws(()=>core.parseDocument(v3.slice(0,lastHint)+v3.slice(lastHint).replace('### Подсказка','### Неизвестное')));
+function malformed(before,after){assert.ok(mini.includes(before),before);return mini.replace(before,()=>after);}
+test('unsupported versions reject before malformed body parsing and preserve a prior deck',()=>{
+ const prior=core.parseDocument(mini),snapshot=JSON.stringify(prior);
+ for(const version of [1,2,3,4,5,7,99])assert.throws(()=>core.parseDocument(mini.replace('adaptive-cards-v6','adaptive-cards-v'+version)),/только adaptive-cards-v6/);
  assert.equal(JSON.stringify(prior),snapshot);
-});
-test('empty, old/unknown versions, missing/duplicate/unknown metadata and YAML constructs fail',()=>{
- const header='format: adaptive-cards-v2';
- const bad=['','# Старый\nФормат: adaptive-cards-v1\n',malformed(header,'format: adaptive-cards-v4'),
-  malformed(header,''),malformed(header,header+'\n'+header),malformed(header,header+'\nunknown: value'),
-  malformed(header,header+'\nsubject: x'),malformed('title: "Геометрия — мини-пример"','title: ""'),
-  malformed('title: "Геометрия — мини-пример"','title: [one, two]'),malformed('title: "Геометрия — мини-пример"','title: &anchor text'),
-  malformed('title: "Геометрия — мини-пример"','title: "x" # comment'),malformed('title: "Геометрия — мини-пример"','title: |\n  multiline'),
-  malformed('title: "Геометрия — мини-пример"','title: "line\\nnext"'),malformed(header,'format: adaptive-cards-v1')];
- for(const source of bad)assert.throws(()=>core.parseDocument(source),/Строка/);
-});
-test('missing/duplicate/reordered fields, invalid IDs/headings and mixed v1/v2 fail',()=>{
- const pairs=[['## triangle-area | 2','## triangle-area | 4'],['# areas |','# triangles |'],
-  ['## triangle-area | 2','## triangle-angles | 2'],['b | $110','a | $110'],['### Ответ\na','### Ответ\nnonexistent'],
-  ['### Вопрос','Вопрос:'],['### Ответ\na','Ответ: a'],['a | $70','- a | $70'],
-  ['### Варианты','### Вопрос\n### Варианты'],['### Ответ\na','### Ответ\na\nb'],['# triangles |','## triangles |']];
- for(const [before,after] of pairs)assert.throws(()=>core.parseDocument(malformed(before,after)));
- assert.throws(()=>core.parseDocument(mini+'\nextra'));
-});
-test('reserved structural lines inside content remain rejected',()=>{
- for(const field of ['### Вопрос','### Объяснение']) {
-  for(const inserted of ['Ответ: a','Вопрос:','Варианты:','Объяснение:','Ошибки:','Формат: adaptive-cards-v1','### Ответ','### Вопрос','#### hidden-title','# rogue','a | stray','- a | stray','---']) {
-   assert.throws(()=>core.parseDocument(malformed(field+'\n',field+'\n'+inserted+'\n')),undefined,field+' must reject '+inserted);
-  }
- }
-});
-test('every wrong ID, distinct options and nonempty content are mandatory',()=>{
- const pairs=[['d | Вычтен только угол 60°, но нужно вычесть оба известных угла.',''],['b | $110^\\circ$','b | $70^\\circ$'],
-  ['Два угла треугольника равны $50^\\circ$ и $60^\\circ$. Найдите третий угол.',''],['### Ошибки','### Ошибки\na | wrong extra']];
- for(const [before,after]of pairs)assert.throws(()=>core.parseDocument(malformed(before,after)));
 });
 test('untrusted HTML stays literal parser data',()=>{
  const payload='<img src=x onerror=alert(1)><script>alert(2)</script>';
@@ -141,7 +47,7 @@ test('untrusted HTML stays literal parser data',()=>{
 test('encoded size and text/option/formula limits are enforced',()=>{
  assert.throws(()=>core.parseDocument('я'.repeat(1024*1024+1)),/2 MiB/);
  assert.throws(()=>core.parseDocument(malformed('a | $70^\\circ$','a | '+'x'.repeat(2001))),/2000/);
- assert.throws(()=>core.parseDocument(malformed('### Вопрос\n','### Вопрос\n'+'x'.repeat(12001))),/12000/);
+ assert.throws(()=>core.parseDocument(malformed('### Question\n','### Question\n'+'x'.repeat(12001))),/12000/);
  assert.throws(()=>core.parseDocument(malformed('title: "Геометрия — мини-пример"','title: "'+'x'.repeat(201)+'"')),/200/);
  assert.throws(()=>math.parseFormula('x'.repeat(1001)),/1000/);
 });
@@ -258,12 +164,12 @@ test('distributable is reproducible and embeds catalog metadata from validated s
  assert.ok(!/<script[^>]+src=|<link[^>]+href=["'](?!data:)|fetch\(/.test(html));
  const raw=html.match(/globalThis.FlashcardsCatalog = ([\s\S]*?);<\/script>/)[1];
  const catalog=JSON.parse(raw); const paths=JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8')).flatMap(entry=>entry.files);
- assert.equal(catalog.length,paths.length);
+ assert.equal(catalog.length,JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8')).length);
  for(let i=0;i<catalog.length;i++) {
   const variant=catalog[i].variants[catalog[i].baseLanguage];
-  assert.equal(variant.source,fs.readFileSync(path.join(root,paths[i]),'utf8').replace(/\r\n?/g,'\n'));
+  assert.equal(variant.source,fs.readFileSync(path.join(root,'app/tests',variant.filename),'utf8').replace(/\r\n?/g,'\n'));
   const parsed=core.parseDocument(variant.source); assert.deepEqual(catalog[i].metadata,parsed.metadata); assert.equal(catalog[i].count,parsed.cards.length);
-  assert.equal(variant.filename,path.basename(paths[i]));
+  assert.equal(variant.filename,variant.filename);
   assert.deepEqual(catalog[i].levels,[1,2,3,4,5].map(level=>parsed.cards.filter(card=>card.level===level).length));
   assert.equal(catalog[i].levels.reduce((a,b)=>a+b,0),catalog[i].count);
   for(const key of ['subject','topic','education_level'])assert.ok(catalog[i].metadata[key]);

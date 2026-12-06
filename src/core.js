@@ -1,4 +1,4 @@
-/** Strict v6–v2 card/library import and adaptive sessions; no DOM, persistence or network. */
+/** Strict v6 import, adaptive sessions and isolated card review; no DOM, persistence or network. */
 (function (root) {
     'use strict';
     const messages = typeof module !== 'undefined' && module.exports ? require('./messages.js') : root.FlashcardsMessages;
@@ -10,10 +10,10 @@
     const cardPattern = new RegExp('^## (' + ID + ') \\| ([1-5])$');
     const optionPattern = new RegExp('^(' + ID + ') \\| (.+)$');
 
-    /** Parse an entire v6 or strict legacy v5/v4/v3/v2 document before caller state changes.
+    /** Parse an entire v6 document before caller state changes.
      * @param {string} source - UTF-8-decoded text, at most 2 MiB encoded.
-     * @returns {{title:string,metadata:object,topics:Array<object>,cards:Array<object>,theoryLibrary:Array<object>}} Validated deck. V6 cards have theoryRefs and null theory; library entries contain validated blocks/illustrations. Legacy retains literal theory, empty refs/library; V2/v3 have no theory/illustrations. Skill exists in v6/v5 only.
-     * @throws {Error} With a line/card location for malformed metadata, structure or formulas, including unsupported v1.
+     * @returns {{title:string,metadata:object,topics:Array<object>,cards:Array<object>,theoryLibrary:Array<object>}} Validated v6 deck with Skill, theoryRefs and article blocks/illustrations.
+     * @throws {Error} With a line/card location for malformed data or any unsupported version.
      */
     function parseDocument(source) {
         if (typeof source !== 'string' || new TextEncoder().encode(source).length > 2 * 1024 * 1024) throw messages.error("error.core_01",[]);
@@ -34,9 +34,7 @@
             const start = pos;
             while (pos < lines.length && lines[pos] !== until) {
                 const line = lines[pos].trim();
-                const reserved = isV5
-                    ? /^(?:Skill:|Question:|Options:|Answer:|Hint:|Theory:|Explanation:|Errors:|Figures:|Format:|---)/.test(line)
-                    : /^(?:Вопрос:|Варианты:|Объяснение:|Ошибки:|Ответ:.*|Формат:.*|---)$/.test(line) || (hasHint && /^Подсказка:/.test(line)) || (isV4 && /^(?:Теория:|Иллюстрации:)/.test(line));
+                const reserved = /^(?:Skill:|Question:|Options:|Answer:|Hint:|Theory:|Explanation:|Errors:|Figures:|Format:|---)/.test(line);
                 if (/^#{1,6}(?:\s|$)/.test(line) || reserved || new RegExp('^(?:- )?' + ID + ' \\| ').test(line)) {
                     fail(messages.descriptor("error.core_03",[marker,until]));
                 }
@@ -87,19 +85,14 @@
         }
         take('---');
         if (!deck.metadata.title || !deck.metadata.format) fail(messages.descriptor("error.core_15",[]));
-        if (!['adaptive-cards-v2','adaptive-cards-v3','adaptive-cards-v4','adaptive-cards-v5','adaptive-cards-v6'].includes(deck.metadata.format)) fail(messages.descriptor("error.core_16",[deck.metadata.format]));
-        const isV6 = deck.metadata.format === 'adaptive-cards-v6';
-        const isV5 = deck.metadata.format === 'adaptive-cards-v5' || isV6;
-        const isV4 = deck.metadata.format === 'adaptive-cards-v4';
-        const hasFigures = isV4 || isV5;
-        if (isV5 && [...allowed].some(key=>!deck.metadata[key])) fail(messages.descriptor("error.core_17",[]));
-        const field = name => '### ' + (isV5 ? name : {Question:'Вопрос',Options:'Варианты',Answer:'Ответ',Hint:'Подсказка',Theory:'Теория',Explanation:'Объяснение',Errors:'Ошибки',Figures:'Иллюстрации'}[name]);
-        const hasHint = deck.metadata.format !== 'adaptive-cards-v2';
-        const maxLevel = hasHint ? 5 : 3;
+        if (deck.metadata.format !== 'adaptive-cards-v6') fail(messages.descriptor("error.core_16",[deck.metadata.format]));
+        if ([...allowed].some(key=>!deck.metadata[key])) fail(messages.descriptor("error.core_17",[]));
+        const field = name => '### ' + name;
+        const maxLevel = 5;
         deck.title = deck.metadata.title; skip();
         let topic = null;
         while (pos < lines.length) {
-            if (isV6 && lines[pos]==='# Theory Library') break;
+            if (lines[pos]==='# Theory Library') break;
             const topicMatch = topicPattern.exec(lines[pos]);
             if (topicMatch) {
                 if (topic && !topic.count) fail(messages.descriptor("error.core_18",[topic.id]));
@@ -117,7 +110,7 @@
             if (cardIds.has(id)) fail(messages.descriptor("error.core_24",[id]));
             pos++;
             let skill = null;
-            if (isV5) {
+            {
                 take(field('Skill')); skip();
                 const match = optionPattern.exec(lines[pos] || '');
                 if (!match || !match[2].trim() || match[2].length > 200) fail(messages.descriptor("error.core_25",[]));
@@ -132,18 +125,18 @@
             const answer = lines[pos];
             if (!new RegExp('^' + ID + '$').test(answer || '') || !options.some(item=>item.id===answer)) fail(messages.descriptor("error.core_28",[id]));
             pos++;
-            const rawHint = hasHint ? block(field('Hint'),hasFigures?field('Theory'):field('Explanation')) : null;
-            const hint = hasFigures && rawHint === '—' ? null : rawHint;
-            const rawTheory = hasFigures ? block(field('Theory'),field('Explanation')) : null;
-            const theory = isV6 ? null : rawTheory;
-            const theoryRefs = isV6 ? rawTheory.split(', ') : [];
-            if (isV6 && (theoryRefs.length>8 || new Set(theoryRefs).size!==theoryRefs.length || theoryRefs.some(ref=>!new RegExp('^'+ID+'$').test(ref)))) fail(messages.descriptor("error.core_29",[id]));
+            const rawHint = block(field('Hint'),field('Theory'));
+            const hint = rawHint === '—' ? null : rawHint;
+            const rawTheory = block(field('Theory'),field('Explanation'));
+            const theory = null;
+            const theoryRefs = rawTheory.split(', ');
+            if (theoryRefs.length>8 || new Set(theoryRefs).size!==theoryRefs.length || theoryRefs.some(ref=>!new RegExp('^'+ID+'$').test(ref))) fail(messages.descriptor("error.core_29",[id]));
             const explanation = block(field('Explanation'),field('Errors')); take(field('Errors'));
             const errors = entries(5);
             const wrongIds = options.filter(item=>item.id!==answer).map(item=>item.id);
             if (errors.length !== wrongIds.length || errors.some(item=>!wrongIds.includes(item.id))) fail(messages.descriptor("error.core_30",[id]));
             let illustrations = [];
-            if (hasFigures) {
+            {
                 take(field('Figures'));
                 const start = pos;
                 while (pos < lines.length && !lines[pos].startsWith('#')) pos++;
@@ -160,7 +153,7 @@
         }
         if (!deck.cards.length) fail(messages.descriptor("error.core_34",[]));
         if (!topic.count) fail(messages.descriptor("error.core_35",[topic.id]));
-        if (isV6) {
+        {
             take('# Theory Library'); skip();
             const articleIds=new Set();
             while (pos<lines.length) {
@@ -299,13 +292,44 @@
          */
         summary() {
             const counts = records => ({total:records.length,correct:records.filter(r=>r.outcome==='correct').length,wrong:records.filter(r=>r.outcome==='wrong').length,unknown:records.filter(r=>r.outcome==='unknown').length});
-            const statistics = records => ({...counts(records),independent:counts(records.filter(record=>record.independent)),assisted:counts(records.filter(record=>!record.independent))});
+            const statistics = records => {
+                const scoreSum = records.reduce((sum,record)=>sum+(record.outcome==='correct'?record.card.level:0),0);
+                return {...counts(records),scoreSum,averageScore:records.length?scoreSum/records.length:null,independent:counts(records.filter(record=>record.independent)),assisted:counts(records.filter(record=>!record.independent))};
+            };
             return {...statistics(this.records),planned:this.length,
                 topics:this.topics.map(topic=>({...topic,...statistics(this.records.filter(r=>r.card.topicId===topic.id))})),
                 levels:[1,2,3,4,5].map(level=>({level,...statistics(this.records.filter(r=>r.card.level===level))}))};
         }
     }
-    const api = Object.freeze({parseDocument,shuffle,Session});
+    /** Read-only traversal, deliberately without answer, adaptation, score or result APIs. */
+    class CardReview {
+        /** Include all selected topics in bank order, then stable ascending difficulty.
+         * @param {object} deck - Validated deck, never mutated.
+         * @param {Array<string>} topicIds - Nonempty set of known topic IDs; quota/order do not apply.
+         * @throws {Error} For empty, duplicate or unknown topic IDs.
+         */
+        constructor(deck,topicIds) {
+            const ids = new Set(topicIds);
+            if (!ids.size || ids.size!==topicIds.length || [...ids].some(id=>!deck.topics.some(topic=>topic.id===id))) throw messages.error('error.core_43',[]);
+            this.cards = deck.topics.filter(topic=>ids.has(topic.id)).flatMap(topic=>deck.cards.filter(card=>card.topicId===topic.id).sort((a,b)=>a.level-b.level));
+            this.length = this.cards.length; this.index = 0; this.mode = 'review'; this.done = false;
+            if (!this.length) throw messages.error('error.core_43',[]);
+        }
+        /** @returns {object|null} Current card with original option order; no answer record is created. */
+        get current() { return this.done ? null : {card:this.cards[this.index],options:this.cards[this.index].options}; }
+        /** Move one position; boundaries are stable and never wrap.
+         * @param {number} direction - Exactly -1 or 1.
+         * @returns {boolean} Whether the visible card changed.
+         */
+        move(direction) {
+            const target = this.index + direction;
+            if (this.done || ![-1,1].includes(direction) || target<0 || target>=this.length) return false;
+            this.index = target; return true;
+        }
+        /** End review without creating test results. */
+        finish() { this.done = true; }
+    }
+    const api = Object.freeze({parseDocument,shuffle,Session,CardReview});
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.FlashcardsCore = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

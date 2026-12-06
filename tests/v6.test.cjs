@@ -122,7 +122,5 @@ test('the 136 unchanged migrated tasks retain frozen v5 data and referenced arti
   assert.equal(used.size,deck.theoryLibrary.length,name);
   assert.ok(deck.theoryLibrary.every(article=>used.has(article.id)));
  }
- const legacy=parse(fs.readFileSync(require('node:path').join(__dirname,'fixtures/legacy-v5.md'),'utf8'));
- assert.equal(legacy.metadata.format,'adaptive-cards-v5');assert.equal(legacy.cards.length,2);
- assert.equal(legacy.theoryLibrary.length,0);assert.ok(legacy.cards.every(card=>card.theory && !card.theoryRefs.length));
+ assert.throws(()=>parse(fs.readFileSync(require('node:path').join(__dirname,'fixtures/legacy-v5.md'),'utf8')),/только adaptive-cards-v6/);
 });

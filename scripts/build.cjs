@@ -1,4 +1,4 @@
-/** Assemble standalone HTML and catalog from validated local v6–v2 files; no network/dependencies. */
+/** Assemble standalone HTML, author instruction and validated v6 catalog; no network/dependencies. */
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
@@ -81,8 +81,9 @@ function assemble() {
     }
     const files = JSON.parse(readText(path.join(root,'config/catalog.json')));
     const catalog = buildCatalog(files);
-    const serialized=JSON.stringify(catalog).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029');
-    html=html.replace('/* BUILD:CATALOG */',()=>serialized);
+    const serialize=value=>JSON.stringify(value).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029');
+    html=html.replace('/* BUILD:CATALOG */',()=>serialize(catalog));
+    html=html.replace('/* BUILD:INSTRUCTION */',()=>serialize(readText(path.join(root,'docs/lib/CARDS_INSTRUCTION.md'))));
     if(/\/\* BUILD:/.test(html)) throw new Error('Unresolved build marker');
     return html;
 }
