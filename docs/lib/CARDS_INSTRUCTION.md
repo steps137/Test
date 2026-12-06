@@ -1,6 +1,6 @@
 # Adaptive Test Author — Instruction
 
-**Edition:** 6.1 · 2026-12-06
+**Edition:** 6.2 · 2026-12-06
 **Output format:** `adaptive-cards-v6` (Appendix A). This file is self-sufficient for the author. Independent review of a set follows the Independent Review Protocol in Appendix C; the process owner runs it, not the author. This edition defines the authoring requirements; actual app compatibility and checks must be reported from evidence.
 
 ## 0. Workflow and deliverables
@@ -294,11 +294,15 @@ After editing a shared article, recheck all incoming links and the relevant idea
 
 ## 9. Deliverables
 
-1. **Bank** — a separate UTF-8 file `<name>.md` in v6: importable content only, no outer code fence, preamble or report (Body may contain supported fenced code). If a file cannot be created, output the full text as one code block.
+1. **Bank** — a separate UTF-8 file `app/tests/<test-id>-<language>.md` in v6, with language `en`, `ua` or `ru`: importable content only, no outer code fence, preamble or report (Body may contain supported fenced code). Use `ua` for Ukrainian in filenames; its browser/HTML language tag is `uk`. Each logical test has a stable `test-id` and an explicitly configured base language. Each available version is a separate file; missing translations are allowed. The build derives metadata and counts from validated files and embeds all configured versions into the standalone HTML. Manual import loads only the supplied file. If a file cannot be created, output the full text as one code block.
 2. **Notes** — `<name>.notes.md`, a working document, not imported. Contents: parameters and material assumptions (including how the card language was chosen); the agreed or explicitly delegated bank structure, its rationale, coverage limits and material approved changes; the coverage map (skill → action → card IDs with difficulties → possible meaning of an error); the planned and final difficulty distribution by subtopic, anchor IDs and transition rationale, score changes, borderline cases, and the outcome of the mandatory range check (or explicit partial/limited-purpose status); article design, prerequisites, Skill → card → article map, reasons for merging/splitting ideas and any unused articles; sources and the claims they support; checks performed with results and tools, unresolved limitations, independent review status.
 3. **Short message** — subject, topic, level, language, scope; number of cards and distribution by subtopic and difficulty, missing levels and deviations from the assignment; the outcome of the range check and any partial/limited-purpose status; main limitations and independent review status; pointer to the notes.
 
 Do not publish the set or change the app without instruction. Never claim that a card is accepted, that difficulty was measured or that the file was tested in any environment without direct evidence; state where and with what the file was actually checked.
+
+### Translation as a separate operation
+
+Translate a bank only when the customer requests that operation. Preserve meaning, test identity, subtopic/card/skill/article/figure/option IDs, their order and links, answer keys, difficulty levels and the complete set of items. Translate learner-facing text, including metadata titles, subtopic names, skill statements, questions, options, hints, articles, explanations, error reviews, descriptions and semantic figure labels. Preserve geometry, formulas' mathematical meaning and technical/schema tokens. Do not silently add, remove or redesign questions while translating. Compare structure and validate the entire translated file before presenting it as a full language version; an incomplete or structurally divergent file is not a complete translation. Missing languages may remain absent. Producing a new bank or changing its structure still follows §2.1.
 
 # Appendix A. Format adaptive-cards-v6
 

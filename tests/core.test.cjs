@@ -7,7 +7,7 @@ const path=require('node:path');
 const core=require('../src/core.js');
 const math=require('../src/math.js');
 const root=path.resolve(__dirname,'..');
-const example=fs.readFileSync(path.join(root,'examples/geometry.md'),'utf8');
+const example=fs.readFileSync(path.join(root,'app/tests/geometry-ru.md'),'utf8');
 const deck=core.parseDocument(example);
 const instructionMini=fs.readFileSync(path.join(root,'tests/fixtures/legacy-v3.md'),'utf8').replace(/\r\n?/g,'\n');
 // Keep legacy fixtures strict v2 even when the reader-facing instruction moves to v3.
@@ -257,7 +257,7 @@ test('distributable is reproducible and embeds catalog metadata from validated s
  assert.equal(fs.readFileSync(path.join(root,'app/flashcards.html'),'utf8').replace(/\r\n?/g,'\n'),html);
  assert.ok(!/<script[^>]+src=|<link[^>]+href=["'](?!data:)|fetch\(/.test(html));
  const raw=html.match(/globalThis.FlashcardsCatalog = ([\s\S]*?);<\/script>/)[1];
- const catalog=JSON.parse(raw); const paths=JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8'));
+ const catalog=JSON.parse(raw); const paths=JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8')).flatMap(entry=>entry.files);
  assert.equal(catalog.length,paths.length);
  for(let i=0;i<catalog.length;i++) {
   assert.equal(catalog[i].source,fs.readFileSync(path.join(root,paths[i]),'utf8').replace(/\r\n?/g,'\n'));

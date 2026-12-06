@@ -1,6 +1,6 @@
 [
-  "examples/geometry.md",
-  "examples/llm-agents.md",
-  "examples/quantum-mechanics.md",
-  "examples/symmetry.md"
+  {"id":"geometry","baseLanguage":"ru","files":["app/tests/geometry-ru.md"]},
+  {"id":"llm-agents","baseLanguage":"ru","files":["app/tests/llm-agents-ru.md"]},
+  {"id":"quantum-mechanics","baseLanguage":"ru","files":["app/tests/quantum-mechanics-ru.md"]},
+  {"id":"symmetry","baseLanguage":"ru","files":["app/tests/symmetry-ru.md"]}
 ]

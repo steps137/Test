@@ -3,9 +3,9 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {parseDocument,Session}=require('../src/core.js');
 const root=path.resolve(__dirname,'..');
-const files=JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8'));
+const files=JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8')).flatMap(entry=>entry.files);
 test('the catalog embeds exactly the four authorized v6 banks including revised symmetry',()=>{
- assert.deepEqual(files,['examples/geometry.md','examples/llm-agents.md','examples/quantum-mechanics.md','examples/symmetry.md']);
+ assert.deepEqual(files,['app/tests/geometry-ru.md','app/tests/llm-agents-ru.md','app/tests/quantum-mechanics-ru.md','app/tests/symmetry-ru.md']);
  const expected=[['Математика','Геометрия','Средняя школа'],['Компьютер','LLM и Агенты','Эксперт'],['Физика','Квантовая механика','Высшая школа'],['Математика','Симметрия','Начальная школа']];
  files.forEach((file,i)=>{
   const deck=parseDocument(fs.readFileSync(path.join(root,file),'utf8'));

@@ -24,10 +24,10 @@
 
 | Банк | Карточки | Статьи | Рисунки карточек / статей |
 |---|---:|---:|---:|
-| [Геометрия](../../examples/geometry.md) | 36 | 14 | 10 / 3 |
-| [LLM и агенты](../../examples/llm-agents.md) | 76 | 17 | 0 / 2 |
-| [Квантовая механика](../../examples/quantum-mechanics.md) | 24 | 11 | 1 / 1 |
-| [Симметрия](../../examples/symmetry.md) | 24 | 5 | 23 / 2 |
+| [Геометрия](../../app/tests/geometry-ru.md) | 36 | 14 | 10 / 3 |
+| [LLM и агенты](../../app/tests/llm-agents-ru.md) | 76 | 17 | 0 / 2 |
+| [Квантовая механика](../../app/tests/quantum-mechanics-ru.md) | 24 | 11 | 1 / 1 |
+| [Симметрия](../../app/tests/symmetry-ru.md) | 24 | 5 | 23 / 2 |
 
 Полные карты Skill → карточка → статьи, необходимые знания, причины объединения/разделения, источники и прежние пробелы находятся в соответствующих notes: [геометрия](../../examples/geometry.notes.md), [LLM](../../examples/llm-agents.notes.md), [QM](../../examples/quantum-mechanics.notes.md), [симметрия](../../examples/symmetry.notes.md). Неиспользуемых статей нет. Количество статей не используется как оценка их качества.
 

@@ -1,6 +1,6 @@
 # Симметрия — переработка по инструкции 6.0
 
-TASK_004, 2026-12-06. Банк: [symmetry.md](symmetry.md). [Задача](../docs/tasks/TASK_004_00_symmetry_rework.md), [единый отчёт](../docs/reports/REPORT_004_00_symmetry_rework.md).
+TASK_004, 2026-12-06. Банк: [symmetry.md](../app/tests/symmetry-ru.md). [Задача](../docs/tasks/TASK_004_00_symmetry_rework.md), [единый отчёт](../docs/reports/REPORT_004_00_symmetry_rework.md).
 
 ## Параметры и назначение
 

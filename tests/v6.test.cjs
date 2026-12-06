@@ -114,7 +114,7 @@ test('the 136 unchanged migrated tasks retain frozen v5 data and referenced arti
  // TASK_004 deliberately reauthors symmetry; its current composition is checked in catalog.test.cjs.
  const expected={geometry:'0bb7f4639b3941f9aaaf4a6a8d396f63871d2c33cf106e76e1de9249e6c36c22','llm-agents':'bb32a47f883a09df7d155fb6a31c07a907f37f77468e296d61a71ff03462455d','quantum-mechanics':'66c554fcf972ae99909d43d3d5e5f4fb8ab23e865b9512ed8c28dd325a666888'};
  for(const [name,hash]of Object.entries(expected)) {
-  const deck=parse(fs.readFileSync(require('node:path').join(__dirname,'../examples/'+name+'.md'),'utf8'));
+  const deck=parse(fs.readFileSync(require('node:path').join(__dirname,'../app/tests/'+name+'-ru.md'),'utf8'));
   const {format,...meta}=deck.metadata;
   const cards=deck.cards.map(({theory,theoryRefs,...frozen})=>frozen);
   assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify({meta,topics:deck.topics,cards})).digest('hex'),hash,name);
