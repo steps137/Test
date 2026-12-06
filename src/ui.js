@@ -35,14 +35,19 @@
         $('footer-card').textContent=card ? 'ID карточки: '+card.id : '';
     }
 
-    /** Fill available viewport space; short viewports scroll the page instead of clipping controls.
-     * Height depends on chrome/viewport, never on question, answer or feedback length.
+    /** Size practice to its content, capped at 780 CSS px and the available viewport.
+     * A 360 px viewport allowance keeps controls usable on short windows via page scrolling.
+     * Natural height is measured afresh so a shorter next question can shrink the frame.
      */
     function fitPractice() {
-        if($('test').hidden || !globalThis.innerHeight) return;
-        const top=$('test').getBoundingClientRect().top+window.scrollY;
-        const footer=document.querySelector('footer');
-        $('test').style.height=Math.max(460,innerHeight-top-footer.offsetHeight-28)+'px';
+        const frame=$('test');
+        if(frame.hidden || !globalThis.innerHeight) return;
+        const maxHeight=780, minViewportSpace=360, bottomGap=24;
+        const top=frame.getBoundingClientRect().top+window.scrollY;
+        frame.style.height='auto';
+        const contentHeight=frame.getBoundingClientRect().height;
+        const availableHeight=Math.max(minViewportSpace,innerHeight-top-bottomGap);
+        frame.style.height=Math.min(contentHeight,availableHeight,maxHeight)+'px';
     }
 
     /** On narrow windows, put question and options in one scroll area above the same action footer.
@@ -51,7 +56,7 @@
     function arrangePractice() {
         if(!globalThis.matchMedia) return;
         const question=$('question-panel');
-        const destination=$(matchMedia('(max-width: 759px)').matches ? 'answer-scroll' : 'question-grid');
+        const destination=$(matchMedia('(max-width: 1079px)').matches ? 'answer-scroll' : 'question-grid');
         if(question.parentElement!==destination) {
             const focused=document.activeElement, restoreFocus=question.contains(focused);
             destination.prepend(question);
