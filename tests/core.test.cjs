@@ -260,9 +260,10 @@ test('distributable is reproducible and embeds catalog metadata from validated s
  const catalog=JSON.parse(raw); const paths=JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8')).flatMap(entry=>entry.files);
  assert.equal(catalog.length,paths.length);
  for(let i=0;i<catalog.length;i++) {
-  assert.equal(catalog[i].source,fs.readFileSync(path.join(root,paths[i]),'utf8').replace(/\r\n?/g,'\n'));
-  const parsed=core.parseDocument(catalog[i].source); assert.deepEqual(catalog[i].metadata,parsed.metadata); assert.equal(catalog[i].count,parsed.cards.length);
-  assert.equal(catalog[i].filename,path.basename(paths[i]));
+  const variant=catalog[i].variants[catalog[i].baseLanguage];
+  assert.equal(variant.source,fs.readFileSync(path.join(root,paths[i]),'utf8').replace(/\r\n?/g,'\n'));
+  const parsed=core.parseDocument(variant.source); assert.deepEqual(catalog[i].metadata,parsed.metadata); assert.equal(catalog[i].count,parsed.cards.length);
+  assert.equal(variant.filename,path.basename(paths[i]));
   assert.deepEqual(catalog[i].levels,[1,2,3,4,5].map(level=>parsed.cards.filter(card=>card.level===level).length));
   assert.equal(catalog[i].levels.reduce((a,b)=>a+b,0),catalog[i].count);
   for(const key of ['subject','topic','education_level'])assert.ok(catalog[i].metadata[key]);

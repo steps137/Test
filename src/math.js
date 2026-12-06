@@ -1,6 +1,7 @@
 /** Restricted LaTeX parser and safe MathML renderer; no HTML interpretation or network access. */
 (function (root) {
     'use strict';
+    const messages = typeof module !== 'undefined' && module.exports ? require('./messages.js') : root.FlashcardsMessages;
     const symbols = Object.freeze({pi:'π',alpha:'α',beta:'β',gamma:'γ',theta:'θ',Delta:'Δ',cdot:'·',times:'×',div:'÷',pm:'±',le:'≤',ge:'≥',ne:'≠',approx:'≈',circ:'°',angle:'∠',triangle:'△',infty:'∞',parallel:'∥',perp:'⊥'});
     const node = (tag, children = [], text = '') => ({tag, children, text});
 
@@ -11,7 +12,7 @@
      * @throws {Error} On unsupported syntax, missing arguments or excessive nesting.
      */
     function parseFormula(source, format = 'adaptive-cards-v4') {
-        if (!source.trim() || source.length > 1000) throw new Error('Формула пуста или длиннее 1000 символов.');
+        if (!source.trim() || source.length > 1000) throw messages.error("error.math_01",[]);
         let pos = 0;
         const space = () => { while (/\s/.test(source[pos] || '') && pos < source.length) pos++; };
         /** Parse a required braced command argument.
@@ -20,7 +21,7 @@
          */
         function group(depth) {
             space();
-            if (source[pos] !== '{') throw new Error('Аргумент команды нужно заключить в {...}.');
+            if (source[pos] !== '{') throw messages.error("error.math_02",[]);
             pos++;
             return row(depth + 1, true);
         }
@@ -30,15 +31,15 @@
          */
         function atom(depth) {
             space();
-            if (depth > 20) throw new Error('В формуле больше 20 уровней вложенности.');
+            if (depth > 20) throw messages.error("error.math_03",[]);
             const char = source[pos++];
-            if (!char || char === '}' || char === '^' || char === '_') throw new Error('В формуле пропущен аргумент.');
+            if (!char || char === '}' || char === '^' || char === '_') throw messages.error("error.math_04",[]);
             if (char === '{') return row(depth + 1, true);
             if (char === '\\') {
                 const command = /^[a-zA-Z]+/.exec(source.slice(pos));
                 if (!command) {
                     if ([',',';'].includes(source[pos])) { pos++; return node('mtext', [], ' '); }
-                    throw new Error('Неизвестная команда после обратной косой черты.');
+                    throw messages.error("error.math_05",[]);
                 }
                 pos += command[0].length;
                 const name = command[0];
@@ -47,14 +48,14 @@
                 if (name === 'sqrt') return node('msqrt', [group(depth)]);
                 if (name === 'text') {
                     space();
-                    if (source[pos++] !== '{') throw new Error('После text ожидается {...}.');
+                    if (source[pos++] !== '{') throw messages.error("error.math_06",[]);
                     const end = source.indexOf('}', pos);
-                    if (end < 0 || /[{}\\]/.test(source.slice(pos, end))) throw new Error('В text нужен простой текст без вложенных команд.');
+                    if (end < 0 || /[{}\\]/.test(source.slice(pos, end))) throw messages.error("error.math_07",[]);
                     const value = source.slice(pos, end); pos = end + 1;
-                    if (['adaptive-cards-v5','adaptive-cards-v6'].includes(format) && !value.trim()) throw new Error('Пустой аргумент text в формуле.');
+                    if (['adaptive-cards-v5','adaptive-cards-v6'].includes(format) && !value.trim()) throw messages.error("error.math_08",[]);
                     return node('mtext', [], value);
                 }
-                if (!Object.hasOwn(symbols, name)) throw new Error(`Команда \\${name} не поддерживается.`);
+                if (!Object.hasOwn(symbols, name)) throw messages.error('error.command',[name]);
                 return node(['pi','alpha','beta','gamma','theta','Delta'].includes(name) ? 'mi' : 'mo', [], symbols[name]);
             }
             if (/[0-9]/.test(char)) {
@@ -70,7 +71,7 @@
          * @returns {object} Row tree.
          */
         function row(depth, braced) {
-            if (depth > 20) throw new Error('В формуле больше 20 уровней вложенности.');
+            if (depth > 20) throw messages.error("error.math_09",[]);
             const children = [];
             space();
             while (pos < source.length && source[pos] !== '}') {
@@ -79,7 +80,7 @@
                 space();
                 while (source[pos] === '^' || source[pos] === '_') {
                     const op = source[pos++];
-                    if ((op === '^' && sup) || (op === '_' && sub)) throw new Error('Повторная степень или индекс у одного символа.');
+                    if ((op === '^' && sup) || (op === '_' && sub)) throw messages.error("error.math_10",[]);
                     const arg = atom(depth + 1);
                     if (op === '^') sup = arg; else sub = arg;
                     space();
@@ -88,10 +89,10 @@
                 space();
             }
             if (braced) {
-                if (source[pos] !== '}') throw new Error('Незакрытая группа {...} в формуле.');
+                if (source[pos] !== '}') throw messages.error("error.math_11",[]);
                 pos++;
-                if (!children.length) throw new Error('Пустая группа в формуле.');
-            } else if (source[pos] === '}') throw new Error('Лишняя } в формуле.');
+                if (!children.length) throw messages.error("error.math_12",[]);
+            } else if (source[pos] === '}') throw messages.error("error.math_13",[]);
             return node('mrow', children);
         }
         return row(0, false);
@@ -116,9 +117,9 @@
             const display = text[start + 1] === '$';
             const delimiter = display ? '$$' : '$';
             const end = text.indexOf(delimiter, start + delimiter.length);
-            if (end < 0) throw new Error('Непарные разделители $ или $$ в тексте.');
+            if (end < 0) throw messages.error("error.math_14",[]);
             const source = text.slice(start + delimiter.length, end);
-            if (source.includes('$')) throw new Error('Смешаны разделители формул.');
+            if (source.includes('$')) throw messages.error("error.math_15",[]);
             parts.push({source, display, tree:parseFormula(source,format)});
             pos = end + delimiter.length;
         }

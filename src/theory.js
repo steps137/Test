@@ -1,6 +1,7 @@
 /** Bounded v6 article Markdown parser. Produces data only; no DOM, HTML, I/O or evaluation. */
 (function (root) {
     'use strict';
+    const messages = typeof module !== 'undefined' && module.exports ? require('./messages.js') : root.FlashcardsMessages;
     const math = typeof module !== 'undefined' && module.exports ? require('./math.js') : root.FlashcardsMath;
     const FORMAT = 'adaptive-cards-v6';
     const ID = '[a-z][a-z0-9-]{0,63}';
@@ -14,21 +15,21 @@
         const nodes = [];
         let pos = 0, plain = '';
         const flush = () => {
-            if (plain.includes('![figure:')) throw new Error('вставка рисунка должна занимать отдельную строку с корректным ID.');
+            if (plain.includes('![figure:')) throw messages.error("error.theory_01",[]);
             if (plain) nodes.push({type:'text',text:plain}); plain='';
         };
         while (pos < source.length) {
             if (source[pos] === '\\' && source[pos+1] === '$') { plain+='$'; pos+=2; continue; }
             if (source[pos] === '`') {
                 flush(); const end=source.indexOf('`',pos+1);
-                if (end < 0 || source.slice(pos+1,end).includes('\n') || end===pos+1) throw new Error('непарный или пустой inline code.');
+                if (end < 0 || source.slice(pos+1,end).includes('\n') || end===pos+1) throw messages.error("error.theory_02",[]);
                 nodes.push({type:'code',text:source.slice(pos+1,end)}); pos=end+1; continue;
             }
             if (source[pos] === '$') {
                 flush(); const delimiter=source[pos+1]==='$'?'$$':'$', end=source.indexOf(delimiter,pos+delimiter.length);
-                if (end < 0) throw new Error('непарные разделители формулы.');
+                if (end < 0) throw messages.error("error.theory_03",[]);
                 const value=source.slice(pos,end+delimiter.length);
-                if (value.includes('![figure:')) throw new Error('вставка рисунка недопустима внутри формулы; используйте отдельную строку вне формулы.');
+                if (value.includes('![figure:')) throw messages.error("error.theory_04",[]);
                 math.splitContent(value,FORMAT);
                 nodes.push({type:'math',text:value}); pos=end+delimiter.length; continue;
             }
@@ -53,7 +54,7 @@
         }
         while(frames.length>1){const top=frames.pop();frames.at(-1).children.push({type:'text',text:top.marker},...top.children);}
         const pending=frames[0].children.map(node=>({node,depth:0}));
-        while(pending.length){const {node,depth}=pending.pop();if(node.children){if(depth>=4)throw new Error('разметка вложена глубже 4 уровней.');for(const child of node.children)pending.push({node:child,depth:depth+1});}}
+        while(pending.length){const {node,depth}=pending.pop();if(node.children){if(depth>=4)throw messages.error("error.theory_05",[]);for(const child of node.children)pending.push({node:child,depth:depth+1});}}
         return frames[0].children;
     }
 
@@ -93,10 +94,10 @@
      * @throws {Error} With a Body-relative line for invalid structure, math or references.
      */
     function parseBody(source,figureIds) {
-        if (typeof source!=='string' || !source.trim() || source.length>12000) throw new Error('Body: нужен текст 1–12000 символов.');
+        if (typeof source!=='string' || !source.trim() || source.length>12000) throw messages.error("error.theory_06",[]);
         const lines=source.split('\n'), blocks=[], placed=new Set();
         let pos=0;
-        const fail=message=>{throw new Error('Body, строка '+(pos+1)+': '+message);};
+        const fail=message=>{throw messages.error('error.bodyLocation',[pos+1,message]);};
         const cells=line=>line.slice(1,-1).split('|').map(value=>value.trim());
         const isTable=line=>/^\|.*\|$/.test(line);
         const isSpecial=line=>/^(?:#{1,6}(?:\s|$)|`{3,}|~{3,}|!\[figure:|[-*] |\d+\. |> |\||---$|[ \t])/.test(line);
@@ -108,26 +109,26 @@
                 if (fence) {
                     const start=++pos;
                     while (pos<lines.length && lines[pos]!==fence[1]) pos++;
-                    if (pos===lines.length) fail('не закрыт блок code.');
+                    if (pos===lines.length) fail(messages.descriptor("error.theory_07",[]));
                     blocks.push({type:'pre',text:lines.slice(start,pos).join('\n')}); pos++; continue;
                 }
-                if (/^[ \t]/.test(line)) fail('вложенные блоки и отступы не поддерживаются.');
+                if (/^[ \t]/.test(line)) fail(messages.descriptor("error.theory_08",[]));
                 const figure=new RegExp('^!\\[figure:('+ID+')\\]$').exec(line);
                 if (figure) {
-                    if (!figureIds.includes(figure[1]) || placed.has(figure[1])) fail('неизвестная или повторная вставка рисунка '+figure[1]+'.');
+                    if (!figureIds.includes(figure[1]) || placed.has(figure[1])) fail(messages.descriptor("error.theory_09",[figure[1]]));
                     placed.add(figure[1]); blocks.push({type:'figure',id:figure[1]});pos++;continue;
                 }
-                if (line.replace(/`[^`]*`/g,'').includes('![figure:')) fail('вставка рисунка должна занимать отдельную строку с корректным ID.');
+                if (line.replace(/`[^`]*`/g,'').includes('![figure:')) fail(messages.descriptor("error.theory_10",[]));
                 const heading=/^(#{4,6}) (.+)$/.exec(line);
                 if (heading) {blocks.push({type:'heading',level:heading[1].length-1,children:inline(heading[2])});pos++;continue;}
-                if (/^#{1,6}(?:\s|$)|^---$|^`{3,}|^~{3,}/.test(line)) fail('неподдерживаемая структурная строка.');
+                if (/^#{1,6}(?:\s|$)|^---$|^`{3,}|^~{3,}/.test(line)) fail(messages.descriptor("error.theory_11",[]));
                 if (isTable(line)) {
                     const header=cells(line), separator=lines[pos+1];
-                    if (header.length>20 || !separator || !isTable(separator) || cells(separator).length!==header.length || cells(separator).some(cell=>!/^---+$/.test(cell))) fail('неверный заголовок/разделитель таблицы.');
+                    if (header.length>20 || !separator || !isTable(separator) || cells(separator).length!==header.length || cells(separator).some(cell=>!/^---+$/.test(cell))) fail(messages.descriptor("error.theory_12",[]));
                     const rows=[];pos+=2;
                     while (pos<lines.length && isTable(lines[pos])) {
                         const row=cells(lines[pos]);
-                        if (row.length!==header.length || rows.length>=200) fail('неверное число ячеек или больше 200 строк таблицы.');
+                        if (row.length!==header.length || rows.length>=200) fail(messages.descriptor("error.theory_13",[]));
                         rows.push(row.map(cell=>inline(cell)));pos++;
                     }
                     blocks.push({type:'table',header:header.map(cell=>inline(cell)),rows});continue;
@@ -136,7 +137,7 @@
                     const quote=[];
                     while (pos<lines.length && /^> /.test(lines[pos])) {
                         const value=lines[pos++].slice(2);
-                        if (/^>/.test(value)) fail('вложенные цитаты не поддерживаются.');
+                        if (/^>/.test(value)) fail(messages.descriptor("error.theory_14",[]));
                         quote.push(value);
                     }
                     blocks.push({type:'quote',children:inline(quote.join(' '))});continue;
@@ -145,7 +146,7 @@
                     const ordered=/^\d/.test(line), items=[];
                     while (pos<lines.length && (ordered?/^\d+\. /:/^- /).test(lines[pos])) {
                         const match=ordered?/^(\d+)\. (.+)$/.exec(lines[pos]):/^- (.+)$/.exec(lines[pos]);
-                        if (!match || (ordered && Number(match[1])!==items.length+1)) fail('нужен плоский список с номерами от 1.');
+                        if (!match || (ordered && Number(match[1])!==items.length+1)) fail(messages.descriptor("error.theory_15",[]));
                         items.push(inline(match[ordered?2:1]));pos++;
                     }
                     blocks.push({type:ordered?'ol':'ul',items});continue;
@@ -160,12 +161,12 @@
                 blocks.push({type:'p',children:inline(paragraph.join('\n'))});
             }
             const missing=figureIds.filter(id=>!placed.has(id));
-            if (missing.length) fail('нет вставки рисунка '+missing.join(', ')+'.');
+            if (missing.length) fail(messages.descriptor("error.theory_16",[missing.join(', ')]));
             let count=0;
             const visit=value=>{if(value && typeof value==='object'){count++;for(const child of Object.values(value)) visit(child);}};
-            visit(blocks);if(count>4000) fail('больше 4000 узлов разметки.');
+            visit(blocks);if(count>4000) fail(messages.descriptor("error.theory_17",[]));
             return blocks;
-        } catch (error) { if (error.message.startsWith('Body,')) throw error; fail(error.message); }
+        } catch (error) { if (error.code==='error.bodyLocation') throw error; fail(error); }
     }
     const api=Object.freeze({parseBody,bodyEnd});
     if (typeof module!=='undefined' && module.exports) module.exports=api;

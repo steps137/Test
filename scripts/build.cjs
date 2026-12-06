@@ -64,7 +64,7 @@ function buildCatalog(config,read=readCatalogEntry) {
             if(JSON.stringify(structure(variant.deck))!==signature) throw new Error('Translation structure differs: '+variant.filename);
             delete variant.deck;
         }
-        return {...base,id:entry.id,baseLanguage:entry.baseLanguage,languages:languages.filter(lang=>variants[lang]),variants};
+        return {id:entry.id,baseLanguage:entry.baseLanguage,languages:languages.filter(lang=>variants[lang]),metadata:base.metadata,count:base.count,levels:base.levels,variants};
     });
 }
 
@@ -74,7 +74,7 @@ function buildCatalog(config,read=readCatalogEntry) {
  */
 function assemble() {
     let html = readText(path.join(root,'src/shell.html'));
-    for (const [marker,file] of [['CSS','style.css'],['MATH','math.js'],['VECTOR','vector.js'],['VECTOR_RENDERER','vector-renderer.js'],['THEORY','theory.js'],['THEORY_RENDERER','theory-renderer.js'],['CORE','core.js'],['UI','ui.js']]) {
+    for (const [marker,file] of [['CSS','style.css'],['MESSAGES','messages.js'],['MATH','math.js'],['VECTOR','vector.js'],['VECTOR_RENDERER','vector-renderer.js'],['THEORY','theory.js'],['THEORY_RENDERER','theory-renderer.js'],['CORE','core.js'],['UI','ui.js']]) {
         const content = readText(path.join(root,'src',file));
         if (/<\/script/i.test(content)) throw new Error('Unsafe closing script tag in '+file);
         html = html.replace('/* BUILD:'+marker+' */',()=>content);

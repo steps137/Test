@@ -2,7 +2,7 @@
   "schema_version": 1,
   "catalog": {
     "id": "flashcards",
-    "revision": "task-003-shared-theory",
+    "revision": "task-006-multilingual",
     "completeness": "partial"
   },
   "modules": [
@@ -32,6 +32,10 @@
     },
     {
       "id": "theory-renderer",
+      "card": "docs/architecture/modules/flashcards.md"
+    },
+    {
+      "id": "messages",
       "card": "docs/architecture/modules/flashcards.md"
     }
   ],
@@ -86,6 +90,13 @@
       "id": "render-theory",
       "label": "Показ статей",
       "aliases": []
+    },
+    {
+      "id": "localize-interface",
+      "label": "Локализация интерфейса и ошибок",
+      "aliases": [
+        "i18n"
+      ]
     }
   ],
   "formats": [
@@ -127,6 +138,11 @@
     {
       "id": "article-ast",
       "label": "Проверенная структура статьи",
+      "aliases": []
+    },
+    {
+      "id": "message",
+      "label": "Структурированное сообщение",
       "aliases": []
     }
   ],
@@ -223,7 +239,7 @@
     {
       "id": "adaptive-session",
       "kind": "tool",
-      "summary": "Подбор по подтеме и сложности без повторов",
+      "summary": "Шаг адаптации после каждого ответа, квоты и два порядка",
       "owner": "core",
       "related": [
         "ui"
@@ -231,7 +247,7 @@
       "contracts": [
         "docs/spec/flashcards.md"
       ],
-      "evidence_revision": "task-003-shared-theory",
+      "evidence_revision": "task-006-multilingual",
       "freshness": "CURRENT",
       "aliases": [
         "тест"
@@ -256,7 +272,8 @@
         },
         "readiness": "candidate",
         "verification_refs": [
-          "tests/core.test.cjs"
+          "tests/core.test.cjs",
+          "tests/adaptive.test.cjs"
         ],
         "limitations": [
           "Авторская сложность не откалибрована"
@@ -421,6 +438,56 @@
         ],
         "limitations": [
           "Нативная приёмка отделяется от исходных проверок"
+        ]
+      }
+    },
+    {
+      "id": "interface-localization",
+      "kind": "tool",
+      "summary": "Единый словарь en/ua/ru и вложенные структурированные ошибки",
+      "owner": "messages",
+      "related": [
+        "core",
+        "ui",
+        "math",
+        "vector",
+        "theory"
+      ],
+      "contracts": [
+        "docs/contracts/ui.md",
+        "docs/contracts/card-format.md"
+      ],
+      "evidence_revision": "task-006-multilingual",
+      "freshness": "CURRENT",
+      "aliases": [
+        "язык",
+        "i18n"
+      ],
+      "categories": [
+        "cards"
+      ],
+      "tool": {
+        "offers": [
+          {
+            "operation": "localize-interface",
+            "inputs": [
+              "message"
+            ],
+            "outputs": [
+              "text"
+            ]
+          }
+        ],
+        "entry_point": {
+          "path": "src/messages.js"
+        },
+        "readiness": "candidate",
+        "verification_refs": [
+          "tests/messages.test.cjs",
+          "tests/catalog.test.cjs"
+        ],
+        "limitations": [
+          "Авторские данные не переводятся; native-приёмка отдельно"
         ]
       }
     }

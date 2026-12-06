@@ -35,7 +35,7 @@ test('random positions preserve exact quotas across seeds and allow adjacent equ
 test('short-topic deficit is never filled by another topic; invalid quotas rejected',()=>{
  const session=finish(run(bank([2,9,1]),{perTopic:5}));
  assert.equal(session.length,8);assert.deepEqual(session.summary().topics.map(t=>t.total),[2,5,1]);
- for(const perTopic of [0,-1,1.5,NaN,Infinity,Number.MAX_SAFE_INTEGER+1])assert.throws(()=>run(bank(),{perTopic}));
+ for(const perTopic of [null,0,-1,1.5,NaN,Infinity,Number.MAX_SAFE_INTEGER+1])assert.throws(()=>run(bank(),{perTopic}));
  assert.throws(()=>run(bank(),{order:'round-robin'}));
 });
 test('help freezes target for every outcome, later help preserves record, early finish excludes pending',()=>{

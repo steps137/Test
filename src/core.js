@@ -1,6 +1,7 @@
 /** Strict v6–v2 card/library import and adaptive sessions; no DOM, persistence or network. */
 (function (root) {
     'use strict';
+    const messages = typeof module !== 'undefined' && module.exports ? require('./messages.js') : root.FlashcardsMessages;
     const math = typeof module !== 'undefined' && module.exports ? require('./math.js') : root.FlashcardsMath;
     const vector = typeof module !== 'undefined' && module.exports ? require('./vector.js') : root.FlashcardsVector;
     const theoryParser = typeof module !== 'undefined' && module.exports ? require('./theory.js') : root.FlashcardsTheory;
@@ -15,14 +16,14 @@
      * @throws {Error} With a line/card location for malformed metadata, structure or formulas, including unsupported v1.
      */
     function parseDocument(source) {
-        if (typeof source !== 'string' || new TextEncoder().encode(source).length > 2 * 1024 * 1024) throw new Error('Документ должен быть текстом размером до 2 MiB.');
+        if (typeof source !== 'string' || new TextEncoder().encode(source).length > 2 * 1024 * 1024) throw messages.error("error.core_01",[]);
         const lines = source.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').split('\n');
         let pos = 0;
         const deck = {title:'',metadata:{},topics:[],cards:[],theoryLibrary:[]};
         const topicIds = new Set(), cardIds = new Set(), skills = new Map();
-        const fail = message => { throw new Error('Строка ' + Math.min(pos + 1, lines.length) + ': ' + message); };
+        const fail = message => { throw messages.error('error.lineLocation',[Math.min(pos + 1, lines.length),message]); };
         const skip = () => { while (pos < lines.length && !lines[pos].trim()) pos++; };
-        const take = expected => { skip(); if (lines[pos] !== expected) fail('ожидается «' + expected + '».'); pos++; };
+        const take = expected => { skip(); if (lines[pos] !== expected) fail(messages.descriptor("error.core_02",[expected])); pos++; };
         /** Read a nonempty multiline field and reject misplaced structural lines.
          * @param {string} marker - Opening H3 field.
          * @param {string} until - Required next H3 field.
@@ -37,12 +38,12 @@
                     ? /^(?:Skill:|Question:|Options:|Answer:|Hint:|Theory:|Explanation:|Errors:|Figures:|Format:|---)/.test(line)
                     : /^(?:Вопрос:|Варианты:|Объяснение:|Ошибки:|Ответ:.*|Формат:.*|---)$/.test(line) || (hasHint && /^Подсказка:/.test(line)) || (isV4 && /^(?:Теория:|Иллюстрации:)/.test(line));
                 if (/^#{1,6}(?:\s|$)/.test(line) || reserved || new RegExp('^(?:- )?' + ID + ' \\| ').test(line)) {
-                    fail('зарезервированная структурная строка внутри ' + marker + '. Ожидается «' + until + '».');
+                    fail(messages.descriptor("error.core_03",[marker,until]));
                 }
                 pos++;
             }
             const value = lines.slice(start,pos).join('\n').trim();
-            if (!value || value.length > 12000) fail(marker + ': нужен непустой текст до 12000 символов.');
+            if (!value || value.length > 12000) fail(messages.descriptor('error.block',[marker]));
             return value;
         }
         /** Read unique one-line option/error records, allowing blank separators.
@@ -54,44 +55,44 @@
             skip();
             while (pos < lines.length && !lines[pos].startsWith('#')) {
                 const match = optionPattern.exec(lines[pos]);
-                if (!match) fail('ожидается «id | Текст» без маркера списка.');
-                if (ids.has(match[1])) fail('повтор ID варианта ' + match[1] + '.');
-                if (!match[2].trim() || match[2].length > 2000) fail('текст варианта/ошибки должен содержать 1–2000 символов.');
+                if (!match) fail(messages.descriptor("error.core_04",[]));
+                if (ids.has(match[1])) fail(messages.descriptor("error.core_05",[match[1]]));
+                if (!match[2].trim() || match[2].length > 2000) fail(messages.descriptor("error.core_06",[]));
                 result.push({id:match[1],text:match[2].trim()}); ids.add(match[1]); pos++; skip();
-                if (result.length > max) fail('слишком много записей (максимум ' + max + ').');
+                if (result.length > max) fail(messages.descriptor("error.core_07",[max]));
             }
             return result;
         }
         skip();
-        if (lines.slice(pos,pos+5).some(line=>line==='Формат: adaptive-cards-v1')) fail('старая версия adaptive-cards-v1 не поддерживается. Преобразуйте набор в adaptive-cards-v3 по инструкции.');
+        if (lines.slice(pos,pos+5).some(line=>line==='Формат: adaptive-cards-v1')) fail(messages.descriptor("error.core_08",[]));
         take('---');
         const allowed = new Set(['title','format','subject','topic','education_level']);
         while (pos < lines.length && lines[pos] !== '---') {
             const match = /^([a-z_]+): (.+)$/.exec(lines[pos]);
-            if (!match || !allowed.has(match[1])) fail('неизвестное поле или неверная строка метазаголовка.');
+            if (!match || !allowed.has(match[1])) fail(messages.descriptor("error.core_09",[]));
             const key = match[1], raw = match[2].trim();
-            if (Object.hasOwn(deck.metadata,key)) fail('повтор метаполя ' + key + '.');
+            if (Object.hasOwn(deck.metadata,key)) fail(messages.descriptor("error.core_10",[key]));
             let value;
             if (raw.startsWith('"')) {
-                try { value = JSON.parse(raw); } catch { fail('неверная строка в двойных кавычках.'); }
+                try { value = JSON.parse(raw); } catch { fail(messages.descriptor("error.core_11",[])); }
             } else if (raw.startsWith("'")) {
-                if (!/^'(?:[^']|'')*'$/.test(raw)) fail('неверная строка в одинарных кавычках.');
+                if (!/^'(?:[^']|'')*'$/.test(raw)) fail(messages.descriptor("error.core_12",[]));
                 value = raw.slice(1,-1).replaceAll("''", "'");
             } else {
-                if (/^[\[\]{}&*!|>@%#?,\-:]/.test(raw) || /:\s|\s#|[\[\]{}]/.test(raw)) fail('ожидается простая строка или строка в кавычках, без YAML-конструкций.');
+                if (/^[\[\]{}&*!|>@%#?,\-:]/.test(raw) || /:\s|\s#|[\[\]{}]/.test(raw)) fail(messages.descriptor("error.core_13",[]));
                 value = raw;
             }
-            if (typeof value !== 'string' || !value.trim() || value.length > 200 || /[\u0000-\u001f\u007f]/.test(value)) fail('метаполе должно содержать 1–200 символов в одной строке.');
+            if (typeof value !== 'string' || !value.trim() || value.length > 200 || /[\u0000-\u001f\u007f]/.test(value)) fail(messages.descriptor("error.core_14",[]));
             deck.metadata[key] = value.trim(); pos++;
         }
         take('---');
-        if (!deck.metadata.title || !deck.metadata.format) fail('нужны метаполя title и format.');
-        if (!['adaptive-cards-v2','adaptive-cards-v3','adaptive-cards-v4','adaptive-cards-v5','adaptive-cards-v6'].includes(deck.metadata.format)) fail('версия ' + deck.metadata.format + ' не поддерживается; нужен adaptive-cards-v6, adaptive-cards-v5, adaptive-cards-v4, adaptive-cards-v3 или adaptive-cards-v2. Для v1 требуется преобразование.');
+        if (!deck.metadata.title || !deck.metadata.format) fail(messages.descriptor("error.core_15",[]));
+        if (!['adaptive-cards-v2','adaptive-cards-v3','adaptive-cards-v4','adaptive-cards-v5','adaptive-cards-v6'].includes(deck.metadata.format)) fail(messages.descriptor("error.core_16",[deck.metadata.format]));
         const isV6 = deck.metadata.format === 'adaptive-cards-v6';
         const isV5 = deck.metadata.format === 'adaptive-cards-v5' || isV6;
         const isV4 = deck.metadata.format === 'adaptive-cards-v4';
         const hasFigures = isV4 || isV5;
-        if (isV5 && [...allowed].some(key=>!deck.metadata[key])) fail('для v5 нужны title, format, subject, topic и education_level.');
+        if (isV5 && [...allowed].some(key=>!deck.metadata[key])) fail(messages.descriptor("error.core_17",[]));
         const field = name => '### ' + (isV5 ? name : {Question:'Вопрос',Options:'Варианты',Answer:'Ответ',Hint:'Подсказка',Theory:'Теория',Explanation:'Объяснение',Errors:'Ошибки',Figures:'Иллюстрации'}[name]);
         const hasHint = deck.metadata.format !== 'adaptive-cards-v2';
         const maxLevel = hasHint ? 5 : 3;
@@ -101,46 +102,46 @@
             if (isV6 && lines[pos]==='# Theory Library') break;
             const topicMatch = topicPattern.exec(lines[pos]);
             if (topicMatch) {
-                if (topic && !topic.count) fail('в теме ' + topic.id + ' нет карточек.');
-                if (topicIds.has(topicMatch[1])) fail('повтор ID темы.');
-                if (!topicMatch[2].trim() || topicMatch[2].length > 200) fail('название темы должно содержать 1–200 символов.');
+                if (topic && !topic.count) fail(messages.descriptor("error.core_18",[topic.id]));
+                if (topicIds.has(topicMatch[1])) fail(messages.descriptor("error.core_19",[]));
+                if (!topicMatch[2].trim() || topicMatch[2].length > 200) fail(messages.descriptor("error.core_20",[]));
                 topic = {id:topicMatch[1],title:topicMatch[2].trim(),count:0};
                 deck.topics.push(topic); topicIds.add(topic.id); pos++; skip();
-                if (deck.topics.length > 100) fail('больше 100 тем.');
+                if (deck.topics.length > 100) fail(messages.descriptor("error.core_21",[]));
                 continue;
             }
             const cardMatch = cardPattern.exec(lines[pos]);
-            if (!topic || !cardMatch) fail('ожидается тема «# id | Название» или карточка «## id | N», N от 1 до ' + maxLevel + '.');
+            if (!topic || !cardMatch) fail(messages.descriptor("error.core_22",[maxLevel]));
             const id = cardMatch[1], level = Number(cardMatch[2]);
-            if (level > maxLevel) fail('уровень карточки для ' + deck.metadata.format + ' должен быть от 1 до ' + maxLevel + '.');
-            if (cardIds.has(id)) fail('повтор ID карточки ' + id + '.');
+            if (level > maxLevel) fail(messages.descriptor("error.core_23",[deck.metadata.format,maxLevel]));
+            if (cardIds.has(id)) fail(messages.descriptor("error.core_24",[id]));
             pos++;
             let skill = null;
             if (isV5) {
                 take(field('Skill')); skip();
                 const match = optionPattern.exec(lines[pos] || '');
-                if (!match || !match[2].trim() || match[2].length > 200) fail('Skill: нужна одна строка «id | утверждение» длиной 1–200 символов.');
+                if (!match || !match[2].trim() || match[2].length > 200) fail(messages.descriptor("error.core_25",[]));
                 skill = {id:match[1],statement:match[2].trim()};
-                if (skills.has(skill.id) && skills.get(skill.id) !== skill.statement) fail('Skill ' + skill.id + ': утверждение должно совпадать во всём наборе.');
+                if (skills.has(skill.id) && skills.get(skill.id) !== skill.statement) fail(messages.descriptor("error.core_26",[skill.id]));
                 skills.set(skill.id,skill.statement); pos++;
             }
             const question = block(field('Question'),field('Options')); take(field('Options'));
             const options = entries(6);
-            if (options.length < 2 || new Set(options.map(item=>item.text)).size !== options.length) fail('карточка ' + id + ': нужны 2–6 различных вариантов.');
+            if (options.length < 2 || new Set(options.map(item=>item.text)).size !== options.length) fail(messages.descriptor("error.core_27",[id]));
             take(field('Answer')); skip();
             const answer = lines[pos];
-            if (!new RegExp('^' + ID + '$').test(answer || '') || !options.some(item=>item.id===answer)) fail('карточка ' + id + ': ответ должен ссылаться на существующий ID.');
+            if (!new RegExp('^' + ID + '$').test(answer || '') || !options.some(item=>item.id===answer)) fail(messages.descriptor("error.core_28",[id]));
             pos++;
             const rawHint = hasHint ? block(field('Hint'),hasFigures?field('Theory'):field('Explanation')) : null;
             const hint = hasFigures && rawHint === '—' ? null : rawHint;
             const rawTheory = hasFigures ? block(field('Theory'),field('Explanation')) : null;
             const theory = isV6 ? null : rawTheory;
             const theoryRefs = isV6 ? rawTheory.split(', ') : [];
-            if (isV6 && (theoryRefs.length>8 || new Set(theoryRefs).size!==theoryRefs.length || theoryRefs.some(ref=>!new RegExp('^'+ID+'$').test(ref)))) fail('карточка '+id+': Theory требует 1–8 уникальных ID через «, ».');
+            if (isV6 && (theoryRefs.length>8 || new Set(theoryRefs).size!==theoryRefs.length || theoryRefs.some(ref=>!new RegExp('^'+ID+'$').test(ref)))) fail(messages.descriptor("error.core_29",[id]));
             const explanation = block(field('Explanation'),field('Errors')); take(field('Errors'));
             const errors = entries(5);
             const wrongIds = options.filter(item=>item.id!==answer).map(item=>item.id);
-            if (errors.length !== wrongIds.length || errors.some(item=>!wrongIds.includes(item.id))) fail('карточка ' + id + ': нужно пояснение каждого неверного варианта и только его.');
+            if (errors.length !== wrongIds.length || errors.some(item=>!wrongIds.includes(item.id))) fail(messages.descriptor("error.core_30",[id]));
             let illustrations = [];
             if (hasFigures) {
                 take(field('Figures'));
@@ -148,43 +149,43 @@
                 while (pos < lines.length && !lines[pos].startsWith('#')) pos++;
                 try {
                     illustrations = vector.parseIllustrations(lines.slice(start,pos).join('\n').trim(),{optionIds:options.map(item=>item.id),wrongIds,hasHint:hint!==null,format:deck.metadata.format});
-                } catch (error) { fail('карточка ' + id + ': ' + error.message); }
+                } catch (error) { fail(messages.descriptor("error.core_31",[id,error])); }
             }
             try {
                 [question,...(hint === null ? [] : [hint]),...(theory === null ? [] : [theory]),explanation,...options.map(item=>item.text),...errors.map(item=>item.text)].forEach(text=>math.splitContent(text,deck.metadata.format));
-            } catch (error) { fail('карточка ' + id + ': ' + error.message); }
+            } catch (error) { fail(messages.descriptor("error.core_32",[id,error])); }
             deck.cards.push({id,topicId:topic.id,level,skill,question,options,answer,hint,theory,theoryRefs,explanation,errors,illustrations});
             topic.count++; cardIds.add(id); skip();
-            if (deck.cards.length > 2000) fail('больше 2000 карточек.');
+            if (deck.cards.length > 2000) fail(messages.descriptor("error.core_33",[]));
         }
-        if (!deck.cards.length) fail('документ не содержит карточек.');
-        if (!topic.count) fail('в теме ' + topic.id + ' нет карточек.');
+        if (!deck.cards.length) fail(messages.descriptor("error.core_34",[]));
+        if (!topic.count) fail(messages.descriptor("error.core_35",[topic.id]));
         if (isV6) {
             take('# Theory Library'); skip();
             const articleIds=new Set();
             while (pos<lines.length) {
                 const match=new RegExp('^## ('+ID+') \\| (.+)$').exec(lines[pos]);
-                if (!match || !match[2].trim() || match[2].length>200) fail('ожидается статья «## article-id | Название» до 200 символов.');
+                if (!match || !match[2].trim() || match[2].length>200) fail(messages.descriptor("error.core_36",[]));
                 const id=match[1], title=match[2].trim();
-                if (articleIds.has(id)) fail('повтор ID статьи '+id+'.');
+                if (articleIds.has(id)) fail(messages.descriptor("error.core_37",[id]));
                 articleIds.add(id);pos++;
                 take('### Body');
                 const start=pos, end=theoryParser.bodyEnd(lines,start);
                 const body=lines.slice(start,end).join('\n').trim();pos=end;
-                if (pos===lines.length) fail('статья '+id+': отсутствует незакрытый кодом/формулой ### Figures.');
+                if (pos===lines.length) fail(messages.descriptor("error.core_38",[id]));
                 take('### Figures');const figuresStart=pos;
                 while (pos<lines.length && !lines[pos].startsWith('#')) pos++;
                 try {
                     const illustrations=vector.parseIllustrations(lines.slice(figuresStart,pos).join('\n').trim(),{article:true,format:deck.metadata.format,optionIds:[],wrongIds:[],hasHint:false});
                     const blocks=theoryParser.parseBody(body,illustrations.map(item=>item.id));
                     deck.theoryLibrary.push({id,title,body,blocks,illustrations});
-                } catch(error) {fail('статья '+id+' (Body от строки '+(start+1)+'): '+error.message);}
-                if(deck.theoryLibrary.length>200) fail('больше 200 статей.');
+                } catch(error) {fail(messages.descriptor("error.core_39",[id,(start+1),error]));}
+                if(deck.theoryLibrary.length>200) fail(messages.descriptor("error.core_40",[]));
                 skip();
             }
-            if (!deck.theoryLibrary.length) fail('Theory Library требует хотя бы одну статью.');
+            if (!deck.theoryLibrary.length) fail(messages.descriptor("error.core_41",[]));
             for (const card of deck.cards) for (const ref of card.theoryRefs) {
-                if (!articleIds.has(ref)) fail('карточка '+card.id+': неизвестная статья '+ref+'.');
+                if (!articleIds.has(ref)) fail(messages.descriptor("error.core_42",[card.id,ref]));
             }
         }
         return deck;
@@ -217,9 +218,9 @@
             const ids = new Set(settings.topicIds);
             this.topics = deck.topics.filter(topic => ids.has(topic.id));
             this.pool = deck.cards.filter(card => ids.has(card.topicId));
-            const perTopic = settings.perTopic ?? (settings.length === undefined ? 5 : null);
+            const perTopic = settings.perTopic === undefined ? (settings.length === undefined ? 5 : null) : settings.perTopic;
             const order = settings.order ?? 'sequential';
-            if (!this.topics.length || ids.size !== this.topics.length || !['learning','diagnostic'].includes(settings.mode) || !['sequential','random'].includes(order) || (perTopic !== null && (!Number.isSafeInteger(perTopic) || perTopic < 1)) || (settings.length !== undefined && (settings.perTopic !== undefined || !Number.isInteger(settings.length) || settings.length < 1 || settings.length > this.pool.length))) throw new Error('Проверьте подтемы, режим и длину теста.');
+            if (!this.topics.length || ids.size !== this.topics.length || !['learning','diagnostic'].includes(settings.mode) || !['sequential','random'].includes(order) || (settings.perTopic === null) || (perTopic !== null && (!Number.isSafeInteger(perTopic) || perTopic < 1)) || (settings.length !== undefined && (settings.perTopic !== undefined || !Number.isInteger(settings.length) || settings.length < 1 || settings.length > this.pool.length))) throw messages.error("error.core_43",[]);
             this.quotas = Object.fromEntries(this.topics.map(topic => [topic.id,perTopic === null ? 0 : Math.min(perTopic,this.pool.filter(card => card.topicId === topic.id).length)]));
             // Legacy total-length callers retain balanced final quotas; new callers specify perTopic.
             if (perTopic === null) {
@@ -267,9 +268,9 @@
          * @throws {Error} On duplicate commit, invalid choice or completed session.
          */
         answer(choice) {
-            if (this.done || !this.current || this.current.answered) throw new Error('Этот вопрос уже завершён.');
+            if (this.done || !this.current || this.current.answered) throw messages.error("error.core_44",[]);
             const {card} = this.current;
-            if (choice !== null && !card.options.some(option => option.id === choice)) throw new Error('Неизвестный вариант ответа.');
+            if (choice !== null && !card.options.some(option => option.id === choice)) throw messages.error("error.core_45",[]);
             const state = this.states[card.topicId], before = state.level;
             const outcome = choice === null ? 'unknown' : choice === card.answer ? 'correct' : 'wrong';
             const hintUsed = this.current.hintUsed, independent = !hintUsed;
@@ -286,7 +287,7 @@
          */
         next() {
             if (this.done) return;
-            if (!this.current.answered) throw new Error('Сначала ответьте или выберите «Не знаю».');
+            if (!this.current.answered) throw messages.error("error.core_46",[]);
             this.draw();
         }
 

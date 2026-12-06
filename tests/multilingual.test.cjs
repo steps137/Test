@@ -27,3 +27,12 @@ test('translated prose may differ but IDs, levels, keys, links and complete comp
  assert.equal(buildCatalog(config(['en','ua']),file=>{const result=read(file);result.deck.cards[0].question=file.endsWith('-ua.md')?'Запитання':'Question';return result;}).length,1);
  assert.throws(()=>buildCatalog(config(['en','ua']),file=>{if(file.endsWith('-ua.md'))parseDocument('corrupt');return read(file);}));
 });
+test('three small v6 language files validate and preserve complete five-level composition',()=>{
+ const [group]=buildCatalog(config(['ru','ua','en'],'ua'),file=>{
+  const language=/-(en|ua|ru)\.md$/.exec(file)[1];
+  const source=fs.readFileSync('tests/fixtures/multilingual-'+language+'.md','utf8'),deck=parseDocument(source);
+  return {source,deck,filename:file.split('/').at(-1),metadata:deck.metadata,count:deck.cards.length,levels:[1,2,3,4,5].map(level=>deck.cards.filter(card=>card.level===level).length)};
+ });
+ assert.equal(group.baseLanguage,'ua');assert.equal(group.count,5);assert.deepEqual(group.levels,[1,1,1,1,1]);
+ assert.equal(Object.values(group.variants).reduce((sum,v)=>sum+v.count,0),15);assert.equal(group.count,5,'translated copies do not inflate the logical count');
+});
