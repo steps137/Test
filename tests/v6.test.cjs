@@ -108,10 +108,11 @@ test('a last-article failure cannot mutate an existing session or its recorded i
  assert.equal(JSON.stringify({records:run.records,states:run.states,current:run.current}),before);
 });
 
-test('all 160 migrated tasks retain their frozen v5 data and every article is meaningfully referenced',()=>{
+test('the 136 unchanged migrated tasks retain frozen v5 data and referenced articles',()=>{
  // SHA-256 of metadata (except format), topics and full cards except Theory/refs,
  // independently extracted from Git 5ad6c768835921822b08db082ec4af347f0e34ab.
- const expected={geometry:'0bb7f4639b3941f9aaaf4a6a8d396f63871d2c33cf106e76e1de9249e6c36c22','llm-agents':'bb32a47f883a09df7d155fb6a31c07a907f37f77468e296d61a71ff03462455d','quantum-mechanics':'66c554fcf972ae99909d43d3d5e5f4fb8ab23e865b9512ed8c28dd325a666888',symmetry:'067c1b018a04d1b588d58810ddd3ef1e864361114370eab5b26cd0d7225d555c'};
+ // TASK_004 deliberately reauthors symmetry; its current composition is checked in catalog.test.cjs.
+ const expected={geometry:'0bb7f4639b3941f9aaaf4a6a8d396f63871d2c33cf106e76e1de9249e6c36c22','llm-agents':'bb32a47f883a09df7d155fb6a31c07a907f37f77468e296d61a71ff03462455d','quantum-mechanics':'66c554fcf972ae99909d43d3d5e5f4fb8ab23e865b9512ed8c28dd325a666888'};
  for(const [name,hash]of Object.entries(expected)) {
   const deck=parse(fs.readFileSync(require('node:path').join(__dirname,'../examples/'+name+'.md'),'utf8'));
   const {format,...meta}=deck.metadata;

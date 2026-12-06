@@ -1,0 +1,25 @@
+﻿{
+  "cards": 49,
+  "axisCounts": [
+    0,
+    1,
+    0,
+    2
+  ],
+  "arrowEditCosts": [
+    1,
+    2
+  ],
+  "arrowTotal": 4,
+  "forcedFourthAxis": "81 points checked",
+  "twoCenters": "21 locations checked",
+  "equivalentReturns": "81 points checked",
+  "completion": [
+    8,
+    4,
+    10
+  ],
+  "articles": 6,
+  "theoryLinks": 85,
+  "passed": true
+}

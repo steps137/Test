@@ -4,7 +4,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {parseDocument,Session}=require('../src/core.js');
 const root=path.resolve(__dirname,'..');
 const files=JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8'));
-test('the catalog embeds exactly the four authorized migrated v6 banks',()=>{
+test('the catalog embeds exactly the four authorized v6 banks including revised symmetry',()=>{
  assert.deepEqual(files,['examples/geometry.md','examples/llm-agents.md','examples/quantum-mechanics.md','examples/symmetry.md']);
  const expected=[['Математика','Геометрия','Средняя школа'],['Компьютер','LLM и Агенты','Эксперт'],['Физика','Квантовая механика','Высшая школа'],['Математика','Симметрия','Начальная школа']];
  files.forEach((file,i)=>{
@@ -12,7 +12,11 @@ test('the catalog embeds exactly the four authorized migrated v6 banks',()=>{
   assert.equal(deck.metadata.format,'adaptive-cards-v6');
   assert.deepEqual([deck.metadata.subject,deck.metadata.topic,deck.metadata.education_level],expected[i]);
   if(i===1) assert.ok(deck.cards.length>30,'LLM bank must grow beyond its original 30 cards');
-  else assert.equal(deck.cards.length,[36,null,24,24][i]);
+  else assert.equal(deck.cards.length,[36,null,24,49][i]);
+  if(i===3) {
+   assert.ok(deck.cards.every(card=>card.illustrations.some(figure=>figure.target==='question')));
+   for(const topic of deck.topics) assert.deepEqual([...new Set(deck.cards.filter(card=>card.topicId===topic.id).map(card=>card.level))].sort(),[1,2,3,4,5]);
+  }
   assert.ok(deck.cards.every(card=>card.skill?.id && card.skill.statement && card.theory===null && card.theoryRefs.length && Array.isArray(card.illustrations)));
   const referenced=new Set(deck.cards.flatMap(card=>card.theoryRefs));
   assert.equal(referenced.size,deck.theoryLibrary.length);

@@ -9,6 +9,7 @@ files.push('docs/tasks/TASK_002_01_methodology_llm_ui.md','docs/reports/REPORT_0
 files.push('docs/tasks/TASK_002_02_practice_ui_colors.md','docs/reports/REPORT_002_02_practice_ui_colors.md');
 files.push('docs/tasks/TASK_002_03_cards_v5.md','docs/reports/REPORT_002_03_cards_v5.md',...JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8')).map(file=>file.replace(/\.md$/,'.notes.md')));
 files.push('docs/tasks/TASK_003_00_shared_theory.md','docs/reports/REPORT_003_00_shared_theory.md');
+files.push('docs/tasks/TASK_004_00_symmetry_rework.md','docs/reports/REPORT_004_00_symmetry_rework.md');
 const failures=[];let links=0;
 
 /** Exclude fenced examples using their actual delimiter, preserving inner shorter fences.

@@ -1,0 +1,41 @@
+﻿{
+  "schema": "qa-blind-delta-v1",
+  "stage": "stage1b-blind-only",
+  "full_bank_sha256_as_supplied_before_new_anchor": "3237db6661d86acbc218597f22f311ba91a11c7abc278fbfcd7042f2b3951b8c",
+  "final_49_card_bank_sha256_after_new_anchor": "NOT_SUPPLIED",
+  "delta_input_sha256": "72b1f72489810b799c1bc9f53e6582a4e2b17b6a440e6be65c2a639c2eaddebf",
+  "new_anchor_input_sha256": "04b3b3044897df3781306c224a160490503c823e705bf8f9fb3df36030b6a90c",
+  "reviewer": "independent qa-tester; execution model identity not reported",
+  "cards_covered": 13,
+  "cards": [
+    {"id":"sym-fold-axis","answer":"a","difficulty":1},
+    {"id":"sym-on-axis","answer":"b","difficulty":1},
+    {"id":"sym-half-shape","answer":"d","difficulty":2},
+    {"id":"sym-axis-count","answer":"c","difficulty":2},
+    {"id":"sym-grid-match","answer":"c","difficulty":2},
+    {"id":"sym-one-axis-repair","answer":"b","difficulty":4},
+    {"id":"sym-circle-axes","answer":"a","difficulty":2},
+    {"id":"sym-missing-petal","answer":"c","difficulty":2},
+    {"id":"sym-pattern-pair","answer":"c","difficulty":1},
+    {"id":"sym-shape-axes","answer":"d","difficulty":4},
+    {"id":"sym-complete-outline","answer":"b","difficulty":4},
+    {"id":"sym-undo-move","answer":"c","difficulty":4},
+    {"id":"sym-forced-fourth-axis","answer":"a","difficulty":5}
+  ],
+  "stage1_recheck": {
+    "card_id":"sym-one-axis-repair",
+    "result":"The original Stage 1 finding that option a was already occupied was incorrect; my original option c selection was also incorrect. The delta accessible description resolves the coordinate orientation and confirms the unchanged grid geometry.",
+    "occupied_cells_printed_row_column":[[1,3],[2,4],[3,1],[4,1],[4,2]],
+    "coordinate_note":"Vector coordinates use y increasing upward; printed row numbers increase from top to bottom.",
+    "candidate_additions_and_axes": {
+      "a_row1_col2":[],
+      "b_row3_col2":["anti-diagonal"],
+      "c_row3_col3":[],
+      "d_row1_col4":["main-diagonal","anti-diagonal"]
+    },
+    "correct_answer":"b",
+    "remaining_ambiguity":"none; option b is the sole empty-cell addition yielding exactly one of the four listed axes."
+  },
+  "new_anchor_reasoning":"Three specified reflections are symmetries. Their compositions include a half-turn and, composing that with the main-diagonal reflection, the other diagonal reflection. Therefore the fourth axis must also preserve the pattern; option a.",
+  "limitations":["Provisional difficulty is expert judgment for the stated primary-school audience, not child testing or calibrated measurement.","This result covers only the 12 supplied blind delta cards, the one supplied new blind anchor, and the assigned one-axis coordinate recheck; no keys or full bank content were inspected.","The parent supplied no revised full-bank hash after adding the new anchor; the recorded 3237… revision predates/binds only to the delta assignment as received."]
+}

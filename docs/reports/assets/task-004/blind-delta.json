@@ -1,0 +1,2469 @@
+{
+  "revision": "3237db6661d86acbc218597f22f311ba91a11c7abc278fbfcd7042f2b3951b8c",
+  "assignment": {
+    "subject": "Математика",
+    "topic": "Симметрия",
+    "education_level": "Начальная школа",
+    "language": "ru",
+    "scope": "Переработка банка с наглядностью и адаптациями учебника; полная лестница сложности в трёх основных подтемах."
+  },
+  "topics": [
+    {
+      "id": "reflection",
+      "title": "Отражение"
+    },
+    {
+      "id": "rotation",
+      "title": "Поворот"
+    },
+    {
+      "id": "symmetry-combinations",
+      "title": "Сочетания и узоры"
+    }
+  ],
+  "cards": [
+    {
+      "id": "sym-fold-axis",
+      "topicId": "reflection",
+      "question": "На рисунке прямоугольник шире, чем выше. Через середины его верхней и нижней сторон проведена прямая. Если согнуть бумагу по этой прямой, совпадут ли две половины прямоугольника целиком?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Да, обе половины совпадут целиком"
+        },
+        {
+          "id": "b",
+          "text": "Нет, такой сгиб совмещает половины только у квадрата"
+        }
+      ],
+      "illustrations": [
+        {
+          "id": "fold",
+          "target": "question",
+          "description": "Прямоугольник шире, чем выше; пунктир проходит через середины верхней и нижней сторон.",
+          "shapes": [
+            {
+              "id": "rectangle",
+              "type": "polygon",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 2.5,
+              "fill": "soft",
+              "points": [
+                [
+                  15,
+                  30
+                ],
+                [
+                  85,
+                  30
+                ],
+                [
+                  85,
+                  70
+                ],
+                [
+                  15,
+                  70
+                ]
+              ]
+            },
+            {
+              "id": "axis",
+              "type": "line",
+              "color": "ink",
+              "dashed": true,
+              "strokeWidth": 1,
+              "from": [
+                50,
+                15
+              ],
+              "to": [
+                50,
+                85
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sym-on-axis",
+      "topicId": "reflection",
+      "question": "Точка нарисована точно на прямой сгиба. Что произойдёт с её местом при отражении относительно этой прямой?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Перейдёт на другую сторону прямой."
+        },
+        {
+          "id": "b",
+          "text": "Останется на том же месте."
+        }
+      ],
+      "illustrations": [
+        {
+          "id": "view",
+          "target": "question",
+          "description": "Точка A лежит на пунктирной линии l.",
+          "shapes": [
+            {
+              "id": "mirror",
+              "type": "line",
+              "color": "ink",
+              "dashed": true,
+              "strokeWidth": 1.5,
+              "from": [
+                50,
+                10
+              ],
+              "to": [
+                50,
+                90
+              ]
+            },
+            {
+              "id": "mirror-name",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                56,
+                92
+              ],
+              "text": "l"
+            },
+            {
+              "id": "a",
+              "type": "point",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "at": [
+                50,
+                52
+              ]
+            },
+            {
+              "id": "a-name",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                61,
+                52
+              ],
+              "text": "A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sym-half-shape",
+      "topicId": "reflection",
+      "question": "Слева от вертикальной линии нарисована половина клеточного узора: в верхнем ряду закрашены две ближайшие к линии клетки, в нижнем — одна ближайшая. Справа пока пусто. Как достроить узор симметрично?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Справа закрасить одну клетку сверху и две снизу"
+        },
+        {
+          "id": "b",
+          "text": "Справа закрасить только две клетки сверху"
+        },
+        {
+          "id": "c",
+          "text": "Справа закрасить две клетки сверху и одну снизу, оставив у линии пустой столбец"
+        },
+        {
+          "id": "d",
+          "text": "Справа закрасить две ближайшие клетки сверху и одну ближайшую снизу"
+        }
+      ],
+      "illustrations": [
+        {
+          "id": "view",
+          "target": "question",
+          "description": "Два ряда клеток и вертикальная линия: слева сверху закрашены две клетки у линии, снизу одна; справа пусто.",
+          "shapes": [
+            {
+              "id": "gx-20",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                20,
+                20
+              ],
+              "to": [
+                20,
+                80
+              ]
+            },
+            {
+              "id": "gy-20",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                20,
+                20
+              ],
+              "to": [
+                80,
+                20
+              ]
+            },
+            {
+              "id": "gx-35",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                35,
+                20
+              ],
+              "to": [
+                35,
+                80
+              ]
+            },
+            {
+              "id": "gy-35",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                20,
+                35
+              ],
+              "to": [
+                80,
+                35
+              ]
+            },
+            {
+              "id": "gx-50",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                50,
+                20
+              ],
+              "to": [
+                50,
+                80
+              ]
+            },
+            {
+              "id": "gy-50",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                20,
+                50
+              ],
+              "to": [
+                80,
+                50
+              ]
+            },
+            {
+              "id": "gx-65",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                65,
+                20
+              ],
+              "to": [
+                65,
+                80
+              ]
+            },
+            {
+              "id": "gy-65",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                20,
+                65
+              ],
+              "to": [
+                80,
+                65
+              ]
+            },
+            {
+              "id": "gx-80",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                80,
+                20
+              ],
+              "to": [
+                80,
+                80
+              ]
+            },
+            {
+              "id": "gy-80",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                20,
+                80
+              ],
+              "to": [
+                80,
+                80
+              ]
+            },
+            {
+              "id": "l",
+              "type": "line",
+              "color": "ink",
+              "dashed": true,
+              "strokeWidth": 2.5,
+              "from": [
+                50,
+                15
+              ],
+              "to": [
+                50,
+                85
+              ]
+            },
+            {
+              "id": "u1",
+              "type": "polygon",
+              "color": "blue",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "fill": "blue",
+              "points": [
+                [
+                  35,
+                  50
+                ],
+                [
+                  50,
+                  50
+                ],
+                [
+                  50,
+                  65
+                ],
+                [
+                  35,
+                  65
+                ]
+              ]
+            },
+            {
+              "id": "u2",
+              "type": "polygon",
+              "color": "blue",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "fill": "blue",
+              "points": [
+                [
+                  20,
+                  50
+                ],
+                [
+                  35,
+                  50
+                ],
+                [
+                  35,
+                  65
+                ],
+                [
+                  20,
+                  65
+                ]
+              ]
+            },
+            {
+              "id": "l1",
+              "type": "polygon",
+              "color": "blue",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "fill": "blue",
+              "points": [
+                [
+                  35,
+                  35
+                ],
+                [
+                  50,
+                  35
+                ],
+                [
+                  50,
+                  50
+                ],
+                [
+                  35,
+                  50
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sym-axis-count",
+      "topicId": "reflection",
+      "question": "У бумажного прямоугольника длина больше ширины. Сколько прямых сгиба дают полное совпадение двух его половин?",
+      "options": [
+        {
+          "id": "d",
+          "text": "0"
+        },
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        }
+      ],
+      "illustrations": [
+        {
+          "id": "view",
+          "target": "question",
+          "description": "Прямоугольник без меток, ширина больше высоты.",
+          "shapes": [
+            {
+              "id": "rect",
+              "type": "polygon",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "fill": "none",
+              "points": [
+                [
+                  15,
+                  30
+                ],
+                [
+                  85,
+                  30
+                ],
+                [
+                  85,
+                  70
+                ],
+                [
+                  15,
+                  70
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sym-grid-match",
+      "topicId": "reflection",
+      "question": "Слева от вертикального зеркала стоят три одинаковые клетки: две одна над другой, а третья примыкает слева к нижней. Как расположена отражённая фигура справа?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Две клетки одна над другой, третья слева от нижней"
+        },
+        {
+          "id": "b",
+          "text": "Две клетки одна над другой, третья справа от верхней"
+        },
+        {
+          "id": "c",
+          "text": "Две клетки одна над другой, третья справа от нижней"
+        },
+        {
+          "id": "d",
+          "text": "Три клетки стоят в один вертикальный столбик"
+        }
+      ],
+      "illustrations": [
+        {
+          "id": "view",
+          "target": "question",
+          "description": "Три клетки слева от вертикального зеркала: столбик из двух и клетка слева от нижней.",
+          "shapes": [
+            {
+              "id": "mirror",
+              "type": "line",
+              "color": "ink",
+              "dashed": true,
+              "strokeWidth": 1.5,
+              "from": [
+                50,
+                10
+              ],
+              "to": [
+                50,
+                90
+              ]
+            },
+            {
+              "id": "mirror-name",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                56,
+                92
+              ],
+              "text": "l"
+            },
+            {
+              "id": "a",
+              "type": "polygon",
+              "color": "blue",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "fill": "blue",
+              "points": [
+                [
+                  30,
+                  50
+                ],
+                [
+                  45,
+                  50
+                ],
+                [
+                  45,
+                  65
+                ],
+                [
+                  30,
+                  65
+                ]
+              ]
+            },
+            {
+              "id": "b",
+              "type": "polygon",
+              "color": "blue",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "fill": "blue",
+              "points": [
+                [
+                  30,
+                  35
+                ],
+                [
+                  45,
+                  35
+                ],
+                [
+                  45,
+                  50
+                ],
+                [
+                  30,
+                  50
+                ]
+              ]
+            },
+            {
+              "id": "c",
+              "type": "polygon",
+              "color": "blue",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "fill": "blue",
+              "points": [
+                [
+                  15,
+                  35
+                ],
+                [
+                  30,
+                  35
+                ],
+                [
+                  30,
+                  50
+                ],
+                [
+                  15,
+                  50
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sym-one-axis-repair",
+      "topicId": "reflection",
+      "question": "В квадрате 4 × 4 клетки закрашены клетки, показанные на рисунке. Можно закрасить ровно одну пустую клетку. Узор должен иметь ровно одну ось симметрии из четырёх линий квадрата: вертикальную, горизонтальную и две диагонали. Какую клетку закрасить? Ряды считают сверху вниз, столбцы слева направо; контур квадрата учитывается.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ряд 1, столбец 2"
+        },
+        {
+          "id": "b",
+          "text": "Ряд 3, столбец 2"
+        },
+        {
+          "id": "c",
+          "text": "Ряд 3, столбец 3"
+        },
+        {
+          "id": "d",
+          "text": "Ряд 1, столбец 4"
+        }
+      ],
+      "illustrations": [
+        {
+          "id": "view",
+          "target": "question",
+          "description": "Поле 4 на 4. Закрашены: ряд 1 столбец 3; ряд 2 столбец 4; ряд 3 столбец 1; ряд 4 столбцы 1 и 2. Ряды сверху вниз, столбцы слева направо.",
+          "shapes": [
+            {
+              "id": "x0",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "from": [
+                20,
+                20
+              ],
+              "to": [
+                20,
+                80
+              ]
+            },
+            {
+              "id": "y0",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "from": [
+                20,
+                20
+              ],
+              "to": [
+                80,
+                20
+              ]
+            },
+            {
+              "id": "x1",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "from": [
+                35,
+                20
+              ],
+              "to": [
+                35,
+                80
+              ]
+            },
+            {
+              "id": "y1",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "from": [
+                20,
+                35
+              ],
+              "to": [
+                80,
+                35
+              ]
+            },
+            {
+              "id": "x2",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "from": [
+                50,
+                20
+              ],
+              "to": [
+                50,
+                80
+              ]
+            },
+            {
+              "id": "y2",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "from": [
+                20,
+                50
+              ],
+              "to": [
+                80,
+                50
+              ]
+            },
+            {
+              "id": "x3",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "from": [
+                65,
+                20
+              ],
+              "to": [
+                65,
+                80
+              ]
+            },
+            {
+              "id": "y3",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "from": [
+                20,
+                65
+              ],
+              "to": [
+                80,
+                65
+              ]
+            },
+            {
+              "id": "x4",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "from": [
+                80,
+                20
+              ],
+              "to": [
+                80,
+                80
+              ]
+            },
+            {
+              "id": "y4",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "from": [
+                20,
+                80
+              ],
+              "to": [
+                80,
+                80
+              ]
+            },
+            {
+              "id": "c0",
+              "type": "polygon",
+              "color": "blue",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "fill": "blue",
+              "points": [
+                [
+                  20,
+                  20
+                ],
+                [
+                  35,
+                  20
+                ],
+                [
+                  35,
+                  35
+                ],
+                [
+                  20,
+                  35
+                ]
+              ]
+            },
+            {
+              "id": "c1",
+              "type": "polygon",
+              "color": "blue",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "fill": "blue",
+              "points": [
+                [
+                  20,
+                  35
+                ],
+                [
+                  35,
+                  35
+                ],
+                [
+                  35,
+                  50
+                ],
+                [
+                  20,
+                  50
+                ]
+              ]
+            },
+            {
+              "id": "c2",
+              "type": "polygon",
+              "color": "blue",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "fill": "blue",
+              "points": [
+                [
+                  35,
+                  20
+                ],
+                [
+                  50,
+                  20
+                ],
+                [
+                  50,
+                  35
+                ],
+                [
+                  35,
+                  35
+                ]
+              ]
+            },
+            {
+              "id": "c3",
+              "type": "polygon",
+              "color": "blue",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "fill": "blue",
+              "points": [
+                [
+                  50,
+                  65
+                ],
+                [
+                  65,
+                  65
+                ],
+                [
+                  65,
+                  80
+                ],
+                [
+                  50,
+                  80
+                ]
+              ]
+            },
+            {
+              "id": "c4",
+              "type": "polygon",
+              "color": "blue",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "fill": "blue",
+              "points": [
+                [
+                  65,
+                  50
+                ],
+                [
+                  80,
+                  50
+                ],
+                [
+                  80,
+                  65
+                ],
+                [
+                  65,
+                  65
+                ]
+              ]
+            },
+            {
+              "id": "rn1",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                10,
+                72.5
+              ],
+              "text": "1"
+            },
+            {
+              "id": "cn1",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                27.5,
+                90
+              ],
+              "text": "1"
+            },
+            {
+              "id": "rn2",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                10,
+                57.5
+              ],
+              "text": "2"
+            },
+            {
+              "id": "cn2",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                42.5,
+                90
+              ],
+              "text": "2"
+            },
+            {
+              "id": "rn3",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                10,
+                42.5
+              ],
+              "text": "3"
+            },
+            {
+              "id": "cn3",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                57.5,
+                90
+              ],
+              "text": "3"
+            },
+            {
+              "id": "rn4",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                10,
+                27.5
+              ],
+              "text": "4"
+            },
+            {
+              "id": "cn4",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                72.5,
+                90
+              ],
+              "text": "4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sym-circle-axes",
+      "topicId": "reflection",
+      "question": "На рисунке окружность без рисунков и меток на контуре; O обозначает её центр и тоже учитывается при совмещении. Какие прямые являются осями симметрии этой фигуры?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Любая прямая через O"
+        },
+        {
+          "id": "b",
+          "text": "Только вертикальная прямая через O"
+        },
+        {
+          "id": "c",
+          "text": "Любая прямая, касающаяся окружности снаружи"
+        },
+        {
+          "id": "d",
+          "text": "Любая прямая, пересекающая окружность в двух точках"
+        }
+      ],
+      "illustrations": [
+        {
+          "id": "circle",
+          "target": "question",
+          "description": "Окружность без меток на контуре; O отмечает её центр.",
+          "shapes": [
+            {
+              "id": "outline",
+              "type": "circle",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "fill": "none",
+              "center": [
+                50,
+                50
+              ],
+              "radius": 30
+            },
+            {
+              "id": "o",
+              "type": "point",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "at": [
+                50,
+                50
+              ]
+            },
+            {
+              "id": "on",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                60,
+                50
+              ],
+              "text": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sym-missing-petal",
+      "topicId": "rotation",
+      "question": "Четыре одинаковых кружка стоят вокруг центра: сверху, справа, снизу и слева. В верхнем и нижнем по две точки вдоль линии к центру, на одинаковых расстояниях от него. В правом одна точка у внешнего края, левый пуст. Нужно добавить точки только в левый кружок, чтобы узор совпадал после половины оборота. Сколько добавить?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0"
+        },
+        {
+          "id": "c",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "d",
+          "text": "3"
+        }
+      ],
+      "illustrations": [
+        {
+          "id": "view",
+          "target": "question",
+          "description": "Четыре кружка вокруг центра: верхний и нижний с двумя точками, правый с точкой у внешнего края, левый без точек.",
+          "shapes": [
+            {
+              "id": "up",
+              "type": "circle",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "fill": "none",
+              "center": [
+                50,
+                77
+              ],
+              "radius": 12
+            },
+            {
+              "id": "down",
+              "type": "circle",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "fill": "none",
+              "center": [
+                50,
+                23
+              ],
+              "radius": 12
+            },
+            {
+              "id": "right",
+              "type": "circle",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "fill": "none",
+              "center": [
+                77,
+                50
+              ],
+              "radius": 12
+            },
+            {
+              "id": "left",
+              "type": "circle",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "fill": "none",
+              "center": [
+                23,
+                50
+              ],
+              "radius": 12
+            },
+            {
+              "id": "u1",
+              "type": "point",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "at": [
+                50,
+                72
+              ]
+            },
+            {
+              "id": "u2",
+              "type": "point",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "at": [
+                50,
+                82
+              ]
+            },
+            {
+              "id": "d1",
+              "type": "point",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "at": [
+                50,
+                18
+              ]
+            },
+            {
+              "id": "d2",
+              "type": "point",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "at": [
+                50,
+                28
+              ]
+            },
+            {
+              "id": "r1",
+              "type": "point",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "at": [
+                82,
+                50
+              ]
+            },
+            {
+              "id": "o",
+              "type": "point",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "at": [
+                50,
+                50
+              ]
+            },
+            {
+              "id": "on",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                50,
+                59
+              ],
+              "text": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sym-pattern-pair",
+      "topicId": "symmetry-combinations",
+      "question": "На рисунке два одинаковых кружка по разные стороны вертикальной линии l. Оба красные, оба на одной высоте и одинаково далеко от l. Совпадёт ли весь узор при сгибе по l?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Нет, одинаковые цвета нарушают симметрию"
+        },
+        {
+          "id": "c",
+          "text": "Да, весь узор совпадёт"
+        }
+      ],
+      "illustrations": [
+        {
+          "id": "view",
+          "target": "question",
+          "description": "Два одинаковых красных кружка с метками К по разные стороны линии l.",
+          "shapes": [
+            {
+              "id": "mirror",
+              "type": "line",
+              "color": "ink",
+              "dashed": true,
+              "strokeWidth": 1.5,
+              "from": [
+                50,
+                10
+              ],
+              "to": [
+                50,
+                90
+              ]
+            },
+            {
+              "id": "mirror-name",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                56,
+                92
+              ],
+              "text": "l"
+            },
+            {
+              "id": "a",
+              "type": "circle",
+              "color": "red",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "fill": "red",
+              "center": [
+                25,
+                50
+              ],
+              "radius": 10
+            },
+            {
+              "id": "b",
+              "type": "circle",
+              "color": "red",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "fill": "red",
+              "center": [
+                75,
+                50
+              ],
+              "radius": 10
+            },
+            {
+              "id": "ka",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                25,
+                71
+              ],
+              "text": "К"
+            },
+            {
+              "id": "kb",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                75,
+                71
+              ],
+              "text": "К"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sym-shape-axes",
+      "topicId": "symmetry-combinations",
+      "question": "На рисунке ромб Р, наклонный параллелограмм П и равнобедренный треугольник Т. Ромб не квадрат, параллелограмм не прямоугольник и не ромб. У какой фигуры есть поворотная симметрия на половину оборота, но нет осей симметрии?",
+      "options": [
+        {
+          "id": "a",
+          "text": "У ромба Р"
+        },
+        {
+          "id": "b",
+          "text": "У треугольника Т"
+        },
+        {
+          "id": "c",
+          "text": "У ромба Р и параллелограмма П"
+        },
+        {
+          "id": "d",
+          "text": "У параллелограмма П"
+        }
+      ],
+      "illustrations": [
+        {
+          "id": "view",
+          "target": "question",
+          "description": "Три контура с метками: Р — узкий ромб, П — наклонный параллелограмм, Т — равнобедренный треугольник.",
+          "shapes": [
+            {
+              "id": "r",
+              "type": "polygon",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "fill": "none",
+              "points": [
+                [
+                  17,
+                  22
+                ],
+                [
+                  7,
+                  50
+                ],
+                [
+                  17,
+                  78
+                ],
+                [
+                  27,
+                  50
+                ]
+              ]
+            },
+            {
+              "id": "p",
+              "type": "polygon",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "fill": "none",
+              "points": [
+                [
+                  38,
+                  35
+                ],
+                [
+                  60,
+                  35
+                ],
+                [
+                  69,
+                  65
+                ],
+                [
+                  47,
+                  65
+                ]
+              ]
+            },
+            {
+              "id": "t",
+              "type": "polygon",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "fill": "none",
+              "points": [
+                [
+                  76,
+                  30
+                ],
+                [
+                  94,
+                  30
+                ],
+                [
+                  85,
+                  70
+                ]
+              ]
+            },
+            {
+              "id": "rn",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                17,
+                12
+              ],
+              "text": "Р"
+            },
+            {
+              "id": "pn",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                53,
+                20
+              ],
+              "text": "П"
+            },
+            {
+              "id": "tn",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                85,
+                18
+              ],
+              "text": "Т"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sym-complete-outline",
+      "topicId": "symmetry-combinations",
+      "question": "Показана левая часть контура узора до линии l. Какую из четырёх частей нужно добавить справа от l, чтобы весь контур имел ось l? Во всех вариантах l находится слева от добавляемой части.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Рисунок 1"
+        },
+        {
+          "id": "b",
+          "text": "Рисунок 2"
+        },
+        {
+          "id": "c",
+          "text": "Рисунок 3"
+        },
+        {
+          "id": "d",
+          "text": "Рисунок 4"
+        }
+      ],
+      "illustrations": [
+        {
+          "id": "view",
+          "target": "question",
+          "description": "Ступенчатая левая часть контура, оба конца на вертикальной l.",
+          "shapes": [
+            {
+              "id": "gx-10",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                10,
+                10
+              ],
+              "to": [
+                10,
+                90
+              ]
+            },
+            {
+              "id": "gy-10",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                10,
+                10
+              ],
+              "to": [
+                90,
+                10
+              ]
+            },
+            {
+              "id": "gx-20",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                20,
+                10
+              ],
+              "to": [
+                20,
+                90
+              ]
+            },
+            {
+              "id": "gy-20",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                10,
+                20
+              ],
+              "to": [
+                90,
+                20
+              ]
+            },
+            {
+              "id": "gx-30",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                30,
+                10
+              ],
+              "to": [
+                30,
+                90
+              ]
+            },
+            {
+              "id": "gy-30",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                10,
+                30
+              ],
+              "to": [
+                90,
+                30
+              ]
+            },
+            {
+              "id": "gx-40",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                40,
+                10
+              ],
+              "to": [
+                40,
+                90
+              ]
+            },
+            {
+              "id": "gy-40",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                10,
+                40
+              ],
+              "to": [
+                90,
+                40
+              ]
+            },
+            {
+              "id": "gx-50",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                50,
+                10
+              ],
+              "to": [
+                50,
+                90
+              ]
+            },
+            {
+              "id": "gy-50",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                10,
+                50
+              ],
+              "to": [
+                90,
+                50
+              ]
+            },
+            {
+              "id": "gx-60",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                60,
+                10
+              ],
+              "to": [
+                60,
+                90
+              ]
+            },
+            {
+              "id": "gy-60",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                10,
+                60
+              ],
+              "to": [
+                90,
+                60
+              ]
+            },
+            {
+              "id": "gx-70",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                70,
+                10
+              ],
+              "to": [
+                70,
+                90
+              ]
+            },
+            {
+              "id": "gy-70",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                10,
+                70
+              ],
+              "to": [
+                90,
+                70
+              ]
+            },
+            {
+              "id": "gx-80",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                80,
+                10
+              ],
+              "to": [
+                80,
+                90
+              ]
+            },
+            {
+              "id": "gy-80",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                10,
+                80
+              ],
+              "to": [
+                90,
+                80
+              ]
+            },
+            {
+              "id": "gx-90",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                90,
+                10
+              ],
+              "to": [
+                90,
+                90
+              ]
+            },
+            {
+              "id": "gy-90",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                10,
+                90
+              ],
+              "to": [
+                90,
+                90
+              ]
+            },
+            {
+              "id": "mirror",
+              "type": "line",
+              "color": "ink",
+              "dashed": true,
+              "strokeWidth": 1.5,
+              "from": [
+                50,
+                10
+              ],
+              "to": [
+                50,
+                90
+              ]
+            },
+            {
+              "id": "mirror-name",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                56,
+                92
+              ],
+              "text": "l"
+            },
+            {
+              "id": "left",
+              "type": "polyline",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "points": [
+                [
+                  50,
+                  20
+                ],
+                [
+                  30,
+                  20
+                ],
+                [
+                  30,
+                  40
+                ],
+                [
+                  20,
+                  40
+                ],
+                [
+                  20,
+                  60
+                ],
+                [
+                  30,
+                  60
+                ],
+                [
+                  30,
+                  80
+                ],
+                [
+                  50,
+                  80
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "option-0",
+          "target": "option:a",
+          "description": "Добавляемая ступенчатая часть 1 справа от линии l.",
+          "shapes": [
+            {
+              "id": "l",
+              "type": "line",
+              "color": "ink",
+              "dashed": true,
+              "strokeWidth": 1.5,
+              "from": [
+                50,
+                10
+              ],
+              "to": [
+                50,
+                90
+              ]
+            },
+            {
+              "id": "contour",
+              "type": "polyline",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "points": [
+                [
+                  50,
+                  20
+                ],
+                [
+                  60,
+                  20
+                ],
+                [
+                  60,
+                  40
+                ],
+                [
+                  80,
+                  40
+                ],
+                [
+                  80,
+                  60
+                ],
+                [
+                  60,
+                  60
+                ],
+                [
+                  60,
+                  80
+                ],
+                [
+                  50,
+                  80
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "option-1",
+          "target": "option:b",
+          "description": "Добавляемая ступенчатая часть 2 справа от линии l.",
+          "shapes": [
+            {
+              "id": "l",
+              "type": "line",
+              "color": "ink",
+              "dashed": true,
+              "strokeWidth": 1.5,
+              "from": [
+                50,
+                10
+              ],
+              "to": [
+                50,
+                90
+              ]
+            },
+            {
+              "id": "contour",
+              "type": "polyline",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "points": [
+                [
+                  50,
+                  20
+                ],
+                [
+                  70,
+                  20
+                ],
+                [
+                  70,
+                  40
+                ],
+                [
+                  80,
+                  40
+                ],
+                [
+                  80,
+                  60
+                ],
+                [
+                  70,
+                  60
+                ],
+                [
+                  70,
+                  80
+                ],
+                [
+                  50,
+                  80
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "option-2",
+          "target": "option:c",
+          "description": "Добавляемая ступенчатая часть 3 справа от линии l.",
+          "shapes": [
+            {
+              "id": "l",
+              "type": "line",
+              "color": "ink",
+              "dashed": true,
+              "strokeWidth": 1.5,
+              "from": [
+                50,
+                10
+              ],
+              "to": [
+                50,
+                90
+              ]
+            },
+            {
+              "id": "contour",
+              "type": "polyline",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "points": [
+                [
+                  50,
+                  20
+                ],
+                [
+                  70,
+                  20
+                ],
+                [
+                  70,
+                  60
+                ],
+                [
+                  80,
+                  60
+                ],
+                [
+                  80,
+                  80
+                ],
+                [
+                  50,
+                  80
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "option-3",
+          "target": "option:d",
+          "description": "Добавляемая ступенчатая часть 4 справа от линии l.",
+          "shapes": [
+            {
+              "id": "l",
+              "type": "line",
+              "color": "ink",
+              "dashed": true,
+              "strokeWidth": 1.5,
+              "from": [
+                50,
+                10
+              ],
+              "to": [
+                50,
+                90
+              ]
+            },
+            {
+              "id": "contour",
+              "type": "polyline",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "points": [
+                [
+                  60,
+                  20
+                ],
+                [
+                  80,
+                  20
+                ],
+                [
+                  80,
+                  40
+                ],
+                [
+                  90,
+                  40
+                ],
+                [
+                  90,
+                  60
+                ],
+                [
+                  80,
+                  60
+                ],
+                [
+                  80,
+                  80
+                ],
+                [
+                  60,
+                  80
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sym-undo-move",
+      "topicId": "symmetry-combinations",
+      "question": "Треугольник сначала отразили в неподвижной вертикальной линии l, затем сдвинули на шесть клеток вправо. Петя предлагает вернуть его так: сдвинуть на шесть клеток влево, затем отразить в l. Лена предлагает повторить исходные действия: отразить в l, затем сдвинуть на шесть клеток вправо. Чей способ гарантированно вернёт любой треугольник на исходное место?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Только способ Пети"
+        },
+        {
+          "id": "b",
+          "text": "Только способ Лены"
+        },
+        {
+          "id": "c",
+          "text": "Оба способа"
+        },
+        {
+          "id": "d",
+          "text": "Ни один из способов"
+        }
+      ],
+      "illustrations": [
+        {
+          "id": "view",
+          "target": "question",
+          "description": "Исходный неравнобедренный треугольник ABC у вертикальной l на сетке. Последовательность действий дана в тексте.",
+          "shapes": [
+            {
+              "id": "gx-10",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                10,
+                10
+              ],
+              "to": [
+                10,
+                90
+              ]
+            },
+            {
+              "id": "gy-10",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                10,
+                10
+              ],
+              "to": [
+                90,
+                10
+              ]
+            },
+            {
+              "id": "gx-20",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                20,
+                10
+              ],
+              "to": [
+                20,
+                90
+              ]
+            },
+            {
+              "id": "gy-20",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                10,
+                20
+              ],
+              "to": [
+                90,
+                20
+              ]
+            },
+            {
+              "id": "gx-30",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                30,
+                10
+              ],
+              "to": [
+                30,
+                90
+              ]
+            },
+            {
+              "id": "gy-30",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                10,
+                30
+              ],
+              "to": [
+                90,
+                30
+              ]
+            },
+            {
+              "id": "gx-40",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                40,
+                10
+              ],
+              "to": [
+                40,
+                90
+              ]
+            },
+            {
+              "id": "gy-40",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                10,
+                40
+              ],
+              "to": [
+                90,
+                40
+              ]
+            },
+            {
+              "id": "gx-50",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                50,
+                10
+              ],
+              "to": [
+                50,
+                90
+              ]
+            },
+            {
+              "id": "gy-50",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                10,
+                50
+              ],
+              "to": [
+                90,
+                50
+              ]
+            },
+            {
+              "id": "gx-60",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                60,
+                10
+              ],
+              "to": [
+                60,
+                90
+              ]
+            },
+            {
+              "id": "gy-60",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                10,
+                60
+              ],
+              "to": [
+                90,
+                60
+              ]
+            },
+            {
+              "id": "gx-70",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                70,
+                10
+              ],
+              "to": [
+                70,
+                90
+              ]
+            },
+            {
+              "id": "gy-70",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                10,
+                70
+              ],
+              "to": [
+                90,
+                70
+              ]
+            },
+            {
+              "id": "gx-80",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                80,
+                10
+              ],
+              "to": [
+                80,
+                90
+              ]
+            },
+            {
+              "id": "gy-80",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                10,
+                80
+              ],
+              "to": [
+                90,
+                80
+              ]
+            },
+            {
+              "id": "gx-90",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                90,
+                10
+              ],
+              "to": [
+                90,
+                90
+              ]
+            },
+            {
+              "id": "gy-90",
+              "type": "line",
+              "color": "muted",
+              "dashed": false,
+              "strokeWidth": 1,
+              "from": [
+                10,
+                90
+              ],
+              "to": [
+                90,
+                90
+              ]
+            },
+            {
+              "id": "mirror",
+              "type": "line",
+              "color": "ink",
+              "dashed": true,
+              "strokeWidth": 1.5,
+              "from": [
+                50,
+                10
+              ],
+              "to": [
+                50,
+                90
+              ]
+            },
+            {
+              "id": "mirror-name",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                56,
+                92
+              ],
+              "text": "l"
+            },
+            {
+              "id": "t",
+              "type": "polygon",
+              "color": "ink",
+              "dashed": false,
+              "strokeWidth": 1.5,
+              "fill": "none",
+              "points": [
+                [
+                  20,
+                  30
+                ],
+                [
+                  40,
+                  30
+                ],
+                [
+                  25,
+                  70
+                ]
+              ]
+            },
+            {
+              "id": "an",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                18,
+                22
+              ],
+              "text": "A"
+            },
+            {
+              "id": "bn",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                42,
+                22
+              ],
+              "text": "B"
+            },
+            {
+              "id": "cn",
+              "type": "label",
+              "color": "ink",
+              "at": [
+                25,
+                81
+              ],
+              "text": "C"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
