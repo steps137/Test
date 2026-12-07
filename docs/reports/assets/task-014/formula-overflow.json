@@ -1,0 +1,242 @@
+{
+  "baseline": "74953762de4135a42855b46b65fc3588ce18c1d1",
+  "htmlBeforeSha256": "092f8d5dc1d2f46b282ef22b53485d6946dc0d8d7867bd8fac0e91214a6a5c2c",
+  "htmlAfterSha256": "1532028ca1f07f58569235e3f7d3d83417b6fcd86e448a33b6674f8655aad0c2",
+  "runner": "tests/browser/formula-overflow.js via Nimbalyst browser_evaluate",
+  "before": {
+    "pass": false,
+    "viewport": [
+      1280,
+      900
+    ],
+    "devicePixelRatio": 1.25,
+    "checks": [
+      {
+        "kind": "short",
+        "fontSize": 18,
+        "source": "V=V_0",
+        "maxScroll": 0.800000011920929,
+        "scrollbar": 15,
+        "pass": false
+      },
+      {
+        "kind": "short",
+        "fontSize": 18,
+        "source": "x_0",
+        "maxScroll": 0,
+        "scrollbar": 0,
+        "pass": true
+      },
+      {
+        "kind": "short",
+        "fontSize": 18,
+        "source": "E_n",
+        "maxScroll": 0,
+        "scrollbar": 0,
+        "pass": true
+      },
+      {
+        "kind": "short",
+        "fontSize": 18,
+        "source": "\\frac{a_1}{b_2}",
+        "maxScroll": 0,
+        "scrollbar": 0,
+        "pass": true
+      },
+      {
+        "kind": "short",
+        "fontSize": 18,
+        "source": "\\sqrt{x_0}",
+        "maxScroll": 0.800000011920929,
+        "scrollbar": 15,
+        "pass": false
+      },
+      {
+        "kind": "short",
+        "fontSize": 18,
+        "source": "\\sum_{n=0}^{\\infty}x_n",
+        "maxScroll": 0,
+        "scrollbar": 0,
+        "pass": true
+      },
+      {
+        "kind": "short",
+        "fontSize": 36,
+        "source": "V=V_0",
+        "maxScroll": 0,
+        "scrollbar": 0,
+        "pass": true
+      },
+      {
+        "kind": "short",
+        "fontSize": 36,
+        "source": "x_0",
+        "maxScroll": 0,
+        "scrollbar": 0,
+        "pass": true
+      },
+      {
+        "kind": "short",
+        "fontSize": 36,
+        "source": "E_n",
+        "maxScroll": 0,
+        "scrollbar": 0,
+        "pass": true
+      },
+      {
+        "kind": "short",
+        "fontSize": 36,
+        "source": "\\frac{a_1}{b_2}",
+        "maxScroll": 0,
+        "scrollbar": 0,
+        "pass": true
+      },
+      {
+        "kind": "short",
+        "fontSize": 36,
+        "source": "\\sqrt{x_0}",
+        "maxScroll": 0,
+        "scrollbar": 0,
+        "pass": true
+      },
+      {
+        "kind": "short",
+        "fontSize": 36,
+        "source": "\\sum_{n=0}^{\\infty}x_n",
+        "maxScroll": 0,
+        "scrollbar": 0,
+        "pass": true
+      },
+      {
+        "kind": "long-inline",
+        "maxScroll": 1412.800048828125,
+        "scrollbar": 15,
+        "pass": true
+      },
+      {
+        "kind": "long-display",
+        "maxScroll": 2608,
+        "scrollbar": 15,
+        "pass": true
+      }
+    ]
+  },
+  "after": {
+    "pass": true,
+    "viewport": [
+      1280,
+      900
+    ],
+    "devicePixelRatio": 1.25,
+    "checks": [
+      {
+        "kind": "short",
+        "fontSize": 18,
+        "source": "V=V_0",
+        "maxScroll": 0,
+        "scrollbar": 0,
+        "pass": true
+      },
+      {
+        "kind": "short",
+        "fontSize": 18,
+        "source": "x_0",
+        "maxScroll": 0,
+        "scrollbar": 0,
+        "pass": true
+      },
+      {
+        "kind": "short",
+        "fontSize": 18,
+        "source": "E_n",
+        "maxScroll": 0,
+        "scrollbar": 0,
+        "pass": true
+      },
+      {
+        "kind": "short",
+        "fontSize": 18,
+        "source": "\\frac{a_1}{b_2}",
+        "maxScroll": 0,
+        "scrollbar": 0,
+        "pass": true
+      },
+      {
+        "kind": "short",
+        "fontSize": 18,
+        "source": "\\sqrt{x_0}",
+        "maxScroll": 0,
+        "scrollbar": 0,
+        "pass": true
+      },
+      {
+        "kind": "short",
+        "fontSize": 18,
+        "source": "\\sum_{n=0}^{\\infty}x_n",
+        "maxScroll": 0,
+        "scrollbar": 0,
+        "pass": true
+      },
+      {
+        "kind": "short",
+        "fontSize": 36,
+        "source": "V=V_0",
+        "maxScroll": 0,
+        "scrollbar": 0,
+        "pass": true
+      },
+      {
+        "kind": "short",
+        "fontSize": 36,
+        "source": "x_0",
+        "maxScroll": 0,
+        "scrollbar": 0,
+        "pass": true
+      },
+      {
+        "kind": "short",
+        "fontSize": 36,
+        "source": "E_n",
+        "maxScroll": 0,
+        "scrollbar": 0,
+        "pass": true
+      },
+      {
+        "kind": "short",
+        "fontSize": 36,
+        "source": "\\frac{a_1}{b_2}",
+        "maxScroll": 0,
+        "scrollbar": 0,
+        "pass": true
+      },
+      {
+        "kind": "short",
+        "fontSize": 36,
+        "source": "\\sqrt{x_0}",
+        "maxScroll": 0,
+        "scrollbar": 0,
+        "pass": true
+      },
+      {
+        "kind": "short",
+        "fontSize": 36,
+        "source": "\\sum_{n=0}^{\\infty}x_n",
+        "maxScroll": 0,
+        "scrollbar": 0,
+        "pass": true
+      },
+      {
+        "kind": "long-inline",
+        "maxScroll": 1414.4000244140625,
+        "scrollbar": 15,
+        "pass": true
+      },
+      {
+        "kind": "long-display",
+        "maxScroll": 2608,
+        "scrollbar": 15,
+        "pass": true
+      }
+    ]
+  }
+}

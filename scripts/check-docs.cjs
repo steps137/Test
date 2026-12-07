@@ -18,6 +18,7 @@ files.push('docs/tasks/TASK_010_00_code_formatting.md','docs/reports/REPORT_010_
 files.push('docs/tasks/TASK_011_00_pedagogy_catalog.md','docs/reports/REPORT_011_00_pedagogy_catalog.md');
 files.push('docs/tasks/TASK_012_00_katex_quantum.md','docs/reports/REPORT_012_00_katex_quantum.md','vendor/katex/README.md');
 files.push('docs/tasks/TASK_013_00_organic_chemistry_catalog.md','docs/reports/REPORT_013_00_organic_chemistry_catalog.md');
+files.push('docs/tasks/TASK_014_00_inline_formula_scroll.md','docs/reports/REPORT_014_00_inline_formula_scroll.md');
 const failures=[];let links=0;
 
 /** Exclude fenced examples using their actual delimiter, preserving inner shorter fences.
