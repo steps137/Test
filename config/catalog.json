@@ -34,5 +34,12 @@
       "app/tests/linux-expert-ru.md",
       "app/tests/linux-expert-en.md"
     ]
+  },
+  {
+    "id": "pedagogy-primary-school",
+    "baseLanguage": "ru",
+    "files": [
+      "app/tests/pedagogy-primary-school-ru.md"
+    ]
   }
 ]

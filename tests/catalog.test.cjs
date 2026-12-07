@@ -4,18 +4,23 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {parseDocument,Session,CardReview}=require('../src/core.js');
 const root=path.resolve(__dirname,'..');
 const files=JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8')).flatMap(entry=>entry.files);
-test('the catalog embeds five authorized v6 tests, including Linux ru/en and revised symmetry',()=>{
- assert.deepEqual(files,['app/tests/geometry-ru.md','app/tests/llm-agents-ru.md','app/tests/quantum-mechanics-ru.md','app/tests/symmetry-ru.md','app/tests/linux-expert-ru.md','app/tests/linux-expert-en.md']);
- const expected=[['Математика','Геометрия','Средняя школа'],['Компьютер','LLM и Агенты','Эксперт'],['Физика','Квантовая механика','Высшая школа'],['Математика','Симметрия','Начальная школа'],['Компьютер','Работа с Linux','Эксперт'],['Компьютер','Работа с Linux','Эксперт']];
+test('the catalog embeds six authorized v6 tests, including Linux ru/en and primary-school pedagogy',()=>{
+ assert.deepEqual(files,['app/tests/geometry-ru.md','app/tests/llm-agents-ru.md','app/tests/quantum-mechanics-ru.md','app/tests/symmetry-ru.md','app/tests/linux-expert-ru.md','app/tests/linux-expert-en.md','app/tests/pedagogy-primary-school-ru.md']);
+ const expected=[['Математика','Геометрия','Средняя школа'],['Компьютер','LLM и Агенты','Эксперт'],['Физика','Квантовая механика','Высшая школа'],['Математика','Симметрия','Начальная школа'],['Компьютер','Работа с Linux','Эксперт'],['Компьютер','Работа с Linux','Эксперт'],['Педагогика','Начальная школа','Эксперт']];
  files.forEach((file,i)=>{
   const deck=parseDocument(fs.readFileSync(path.join(root,file),'utf8'));
   assert.equal(deck.metadata.format,'adaptive-cards-v6');
   assert.deepEqual([deck.metadata.subject,deck.metadata.topic,deck.metadata.education_level],expected[i]);
   if(i===1) assert.ok(deck.cards.length>30,'LLM bank must grow beyond its original 30 cards');
-  else assert.equal(deck.cards.length,[36,null,24,49,66,66][i]);
+  else assert.equal(deck.cards.length,[36,null,24,49,66,66,75][i]);
   if(i===3) {
    assert.ok(deck.cards.every(card=>card.illustrations.some(figure=>figure.target==='question')));
    for(const topic of deck.topics) assert.deepEqual([...new Set(deck.cards.filter(card=>card.topicId===topic.id).map(card=>card.level))].sort(),[1,2,3,4,5]);
+  }
+  if(i===6) {
+   assert.equal(deck.topics.length,5);
+   assert.equal(deck.theoryLibrary.length,24);
+   for(const topic of deck.topics) assert.deepEqual([1,2,3,4,5].map(level=>deck.cards.filter(card=>card.topicId===topic.id && card.level===level).length),[3,3,3,3,3]);
   }
   assert.ok(deck.cards.every(card=>card.skill?.id && card.skill.statement && card.theory===null && card.theoryRefs.length && Array.isArray(card.illustrations)));
   const referenced=new Set(deck.cards.flatMap(card=>card.theoryRefs));

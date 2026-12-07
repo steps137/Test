@@ -15,6 +15,7 @@ files.push('docs/tasks/TASK_007_00_test_notes_colocation.md','docs/reports/REPOR
 files.push('docs/tasks/TASK_008_00_practice_review_linux.md','docs/reports/REPORT_008_00_practice_review_linux.md');
 files.push('docs/tasks/TASK_009_00_symmetry_readability.md','docs/reports/REPORT_009_00_symmetry_readability.md');
 files.push('docs/tasks/TASK_010_00_code_formatting.md','docs/reports/REPORT_010_00_code_formatting.md');
+files.push('docs/tasks/TASK_011_00_pedagogy_catalog.md','docs/reports/REPORT_011_00_pedagogy_catalog.md');
 const failures=[];let links=0;
 
 /** Exclude fenced examples using their actual delimiter, preserving inner shorter fences.
