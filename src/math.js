@@ -1,7 +1,8 @@
-/** Restricted LaTeX parser and safe MathML renderer; no HTML interpretation or network access. */
+/** Bounded formula validation and offline rendering: KaTeX for v6, legacy MathML for v2–v5. */
 (function (root) {
     'use strict';
     const messages = typeof module !== 'undefined' && module.exports ? require('./messages.js') : root.FlashcardsMessages;
+    const katex = typeof module !== 'undefined' && module.exports ? require('../vendor/katex/katex.min.js') : root.katex;
     const symbols = Object.freeze({pi:'π',alpha:'α',beta:'β',gamma:'γ',theta:'θ',Delta:'Δ',cdot:'·',times:'×',div:'÷',pm:'±',le:'≤',ge:'≥',ne:'≠',approx:'≈',circ:'°',angle:'∠',triangle:'△',infty:'∞',parallel:'∥',perp:'⊥'});
     const node = (tag, children = [], text = '') => ({tag, children, text});
 
@@ -11,7 +12,7 @@
      * @returns {object} MathML-shaped tree.
      * @throws {Error} On unsupported syntax, missing arguments or excessive nesting.
      */
-    function parseFormula(source, format = 'adaptive-cards-v4') {
+    function parseLegacyFormula(source, format = 'adaptive-cards-v4') {
         if (!source.trim() || source.length > 1000) throw messages.error("error.math_01",[]);
         let pos = 0;
         const space = () => { while (/\s/.test(source[pos] || '') && pos < source.length) pos++; };
@@ -98,6 +99,41 @@
         return row(0, false);
     }
 
+    /** Create isolated settings for untrusted mathematics; macros never persist between formulas.
+     * @param {boolean} displayMode - Whether to use display rather than inline typography.
+     * @returns {object} Identical validation/rendering options with bounded expansion and dimensions.
+     */
+    function katexOptions(displayMode = false) {
+        return {displayMode,output:'htmlAndMathml',throwOnError:true,trust:false,strict:'error',maxExpand:1000,maxSize:10,macros:Object.create(null)};
+    }
+
+    /** Validate one formula before import using the same engine as the visible v6 renderer.
+     * @param {string} source - Nonempty LaTeX, at most 1000 characters and 20 braced levels.
+     * @param {string} format - v6 selects KaTeX; omitted/legacy formats retain their MathML tree contract.
+     * @param {boolean} displayMode - Whether the v6 formula has display delimiters; defaults to inline.
+     * @returns {object} Validated v6 token {tag:'katex',source} or a legacy MathML-shaped tree.
+     * @throws {Error} Localized syntax/limit error; resource, HTML and macro-definition commands are rejected.
+     */
+    function parseFormula(source, format = 'adaptive-cards-v4', displayMode = false) {
+        if(format!=='adaptive-cards-v6')return parseLegacyFormula(source,format);
+        if(typeof source!=='string' || !source.trim() || source.length>1000)throw messages.error('error.math_01',[]);
+        // KaTeX's trust boundary forbids active resources; reject these commands explicitly as import errors too.
+        const forbidden=/\\(?:href|url|includegraphics|htmlClass|htmlId|htmlStyle|htmlData|html@mathml|def|gdef|edef|xdef|let|futurelet|global|newcommand|renewcommand|providecommand|newenvironment|renewenvironment|csname|endcsname|catcode|input|include|require|begingroup|endgroup)(?![a-zA-Z])/;
+        if(forbidden.test(source) || /\\[a-zA-Z]*@/.test(source))throw messages.error('error.math_16',[]);
+        if(/\\text\s*\{\s*\}/.test(source))throw messages.error('error.math_08',[]);
+        if(/(?<!\\)\{\s*\}/.test(source))throw messages.error('error.math_12',[]);
+        let depth=0;
+        const groups=/\\(?:left|right|begin|end|bgroup|egroup)(?![a-zA-Z])|\\.|[{}]/g;
+        for(const [token] of source.matchAll(groups)) {
+            if(['{','\\left','\\begin','\\bgroup'].includes(token)) {if(++depth>20)throw messages.error('error.math_03',[]);}
+            if(['}','\\right','\\end','\\egroup'].includes(token) && --depth<0)throw messages.error('error.math_13',[]);
+        }
+        if(depth)throw messages.error('error.math_11',[]);
+        try {katex.renderToString(source,katexOptions(displayMode));}
+        catch {throw messages.error('error.math_16',[]);}
+        return {tag:'katex',source};
+    }
+
     /** Split text and validate all formula spans; unmatched dollars are errors.
      * @param {string} text - Plain text with $inline$ or $$display$$ expressions.
      * @param {string} format - Card format; v6/v5 decode plain-text \\$, legacy versions retain their delimiter semantics.
@@ -120,14 +156,14 @@
             if (end < 0) throw messages.error("error.math_14",[]);
             const source = text.slice(start + delimiter.length, end);
             if (source.includes('$')) throw messages.error("error.math_15",[]);
-            parts.push({source, display, tree:parseFormula(source,format)});
+            parts.push({source, display, tree:parseFormula(source,format,display)});
             pos = end + delimiter.length;
         }
         if (plain) parts.push({text:plain});
         return parts;
     }
 
-    /** Replace a container with safe text and MathML nodes; document stays caller-owned.
+    /** Replace a container with literal text and validated math; document stays caller-owned.
      * @param {HTMLElement} element - Destination container.
      * @param {string} text - Already validated content; validated again defensively.
      * @param {string} format - Card format; omitted retains legacy dollar semantics.
@@ -149,6 +185,12 @@
         for (const part of splitContent(text,format)) {
             if (!part.tree) { element.append(doc.createTextNode(part.text)); continue; }
             const wrapper = doc.createElement('span'); wrapper.className = part.display ? 'formula display' : 'formula';
+            if(format==='adaptive-cards-v6') {
+                wrapper.className+=' katex-formula';
+                // Only validated mathematics reaches KaTeX's DOM builder; prose never becomes HTML.
+                katex.render(part.source,wrapper,katexOptions(part.display));
+                element.append(wrapper);continue;
+            }
             const math = doc.createElementNS(ns,'math');
             math.setAttribute('aria-label', part.source);
             if (part.display) math.setAttribute('display','block');

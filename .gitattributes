@@ -1,0 +1,2 @@
+# Keep the verified upstream distribution byte-identical on Windows checkouts.
+vendor/katex/** -text

@@ -77,10 +77,10 @@ test('escaped dollars are plain text only in v5 and retain literal backslashes o
  for(const field of ['Какова фигура?','Треугольник','Круг','Посчитайте стороны.','Три стороны образуют треугольник.','У круга нет сторон.']) assert.doesNotThrow(()=>core.parseDocument(changed(field,String.raw`Cost: \$5 and $x^2$`)));
 });
 
-test('v5 renderContent decodes dollars and emits safe literal text plus MathML',()=>{
+test('legacy v5 renderContent decodes dollars and emits safe literal text plus MathML',()=>{
  const doc={createElement:tag=>node(tag),createElementNS:(ns,tag)=>node(tag),createTextNode:text=>({text})};
  function node(tag){return {tag,ownerDocument:doc,children:[],setAttribute(){},append(...children){this.children.push(...children);},replaceChildren(){this.children=[];}};}
- const container=node('div');math.renderContent(container,String.raw`<script> \$5 $x$`,format);
+ const container=node('div');math.renderContent(container,String.raw`<script> \$5 $x$`,'adaptive-cards-v5');
  assert.equal(container.children[0].text,'<script> $5 ');assert.equal(container.children[1].children[0].tag,'math');
  assert.throws(()=>math.renderContent(container,String.raw`\$5`));
 });

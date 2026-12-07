@@ -1,6 +1,6 @@
 # Adaptive Test Author — Instruction
 
-**Edition:** 6.3 · 2026-12-07
+**Edition:** 6.4 · 2026-12-07
 **Output format:** `adaptive-cards-v6` (Appendix A). This file is self-sufficient for the author. Independent review of a set follows the Independent Review Protocol in Appendix C; the process owner runs it, not the author. This edition defines the authoring requirements; actual app compatibility and checks must be reported from evidence.
 
 ## 0. Workflow and deliverables
@@ -367,9 +367,11 @@ b | `wc -l app.log`
 
 The first example's pipe is shell code; it does not create another option. Multiline records keep the 2000-character limit, including Markdown markers. Use the same presentation for all options of a similar kind so formatting does not reveal the key.
 
-Mathematics goes in `$...$` (inline) or `$$...$$` (display); do not mix them within one formula. A literal dollar sign outside code or formulas is `\$`, for example `Cost: \$5`. Inside formulas only the listed math commands are supported. A formula is non-empty, up to 1000 characters, nesting depth up to 20.
+Mathematics goes in `$...$` (inline) or `$$...$$` (display); do not mix them within one formula. A literal dollar sign outside code or formulas is `\$`, for example `Cost: \$5`. V6 uses the bundled KaTeX 0.19.1 mathematical typesetter, without internet access. A formula is non-empty, up to 1000 characters, with at most 20 nested groups (including braces, `\left` and environments). Expansion is limited to 1000 operations and explicit dimensions to 10 em. Invalid syntax, unknown commands, empty groups and empty `\text{}` reject the entire candidate bank before the current one is replaced.
 
-Supported: digits, Latin and Cyrillic letters, ordinary math symbols, groups `{...}`, superscript `^` and subscript `_` (at most one of each per atom; argument is an atom or a group), and the commands `\frac{}{}`, `\sqrt{}`, `\text{}` (plain text without braces or commands), `\pi`, `\alpha`, `\beta`, `\gamma`, `\theta`, `\Delta`, `\cdot`, `\times`, `\div`, `\pm`, `\le`, `\ge`, `\ne`, `\approx`, `\circ`, `\angle`, `\triangle`, `\infty`, `\parallel`, `\perp`, plus `\vert` in v6 only, and spaces `\,` and `\;`. Write functions such as sin as plain text. An unknown command, empty argument or group, unpaired delimiter, extra braces, repeated sub- or superscript, or missing argument invalidates the whole document. Examples: `$S=\frac{ah}{2}$`, `$c=\sqrt{a^2+b^2}$`, `$$C=2\pi r$$`.
+Use actual LaTeX in every visible mathematical field, including answer options and articles. Write `\frac{1}{\sqrt{2}}` instead of plain `1/√2`, `x^{2}` instead of Unicode superscripts, `\psi`, `\hbar`, `\hat{H}`, `\langle x\rangle`, and `\lvert\psi\rangle` for quantum notation. Use `\sin`, `\cos`, `\exp`, `\ln`, `\log`, `\sum`, `\int`, `\partial`, `\mathrm{d}`, and upright units such as `\mathrm{m}` or `\text{м}`; Cyrillic text inside mathematics belongs in `\text{...}`. Indices use `_`, powers use `^`, scalable paired delimiters use `\left`/`\right`, and spacing uses `\,`, `\;`, `\!` or `\quad`. Standard Greek letters, relations, fractions, roots, accents, mathematical alphabets, and `matrix`, `pmatrix`, `bmatrix`, `cases`, `aligned` environments are available. Matrices separate columns by `&` and rows by `\\`. Optional packages such as chemistry extensions are not installed. HTML, resource/link commands, macro definitions and external packages are forbidden, including `\href`, `\url`, `\includegraphics`, `\htmlClass`, `\htmlStyle`, `\def`, `\newcommand`, `\input` and `\require`.
+
+Keep short mathematics inline; use display mode for substantial equations or aligned derivations. Do not manually simulate formulas with slashes, Unicode subscripts or spaced characters. Inside Markdown tables use `\lvert`/`\rvert`/`\vert` instead of literal `|`. Figure JSON labels remain short literal text and do not interpret LaTeX. Examples: `$S=\frac{ah}{2}$`, `$c=\sqrt{a^2+b^2}$`, `$$P(a\le x\le b)=\int_a^b\lvert\psi(x)\rvert^2\,\mathrm{d}x$$`.
 
 ## A.4. Figures
 

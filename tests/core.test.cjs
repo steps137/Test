@@ -161,7 +161,9 @@ test('analytics reconcile outcomes, actual levels and topic denominators',()=>{
 test('distributable is reproducible and embeds catalog metadata from validated source headers',()=>{
  const html=require('../scripts/build.cjs').assemble();
  assert.equal(fs.readFileSync(path.join(root,'app/flashcards.html'),'utf8').replace(/\r\n?/g,'\n'),html);
- assert.ok(!/<script[^>]+src=|<link[^>]+href=["'](?!data:)|fetch\(/.test(html));
+ // KaTeX has an internal parser method named fetch(); resource tags and CSP establish offline packaging.
+ assert.ok(!/<script[^>]+src=|<link[^>]+href=["'](?!data:)/.test(html));
+ assert.match(html,/default-src 'none'/);
  const raw=html.match(/globalThis.FlashcardsCatalog = ([\s\S]*?);<\/script>/)[1];
  const catalog=JSON.parse(raw); const config=JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8'));
  assert.equal(catalog.length,JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8')).length);

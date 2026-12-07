@@ -2,7 +2,7 @@
   "schema_version": 1,
   "catalog": {
     "id": "flashcards",
-    "revision": "task-010-code-formatting",
+    "revision": "task-012-katex-quantum",
     "completeness": "partial"
   },
   "modules": [
@@ -199,13 +199,13 @@
     {
       "id": "safe-formulas",
       "kind": "tool",
-      "summary": "Ограниченный LaTeX в безопасный MathML",
+      "summary": "Автономный KaTeX для v6; legacy MathML для v2–v5",
       "owner": "math",
       "related": [],
       "contracts": [
         "docs/contracts/card-format.md"
       ],
-      "evidence_revision": "task-003-shared-theory",
+      "evidence_revision": "task-012-katex-quantum",
       "freshness": "CURRENT",
       "aliases": [
         "формулы"
@@ -230,10 +230,11 @@
         },
         "readiness": "candidate",
         "verification_refs": [
-          "tests/core.test.cjs"
+          "tests/core.test.cjs",
+          "tests/task012.test.cjs"
         ],
         "limitations": [
-          "Отрисовка в браузере пока NOT_VERIFIED"
+          "Нативная file:// и проверка вспомогательными технологиями отдельно"
         ]
       }
     },

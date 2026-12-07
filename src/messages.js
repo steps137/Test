@@ -106,6 +106,7 @@
 "error.math_13":["Unexpected } in formula.","Зайва } у формулі.","Лишняя } в формуле."],
 "error.math_14":["Unpaired $ or $ delimiters in text.","Непарні роздільники $ або $ у тексті.","Непарные разделители $ или $ в тексте."],
 "error.math_15":["Mixed formula delimiters.","Змішані роздільники формул.","Смешаны разделители формул."],
+"error.math_16":["Invalid or unsupported mathematical syntax. HTML, resource and macro-definition commands are forbidden.","Некоректний або непідтримуваний математичний запис. Команди HTML, ресурсів і визначення макросів заборонені.","Некорректная или неподдерживаемая математическая запись. Команды HTML, ресурсов и определения макросов запрещены."],
 "error.vector_01":["invalid or unknown object fields.","некоректні або невідомі поля об’єкта.","неверные или неизвестные поля объекта."],
 "error.vector_02":["number outside the range {0}…{1}.","число поза діапазоном {0}…{1}.","число вне диапазона {0}…{1}."],
 "error.vector_03":["a point must be a pair of coordinates.","точка має бути парою координат.","точка должна быть парой координат."],
