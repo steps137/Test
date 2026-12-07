@@ -1,0 +1,119 @@
+{
+  "base": "d5e0a237df75e89ba19e4d833b06ad6c8a542e6e",
+  "source": {
+    "bytes": 396024,
+    "sha256": "9b85afff6ce158b9d10ba5062d2fdcaecb7edc643b408aa4e1b07cd90061dc25"
+  },
+  "html": {
+    "bytes": 2701509,
+    "sha256": "65991d81470713fe46ab8c3f95c72ae7aa518bcbab4a14640e7fd204a193d4ca",
+    "reproducible": true,
+    "sourceMatches": true,
+    "otherBanksUnchanged": true
+  },
+  "cards": 126,
+  "topics": 4,
+  "articles": 26,
+  "immutableStructureAndKeys": true,
+  "figureGeometryUnchanged": true,
+  "changedCards": [
+    "llm-self-consistency",
+    "ps-system-prompt",
+    "ps-skill-definition",
+    "ps-clear-instruction",
+    "ps-xml-delimiters",
+    "ps-skill-metadata",
+    "ps-positive-instruction",
+    "ps-format-schema",
+    "ps-few-shot-diversity",
+    "ps-prompt-chain",
+    "ps-skill-vs-mcp",
+    "ps-skill-security",
+    "ps-skill-or-system-prompt",
+    "ps-cache-prefix",
+    "ps-reasoning-order",
+    "ps-overtrigger",
+    "ps-skill-description-fix",
+    "ps-skill-scripts",
+    "ps-skill-split",
+    "ps-cache-cost",
+    "ps-skill-eval",
+    "ps-judge-order",
+    "ps-fewshot-test-leak",
+    "ps-dynamic-skill-list",
+    "agent-harness-term",
+    "agent-mcp-term",
+    "agent-subagent-term",
+    "agent-mcp-roles",
+    "agent-hook",
+    "agent-compaction",
+    "agent-subagent-brief",
+    "agent-verify-report",
+    "agent-too-many-tools",
+    "agent-worktree",
+    "agent-subagent-context",
+    "agent-independent-reviewer",
+    "agent-semantic-merge",
+    "agent-correlated-reviewers",
+    "agent-merge-queue",
+    "agent-oracle-tamper",
+    "context-memory-injection",
+    "context-pinned-constraints",
+    "context-conditional-metrics"
+  ],
+  "changedArticles": [
+    "autoregression",
+    "attention-causality",
+    "kv-cache",
+    "output-reasoning",
+    "prompt-caching",
+    "prompt-evaluation",
+    "multi-agent",
+    "parallel-code"
+  ],
+  "lengthAudit": {
+    "before": {
+      "cards": 50,
+      "correctStrictlyLongest": 40,
+      "correctStrictlyShortest": 1,
+      "chooseLongestWithRandomTie": 0.8266666666666665,
+      "chooseShortestWithRandomTie": 0.04666666666666666
+    },
+    "after": {
+      "cards": 50,
+      "correctStrictlyLongest": 11,
+      "correctStrictlyShortest": 9,
+      "chooseLongestWithRandomTie": 0.24666666666666667,
+      "chooseShortestWithRandomTie": 0.23666666666666664
+    }
+  },
+  "selfConsistency": {
+    "method": "dynamic programming over 25 independent categorical draws",
+    "probabilities": [
+      0.4,
+      0.35,
+      0.25
+    ],
+    "tieRule": "uniform among leaders",
+    "strategies": {
+      "a": 0,
+      "b": 0.4,
+      "c": 0.3,
+      "d": 0.562953540159735
+    },
+    "strictWin": 0.5182848982971784,
+    "tieWith42": 0.08933728372511335,
+    "totalProbability": 1.0000000000000002
+  },
+  "cacheCost": {
+    "coldA": 2550000,
+    "coldB": 273000
+  },
+  "window": {
+    "W": 512,
+    "R": 511,
+    "layers": 3,
+    "editedPosition": 1000,
+    "rightEdge": 2533
+  }
+}

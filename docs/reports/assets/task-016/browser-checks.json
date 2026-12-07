@@ -1,0 +1,72 @@
+{
+  "htmlSha256": "65991d81470713fe46ab8c3f95c72ae7aa518bcbab4a14640e7fd204a193d4ca",
+  "runtime": "Chromium 156.0.8078.100 / Electron 45.4.1",
+  "origin": "nim-preview://",
+  "clock": "real",
+  "narrow": {
+    "width": 360,
+    "height": 800,
+    "reviewedCards": 126,
+    "uniqueCards": 126,
+    "pageOverflowCards": 0,
+    "targetExplanations": [
+      "llm-self-consistency",
+      "ps-format-schema",
+      "ps-cache-cost",
+      "ps-judge-order",
+      "ps-fewshot-test-leak",
+      "ps-dynamic-skill-list",
+      "agent-subagent-term",
+      "agent-subagent-context",
+      "agent-merge-queue"
+    ],
+    "correctedConditionsObserved": true,
+    "updatedArticles": [
+      "parallel-code",
+      "multi-agent",
+      "prompt-evaluation",
+      "prompt-caching",
+      "output-reasoning",
+      "kv-cache",
+      "attention-causality",
+      "autoregression"
+    ],
+    "updatedArticleTextObserved": true,
+    "windowLabels": [
+      "R",
+      "2R",
+      "3R"
+    ],
+    "accessibleDescriptionUpdated": true,
+    "screenshot": "window-360.png"
+  },
+  "wide": {
+    "width": 1280,
+    "height": 800,
+    "mode": "learning",
+    "card": "ps-skill-definition",
+    "correctAnswerAccepted": true,
+    "theoryOpened": "skills",
+    "pageOverflow": false
+  },
+  "independentQA": false,
+  "nativeInputVerified": false,
+  "fullSweepHtmlSha256": "33cfc0a55bfd70ac9ab0cef854f6dec91a167583e187a87e7be592d19524a2ad",
+  "finalDelta": "Two option texts shortened; IDs, keys, questions, articles, geometry and other UI content unchanged.",
+  "finalTargetRecheck": {
+    "viewport": [
+      1280,
+      800
+    ],
+    "cards": {
+      "ps-format-schema": {
+        "finalOptionShown": true,
+        "overflow": false
+      },
+      "agent-subagent-term": {
+        "finalOptionShown": true,
+        "overflow": false
+      }
+    }
+  }
+}

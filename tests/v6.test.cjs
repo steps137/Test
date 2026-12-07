@@ -108,14 +108,14 @@ test('a last-article failure cannot mutate an existing session or its recorded i
  assert.equal(JSON.stringify({records:run.records,states:run.states,current:run.current}),before);
 });
 
-test('geometry retains v5 data and LLM retains the owner-supplied TASK_015 baseline and article links',()=>{
- // SHA-256 of metadata (except format), topics and full cards except Theory/refs,
- // independently extracted from Git 5ad6c768835921822b08db082ec4af347f0e34ab.
+test('geometry retains v5 data and LLM retains the corrected TASK_016 baseline and article links',()=>{
+ // Snapshot includes metadata (except format), topics and cards except Theory/refs.
+ // Geometry was independently extracted from Git 5ad6c768835921822b08db082ec4af347f0e34ab.
  // TASK_004 deliberately reauthors symmetry; its current composition is checked in catalog.test.cjs.
  // TASK_012 intentionally retypesets quantum prose; its keys/structure/figures are frozen in task012.test.cjs.
- // TASK_015 integrates the owner's expanded LLM bank (126 cards); its snapshot
- // preserves the supplied content, including the open semantic review findings.
- const expected={geometry:'0bb7f4639b3941f9aaaf4a6a8d396f63871d2c33cf106e76e1de9249e6c36c22','llm-agents':'00d8a6f2aaf0481a755e8d2a62297ab68966c2b9ee2c25d2fe7a70aab334db5b'};
+ // TASK_016 corrects the reviewed LLM content while preserving all 126 card IDs,
+ // answer keys, levels, skills, topic memberships and article reference order.
+ const expected={geometry:'0bb7f4639b3941f9aaaf4a6a8d396f63871d2c33cf106e76e1de9249e6c36c22','llm-agents':'d4d6ca3ee8631cbe8f24e5fe7e7a7fea85de6bf7d9f7550dab06e7b418c0da2d'};
  for(const [name,hash]of Object.entries(expected)) {
   const deck=parse(fs.readFileSync(require('node:path').join(__dirname,'../app/tests/'+name+'-ru.md'),'utf8'));
   const {format,...meta}=deck.metadata;
