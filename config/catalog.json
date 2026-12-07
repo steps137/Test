@@ -41,5 +41,12 @@
     "files": [
       "app/tests/pedagogy-primary-school-ru.md"
     ]
+  },
+  {
+    "id": "chem-organic-high",
+    "baseLanguage": "ru",
+    "files": [
+      "app/tests/chem-organic-high-ru.md"
+    ]
   }
 ]
