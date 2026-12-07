@@ -11,7 +11,13 @@ test('the catalog embeds seven authorized v6 tests, including organic chemistry 
   const deck=parseDocument(fs.readFileSync(path.join(root,file),'utf8'));
   assert.equal(deck.metadata.format,'adaptive-cards-v6');
   assert.deepEqual([deck.metadata.subject,deck.metadata.topic,deck.metadata.education_level],expected[i]);
-  if(i===1) assert.ok(deck.cards.length>30,'LLM bank must grow beyond its original 30 cards');
+  if(i===1) {
+   assert.equal(deck.cards.length,126);
+   assert.equal(deck.theoryLibrary.length,26);
+   assert.deepEqual(deck.topics.map(topic=>topic.id),['llm','prompts-skills','agent-programming','context-chatbots']);
+   assert.deepEqual(deck.topics.map(topic=>topic.count),[28,25,44,29]);
+   assert.deepEqual([1,2,3,4,5].map(level=>deck.cards.filter(card=>card.level===level).length),[26,44,35,13,8]);
+  }
   else assert.equal(deck.cards.length,[36,null,24,49,66,66,75,86][i]);
   if(i===3) {
    assert.ok(deck.cards.every(card=>card.illustrations.some(figure=>figure.target==='question')));
@@ -38,7 +44,7 @@ test('the catalog embeds seven authorized v6 tests, including organic chemistry 
   assert.equal(new Set(run.records.map(r=>r.card.id)).size,deck.cards.length);
  });
  const llm=parseDocument(fs.readFileSync(path.join(root,files[1]),'utf8'));
- assert.deepEqual(llm.topics.map(t=>t.title),['LLM','Агентное программирование','Контекст и чат-боты']);
+ assert.deepEqual(llm.topics.map(t=>t.title),['LLM','Промпты и скилы','Агентное программирование','Контекст и чат-боты']);
 });
 test('the canonical author instruction has four importable complete v6 examples',()=>{
  const instruction=fs.readFileSync(path.join(root,'docs/lib/CARDS_INSTRUCTION.md'),'utf8').replace(/\r\n?/g,'\n');

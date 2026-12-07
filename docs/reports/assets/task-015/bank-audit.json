@@ -1,0 +1,261 @@
+{
+  "base": "13d583ade5127afe40c86862a03df61cc0b170dc",
+  "source": {
+    "sha256": "745be536e9a33a388e0a79fd97614fd19063c2017d10d702f5ed731058aad1d3",
+    "bytes": 386623,
+    "cards": 126,
+    "topics": 4,
+    "articles": 26,
+    "cardFigures": 3,
+    "articleFigures": 14,
+    "levels": [
+      26,
+      44,
+      35,
+      13,
+      8
+    ],
+    "topicLevels": [
+      {
+        "id": "llm",
+        "title": "LLM",
+        "count": 28,
+        "levels": [
+          6,
+          8,
+          9,
+          3,
+          2
+        ]
+      },
+      {
+        "id": "prompts-skills",
+        "title": "Промпты и скилы",
+        "count": 25,
+        "levels": [
+          4,
+          10,
+          6,
+          3,
+          2
+        ]
+      },
+      {
+        "id": "agent-programming",
+        "title": "Агентное программирование",
+        "count": 44,
+        "levels": [
+          9,
+          17,
+          11,
+          5,
+          2
+        ]
+      },
+      {
+        "id": "context-chatbots",
+        "title": "Контекст и чат-боты",
+        "count": 29,
+        "levels": [
+          7,
+          9,
+          9,
+          2,
+          2
+        ]
+      }
+    ]
+  },
+  "changes": {
+    "added": [
+      "llm-temp-topp",
+      "llm-kv-memory",
+      "llm-sliding-window",
+      "llm-self-consistency",
+      "ps-system-prompt",
+      "ps-skill-definition",
+      "ps-clear-instruction",
+      "ps-xml-delimiters",
+      "ps-skill-metadata",
+      "ps-positive-instruction",
+      "ps-format-schema",
+      "ps-few-shot-diversity",
+      "ps-prompt-chain",
+      "ps-skill-tokens",
+      "ps-skill-vs-mcp",
+      "ps-skill-security",
+      "ps-skill-or-system-prompt",
+      "ps-cache-prefix",
+      "ps-reasoning-order",
+      "ps-overtrigger",
+      "ps-skill-description-fix",
+      "ps-skill-scripts",
+      "ps-skill-split",
+      "ps-cache-cost",
+      "ps-skill-eval",
+      "ps-judge-order",
+      "ps-fewshot-test-leak",
+      "ps-dynamic-skill-list",
+      "agent-harness-term",
+      "agent-tool-definition",
+      "agent-mcp-term",
+      "agent-subagent-term",
+      "agent-mcp-roles",
+      "agent-mcp-primitives",
+      "agent-hook",
+      "agent-compaction",
+      "agent-subagent-brief",
+      "agent-verify-report",
+      "agent-parallel-fit",
+      "agent-too-many-tools",
+      "agent-worktree",
+      "agent-subagent-context",
+      "agent-independent-reviewer",
+      "agent-semantic-merge",
+      "agent-correlated-reviewers",
+      "agent-merge-queue",
+      "agent-oracle-tamper",
+      "context-memory-injection",
+      "context-pinned-constraints",
+      "context-conditional-metrics"
+    ],
+    "changedExisting": [
+      "llm-context-window",
+      "llm-finetune-purpose",
+      "llm-grounding-check",
+      "llm-sft-truth",
+      "llm-attention-scale",
+      "llm-rag-missing-evidence",
+      "llm-rag-ablation",
+      "llm-few-shot",
+      "agent-stop-condition",
+      "agent-compensate",
+      "context-company-source",
+      "context-prompt-injection-term",
+      "context-roles",
+      "context-data-minimization",
+      "context-quality-metrics",
+      "context-injection",
+      "context-multi-hop",
+      "context-retrieval-acl",
+      "context-cache-scope",
+      "context-revocation-race"
+    ],
+    "removed": [],
+    "changedArticles": [
+      "autoregression",
+      "sampling",
+      "attention-causality",
+      "kv-cache",
+      "agent-loop",
+      "memory",
+      "access-derived",
+      "prompt-design",
+      "output-reasoning",
+      "prompt-caching",
+      "prompt-evaluation",
+      "skills",
+      "harness",
+      "tools-mcp",
+      "multi-agent",
+      "parallel-code"
+    ]
+  },
+  "html": {
+    "bytes": 2691809,
+    "sha256": "afe6e7c9f6257b1a8d2c7db72a4e912cb887c1392630e5b9c55eaabb3488c804",
+    "reproducible": true,
+    "sourceMatches": true,
+    "unchangedOtherBanks": true,
+    "logicalTests": 7,
+    "totalCards": 462
+  },
+  "optionLength": {
+    "allCorrectStrictlyLongest": 60,
+    "all": 126,
+    "addedCorrectStrictlyLongest": 40,
+    "added": 50
+  },
+  "findingLines": [
+    {
+      "line": 854,
+      "heading": "## llm-self-consistency | 5"
+    },
+    {
+      "line": 1064,
+      "heading": "## ps-format-schema | 2"
+    },
+    {
+      "line": 1264,
+      "heading": "## ps-reasoning-order | 3"
+    },
+    {
+      "line": 1389,
+      "heading": "## ps-cache-cost | 4"
+    },
+    {
+      "line": 1464,
+      "heading": "## ps-fewshot-test-leak | 5"
+    },
+    {
+      "line": 1489,
+      "heading": "## ps-dynamic-skill-list | 5"
+    },
+    {
+      "line": 1751,
+      "heading": "## agent-subagent-term | 1"
+    },
+    {
+      "line": 2513,
+      "heading": "## agent-subagent-context | 3"
+    },
+    {
+      "line": 2563,
+      "heading": "## agent-semantic-merge | 3"
+    }
+  ],
+  "arithmetic": {
+    "independentVotes25": {
+      "strict": 0.5182848982971785,
+      "randomTie": 0.5629535401597353,
+      "tie": 0.08933728372511332,
+      "favor42Tie": 0.6076221820222918
+    },
+    "topP": [
+      {
+        "temperature": 0.5,
+        "probabilities": [
+          0.9793073783741814,
+          0.017936640303374475,
+          0.0024274602957704275,
+          0.0003285210266737224
+        ],
+        "retained": 1
+      },
+      {
+        "temperature": 1,
+        "probabilities": [
+          0.8309526605439514,
+          0.11245721367093255,
+          0.04137069692096015,
+          0.01521942886415593
+        ],
+        "retained": 2
+      },
+      {
+        "temperature": 2,
+        "probabilities": [
+          0.5792585299413738,
+          0.21309730428862378,
+          0.12925004855316277,
+          0.07839411721683971
+        ],
+        "retained": 3
+      }
+    ],
+    "kvBytes": 1073741824,
+    "cacheA": 2550000,
+    "cacheB": 273000,
+    "windowRightEdge": 2533
+  }
+}
