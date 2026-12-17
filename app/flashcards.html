@@ -42,8 +42,8 @@
 /* Article typography uses the existing theme and secondary action family. */
 .theory-article{white-space:normal;line-height:inherit}.theory-article p{margin:12px 0}.theory-article h3,.theory-article h4,.theory-article h5{line-height:1.35;margin:20px 0 8px;color:var(--heading)}.theory-article blockquote{margin:12px 0;padding:8px 12px;border-left:3px solid var(--accent);background:var(--soft)}.theory-article code{overflow-wrap:anywhere}.theory-table{max-width:100%;overflow:auto;margin:12px 0}.theory-table table{border-collapse:collapse;width:100%;min-width:260px}.theory-table td,.theory-table th{padding:8px;text-align:left;border:1px solid var(--line);min-width:100px;vertical-align:top}.theory-links{padding-left:24px}.theory-links button{text-align:left;width:100%;overflow-wrap:anywhere}.theory-article .formula{max-width:100%}#theory-title{overflow-wrap:anywhere;min-width:0}#theory-body{min-width:0}
 
-/* Shared label/control tracks keep the test language next to the per-topic quota. */
-.settings-fields{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) max-content;grid-template-rows:auto auto;gap:4px 16px}.setting-field{display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:4px;min-width:0}.setting-field>label,.setting-field>span{align-self:end}.setting-field>select{align-self:start}.language-options{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;min-height:44px}.language-options label{display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}.quota-control{position:relative;min-width:0}.field-tooltip{display:none;position:absolute;inset-inline-start:0;top:calc(100% + 4px);z-index:5;width:max-content;max-width:100%;padding:8px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;box-shadow:0 4px 12px #0002}.quota-control:hover .field-tooltip,.quota-control:focus-within .field-tooltip{display:block}@media(max-width:399px){.settings-fields{grid-template-columns:1fr}.header-controls{gap:8px}.site-header{gap:8px}}
+/* Quota, difficulty and order share label/control tracks, with language below. */
+.settings-fields{display:grid;grid-template-columns:minmax(4rem,max-content) minmax(4rem,max-content) max-content;grid-template-rows:auto auto;gap:4px clamp(.375rem,.8vw,1rem)}.setting-field{display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:4px;min-width:0}.setting-field>label,.setting-field>span{align-self:end;overflow-wrap:anywhere}.setting-field>select{align-self:start}.settings-language{grid-column:1/-1;margin-block-start:4px}.language-options{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;min-height:44px}.language-options label{display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}.field-control{position:relative;min-width:0}.field-tooltip{display:none;position:absolute;inset-inline-start:0;top:calc(100% + 4px);z-index:5;width:max-content;max-width:min(16rem,calc(100vw - 3rem));padding:8px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;box-shadow:0 4px 12px #0002}.field-control:hover .field-tooltip,.field-control:focus-within .field-tooltip{display:block}@media(max-width:399px){.settings-fields{grid-template-columns:1fr}.header-controls{gap:8px}.site-header{gap:8px}}
 
 /* Review navigation shares action geometry; the mode title is a page-level heading. */
 .practice-title{font-size:24px;line-height:1.3;font-weight:650;margin:0}.practice-actions .icon-button{width:44px;min-width:44px;height:44px;margin:0;font-size:24px;line-height:1}.practice-actions .icon-button svg{stroke-width:3}.score-item span{overflow-wrap:anywhere}@media(max-width:759px){.score-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -63,8 +63,9 @@
 .settings-start{grid-column:1/-1;justify-self:center;margin-block:2px 6px;max-width:100%}
 #start{display:grid;grid-template-columns:20px minmax(0,1fr) 20px;gap:8px;align-items:center;text-align:center}
 #start svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
-.quota-input{display:flex;width:max(50%,min(7.5rem,100%));max-width:100%;border:1px solid var(--line);background:var(--input)}
-#length{flex:1;min-width:0;width:100%;padding-inline:8px;border:0;background:transparent;appearance:textfield}
+.quota-input,#max-difficulty{width:4rem;max-width:100%}
+.quota-input{display:flex;border:1px solid var(--line);background:var(--input)}
+#length{flex:1;min-width:0;width:100%;padding-inline:4px;border:0;background:transparent;appearance:textfield}
 #length::-webkit-inner-spin-button,#length::-webkit-outer-spin-button{appearance:none;margin:0}
 .quota-stepper{display:grid;align-self:stretch}
 .quota-stepper button{width:26px;min-height:24px;padding:0;border-width:0 0 0 1px;line-height:1}
@@ -379,9 +380,10 @@
                 <fieldset><legend><span data-i18n="whatTest">Что проверим</span></legend><p id="topic-help" class="muted" data-i18n="reviewTopicHelp" hidden>Просмотрите все карточки выбранных подтем.</p><div id="topics"></div></fieldset>
                 <div><p id="review-help" class="notice" data-i18n="reviewHelp" hidden></p>
                 <div class="settings-fields">
-                    <div id="practice-quota" class="setting-field"><label for="length" data-i18n="perTopic">Вопросов на подтему</label><div class="quota-control"><div class="quota-input"><input id="length" type="number" min="1" step="1" value="5" required aria-describedby="length-hint"><div class="quota-stepper"><button id="quota-up" class="secondary" type="button" aria-label="Увеличить количество" data-i18n-aria-label="quotaIncrease"><span aria-hidden="true">+</span></button><button id="quota-down" class="secondary" type="button" aria-label="Уменьшить количество" data-i18n-aria-label="quotaDecrease"><span aria-hidden="true">−</span></button></div></div><span id="length-hint" class="field-tooltip" role="tooltip"></span></div></div>
-                    <div class="setting-field" role="group" aria-labelledby="test-language-label"><span id="test-language-label" data-i18n="language">Язык</span><div id="test-language-options" class="language-options"></div></div>
+                    <div id="practice-quota" class="setting-field"><label for="length" data-i18n="questionCount">Вопросов</label><div class="field-control"><div class="quota-input"><input id="length" type="number" min="1" step="1" value="5" required aria-describedby="length-hint"><div class="quota-stepper"><button id="quota-up" class="secondary" type="button" aria-label="Увеличить количество" data-i18n-aria-label="quotaIncrease"><span aria-hidden="true">+</span></button><button id="quota-down" class="secondary" type="button" aria-label="Уменьшить количество" data-i18n-aria-label="quotaDecrease"><span aria-hidden="true">−</span></button></div></div><span id="length-hint" class="field-tooltip" role="tooltip"></span></div></div>
+                    <div id="practice-difficulty" class="setting-field"><label for="max-difficulty" data-i18n="difficultyMaximum">Максимум</label><div class="field-control"><select id="max-difficulty" aria-describedby="max-difficulty-hint"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option></select><span id="max-difficulty-hint" class="field-tooltip" role="tooltip" data-i18n="maxDifficulty">Максимальная сложность</span></div></div>
                     <div id="practice-order" class="setting-field"><label for="order" data-i18n="order">Порядок подтем</label><select id="order"><option value="sequential" data-i18n="sequential">Последовательно</option><option value="random" data-i18n="random">Случайно</option></select></div>
+                    <div class="setting-field settings-language" role="group" aria-labelledby="test-language-label"><span id="test-language-label" data-i18n="language">Язык</span><div id="test-language-options" class="language-options"></div></div>
                 </div>
                 <p id="settings-warning" class="notice" role="status" hidden></p></div>
                 <div class="settings-start actions"><button id="lecture-open" class="secondary" type="button" data-i18n="lectureOpen" hidden>Лекция</button><button id="start" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5H6v16h12V5h-2M9 3h6v4H9zM9 14l2 2 4-5"/></svg><span id="start-label" data-i18n="start">Начать практику</span></button></div>
@@ -587,7 +589,9 @@ SOFTWARE.
         reviewTopicHelp:['Review every card in the selected subtopics.','Перегляньте всі картки вибраних підтем.','Просмотрите все карточки выбранных подтем.'],
         learning:['Learning','Навчання','Обучение'],
         testMetadata:['Subject: {0} · {1} · {2}','Предмет: {0} · {1} · {2}','Предмет: {0} · {1} · {2}'],
-        perTopic:['Questions per subtopic','Питань на підтему','Вопросов на подтему'],
+        questionCount:['Questions','Питань','Вопросов'],
+        difficultyMaximum:['Maximum','Максимум','Максимум'],
+        maxDifficulty:['Maximum difficulty','Максимальна складність','Максимальная сложность'],
         quotaIncrease:['Increase question count','Збільшити кількість питань','Увеличить количество вопросов'],
         quotaDecrease:['Decrease question count','Зменшити кількість питань','Уменьшить количество вопросов'],
         order:['Subtopic order','Порядок підтем','Порядок подтем'],sequential:['Sequential','Послідовно','Последовательно'],random:['Random','Випадково','Случайно'],
@@ -619,8 +623,10 @@ SOFTWARE.
         loadError:['Could not load the test. {0}','Не вдалося завантажити тест. {0}','Не удалось загрузить набор. {0}'],retry:['Correct the file and load it again. The current test and answers are unchanged.','Виправте файл і завантажте знову. Поточний тест і відповіді не змінено.','Исправьте набор и загрузите снова. Текущий набор и ответы не изменены.'],
         noMatches:['No tests match these filters. Change the filters or choose Reset.','За вибраними фільтрами тестів немає. Змініть фільтри або натисніть «Скинути».','Наборов по выбранным фильтрам нет. Измените фильтры или нажмите «Сбросить».'],selectTest:['Choose test: {0}','Вибрати тест: {0}','Выбрать тест: {0}'],
         cardCount:['{0} cards','Карток: {0}','{0} карточек'],pieces:['{0} items','{0} шт.','{0} шт.'],
-        quotaHelp:['Enter a positive whole number. Planned total: {0}.','Введіть додатне ціле число. Разом заплановано: {0}.','Введите положительное целое число. Всего запланировано: {0}.'],
+        quotaHelp:['Questions per subtopic. Enter a positive whole number. Planned total: {0}.','Питань на підтему. Введіть додатне ціле число. Разом заплановано: {0}.','Вопросов на подтему. Введите положительное целое число. Всего запланировано: {0}.'],
         selectTopic:['Select at least one subtopic.','Виберіть хоча б одну підтему.','Выберите хотя бы одну подтему.'],invalidQuota:['Enter a positive whole number of questions per subtopic.','Введіть додатне ціле число питань на підтему.','Введите положительное целое число вопросов на подтему.'],
+        invalidMaxDifficulty:['Choose a maximum difficulty from 1 to 5.','Виберіть максимальну складність від 1 до 5.','Выберите максимальную сложность от 1 до 5.'],
+        noCardsWithinDifficulty:['No cards in the selected subtopics at level {0} or below. Choose another subtopic or raise the limit.','У вибраних підтемах немає карток зі складністю до {0} включно. Виберіть іншу підтему або підвищте межу.','В выбранных подтемах нет карточек сложности до {0} включительно. Выберите другую подтему или повысьте предел.'],
         limited:['Limited by available cards: {0}. No questions are added from other subtopics.','Обмежено наявними картками: {0}. Питання з інших підтем не додаються.','Ограничено доступными карточками: {0}. Вопросы из других подтем не добавляются.'],quotaItem:['{0}: {1}','{0}: {1}','{0}: {1}'],unknownLanguage:['Language unknown for this file','Мова цього файлу невідома','Язык этого файла неизвестен'],
         materials:['Choose a material to review.','Виберіть матеріал для повторення.','Выберите материал для повторения.'],materialBack:['Back to materials','До списку матеріалів','К списку материалов'],
         metric:['{0} of {1} correct','{0} з {1} правильно','{0} из {1} верно'],untested:['Not tested','Не перевірено','Не проверено'],metricErrors:['Errors: {0} · Don’t know: {1}','Помилки: {0} · Не знаю: {1}','Ошибки: {0} · Не знаю: {1}'],
@@ -1834,18 +1840,23 @@ SOFTWARE.
     class Session {
         /** Construct and draw the first question.
          * @param {object} deck - Validated parseDocument result; caller must not mutate it.
-         * @param {object} settings - topicIds, positive integer perTopic (default 5),
-         * sequential/random order and learning/diagnostic mode. Legacy length is a total cap.
+         * @param {object} settings - topicIds, positive integer perTopic (default 5), maxDifficulty
+         * (integer 1–5, default 5), sequential/random order and learning/diagnostic mode.
+         * The difficulty limit applies to both the available cards and each topic's target.
+         * Legacy length is a total cap within the available pool.
          * @param {Function} random - Injectable random source for reproducible checks.
          * @throws {Error} When settings have no valid finite test.
          */
         constructor(deck, settings, random = Math.random) {
             const ids = new Set(settings.topicIds);
+            const maxDifficulty = settings.maxDifficulty === undefined ? 5 : settings.maxDifficulty;
+            if (!Number.isInteger(maxDifficulty) || maxDifficulty < 1 || maxDifficulty > 5) throw messages.error('error.core_43',[]);
             this.topics = deck.topics.filter(topic => ids.has(topic.id));
-            this.pool = deck.cards.filter(card => ids.has(card.topicId));
+            this.pool = deck.cards.filter(card => ids.has(card.topicId) && card.level <= maxDifficulty);
+            this.maxDifficulty = maxDifficulty;
             const perTopic = settings.perTopic === undefined ? (settings.length === undefined ? 5 : null) : settings.perTopic;
             const order = settings.order ?? 'sequential';
-            if (!this.topics.length || ids.size !== this.topics.length || !['learning','diagnostic'].includes(settings.mode) || !['sequential','random'].includes(order) || (settings.perTopic === null) || (perTopic !== null && (!Number.isSafeInteger(perTopic) || perTopic < 1)) || (settings.length !== undefined && (settings.perTopic !== undefined || !Number.isInteger(settings.length) || settings.length < 1 || settings.length > this.pool.length))) throw messages.error("error.core_43",[]);
+            if (!this.topics.length || ids.size !== this.topics.length || !this.pool.length || !['learning','diagnostic'].includes(settings.mode) || !['sequential','random'].includes(order) || (settings.perTopic === null) || (perTopic !== null && (!Number.isSafeInteger(perTopic) || perTopic < 1)) || (settings.length !== undefined && (settings.perTopic !== undefined || !Number.isInteger(settings.length) || settings.length < 1 || settings.length > this.pool.length))) throw messages.error("error.core_43",[]);
             this.quotas = Object.fromEntries(this.topics.map(topic => [topic.id,perTopic === null ? 0 : Math.min(perTopic,this.pool.filter(card => card.topicId === topic.id).length)]));
             // Legacy total-length callers retain balanced final quotas; new callers specify perTopic.
             if (perTopic === null) {
@@ -1900,7 +1911,7 @@ SOFTWARE.
             const outcome = choice === null ? 'unknown' : choice === card.answer ? 'correct' : 'wrong';
             const hintUsed = this.current.hintUsed, independent = !hintUsed;
             if (independent && outcome === 'correct') {
-                state.level = Math.min(5,state.level + 1); state.streak = 0;
+                state.level = Math.min(this.maxDifficulty,state.level + 1); state.streak = 0;
             } else if (independent) { state.level = Math.max(1,state.level - 1); state.streak = 0; }
             const record = {card,choice,outcome,before,after:state.level,hintUsed,independent};
             this.records.push(record); this.current.answered = true;
@@ -3551,7 +3562,7 @@ SOFTWARE.
         fitPractice();
     }
     /** Populate settings; switching test versions preserves settings and topic IDs.
-     * @param {boolean} preserve - Retain checked topics, per-topic count, order and current focus.
+     * @param {boolean} preserve - Retain checked topics, count, difficulty limit, order and focus.
      */
     function setup(preserve=false) {
         const selected=preserve ? selectedTopics() : deck.topics.map(topic=>topic.id);
@@ -3567,7 +3578,7 @@ SOFTWARE.
             const title=element('span',topic.title);title.lang=messages.htmlLanguage(testLanguage);
             label.append(input,title,element('small',m('pieces',[topic.count]))); $('topics').append(label);
         }
-        if(!preserve) {$('length').value=5;$('order').value='sequential';}
+        if(!preserve) {$('length').value=5;$('max-difficulty').value='5';$('order').value='sequential';}
         if(!preserve)renderTestLanguages();
         updateSettings(); if(!preserve)show('setup','deck-title');else renderIdentity();
     }
@@ -3702,14 +3713,29 @@ SOFTWARE.
         if (!deck) return;
         const ids = selectedTopics();
         const length = $('length').valueAsNumber;
+        const maxDifficulty = check ? 5 : Number($('max-difficulty').value);
+        const validDifficulty = Number.isInteger(maxDifficulty) && maxDifficulty >= 1 && maxDifficulty <= 5;
+        const validQuota = check || Number.isSafeInteger(length) && length >= 1;
+        const available = new Map(deck.topics.map(topic=>[topic.id,0]));
+        for (const card of deck.cards) {
+            if (card.level <= maxDifficulty) available.set(card.topicId,available.get(card.topicId)+1);
+        }
+        for (const label of $('topics').children) {
+            const [input,,count]=label.children;
+            write(count,m('pieces',[available.get(input.value)]));
+        }
         const selected=deck.topics.filter(topic=>ids.includes(topic.id));
-        const valid = ids.length > 0 && (check || Number.isSafeInteger(length) && length >= 1);
-        const total=valid?selected.reduce((sum,topic)=>sum+Math.min(length,topic.count),0):0;
+        const total=validQuota && validDifficulty ? selected.reduce((sum,topic)=>{
+            const count=available.get(topic.id);
+            return sum+(check ? count : Math.min(length,count));
+        },0) : 0;
+        const valid=total>0;
         write($('length-hint'),m('quotaHelp',[total]));
         write($('length'),m('quotaHelp',[total]),'title');
         $('review-help').hidden=!check;
         $('topic-help').hidden=!check;
         $('practice-quota').hidden=check;
+        $('practice-difficulty').hidden=check;
         $('practice-order').hidden=check;
         $('quota-down').disabled=length<=1;
         $('adaptation-help').hidden=check;
@@ -3718,8 +3744,18 @@ SOFTWARE.
         if(activeScreen==='lecture' && lectureReturn.settings) $('lecture-practice').disabled=!valid;
         $('lecture-open').hidden=!settingsLectureSelection(selected);
         renderImportedLectureAction();
-        const limited=selected.filter(topic=>topic.count<length);
-        const warning = !ids.length ? m('selectTopic') : !valid ? m('invalidQuota') : !check && limited.length ? m('limited',[limited.map(topic=>topic.title+': '+new Intl.NumberFormat(messages.htmlLanguage(language)).format(topic.count)).join('; ')]) : '';
+        let warning='';
+        if (!ids.length) warning=m('selectTopic');
+        else if (!validDifficulty) warning=m('invalidMaxDifficulty');
+        else if (!validQuota) warning=m('invalidQuota');
+        else if (!valid) warning=m('noCardsWithinDifficulty',[maxDifficulty]);
+        else if (!check) {
+            const limited=selected.filter(topic=>available.get(topic.id)<length);
+            if (limited.length) {
+                const format=new Intl.NumberFormat(messages.htmlLanguage(language));
+                warning=m('limited',[limited.map(topic=>topic.title+': '+format.format(available.get(topic.id))).join('; ')]);
+            }
+        }
         write($('settings-warning'),warning); $('settings-warning').hidden = !warning;
     }
 
@@ -4020,7 +4056,7 @@ SOFTWARE.
     });
     $('settings').addEventListener('submit',event=>{
         event.preventDefault(); updateSettings(); if($('start').disabled) return;
-        session=check ? new CardReview(deck,selectedTopics()) : new Session(deck,{topicIds:selectedTopics(),perTopic:$('length').valueAsNumber,order:$('order').value,mode:'learning'});
+        session=check ? new CardReview(deck,selectedTopics()) : new Session(deck,{topicIds:selectedTopics(),perTopic:$('length').valueAsNumber,maxDifficulty:Number($('max-difficulty').value),order:$('order').value,mode:'learning'});
         renderQuestion();
         $('test').scrollIntoView({block:'start'});
     });

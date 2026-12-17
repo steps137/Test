@@ -16,6 +16,29 @@ test('five successes select 1→2→3→4→5 in learning and diagnostic',()=>{
   assert.deepEqual(session.records.map(r=>r.after),[2,3,4,5,5]);
  }
 });
+test('difficulty ceiling limits quota, available cards and the adaptive target',()=>{
+ const deck=bank([10,5,5]);
+ for(const card of deck.cards) {
+  if(card.topicId==='topic-1')card.level=4;
+  if(card.topicId==='topic-2' && card.level!==3)card.level=5;
+ }
+ for(const [mode,order] of [['learning','sequential'],['diagnostic','random']]) {
+  const session=finish(run(deck,{maxDifficulty:3,perTopic:5,mode,order}));
+  assert.equal(session.length,6);
+  assert.deepEqual(session.summary().topics.map(t=>t.total),[5,0,1]);
+  assert.ok(session.records.every(r=>r.card.level<=3 && r.after<=3));
+  assert.ok(session.records.some(r=>r.before===3 && r.after===3));
+ }
+ assert.deepEqual(finish(run(deck,{maxDifficulty:1})).records.map(r=>r.card.level),[1,1]);
+});
+test('a difficulty ceiling rejects invalid values and quotas without enough eligible cards',()=>{
+ const deck=bank([5]);
+ for(const maxDifficulty of [null,0,6,1.5,'3',NaN])assert.throws(()=>run(deck,{maxDifficulty}));
+ assert.throws(()=>run(deck,{maxDifficulty:3,length:4}));
+ assert.equal(finish(run(deck,{maxDifficulty:3,length:3})).length,3);
+ deck.cards[0].level=2;
+ assert.throws(()=>run(deck,{maxDifficulty:1}));
+});
 test('three default quotas yield 15 unique answers in bank order',()=>{
  const deck=bank(),session=finish(run(deck,{topicIds:[...deck.topics].reverse().map(t=>t.id)}));
  assert.equal(session.length,15);assert.equal(new Set(session.records.map(r=>r.card.id)).size,15);

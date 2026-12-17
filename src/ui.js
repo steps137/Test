@@ -425,7 +425,7 @@
         fitPractice();
     }
     /** Populate settings; switching test versions preserves settings and topic IDs.
-     * @param {boolean} preserve - Retain checked topics, per-topic count, order and current focus.
+     * @param {boolean} preserve - Retain checked topics, count, difficulty limit, order and focus.
      */
     function setup(preserve=false) {
         const selected=preserve ? selectedTopics() : deck.topics.map(topic=>topic.id);
@@ -441,7 +441,7 @@
             const title=element('span',topic.title);title.lang=messages.htmlLanguage(testLanguage);
             label.append(input,title,element('small',m('pieces',[topic.count]))); $('topics').append(label);
         }
-        if(!preserve) {$('length').value=5;$('order').value='sequential';}
+        if(!preserve) {$('length').value=5;$('max-difficulty').value='5';$('order').value='sequential';}
         if(!preserve)renderTestLanguages();
         updateSettings(); if(!preserve)show('setup','deck-title');else renderIdentity();
     }
@@ -576,14 +576,29 @@
         if (!deck) return;
         const ids = selectedTopics();
         const length = $('length').valueAsNumber;
+        const maxDifficulty = check ? 5 : Number($('max-difficulty').value);
+        const validDifficulty = Number.isInteger(maxDifficulty) && maxDifficulty >= 1 && maxDifficulty <= 5;
+        const validQuota = check || Number.isSafeInteger(length) && length >= 1;
+        const available = new Map(deck.topics.map(topic=>[topic.id,0]));
+        for (const card of deck.cards) {
+            if (card.level <= maxDifficulty) available.set(card.topicId,available.get(card.topicId)+1);
+        }
+        for (const label of $('topics').children) {
+            const [input,,count]=label.children;
+            write(count,m('pieces',[available.get(input.value)]));
+        }
         const selected=deck.topics.filter(topic=>ids.includes(topic.id));
-        const valid = ids.length > 0 && (check || Number.isSafeInteger(length) && length >= 1);
-        const total=valid?selected.reduce((sum,topic)=>sum+Math.min(length,topic.count),0):0;
+        const total=validQuota && validDifficulty ? selected.reduce((sum,topic)=>{
+            const count=available.get(topic.id);
+            return sum+(check ? count : Math.min(length,count));
+        },0) : 0;
+        const valid=total>0;
         write($('length-hint'),m('quotaHelp',[total]));
         write($('length'),m('quotaHelp',[total]),'title');
         $('review-help').hidden=!check;
         $('topic-help').hidden=!check;
         $('practice-quota').hidden=check;
+        $('practice-difficulty').hidden=check;
         $('practice-order').hidden=check;
         $('quota-down').disabled=length<=1;
         $('adaptation-help').hidden=check;
@@ -592,8 +607,18 @@
         if(activeScreen==='lecture' && lectureReturn.settings) $('lecture-practice').disabled=!valid;
         $('lecture-open').hidden=!settingsLectureSelection(selected);
         renderImportedLectureAction();
-        const limited=selected.filter(topic=>topic.count<length);
-        const warning = !ids.length ? m('selectTopic') : !valid ? m('invalidQuota') : !check && limited.length ? m('limited',[limited.map(topic=>topic.title+': '+new Intl.NumberFormat(messages.htmlLanguage(language)).format(topic.count)).join('; ')]) : '';
+        let warning='';
+        if (!ids.length) warning=m('selectTopic');
+        else if (!validDifficulty) warning=m('invalidMaxDifficulty');
+        else if (!validQuota) warning=m('invalidQuota');
+        else if (!valid) warning=m('noCardsWithinDifficulty',[maxDifficulty]);
+        else if (!check) {
+            const limited=selected.filter(topic=>available.get(topic.id)<length);
+            if (limited.length) {
+                const format=new Intl.NumberFormat(messages.htmlLanguage(language));
+                warning=m('limited',[limited.map(topic=>topic.title+': '+format.format(available.get(topic.id))).join('; ')]);
+            }
+        }
         write($('settings-warning'),warning); $('settings-warning').hidden = !warning;
     }
 
@@ -894,7 +919,7 @@
     });
     $('settings').addEventListener('submit',event=>{
         event.preventDefault(); updateSettings(); if($('start').disabled) return;
-        session=check ? new CardReview(deck,selectedTopics()) : new Session(deck,{topicIds:selectedTopics(),perTopic:$('length').valueAsNumber,order:$('order').value,mode:'learning'});
+        session=check ? new CardReview(deck,selectedTopics()) : new Session(deck,{topicIds:selectedTopics(),perTopic:$('length').valueAsNumber,maxDifficulty:Number($('max-difficulty').value),order:$('order').value,mode:'learning'});
         renderQuestion();
         $('test').scrollIntoView({block:'start'});
     });

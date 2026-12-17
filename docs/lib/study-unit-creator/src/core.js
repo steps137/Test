@@ -219,18 +219,23 @@
     class Session {
         /** Construct and draw the first question.
          * @param {object} deck - Validated parseDocument result; caller must not mutate it.
-         * @param {object} settings - topicIds, positive integer perTopic (default 5),
-         * sequential/random order and learning/diagnostic mode. Legacy length is a total cap.
+         * @param {object} settings - topicIds, positive integer perTopic (default 5), maxDifficulty
+         * (integer 1–5, default 5), sequential/random order and learning/diagnostic mode.
+         * The difficulty limit applies to both the available cards and each topic's target.
+         * Legacy length is a total cap within the available pool.
          * @param {Function} random - Injectable random source for reproducible checks.
          * @throws {Error} When settings have no valid finite test.
          */
         constructor(deck, settings, random = Math.random) {
             const ids = new Set(settings.topicIds);
+            const maxDifficulty = settings.maxDifficulty === undefined ? 5 : settings.maxDifficulty;
+            if (!Number.isInteger(maxDifficulty) || maxDifficulty < 1 || maxDifficulty > 5) throw messages.error('error.core_43',[]);
             this.topics = deck.topics.filter(topic => ids.has(topic.id));
-            this.pool = deck.cards.filter(card => ids.has(card.topicId));
+            this.pool = deck.cards.filter(card => ids.has(card.topicId) && card.level <= maxDifficulty);
+            this.maxDifficulty = maxDifficulty;
             const perTopic = settings.perTopic === undefined ? (settings.length === undefined ? 5 : null) : settings.perTopic;
             const order = settings.order ?? 'sequential';
-            if (!this.topics.length || ids.size !== this.topics.length || !['learning','diagnostic'].includes(settings.mode) || !['sequential','random'].includes(order) || (settings.perTopic === null) || (perTopic !== null && (!Number.isSafeInteger(perTopic) || perTopic < 1)) || (settings.length !== undefined && (settings.perTopic !== undefined || !Number.isInteger(settings.length) || settings.length < 1 || settings.length > this.pool.length))) throw messages.error("error.core_43",[]);
+            if (!this.topics.length || ids.size !== this.topics.length || !this.pool.length || !['learning','diagnostic'].includes(settings.mode) || !['sequential','random'].includes(order) || (settings.perTopic === null) || (perTopic !== null && (!Number.isSafeInteger(perTopic) || perTopic < 1)) || (settings.length !== undefined && (settings.perTopic !== undefined || !Number.isInteger(settings.length) || settings.length < 1 || settings.length > this.pool.length))) throw messages.error("error.core_43",[]);
             this.quotas = Object.fromEntries(this.topics.map(topic => [topic.id,perTopic === null ? 0 : Math.min(perTopic,this.pool.filter(card => card.topicId === topic.id).length)]));
             // Legacy total-length callers retain balanced final quotas; new callers specify perTopic.
             if (perTopic === null) {
@@ -285,7 +290,7 @@
             const outcome = choice === null ? 'unknown' : choice === card.answer ? 'correct' : 'wrong';
             const hintUsed = this.current.hintUsed, independent = !hintUsed;
             if (independent && outcome === 'correct') {
-                state.level = Math.min(5,state.level + 1); state.streak = 0;
+                state.level = Math.min(this.maxDifficulty,state.level + 1); state.streak = 0;
             } else if (independent) { state.level = Math.max(1,state.level - 1); state.streak = 0; }
             const record = {card,choice,outcome,before,after:state.level,hintUsed,independent};
             this.records.push(record); this.current.answered = true;

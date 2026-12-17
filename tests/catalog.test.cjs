@@ -262,7 +262,7 @@ test('authoring translation examples preserve the catalogue values',()=>{
 test('review-language group is outside all practice-only hidden fields',()=>{
  const shell=fs.readFileSync(path.join(root,'src/shell.html'),'utf8');
  assert.doesNotMatch(shell,/name="mode"/);
- for(const id of ['practice-quota','practice-order']) {
+ for(const id of ['practice-quota','practice-difficulty','practice-order']) {
   const block=shell.match(new RegExp('<(fieldset|div|label) id="'+id+'"[\\s\\S]*?</\\1>'))?.[0];assert.ok(block,id);assert.ok(!block.includes('test-language-options'),id);
  }
 });
@@ -326,6 +326,25 @@ test('confirmation cross cancels replacement and quota tooltip remains associate
  n.get('catalog-list').children[0].dispatch('click');await settle();n.get('length').value=1;n.get('settings').dispatch('change');
  assert.match(n.get('length-hint').textContent,/Всего запланировано: 2/);n.get('settings').dispatch('submit');const before=JSON.stringify(ui.sessions[0]);
  await loadFile(n,theoryFixture());assert.equal(n.get('confirm-dialog').open,true);n.get('confirm-close').dispatch('click');await settle();assert.equal(JSON.stringify(ui.sessions[0]),before);assert.equal(n.get('confirm-dialog').open,false);
+});
+
+test('the practice difficulty menu updates the planned quota and blocks a bank with no eligible cards',async()=>{
+ const ui=uiHarness(catalogFixtures()),n=ui.nodes;
+ const source=require('./fixture-v6.cjs').practice().replace('## triangle-angles | 1','## triangle-angles | 4');
+ await loadFile(n,source,'cap-ru.md');
+ const maximum=n.get('max-difficulty');
+ assert.equal(maximum.value,'5');
+ assert.match(n.get('length-hint').textContent,/Вопросов на подтему.*Всего запланировано: 2/);
+ maximum.value='1';n.get('settings').dispatch('change');
+ assert.equal(n.get('start').disabled,true);
+ assert.match(n.get('settings-warning').textContent,/до 1 включительно/);
+ n.get('settings').dispatch('submit');assert.equal(ui.sessions.length,0);
+ maximum.value='3';n.get('settings').dispatch('change');
+ assert.equal(n.get('start').disabled,false);
+ assert.match(n.get('length-hint').textContent,/Всего запланировано: 1/);
+ n.get('settings').dispatch('submit');
+ assert.equal(ui.sessions[0].length,1);
+ assert.equal(ui.sessions[0].current.card.level,2);
 });
 
 test('UI language changes preserve Session, focus, scrolling and open materials',async()=>{
