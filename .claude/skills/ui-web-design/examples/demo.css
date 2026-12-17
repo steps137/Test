@@ -1,0 +1,13 @@
+/* Workshop composition only; component geometry belongs to the pinned runtime. */
+.workshop { max-width: 1440px; margin-inline: auto; }
+.draft-note { border-left: 2px solid var(--accent); padding-left: var(--space-2); font-size: var(--type-aux); color: var(--muted); }
+.control-comparison { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto auto auto; align-items: end; gap: var(--space-2); }
+.control-comparison > * { min-width: 0; }
+.panel-body > p + p { margin-top: var(--space-2); }
+progress { max-width: 100%; accent-color: var(--accent); }
+@media (max-width: 1050px) {
+  .control-comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 400px) {
+  .control-comparison { grid-template-columns: minmax(0, 1fr); }
+}

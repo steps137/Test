@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent-lifecycle-1.1",
+  "type": "object",
+  "required": [
+    "schema",
+    "task",
+    "event",
+    "timestamp"
+  ],
+  "properties": {
+    "cumulative_input_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "role": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "max_workers": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "usage_checkpoint": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "raw_trace_investigation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "root_session_control": {
+      "enum": [
+        "available",
+        "unavailable",
+        "unknown"
+      ]
+    },
+    "evidence_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "current_input_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "fork_turns_requested": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "project_context": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "parent_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "block": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "runtime_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "collector_run_count": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "max_concurrency": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "scope": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_call_count": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "requested_approval_policy": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "spawn_authority": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "requested_sandbox_mode": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "mode": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "session_history_state": {
+      "enum": [
+        "fresh",
+        "continuing",
+        "unknown"
+      ]
+    },
+    "revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "schema": {
+      "const": "agent-lifecycle-1.1"
+    },
+    "task": {
+      "type": "string"
+    },
+    "event": {
+      "enum": [
+        "budget_trigger",
+        "checkpoint",
+        "close_observed",
+        "close_requested",
+        "completed",
+        "interrupt",
+        "product_work_end",
+        "reporting_end",
+        "runtime_incident",
+        "spawn",
+        "spawn_blocked",
+        "task_start",
+        "turn_start"
+      ]
+    },
+    "timestamp": {
+      "type": "string"
+    },
+    "reporter": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 1000
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event": {
+            "const": "task_start"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "session_history_state",
+          "root_session_control"
+        ]
+      }
+    }
+  ]
+}

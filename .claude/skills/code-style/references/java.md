@@ -1,0 +1,3 @@
+# Java source documentation
+
+Use Javadoc for public/significant classes/interfaces/functions, @param for non-obvious semantics, @return for meaningful non-void values and @throws for caller-relevant checked/unchecked failures. Use package-info.java only when package-level contract helps. Document nullability/sentinels, ownership and who closes resources, mutation/side effects, synchronization/concurrency and lifetime constraints where material. Verify comments against actual implementation/tests, not tag counts; do not create boilerplate for trivial accessors unless required by project convention.

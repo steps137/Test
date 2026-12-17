@@ -1,0 +1,18 @@
+{
+  "catalogCount": 8,
+  "cardCount": 573,
+  "otherCatalogRecordsUnchanged": 7,
+  "reproducible": true,
+  "files": [
+    {
+      "path": "app/tests/machine-learning-ru.md",
+      "bytes": 584236,
+      "sha256": "0aa760cf1d77b35efce0992956507d735e066e8471548523096b1b25e19d0020"
+    },
+    {
+      "path": "app/flashcards.html",
+      "bytes": 3315020,
+      "sha256": "ca862c9555764fa869c7d445ca9c0ecfed6108b1c0340e6228592a5df55cb4fe"
+    }
+  ]
+}

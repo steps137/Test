@@ -2,7 +2,7 @@
   "schema_version": 1,
   "catalog": {
     "id": "flashcards",
-    "revision": "task-012-katex-quantum",
+    "revision": "task-041-mechanics-lecture-pilot",
     "completeness": "partial"
   },
   "modules": [
@@ -36,6 +36,14 @@
     },
     {
       "id": "messages",
+      "card": "docs/architecture/modules/flashcards.md"
+    },
+    {
+      "id": "lecture-format",
+      "card": "docs/architecture/modules/flashcards.md"
+    },
+    {
+      "id": "lecture-player",
       "card": "docs/architecture/modules/flashcards.md"
     }
   ],
@@ -444,6 +452,18 @@
           "Нативная приёмка отделяется от исходных проверок"
         ]
       }
+    },
+    {
+      "id": "lecture-source",
+      "kind": "module",
+      "summary": "Разбор lecture-v1/v2 и проверка SVG, формул, состава шагов и временных меток",
+      "owner": "lecture-format",
+      "related": ["lecture-player", "ui"],
+      "contracts": ["docs/lib/card-bank/references/lecture-format.md"],
+      "evidence_revision": "task-041-mechanics-lecture-pilot",
+      "freshness": "CURRENT",
+      "aliases": ["лекция", "lecture-v1", "lecture-v2"],
+      "categories": ["cards"]
     },
     {
       "id": "interface-localization",

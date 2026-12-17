@@ -1,0 +1,56 @@
+{
+  "ru": {
+    "changed": [
+      "sym-point-image",
+      "sym-on-axis",
+      "sym-half-shape",
+      "sym-grid-match",
+      "sym-pair-test",
+      "sym-segment-cross",
+      "sym-side-square",
+      "sym-circle-axes",
+      "sym-rectangle-turn",
+      "sym-missing-petal",
+      "sym-letter-turn",
+      "sym-turn-off-center",
+      "sym-turn-minimum",
+      "sym-turn-unknown",
+      "sym-two-centers",
+      "sym-minimum-add",
+      "sym-both",
+      "sym-letter-axis",
+      "sym-shape-axes",
+      "sym-complete-outline"
+    ],
+    "cards": 49,
+    "figures": 77,
+    "sha256": "25b51459be649b40233630f9de60a3344fa823475739398c636c913a8077e3e8"
+  },
+  "ua": {
+    "changed": [
+      "sym-point-image",
+      "sym-on-axis",
+      "sym-half-shape",
+      "sym-grid-match",
+      "sym-pair-test",
+      "sym-segment-cross",
+      "sym-side-square",
+      "sym-circle-axes",
+      "sym-rectangle-turn",
+      "sym-missing-petal",
+      "sym-letter-turn",
+      "sym-turn-off-center",
+      "sym-turn-minimum",
+      "sym-turn-unknown",
+      "sym-two-centers",
+      "sym-minimum-add",
+      "sym-both",
+      "sym-letter-axis",
+      "sym-shape-axes",
+      "sym-complete-outline"
+    ],
+    "cards": 49,
+    "figures": 77,
+    "sha256": "7b2ccabdfa6f97af1997726eb4549a19e31dc99e17cb63cb23aff13b95400108"
+  }
+}

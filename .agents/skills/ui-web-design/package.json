@@ -1,0 +1,10 @@
+{
+  "name": "ui-web-design-candidate",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node verify.mjs",
+    "start": "node serve.mjs"
+  }
+}

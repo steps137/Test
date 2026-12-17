@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 2,
+  "kind": "skill",
+  "candidateVersion": "0.1.1",
+  "applicationVersion": "0.3.0",
+  "common": {
+    "projectPinned": "5.5.1",
+    "runtimeObserved": "UNKNOWN"
+  },
+  "status": "DRAFT_NOT_BROWSER_VERIFIED",
+  "sourceTask": "TASK_003",
+  "manifestSelfExcluded": true,
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "72f6682e2db4f4f6a9785962cd27975fa25edceeea07f4eeac865e72aa2aa377",
+      "bytes": 2708,
+      "source": "TASK_003 authored delivery 0.1.1"
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "4da93caf26e141ebfadcd95dfbde7bd43d26fbcbcdf0fe287a2a93939ee2d5c8",
+      "bytes": 2400,
+      "source": "TASK_003 authored delivery 0.1.1"
+    },
+    {
+      "path": "acceptance.md",
+      "sha256": "b654380551da856f4a4a70963db8bae95041997f05b39d180b5058f10b4bb6cb",
+      "bytes": 2476,
+      "source": "TASK_003 authored delivery 0.1.1"
+    },
+    {
+      "path": "assets/fonts/OFL.txt",
+      "sha256": "fa82008914f181b6fa1245cd344f65a8ece954a87280e65da87058689da017f3",
+      "bytes": 4298,
+      "source": "app/assets/OFL.txt"
+    },
+    {
+      "path": "assets/fonts/fonts.css",
+      "sha256": "cfc4134b7de8af0de83faaaf86e1943000ffc01e9a5f1315e175369a3a009604",
+      "bytes": 630,
+      "source": "app/assets/fonts.css"
+    },
+    {
+      "path": "assets/fonts/nunito-400.woff2",
+      "sha256": "0e639879a8ccb9b166ea7b11e9b71f2632ed99521c0292c0c8332007fca003b1",
+      "bytes": 59124,
+      "source": "app/assets/nunito-400.woff2"
+    },
+    {
+      "path": "assets/fonts/nunito-600.woff2",
+      "sha256": "30cb3fcf22c8b56778127fddac93e2f12607f16e11c9f636dd15c3d8467f8dc6",
+      "bytes": 60740,
+      "source": "app/assets/nunito-600.woff2"
+    },
+    {
+      "path": "assets/fonts/nunito-700.woff2",
+      "sha256": "88ba663cecf72e9443f4e83d9b1db0d01569339bf4a94551df12cea827484e8b",
+      "bytes": 59700,
+      "source": "app/assets/nunito-700.woff2"
+    },
+    {
+      "path": "assets/fonts/nunito-800.woff2",
+      "sha256": "fc17bafc7bbc4550e4147b8ff7ddde0260d2b06869cbed1aceba3cbfbfd3d1f4",
+      "bytes": 63064,
+      "source": "app/assets/nunito-800.woff2"
+    },
+    {
+      "path": "assets/icons.js",
+      "sha256": "a067cc4fac9e9daacc479e53f2aa12886272cdc3c8ed4121fe4a6d88a2a0b5af",
+      "bytes": 1926,
+      "source": "app/icons.js"
+    },
+    {
+      "path": "assets/layout.css",
+      "sha256": "79dfdbe596a4e25d2a0618568ab81a18e1882ea9fb36ba2e042672615695cc0d",
+      "bytes": 40383,
+      "source": "app/layout.css"
+    },
+    {
+      "path": "assets/preferences.js",
+      "sha256": "79f40c0ddd5bd2c59a9797b2108edbf4df862df45ee8370be156a452293d84d0",
+      "bytes": 2675,
+      "source": "app/preferences.js"
+    },
+    {
+      "path": "assets/splitters.js",
+      "sha256": "039f6d0f83c814e2fa746ea6799e390a6fd7ca098f0f5b57e3306cd0a801fe83",
+      "bytes": 7493,
+      "source": "app/splitters.js"
+    },
+    {
+      "path": "assets/themes.css",
+      "sha256": "a598ce62276708cb771e7d702691644cb3b554f40f5995ef33bbb9491cc71833",
+      "bytes": 8594,
+      "source": "app/themes.css"
+    },
+    {
+      "path": "examples/demo.css",
+      "sha256": "e2103579ffefca9b371ad9a230a9c574a76c5025341550a92b3fa1199c0820ef",
+      "bytes": 774,
+      "source": "TASK_003 authored delivery 0.1.1"
+    },
+    {
+      "path": "examples/demo.js",
+      "sha256": "0a9a0ae7dfbc3a9cb6b65aa44ea66efefe2091d06481254ff61e1d9b43dc2d6b",
+      "bytes": 4360,
+      "source": "TASK_003 authored delivery 0.1.1"
+    },
+    {
+      "path": "examples/index.html",
+      "sha256": "8e1edb4575bf154e2684fa8586e0ca22c03d4b3df6ab3b6b24c9f24ea81f378b",
+      "bytes": 11425,
+      "source": "TASK_003 authored delivery 0.1.1"
+    },
+    {
+      "path": "examples/pairs.css",
+      "sha256": "1c925311ca568bf229e9e76b118387d46fd8a4232c3caa393be724b56dc98dc2",
+      "bytes": 2283,
+      "source": "TASK_003 authored delivery 0.1.1"
+    },
+    {
+      "path": "examples/pairs.html",
+      "sha256": "6b3ef4374e3095bbe98e6c4d6b5cf0a13df2948aea1fe8fb6b9e06cd07e6a280",
+      "bytes": 7281,
+      "source": "TASK_003 authored delivery 0.1.1"
+    },
+    {
+      "path": "licenses/OFL.txt",
+      "sha256": "fa82008914f181b6fa1245cd344f65a8ece954a87280e65da87058689da017f3",
+      "bytes": 4298,
+      "source": "app/assets/OFL.txt"
+    },
+    {
+      "path": "licenses/PROVENANCE.md",
+      "sha256": "9fb697b75dc793dc036a4c7ee396b21e047c6c9fce1018f86110a0e0ddeafac2",
+      "bytes": 2366,
+      "source": "TASK_003 authored delivery 0.1.1"
+    },
+    {
+      "path": "package.json",
+      "sha256": "48674099b24dffdb0f5594e5e4dbf7927460260480cdb4e53b4e2bd5c3efa6db",
+      "bytes": 182,
+      "source": "TASK_003 authored delivery 0.1.1"
+    },
+    {
+      "path": "references/browser-checks.md",
+      "sha256": "ecf9ad56e7c7c39a829c3fe8ab487044509a56ea7dd6f9a8e6ebfb00fd044265",
+      "bytes": 3420,
+      "source": "TASK_003 authored delivery 0.1.1"
+    },
+    {
+      "path": "references/components.md",
+      "sha256": "6b03a6a67d01393dfb7b7eda1505880a1e23a081808ef985cf886f34395dfed5",
+      "bytes": 7892,
+      "source": "TASK_003 authored delivery 0.1.1"
+    },
+    {
+      "path": "references/control-pairs.md",
+      "sha256": "c5a49881e70344be7edf8678b43d11ed417a84e07145b4370ea5526cd0290a0d",
+      "bytes": 2343,
+      "source": "TASK_003 authored delivery 0.1.1"
+    },
+    {
+      "path": "serve.mjs",
+      "sha256": "c5380066bcca239af53497499fd16d52a39feb12a9631afd418cfa3603863709",
+      "bytes": 1965,
+      "source": "TASK_003 authored delivery 0.1.1"
+    },
+    {
+      "path": "verify.mjs",
+      "sha256": "7315241dfbb0e2bdbaaf65528ab335e05fec77e62559369ae80cbf926f74d113",
+      "bytes": 17948,
+      "source": "TASK_003 authored delivery 0.1.1"
+    }
+  ]
+}

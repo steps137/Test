@@ -10,7 +10,7 @@ education_level: "Начальная школа"
 ### Skill
 reflection-axis | Проверять совпадение фигуры при сгибании относительно предложенной прямой
 ### Question
-На рисунке прямоугольник шире, чем выше. Через середины его верхней и нижней сторон проведена прямая. Если согнуть бумагу по этой прямой, совпадут ли две половины прямоугольника целиком?
+Через середины верхней и нижней сторон прямоугольника проведена прямая. Если согнуть бумагу по этой прямой, совпадут ли две половины прямоугольника?
 ### Options
 a | Да, обе половины совпадут целиком
 b | Нет, такой сгиб совмещает половины только у квадрата
@@ -31,24 +31,24 @@ b | Равенство соседних сторон не требуется: с
 ### Skill
 reflected-point | Определять положение точки при отражении относительно прямой
 ### Question
-На клетчатом рисунке точка A находится на две клетки левее вертикального зеркала и на одну клетку выше точки O. Где окажется её отражение?
+Где окажется отражение точки A относительно вертикальной прямой на рисунке?
 ### Options
-a | На две клетки правее зеркала и на одну ниже O
-b | На одну клетку правее зеркала и на две выше O
-c | На две клетки правее зеркала и на одну выше O
-d | На две клетки левее зеркала и на одну выше O
+a | На две клетки правее прямой и на одну ниже O
+b | На одну клетку правее прямой и на две выше O
+c | На две клетки правее прямой и на одну выше O
+d | На две клетки левее прямой и на одну выше O
 ### Answer
 c
 ### Hint
-Отдельно проверьте, какое расстояние зеркало сохраняет и в какую сторону меняет положение.
+Отдельно проверьте, как меняются сторона и расстояние до красной прямой.
 ### Theory
 mirror
 ### Explanation
-Отражение переносит A на другую сторону на две клетки, не меняя высоты. Оно будет на две клетки правее зеркала и на одну клетку выше O.
+Отражение переносит A на другую сторону на две клетки, не меняя высоты. Оно будет на две клетки правее прямой и на одну клетку выше O.
 ### Errors
-a | Вертикальное зеркало не меняет верх на низ.
+a | При отражении относительно вертикальной прямой высота точки сохраняется.
 b | Расстояния по горизонтали и вертикали не переставляются.
-d | Это исходная точка, она ещё не перенесена через зеркало.
+d | Это исходная точка, она ещё не перенесена на другую сторону прямой.
 ### Figures
 [{"id":"point-q","target":"question","description":"Клетчатый лист: A на две клетки левее вертикальной линии и одну выше O.","shapes":[{"id":"v0","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,20],"to":[20,80]},{"id":"v1","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[30,20],"to":[30,80]},{"id":"v2","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[40,20],"to":[40,80]},{"id":"v3","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[50,20],"to":[50,80]},{"id":"v4","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[60,20],"to":[60,80]},{"id":"v5","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[70,20],"to":[70,80]},{"id":"v6","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[80,20],"to":[80,80]},{"id":"h0","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,20],"to":[80,20]},{"id":"h1","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,30],"to":[80,30]},{"id":"h2","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,40],"to":[80,40]},{"id":"h3","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,50],"to":[80,50]},{"id":"h4","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,60],"to":[80,60]},{"id":"h5","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,70],"to":[80,70]},{"id":"h6","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,80],"to":[80,80]},{"id":"axis","type":"line","color":"red","dashed":true,"strokeWidth":2.5,"from":[50,15],"to":[50,85]},{"id":"a","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[30,60]},{"id":"o","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,50]},{"id":"an","type":"label","color":"ink","at":[26,66],"text":"A"},{"id":"on","type":"label","color":"ink","at":[55,44],"text":"O"}]},{"id":"point-e","target":"explanation","description":"Исходная точка A и её отражение A′ на той же высоте по разные стороны вертикальной оси.","shapes":[{"id":"axis","type":"line","color":"red","dashed":true,"strokeWidth":2.5,"from":[50,15],"to":[50,85]},{"id":"a","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[30,60]},{"id":"ar","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[70,60]},{"id":"pair","type":"line","color":"muted","dashed":true,"strokeWidth":1,"from":[30,60],"to":[70,60]},{"id":"o","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,50]},{"id":"an","type":"label","color":"ink","at":[25,68],"text":"A"},{"id":"arn","type":"label","color":"ink","at":[75,68],"text":"A′"},{"id":"on","type":"label","color":"ink","at":[55,44],"text":"O"}]}]
 
@@ -56,14 +56,14 @@ d | Это исходная точка, она ещё не перенесена 
 ### Skill
 reflected-point | Определять положение точки при отражении относительно прямой
 ### Question
-Точка нарисована точно на прямой сгиба. Что произойдёт с её местом при отражении относительно этой прямой?
+Точка находится на прямой. Куда переместится точка при отражении относительно этой прямой?
 ### Options
 a | Перейдёт на другую сторону прямой.
 b | Останется на том же месте.
 ### Answer
 b
 ### Hint
-—
+Сравни расстояние от этой точки до прямой с расстоянием от точки, лежащей сбоку.
 ### Theory
 mirror
 ### Explanation
@@ -71,18 +71,18 @@ mirror
 ### Errors
 a | Точка на прямой имеет нулевое расстояние до неё, поэтому другой точки по ту сторону для неё не требуется.
 ### Figures
-[{"id":"view","target":"question","description":"Точка A лежит на пунктирной линии l.","shapes":[{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"mirror-name","type":"label","at":[56,92],"text":"l"},{"id":"a","type":"point","at":[50,52]},{"id":"a-name","type":"label","at":[61,52],"text":"A"}]}]
+[{"id":"view","target":"question","description":"Точка на красной пунктирной прямой.","shapes":[{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"a","type":"point","at":[50,52]}]}]
 
 ## sym-half-shape | 2
 ### Skill
 reflected-pattern | Восстанавливать клеточный узор при отражении относительно прямой
 ### Question
-Слева от вертикальной линии нарисована половина клеточного узора: в верхнем ряду закрашены две ближайшие к линии клетки, в нижнем — одна ближайшая. Справа пока пусто. Как достроить узор симметрично?
+Чем дополнить узор справа, чтобы красная прямая стала его осью симметрии?
 ### Options
-a | Справа закрасить одну клетку сверху и две снизу
-b | Справа закрасить только две клетки сверху
-c | Справа закрасить две клетки сверху и одну снизу, оставив у линии пустой столбец
-d | Справа закрасить две ближайшие клетки сверху и одну ближайшую снизу
+a | Рисунок 1
+b | Рисунок 2
+c | Рисунок 3
+d | Рисунок 4
 ### Answer
 d
 ### Hint
@@ -96,7 +96,7 @@ a | Верх и низ при таком отражении не меняютс�
 b | Нижняя исходная клетка останется без пары.
 c | Пары должны начинаться у линии, как и исходные клетки.
 ### Figures
-[{"id":"view","target":"question","description":"Два ряда клеток и вертикальная линия: слева сверху закрашены две клетки у линии, снизу одна; справа пусто.","shapes":[{"id":"gx-20","type":"line","from":[20,20],"to":[20,80],"color":"muted","strokeWidth":1},{"id":"gy-20","type":"line","from":[20,20],"to":[80,20],"color":"muted","strokeWidth":1},{"id":"gx-35","type":"line","from":[35,20],"to":[35,80],"color":"muted","strokeWidth":1},{"id":"gy-35","type":"line","from":[20,35],"to":[80,35],"color":"muted","strokeWidth":1},{"id":"gx-50","type":"line","from":[50,20],"to":[50,80],"color":"muted","strokeWidth":1},{"id":"gy-50","type":"line","from":[20,50],"to":[80,50],"color":"muted","strokeWidth":1},{"id":"gx-65","type":"line","from":[65,20],"to":[65,80],"color":"muted","strokeWidth":1},{"id":"gy-65","type":"line","from":[20,65],"to":[80,65],"color":"muted","strokeWidth":1},{"id":"gx-80","type":"line","from":[80,20],"to":[80,80],"color":"muted","strokeWidth":1},{"id":"gy-80","type":"line","from":[20,80],"to":[80,80],"color":"muted","strokeWidth":1},{"id":"l","type":"line","from":[50,15],"to":[50,85],"dashed":true,"strokeWidth":2.5,"color":"red"},{"id":"u1","type":"polygon","points":[[35,50],[50,50],[50,65],[35,65]],"fill":"blue","color":"blue"},{"id":"u2","type":"polygon","points":[[20,50],[35,50],[35,65],[20,65]],"fill":"blue","color":"blue"},{"id":"l1","type":"polygon","points":[[35,35],[50,35],[50,50],[35,50]],"fill":"blue","color":"blue"}]},{"id":"result","target":"explanation","description":"Обе половины достроенного узора относительно вертикальной линии.","shapes":[{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"mirror-name","type":"label","at":[56,92],"text":"l"},{"id":"u1","type":"polygon","points":[[35,50],[50,50],[50,65],[35,65]],"fill":"blue","color":"blue"},{"id":"u2","type":"polygon","points":[[20,50],[35,50],[35,65],[20,65]],"fill":"blue","color":"blue"},{"id":"l1","type":"polygon","points":[[35,35],[50,35],[50,50],[35,50]],"fill":"blue","color":"blue"},{"id":"u1r","type":"reflect","source":"u1","axis":[[50,0],[50,100]]},{"id":"u2r","type":"reflect","source":"u2","axis":[[50,0],[50,100]]},{"id":"l1r","type":"reflect","source":"l1","axis":[[50,0],[50,100]]}]}]
+[{"id":"view","target":"question","description":"Два ряда клеток и вертикальная линия: слева сверху закрашены две клетки у линии, снизу одна; справа пусто.","shapes":[{"id":"gx-5","type":"line","from":[5,35],"to":[5,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-20","type":"line","from":[20,35],"to":[20,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-35","type":"line","from":[35,35],"to":[35,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-50","type":"line","from":[50,35],"to":[50,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-65","type":"line","from":[65,35],"to":[65,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-80","type":"line","from":[80,35],"to":[80,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-95","type":"line","from":[95,35],"to":[95,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-35","type":"line","from":[5,35],"to":[95,35],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-50","type":"line","from":[5,50],"to":[95,50],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-65","type":"line","from":[5,65],"to":[95,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"u1","type":"polygon","points":[[35,50],[50,50],[50,65],[35,65]],"fill":"blue","color":"blue"},{"id":"u2","type":"polygon","points":[[20,50],[35,50],[35,65],[20,65]],"fill":"blue","color":"blue"},{"id":"l1","type":"polygon","points":[[35,35],[50,35],[50,50],[35,50]],"fill":"blue","color":"blue"},{"id":"l","type":"line","from":[50,29],"to":[50,71],"color":"red","strokeWidth":2.5,"dashed":true}]},{"id":"choice-a","target":"option:a","description":"Справа от линии ближайшая клетка закрашена сверху, две ближайшие — снизу.","shapes":[{"id":"gx-50","type":"line","from":[50,35],"to":[50,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-65","type":"line","from":[65,35],"to":[65,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-80","type":"line","from":[80,35],"to":[80,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-95","type":"line","from":[95,35],"to":[95,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-35","type":"line","from":[50,35],"to":[95,35],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-50","type":"line","from":[50,50],"to":[95,50],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-65","type":"line","from":[50,65],"to":[95,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"c0","type":"polygon","points":[[50,50],[65,50],[65,65],[50,65]],"color":"blue","strokeWidth":1,"fill":"blue"},{"id":"c1","type":"polygon","points":[[50,35],[65,35],[65,50],[50,50]],"color":"blue","strokeWidth":1,"fill":"blue"},{"id":"c2","type":"polygon","points":[[65,35],[80,35],[80,50],[65,50]],"color":"blue","strokeWidth":1,"fill":"blue"},{"id":"m","type":"line","from":[50,29],"to":[50,71],"color":"red","strokeWidth":2.5,"dashed":true}]},{"id":"choice-b","target":"option:b","description":"Справа от линии закрашены только две ближайшие верхние клетки.","shapes":[{"id":"gx-50","type":"line","from":[50,35],"to":[50,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-65","type":"line","from":[65,35],"to":[65,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-80","type":"line","from":[80,35],"to":[80,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-95","type":"line","from":[95,35],"to":[95,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-35","type":"line","from":[50,35],"to":[95,35],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-50","type":"line","from":[50,50],"to":[95,50],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-65","type":"line","from":[50,65],"to":[95,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"c0","type":"polygon","points":[[50,50],[65,50],[65,65],[50,65]],"color":"blue","strokeWidth":1,"fill":"blue"},{"id":"c1","type":"polygon","points":[[65,50],[80,50],[80,65],[65,65]],"color":"blue","strokeWidth":1,"fill":"blue"},{"id":"m","type":"line","from":[50,29],"to":[50,71],"color":"red","strokeWidth":2.5,"dashed":true}]},{"id":"choice-c","target":"option:c","description":"Справа от линии первый столбец пустой. Во втором закрашены обе клетки, в третьем — верхняя.","shapes":[{"id":"gx-50","type":"line","from":[50,35],"to":[50,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-65","type":"line","from":[65,35],"to":[65,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-80","type":"line","from":[80,35],"to":[80,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-95","type":"line","from":[95,35],"to":[95,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-35","type":"line","from":[50,35],"to":[95,35],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-50","type":"line","from":[50,50],"to":[95,50],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-65","type":"line","from":[50,65],"to":[95,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"c0","type":"polygon","points":[[65,50],[80,50],[80,65],[65,65]],"color":"blue","strokeWidth":1,"fill":"blue"},{"id":"c1","type":"polygon","points":[[80,50],[95,50],[95,65],[80,65]],"color":"blue","strokeWidth":1,"fill":"blue"},{"id":"c2","type":"polygon","points":[[65,35],[80,35],[80,50],[65,50]],"color":"blue","strokeWidth":1,"fill":"blue"},{"id":"m","type":"line","from":[50,29],"to":[50,71],"color":"red","strokeWidth":2.5,"dashed":true}]},{"id":"choice-d","target":"option:d","description":"Справа от линии закрашены две ближайшие верхние клетки и ближайшая нижняя.","shapes":[{"id":"gx-50","type":"line","from":[50,35],"to":[50,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-65","type":"line","from":[65,35],"to":[65,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-80","type":"line","from":[80,35],"to":[80,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-95","type":"line","from":[95,35],"to":[95,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-35","type":"line","from":[50,35],"to":[95,35],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-50","type":"line","from":[50,50],"to":[95,50],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-65","type":"line","from":[50,65],"to":[95,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"c0","type":"polygon","points":[[50,50],[65,50],[65,65],[50,65]],"color":"blue","strokeWidth":1,"fill":"blue"},{"id":"c1","type":"polygon","points":[[65,50],[80,50],[80,65],[65,65]],"color":"blue","strokeWidth":1,"fill":"blue"},{"id":"c2","type":"polygon","points":[[50,35],[65,35],[65,50],[50,50]],"color":"blue","strokeWidth":1,"fill":"blue"},{"id":"m","type":"line","from":[50,29],"to":[50,71],"color":"red","strokeWidth":2.5,"dashed":true}]},{"id":"result","target":"explanation","description":"Обе половины достроенного узора относительно вертикальной линии.","shapes":[{"id":"gx-5","type":"line","from":[5,35],"to":[5,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-20","type":"line","from":[20,35],"to":[20,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-35","type":"line","from":[35,35],"to":[35,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-50","type":"line","from":[50,35],"to":[50,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-65","type":"line","from":[65,35],"to":[65,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-80","type":"line","from":[80,35],"to":[80,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-95","type":"line","from":[95,35],"to":[95,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-35","type":"line","from":[5,35],"to":[95,35],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-50","type":"line","from":[5,50],"to":[95,50],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-65","type":"line","from":[5,65],"to":[95,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"u1","type":"polygon","points":[[35,50],[50,50],[50,65],[35,65]],"fill":"blue","color":"blue"},{"id":"u2","type":"polygon","points":[[20,50],[35,50],[35,65],[20,65]],"fill":"blue","color":"blue"},{"id":"l1","type":"polygon","points":[[35,35],[50,35],[50,50],[35,50]],"fill":"blue","color":"blue"},{"id":"u1r","type":"reflect","source":"u1","axis":[[50,0],[50,100]]},{"id":"u2r","type":"reflect","source":"u2","axis":[[50,0],[50,100]]},{"id":"l1r","type":"reflect","source":"l1","axis":[[50,0],[50,100]]},{"id":"mirror","type":"line","from":[50,29],"to":[50,71],"color":"red","strokeWidth":2.5,"dashed":true}]}]
 
 ## sym-axis-count | 2
 ### Skill
@@ -127,12 +127,12 @@ d | Сгибы через середины противоположных сто
 ### Skill
 reflection-axis | Проверять совпадение фигуры при сгибании относительно предложенной прямой
 ### Question
-На рисунке у прямоугольника ширина 6 клеток, высота 3 клетки. Пунктир соединяет два противоположных угла. Лена считает пунктир осью симметрии. Как проверить её вывод?
+На рисунке прямоугольник шириной 6 клеток и высотой 3 клетки. Лена считает, что пунктирная диагональ — ось симметрии. Права ли Лена? Как это проверить?
 ### Options
-a | Согнуть по пунктиру: соседние стороны разной длины не совпадут
-b | Признать осью любую линию через два угла
-c | Сосчитать четыре угла: этого достаточно для оси
-d | Проверить только неподвижность точек на пунктире
+a | Нет. При сгибе по пунктиру сторона в 6 клеток не совпадёт со стороной в 3 клетки.
+b | Да. Диагональ делит прямоугольник на две части одинаковой площади.
+c | Да. Две части совмещаются при повороте на половину оборота.
+d | Нет. Концы диагонали остаются на месте при сгибе по ней.
 ### Answer
 a
 ### Hint
@@ -142,17 +142,17 @@ mirror
 ### Explanation
 Диагональ разделяет прямоугольник на равные треугольники, но отражение по диагонали пыталось бы совместить сторону 6 со стороной 3. Они не совпадут. Пунктир не является осью симметрии.
 ### Errors
-b | Диагональ не любой фигуры является осью.
-c | Количество углов само по себе не проверяет совмещение.
-d | Любое отражение оставляет свою ось неподвижной; это не проверка всей фигуры.
+b | У двух частей равные площади. Чтобы диагональ была осью симметрии, части должны совпасть при сгибе по ней.
+c | Половина оборота совмещает треугольники. Для проверки оси нужен сгиб по диагонали.
+d | Концы диагонали лежат на линии сгиба и потому остаются на месте. По ним одним нельзя определить, совпадёт ли весь прямоугольник.
 ### Figures
-[{"id":"diagonal","target":"question","description":"Прямоугольник со сторонами 6 и 3 клетки; пунктир идёт по диагонали.","shapes":[{"id":"rect","type":"polygon","color":"ink","dashed":false,"strokeWidth":2.5,"fill":"none","points":[[15,30],[85,30],[85,65],[15,65]]},{"id":"diagonal","type":"line","color":"red","dashed":true,"strokeWidth":2.5,"from":[15,30],"to":[85,65]},{"id":"width","type":"label","color":"ink","at":[50,22],"text":"6"},{"id":"height","type":"label","color":"ink","at":[8,47],"text":"3"}]}]
+[{"id":"diagonal","target":"question","description":"Прямоугольник на сетке, 6 клеток в ширину и 3 в высоту. Красный пунктир соединяет нижний левый и верхний правый углы.","shapes":[{"id":"gx-10","type":"line","from":[10,25],"to":[10,75],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-20","type":"line","from":[20,25],"to":[20,75],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-30","type":"line","from":[30,25],"to":[30,75],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-40","type":"line","from":[40,25],"to":[40,75],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-50","type":"line","from":[50,25],"to":[50,75],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-60","type":"line","from":[60,25],"to":[60,75],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-70","type":"line","from":[70,25],"to":[70,75],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-80","type":"line","from":[80,25],"to":[80,75],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-90","type":"line","from":[90,25],"to":[90,75],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-25","type":"line","from":[10,25],"to":[90,25],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-35","type":"line","from":[10,35],"to":[90,35],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-45","type":"line","from":[10,45],"to":[90,45],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-55","type":"line","from":[10,55],"to":[90,55],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-65","type":"line","from":[10,65],"to":[90,65],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-75","type":"line","from":[10,75],"to":[90,75],"color":"muted","strokeWidth":1,"dashed":false},{"id":"rect","type":"polygon","points":[[20,35],[80,35],[80,65],[20,65]],"color":"ink","strokeWidth":2.5,"fill":"none"},{"id":"diagonal","type":"line","from":[20,35],"to":[80,65],"color":"red","strokeWidth":2.5,"dashed":true}]}]
 
 ## sym-grid-match | 2
 ### Skill
 reflected-pattern | Восстанавливать клеточный узор при отражении относительно прямой
 ### Question
-Слева от вертикального зеркала стоят три одинаковые клетки: две одна над другой, а третья примыкает слева к нижней. Как расположена отражённая фигура справа?
+Слева от вертикальной прямой стоят три одинаковые клетки. Как расположена отражённая фигура справа?
 ### Options
 a | Две клетки одна над другой, третья слева от нижней
 b | Две клетки одна над другой, третья справа от верхней
@@ -171,7 +171,7 @@ a | Так выглядит перенос исходной фигуры, без
 b | Верх и низ не меняются местами при вертикальном отражении.
 d | Прямой столбик меняет соседство и форму исходных клеток.
 ### Figures
-[{"id":"view","target":"question","description":"Три клетки слева от вертикального зеркала: столбик из двух и клетка слева от нижней.","shapes":[{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"mirror-name","type":"label","at":[56,92],"text":"l"},{"id":"a","type":"polygon","points":[[30,50],[45,50],[45,65],[30,65]],"fill":"blue","color":"blue"},{"id":"b","type":"polygon","points":[[30,35],[45,35],[45,50],[30,50]],"fill":"blue","color":"blue"},{"id":"c","type":"polygon","points":[[15,35],[30,35],[30,50],[15,50]],"fill":"blue","color":"blue"}]},{"id":"result","target":"explanation","description":"Исходный клеточный уголок и его отражение, у которого нижняя клетка выступает вправо.","shapes":[{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"mirror-name","type":"label","at":[56,92],"text":"l"},{"id":"a","type":"polygon","points":[[30,50],[45,50],[45,65],[30,65]],"fill":"blue","color":"blue"},{"id":"b","type":"polygon","points":[[30,35],[45,35],[45,50],[30,50]],"fill":"blue","color":"blue"},{"id":"c","type":"polygon","points":[[15,35],[30,35],[30,50],[15,50]],"fill":"blue","color":"blue"},{"id":"ar","type":"reflect","source":"a","axis":[[50,0],[50,100]]},{"id":"br","type":"reflect","source":"b","axis":[[50,0],[50,100]]},{"id":"cr","type":"reflect","source":"c","axis":[[50,0],[50,100]]}]}]
+[{"id":"view","target":"question","description":"Три клетки слева от вертикальной прямой: столбик из двух и клетка слева от нижней.","shapes":[{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"a","type":"polygon","points":[[30,50],[45,50],[45,65],[30,65]],"fill":"blue","color":"blue"},{"id":"b","type":"polygon","points":[[30,35],[45,35],[45,50],[30,50]],"fill":"blue","color":"blue"},{"id":"c","type":"polygon","points":[[15,35],[30,35],[30,50],[15,50]],"fill":"blue","color":"blue"}]},{"id":"result","target":"explanation","description":"Исходный клеточный уголок и его отражение, у которого нижняя клетка выступает вправо.","shapes":[{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"a","type":"polygon","points":[[30,50],[45,50],[45,65],[30,65]],"fill":"blue","color":"blue"},{"id":"b","type":"polygon","points":[[30,35],[45,35],[45,50],[30,50]],"fill":"blue","color":"blue"},{"id":"c","type":"polygon","points":[[15,35],[30,35],[30,50],[15,50]],"fill":"blue","color":"blue"},{"id":"ar","type":"reflect","source":"a","axis":[[50,0],[50,100]]},{"id":"br","type":"reflect","source":"b","axis":[[50,0],[50,100]]},{"id":"cr","type":"reflect","source":"c","axis":[[50,0],[50,100]]}]}]
 
 ## sym-cut-hole | 2
 ### Skill
@@ -196,13 +196,13 @@ a | Одно место прокола на сложенном листе про
 b | Два отверстия получились бы после одного сгиба в два слоя.
 c | Все четыре слоя проколоты; ни один из четырёх следов не совпадает с другим.
 ### Figures
-[{"id":"view","target":"question","description":"Схема сложенного вчетверо листа: левый и верхний края отмечены как сгибы, прокол внутри вдали от них.","shapes":[{"id":"folded","type":"polygon","points":[[35,20],[80,20],[80,65],[35,65]]},{"id":"fold-v","type":"line","from":[35,20],"to":[35,65],"dashed":true,"strokeWidth":2.5,"color":"red"},{"id":"fold-h","type":"line","from":[35,65],"to":[80,65],"dashed":true,"strokeWidth":2.5,"color":"red"},{"id":"hole","type":"circle","center":[62,38],"radius":2},{"id":"f1","type":"label","at":[22,43],"text":"сгиб"},{"id":"f2","type":"label","at":[57,79],"text":"сгиб"}]},{"id":"result","target":"explanation","description":"Развёрнутый лист и четыре отверстия, полученные двумя отражениями.","shapes":[{"id":"paper","type":"polygon","points":[[10,10],[90,10],[90,90],[10,90]]},{"id":"v","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"h","type":"line","from":[10,50],"to":[90,50],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"hole","type":"circle","center":[72,32],"radius":2},{"id":"r1","type":"reflect","source":"hole","axis":[[50,0],[50,100]]},{"id":"r2","type":"reflect","source":"hole","axis":[[0,50],[100,50]]},{"id":"r3","type":"reflect","source":"r1","axis":[[0,50],[100,50]]}]}]
+[{"id":"result","target":"explanation","description":"Развёрнутый лист и четыре отверстия, полученные двумя отражениями.","shapes":[{"id":"paper","type":"polygon","points":[[10,10],[90,10],[90,90],[10,90]]},{"id":"v","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"h","type":"line","from":[10,50],"to":[90,50],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"hole","type":"circle","center":[72,32],"radius":2},{"id":"r1","type":"reflect","source":"hole","axis":[[50,0],[50,100]]},{"id":"r2","type":"reflect","source":"hole","axis":[[0,50],[100,50]]},{"id":"r3","type":"reflect","source":"r1","axis":[[0,50],[100,50]]}]}]
 
 ## sym-pair-test | 2
 ### Skill
 check-reflected-pair | Проверять зеркальную пару по положению обеих точек
 ### Question
-На рисунке линия l горизонтальная, все клетки одинаковые. Какая пара точек симметрична относительно l?
+Какая пара точек симметрична относительно красной линии m?
 ### Options
 a | A и B
 b | A и C
@@ -221,63 +221,63 @@ a | Точка B сдвинута вдоль линии относительно
 b | C лежит в том же столбце, но расстояния A и C до линии различны.
 d | B и C находятся по одну сторону линии и при отражении не переходят друг в друга.
 ### Figures
-[{"id":"view","target":"question","description":"Сетка и горизонтальная l. A на две клетки выше l; D на две клетки ниже l в том же столбце; C на одну клетку ниже l в том же столбце; B ниже l и правее A.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"l","type":"line","from":[10,50],"to":[90,50],"dashed":true,"strokeWidth":2.5,"color":"red"},{"id":"a","type":"point","at":[30,90]},{"id":"a-name","type":"label","at":[30,95],"text":"A"},{"id":"d","type":"point","at":[30,10]},{"id":"dn","type":"label","at":[22,10],"text":"D"},{"id":"c","type":"point","at":[30,30]},{"id":"cn","type":"label","at":[22,30],"text":"C"},{"id":"b","type":"point","at":[70,10]},{"id":"bn","type":"label","at":[78,10],"text":"B"},{"id":"ln","type":"label","at":[92,55],"text":"l"}]}]
+[{"id":"view","target":"question","description":"Сетка и горизонтальная m. A на две клетки выше m; D на две клетки ниже m в том же столбце; C на одну клетку ниже m в том же столбце; B ниже m и правее A.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"l","type":"line","from":[10,50],"to":[90,50],"dashed":true,"strokeWidth":2.5,"color":"red"},{"id":"a","type":"point","at":[30,90]},{"id":"a-name","type":"label","at":[30,95],"text":"A"},{"id":"d","type":"point","at":[30,10]},{"id":"dn","type":"label","at":[22,10],"text":"D"},{"id":"c","type":"point","at":[30,30]},{"id":"cn","type":"label","at":[22,30],"text":"C"},{"id":"b","type":"point","at":[70,10]},{"id":"bn","type":"label","at":[78,10],"text":"B"},{"id":"ln","type":"label","at":[92,55],"text":"m"}]}]
 
 ## sym-segment-hinge | 2
 ### Skill
 reflect-segment | Отражать отрезок, проверяя образы обоих концов
 ### Question
-Конец A отрезка лежит на зеркале l, конец B — слева от него. Как будет расположен отражённый отрезок?
+Отрази отрезок AB относительно красной пунктирной прямой. На каком рисунке показан получившийся отрезок?
 ### Options
-a | Из A к точке справа от l на той же высоте и том же расстоянии, что B
-b | Из новой точки справа от A к исходной B
-c | Из A к точке справа от l, но выше B
-d | Весь отрезок ляжет на l
+a | Рисунок 1
+b | Рисунок 2
+c | Рисунок 3
+d | Рисунок 4
 ### Answer
 a
 ### Hint
-Найдите отдельно новое место каждого конца.
+Проверь каждый конец отрезка отдельно. Сравни его высоту и расстояние до прямой до и после отражения.
 ### Theory
 mirror
 ### Explanation
-A находится на зеркале и остаётся на месте. B переходит вправо на такое же расстояние и сохраняет высоту. Соединив A с новым местом B, получаем отражённый отрезок.
+Точка A лежит на прямой и остаётся на месте. Точка B переходит вправо на такое же расстояние от прямой и остаётся на прежней высоте. Соедини эти два места, чтобы получить отражённый отрезок.
 ### Errors
-b | Точка A на оси не переходит вправо, а B вне оси должна сменить сторону.
-c | При вертикальном отражении высота B не меняется.
-d | Только A лежит на оси; отражение не уменьшает расстояние B до неё до нуля.
+b | Точка A на прямой остаётся на месте. Точка B должна перейти на другую сторону.
+c | При отражении относительно вертикальной прямой высота точки B сохраняется.
+d | Точка B остаётся на том же расстоянии от прямой, поэтому она не может попасть на неё.
 ### Figures
-[{"id":"view","target":"question","description":"Отрезок AB: A на вертикальной l, B слева и ниже.","shapes":[{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"mirror-name","type":"label","at":[56,92],"text":"l"},{"id":"ab","type":"line","from":[50,75],"to":[20,25]},{"id":"a","type":"point","at":[50,75]},{"id":"a-name","type":"label","at":[61,75],"text":"A"},{"id":"b","type":"point","at":[20,25]},{"id":"b-name","type":"label","at":[20,34],"text":"B"}]},{"id":"result","target":"explanation","description":"A остаётся на l, конец B отражён вправо.","shapes":[{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"mirror-name","type":"label","at":[56,92],"text":"l"},{"id":"ab","type":"line","from":[50,75],"to":[20,25]},{"id":"image","type":"reflect","source":"ab","axis":[[50,0],[50,100]]},{"id":"a","type":"point","at":[50,75]}]}]
+[{"id":"view","target":"question","description":"Конец A отрезка лежит на вертикальной прямой, конец B — слева и ниже.","shapes":[{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"ab","type":"line","from":[50,75],"to":[20,25]},{"id":"a","type":"point","at":[50,75]},{"id":"a-name","type":"label","at":[61,75],"text":"A"},{"id":"b","type":"point","at":[20,25]},{"id":"b-name","type":"label","at":[20,34],"text":"B"}]},{"id":"choice-a","target":"option:a","description":"A на вертикальной прямой. B справа от неё, на прежней высоте и на прежнем расстоянии от прямой.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"m","type":"line","from":[50,10],"to":[50,90],"color":"red","strokeWidth":2.5,"dashed":true},{"id":"ab","type":"line","from":[50,75],"to":[80,25],"color":"blue","strokeWidth":2.5,"dashed":false},{"id":"a","type":"point","at":[50,75],"color":"ink"},{"id":"b","type":"point","at":[80,25],"color":"ink"},{"id":"an","type":"label","at":[50,87],"text":"A","color":"ink"},{"id":"bn","type":"label","at":[80,13],"text":"B","color":"ink"}]},{"id":"choice-b","target":"option:b","description":"A справа от прямой на прежней высоте, B на исходном месте слева.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"m","type":"line","from":[50,10],"to":[50,90],"color":"red","strokeWidth":2.5,"dashed":true},{"id":"ab","type":"line","from":[80,75],"to":[20,25],"color":"blue","strokeWidth":2.5,"dashed":false},{"id":"a","type":"point","at":[80,75],"color":"ink"},{"id":"b","type":"point","at":[20,25],"color":"ink"},{"id":"an","type":"label","at":[80,87],"text":"A","color":"ink"},{"id":"bn","type":"label","at":[20,13],"text":"B","color":"ink"}]},{"id":"choice-c","target":"option:c","description":"A на прямой, B справа от неё и выше исходного положения B.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"m","type":"line","from":[50,10],"to":[50,90],"color":"red","strokeWidth":2.5,"dashed":true},{"id":"ab","type":"line","from":[50,75],"to":[80,45],"color":"blue","strokeWidth":2.5,"dashed":false},{"id":"a","type":"point","at":[50,75],"color":"ink"},{"id":"b","type":"point","at":[80,45],"color":"ink"},{"id":"an","type":"label","at":[50,87],"text":"A","color":"ink"},{"id":"bn","type":"label","at":[80,33],"text":"B","color":"ink"}]},{"id":"choice-d","target":"option:d","description":"Оба конца A и B лежат на красной прямой.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"m","type":"line","from":[50,10],"to":[50,90],"color":"red","strokeWidth":2.5,"dashed":true},{"id":"ab","type":"line","from":[50,75],"to":[50,25],"color":"blue","strokeWidth":2.5,"dashed":false},{"id":"a","type":"point","at":[50,75],"color":"ink"},{"id":"b","type":"point","at":[50,25],"color":"ink"},{"id":"an","type":"label","at":[50,87],"text":"A","color":"ink"},{"id":"bn","type":"label","at":[50,13],"text":"B","color":"ink"}]},{"id":"result","target":"explanation","description":"A остаётся на вертикальной прямой, конец B отражён вправо.","shapes":[{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"ab","type":"line","from":[50,75],"to":[20,25]},{"id":"image","type":"reflect","source":"ab","axis":[[50,0],[50,100]]},{"id":"a","type":"point","at":[50,75]}]}]
 
 ## sym-segment-cross | 3
 ### Skill
 reflect-segment | Отражать отрезок, проверяя образы обоих концов
 ### Question
-Отрезок AB пересекает вертикальное зеркало l. A на одну клетку правее l и на две выше середины сетки; B на три клетки левее l и на две ниже середины сетки. Где будут концы отражённого отрезка?
+Отрази отрезок AB относительно красной пунктирной прямой. На каком рисунке верно показаны оба конца нового отрезка?
 ### Options
-a | A: одна клетка слева и две ниже; B: три справа и две выше
-b | A: одна слева и две выше; B: три справа и две ниже
-c | A: три справа и две ниже; B: одна слева и две выше
-d | A и B останутся на местах, ведь отрезок пересекает зеркало
+a | Рисунок 1
+b | Рисунок 2
+c | Рисунок 3
+d | Рисунок 4
 ### Answer
 b
 ### Hint
-Пересечение отрезка с зеркалом не делает неподвижными оба его конца.
+Проверь каждый конец отрезка отдельно. Сравни его высоту и расстояние до прямой до и после отражения.
 ### Theory
 mirror
 ### Explanation
-При вертикальном отражении меняются стороны от зеркала, но не высоты и не расстояния до него. Образ A находится на одну клетку слева и две выше середины; образ B — на три клетки справа и две ниже.
+Считай клетки от красной прямой. Точка A была на одну клетку справа и перейдёт на одну клетку влево. Точка B была на три клетки слева и перейдёт на три клетки вправо. Обе точки останутся на прежней высоте.
 ### Errors
-a | Здесь дополнительно поменялись верх и низ, чего вертикальное зеркало не делает.
-c | Здесь новые места концов перепутаны: отражение каждой точки нужно проследить отдельно.
-d | Неподвижна лишь точка пересечения с зеркалом. Концы A и B вне зеркала должны переместиться.
+a | Верхняя точка должна остаться в верхнем ряду, а нижняя — в нижнем.
+c | Расстояния от прямой перепутаны. Для A оно равно одной клетке, для B — трём.
+d | На месте остаётся только точка пересечения отрезка с прямой. Оба конца должны перейти на другую сторону.
 ### Figures
-[{"id":"view","target":"question","description":"Сетка с отрезком AB через вертикальную l; A справа вверху, B слева внизу.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"mirror-name","type":"label","at":[56,92],"text":"l"},{"id":"ab","type":"line","from":[60,70],"to":[20,30]},{"id":"a","type":"point","at":[60,70]},{"id":"a-name","type":"label","at":[60,79],"text":"A"},{"id":"b","type":"point","at":[20,30]},{"id":"b-name","type":"label","at":[20,39],"text":"B"}]},{"id":"result","target":"explanation","description":"Исходный отрезок и его отражение; пересечение с осью общее.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"mirror-name","type":"label","at":[56,92],"text":"l"},{"id":"ab","type":"line","from":[60,70],"to":[20,30]},{"id":"image","type":"reflect","source":"ab","axis":[[50,0],[50,100]]}]}]
+[{"id":"view","target":"question","description":"Отрезок AB на сетке. A на одну клетку правее прямой в верхнем ряду, B на три клетки левее в нижнем.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"ab","type":"line","from":[60,70],"to":[20,30]},{"id":"a","type":"point","at":[60,70]},{"id":"a-name","type":"label","at":[60,79],"text":"A"},{"id":"b","type":"point","at":[20,30]},{"id":"b-name","type":"label","at":[20,39],"text":"B"}]},{"id":"choice-a","target":"option:a","description":"A на клетку слева от прямой в нижнем ряду, B на три клетки справа в верхнем ряду.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"m","type":"line","from":[50,10],"to":[50,90],"color":"red","strokeWidth":2.5,"dashed":true},{"id":"ab","type":"line","from":[40,30],"to":[80,70],"color":"blue","strokeWidth":2.5,"dashed":false},{"id":"a","type":"point","at":[40,30],"color":"ink"},{"id":"b","type":"point","at":[80,70],"color":"ink"},{"id":"an","type":"label","at":[40,42],"text":"A","color":"ink"},{"id":"bn","type":"label","at":[80,58],"text":"B","color":"ink"}]},{"id":"choice-b","target":"option:b","description":"A на клетку слева от прямой в верхнем ряду, B на три клетки справа в нижнем ряду.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"m","type":"line","from":[50,10],"to":[50,90],"color":"red","strokeWidth":2.5,"dashed":true},{"id":"ab","type":"line","from":[40,70],"to":[80,30],"color":"blue","strokeWidth":2.5,"dashed":false},{"id":"a","type":"point","at":[40,70],"color":"ink"},{"id":"b","type":"point","at":[80,30],"color":"ink"},{"id":"an","type":"label","at":[40,82],"text":"A","color":"ink"},{"id":"bn","type":"label","at":[80,18],"text":"B","color":"ink"}]},{"id":"choice-c","target":"option:c","description":"A на три клетки слева от прямой в верхнем ряду, B на клетку справа в нижнем ряду.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"m","type":"line","from":[50,10],"to":[50,90],"color":"red","strokeWidth":2.5,"dashed":true},{"id":"ab","type":"line","from":[20,70],"to":[60,30],"color":"blue","strokeWidth":2.5,"dashed":false},{"id":"a","type":"point","at":[20,70],"color":"ink"},{"id":"b","type":"point","at":[60,30],"color":"ink"},{"id":"an","type":"label","at":[20,82],"text":"A","color":"ink"},{"id":"bn","type":"label","at":[60,18],"text":"B","color":"ink"}]},{"id":"choice-d","target":"option:d","description":"A и B на тех же узлах сетки, что на исходном рисунке.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1,"dashed":false},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1,"dashed":false},{"id":"m","type":"line","from":[50,10],"to":[50,90],"color":"red","strokeWidth":2.5,"dashed":true},{"id":"ab","type":"line","from":[60,70],"to":[20,30],"color":"blue","strokeWidth":2.5,"dashed":false},{"id":"a","type":"point","at":[60,70],"color":"ink"},{"id":"b","type":"point","at":[20,30],"color":"ink"},{"id":"an","type":"label","at":[60,82],"text":"A","color":"ink"},{"id":"bn","type":"label","at":[20,18],"text":"B","color":"ink"}]},{"id":"result","target":"explanation","description":"Исходный отрезок и его отражение; пересечение с осью общее.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"ab","type":"line","from":[60,70],"to":[20,30]},{"id":"image","type":"reflect","source":"ab","axis":[[50,0],[50,100]]}]}]
 
 ## sym-side-square | 2
 ### Skill
 reflect-shared-side | Определять общую часть фигуры и её отражения в стороне
 ### Question
-Квадрат ABCD отразили относительно его стороны CD. Какая часть исходного квадрата совпадёт с отражённым квадратом? Квадраты считаем вместе с внутренней областью.
+Квадрат ABCD отразили относительно его стороны CD. Какая часть исходного квадрата совпадёт с отражённым квадратом?
 ### Options
 a | Весь квадрат
 b | Только вершина C
@@ -286,15 +286,15 @@ d | Только сторона AB
 ### Answer
 c
 ### Hint
-Посмотрите, какие точки стоят на зеркале, а какие должны перейти на другую сторону.
+Посмотрите, какие точки стоят на прямой, а какие должны перейти на другую сторону.
 ### Theory
 mirror
 ### Explanation
-C и D лежат на зеркале, как и все точки стороны CD. Остальные точки квадрата переходят на другую сторону линии и не остаются внутри исходного квадрата. Общая часть — ровно сторона CD.
+C и D лежат на прямой, как и все точки стороны CD. Остальные точки квадрата переходят на другую сторону линии и не остаются внутри исходного квадрата. Общая часть — ровно сторона CD.
 ### Errors
-a | Зеркало лежит на границе квадрата, поэтому отражённая внутренняя область находится с другой стороны.
-b | На зеркале остаётся не только C: вся сторона CD неподвижна.
-d | AB не лежит на зеркале и переходит на другую сторону CD.
+a | Прямая отражения лежит на границе квадрата, поэтому отражённая внутренняя область находится с другой стороны.
+b | На прямой остаётся не только C: вся сторона CD неподвижна.
+d | AB не лежит на прямой и переходит на другую сторону CD.
 ### Figures
 [{"id":"view","target":"question","description":"Квадрат ABCD слева от вертикальной линии через сторону CD.","shapes":[{"id":"sq","type":"polygon","points":[[20,25],[20,65],[60,65],[60,25]]},{"id":"l","type":"line","from":[60,12],"to":[60,82],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"a","type":"label","at":[12,25],"text":"A"},{"id":"b","type":"label","at":[12,65],"text":"B"},{"id":"c","type":"label","at":[68,65],"text":"C"},{"id":"d","type":"label","at":[68,25],"text":"D"}]},{"id":"result","target":"explanation","description":"Два квадрата по разные стороны общей стороны CD.","shapes":[{"id":"sq","type":"polygon","points":[[20,25],[20,65],[60,65],[60,25]]},{"id":"image","type":"reflect","source":"sq","axis":[[60,0],[60,100]]},{"id":"cd","type":"line","from":[60,25],"to":[60,65],"strokeWidth":2.5}]}]
 
@@ -302,7 +302,7 @@ d | AB не лежит на зеркале и переходит на другу
 ### Skill
 reflect-circle | Определять центр и размер отражённой окружности
 ### Question
-Центр окружности A находится на две клетки левее вертикального зеркала l. Радиус — одна клетка. Какую окружность получим при отражении?
+Центр окружности A находится на две клетки левее вертикальной прямой m. Радиус — одна клетка. Какую окружность получим при отражении?
 ### Options
 a | Центр на одну клетку справа, радиус две клетки
 b | Центр на две клетки справа, радиус две клетки
@@ -311,46 +311,46 @@ d | Центр на две клетки справа, радиус одна кл
 ### Answer
 d
 ### Hint
-Проследите центр и отдельно проверьте, меняет ли зеркало размер.
+Проследите центр и отдельно проверьте, меняется ли радиус при отражении.
 ### Theory
 mirror
 ### Explanation
-Центр перейдёт на две клетки вправо от зеркала на прежней высоте. Расстояния при отражении сохраняются, поэтому радиус останется одной клеткой. Получится окружность с центром на две клетки справа и радиусом одна клетка.
+Центр перейдёт на две клетки вправо от прямой на прежней высоте. Расстояния при отражении сохраняются, поэтому радиус останется одной клеткой. Получится окружность с центром на две клетки справа и радиусом одна клетка.
 ### Errors
-a | Расстояние центра до зеркала и радиус не меняются местами.
+a | Расстояние центра до прямой и радиус не меняются местами.
 b | Отражение не увеличивает радиус: размер окружности сохраняется.
-c | Это исходная окружность. Её центр вне зеркала должен сменить сторону.
+c | Это исходная окружность. Её центр вне прямой должен сменить сторону.
 ### Figures
-[{"id":"view","target":"question","description":"Сетка и окружность радиуса одна клетка с центром A в двух клетках слева от l.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"mirror-name","type":"label","at":[56,92],"text":"l"},{"id":"c","type":"circle","center":[30,50],"radius":10},{"id":"a","type":"point","at":[30,50]},{"id":"an","type":"label","at":[30,69],"text":"A"}]},{"id":"result","target":"explanation","description":"Исходная окружность и её равный по размеру зеркальный образ.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"mirror-name","type":"label","at":[56,92],"text":"l"},{"id":"c","type":"circle","center":[30,50],"radius":10},{"id":"image","type":"reflect","source":"c","axis":[[50,0],[50,100]]}]}]
+[{"id":"view","target":"question","description":"Сетка и окружность радиуса одна клетка с центром A в двух клетках слева от m.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"mirror-name","type":"label","at":[56,92],"text":"m"},{"id":"c","type":"circle","center":[30,50],"radius":10},{"id":"a","type":"point","at":[30,50]},{"id":"an","type":"label","at":[30,69],"text":"A"}]},{"id":"result","target":"explanation","description":"Исходная окружность и её равный по размеру зеркальный образ.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"mirror-name","type":"label","at":[56,92],"text":"m"},{"id":"c","type":"circle","center":[30,50],"radius":10},{"id":"image","type":"reflect","source":"c","axis":[[50,0],[50,100]]}]}]
 
 ## sym-tilted-pair | 3
 ### Skill
 check-reflection-method | Проверять способ построения отражения относительно наклонной прямой
 ### Question
-Зеркало l наклонное. Дети отметили точку O на l и хотят построить отражение A. Какой способ обязательно даст верный результат?
+На рисунке точка A и наклонная прямая m. Как построить отражение точки A относительно m?
 ### Options
-a | Провести из A горизонталь до l и продолжить её за l на ту же длину
-b | Провести из A перпендикуляр к l, затем от точки пересечения отложить за l такой же отрезок
-c | Выбрать любую O на l и продолжить AO за O на длину AO
-d | Провести из A вертикаль до l и продолжить её за l на ту же длину
+a | Провести из A горизонталь до m и продолжить её за m на ту же длину
+b | Провести из A перпендикуляр к m и продолжить его за m на ту же длину
+c | Соединить A с любой точкой на m и продолжить отрезок за m на ту же длину
+d | Провести из A вертикаль до m и продолжить её за m на ту же длину
 ### Answer
 b
 ### Hint
-Угол между соединяющим отрезком и зеркалом так же важен, как равенство двух его частей.
+—
 ### Theory
 mirror
 ### Explanation
-Нужно провести перпендикуляр — линию, встречающую зеркало под прямым углом. Точка её пересечения с l должна делить соединение исходной точки и образа пополам. Горизонталь, вертикаль или произвольная линия AO не гарантируют прямого угла. Верен способ с перпендикуляром и равными отрезками по разные стороны l.
+Проведи из A прямую, которая встречает m под прямым углом. От места пересечения отложи с другой стороны столько же, сколько от него до A. Так получится отражение точки A.
 ### Errors
-a | Горизонталь подходит лишь для вертикального зеркала; для наклонного она обычно не перпендикулярна ему.
-c | Равенство AO и продолжения не заменяет прямого угла. Произвольно выбранная O может не быть основанием перпендикуляра.
-d | Вертикаль подходит лишь для горизонтального зеркала; наклонная линия требует иной перпендикуляр.
+a | Горизонталь образует прямой угол с вертикальной прямой, а m наклонена.
+c | Отрезок к произвольной точке на m может пересечь её под косым углом. Для отражения нужен прямой угол.
+d | Вертикаль образует прямой угол с горизонтальной прямой, а m наклонена.
 ### Figures
-[{"id":"view","target":"question","description":"Наклонная линия l и точка A вне неё; O отмечена на l, соединение с A не построено.","shapes":[{"id":"l","type":"line","from":[15,25],"to":[85,75],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"a","type":"point","at":[25,75]},{"id":"a-name","type":"label","at":[25,84],"text":"A"},{"id":"o","type":"point","at":[50,50]},{"id":"on","type":"label","at":[58,43],"text":"O"},{"id":"ln","type":"label","at":[90,78],"text":"l"}]}]
+[{"id":"view","target":"question","description":"Наклонная красная прямая m и точка A вне её.","shapes":[{"id":"l","type":"line","from":[15,25],"to":[85,75],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"a","type":"point","at":[25,75]},{"id":"a-name","type":"label","at":[25,84],"text":"A"},{"id":"ln","type":"label","at":[90,78],"text":"m"}]}]
 
 ## sym-hidden-axis | 4
 ### Skill
-recover-mirror | Восстанавливать зеркало по заданной паре и применять к другой точке
+recover-mirror | Восстанавливать прямую отражения по заданной паре и применять к другой точке
 ### Question
 Лист в клетку согнули по неизвестной прямой. Точка A точно попала на B. A находится на две клетки левее O, B — на две клетки выше O. На рисунке есть ещё точка C: на две клетки левее и на две ниже O. Где окажется C при том же сгибе?
 ### Options
@@ -373,11 +373,11 @@ d | Отражение сохраняет расстояние до сгиба; 
 ### Figures
 [{"id":"view","target":"question","description":"Клетчатое поле: O в середине, A на две клетки слева, B на две сверху, C на две слева и две снизу. Сгиб не показан.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"o","type":"point","at":[50,50]},{"id":"o-name","type":"label","at":[50,59],"text":"O"},{"id":"a","type":"point","at":[10,50]},{"id":"a-name","type":"label","at":[10,59],"text":"A"},{"id":"b","type":"point","at":[50,90]},{"id":"b-name","type":"label","at":[50,95],"text":"B"},{"id":"c","type":"point","at":[10,10]},{"id":"cn","type":"label","at":[20,10],"text":"C"}]},{"id":"result","target":"explanation","description":"Восстановленный наклонный сгиб и точки C и её отражения.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"fold","type":"line","from":[10,90],"to":[90,10],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"c","type":"point","at":[10,10]},{"id":"image","type":"reflect","source":"c","axis":[[0,100],[100,0]]},{"id":"o","type":"point","at":[50,50]}]}]
 
-## sym-one-axis-repair | 4
+## sym-one-axis-repair | 5
 ### Skill
 minimal-axis-repair | Выбирать минимальное исправление узора при требовании ровно одной оси
 ### Question
-В квадрате 4 × 4 клетки закрашены клетки, показанные на рисунке. Можно закрасить ровно одну пустую клетку. Узор должен иметь ровно одну ось симметрии из четырёх линий квадрата: вертикальную, горизонтальную и две диагонали. Какую клетку закрасить? Ряды считают сверху вниз, столбцы слева направо; контур квадрата учитывается.
+На квадратном поле 4 × 4 закрашены несколько клеток. Какую одну пустую клетку нужно закрасить, чтобы у узора была ровно одна ось симметрии? Считай ряды сверху вниз, а столбцы — слева направо.
 ### Options
 a | Ряд 1, столбец 2
 b | Ряд 3, столбец 2
@@ -402,7 +402,7 @@ d | Этот вариант сохраняет прежнюю диагональ
 ### Skill
 circle-axes | Определять оси симметрии окружности по её центру
 ### Question
-На рисунке окружность без рисунков и меток на контуре; O обозначает её центр и тоже учитывается при совмещении. Какие прямые являются осями симметрии этой фигуры?
+Какие прямые являются осями симметрии этой окружности на рисунке? Буква O — только подпись центра, она не является частью фигуры.
 ### Options
 a | Любая прямая через O
 b | Только вертикальная прямая через O
@@ -411,7 +411,7 @@ d | Любая прямая, пересекающая окружность в д
 ### Answer
 a
 ### Hint
-При сгибе центр должен совместиться с собой. Подумайте, имеет ли значение наклон сгиба через центр.
+При пробном сгибе проследите несколько разных точек контура. Совпасть должна вся окружность.
 ### Theory
 mirror
 ### Explanation
@@ -427,7 +427,7 @@ d | Не всякая прямая, пересекающая окружност�
 ### Skill
 infer-dependent-axes | Выводить обязательную дополнительную ось из уже заданных симметрий
 ### Question
-Узор состоит из одинаковых точек внутри квадратной рамки. Он имеет три оси: вертикальную, горизонтальную и диагональ из левого верхнего угла в правый нижний. Другую диагональ ещё не проверяли. Что обязательно верно для неё? Рамка тоже учитывается при совмещении.
+Внутри квадратной рамки узор состоит из одинаковых точек. Мы не знаем, где стоят эти точки. Но нам известны три оси симметрии: вертикальная, горизонтальная и диагональ из верхнего левого угла в нижний правый. Другую диагональ ещё не проверяли. Какое утверждение верно?
 ### Options
 a | Вторая диагональ тоже обязательно является осью
 b | Вторая диагональ может быть осью, а может не быть
@@ -440,7 +440,7 @@ a
 ### Theory
 mirror, composition
 ### Explanation
-Возьмём горизонтальную ось. Если сначала отразить точку в ней, затем в известной диагонали, а потом ещё раз в горизонтальной оси, получится отражение в другой диагонали. Два отражения «верх–низ» вокруг диагонального отражения меняют наклон зеркала: диагональ из верхнего левого в нижний правый превращается в диагональ из нижнего левого в верхний правый. Это верно для любого места, а не только для одного примера на рисунке. Каждое из трёх действий совмещает данный узор с собой, поэтому и весь результат совмещает его с собой. Вторая диагональ обязательно является осью. Чётность числа точек не нужна: к полностью симметричному узору можно добавить одну точку в центре, не нарушив ни одной оси.
+Возьмём горизонтальную ось. Если сначала отразить точку в ней, затем в известной диагонали, а потом ещё раз в горизонтальной оси, получится отражение в другой диагонали. Два отражения «верх–низ» вокруг диагонального отражения меняют наклон прямой отражения: диагональ из верхнего левого в нижний правый превращается в диагональ из нижнего левого в верхний правый. Это верно для любого места, а не только для одного примера на рисунке. Каждое из трёх действий совмещает данный узор с собой, поэтому и весь результат совмещает его с собой. Вторая диагональ обязательно является осью. Чётность числа точек не нужна: к полностью симметричному узору можно добавить одну точку в центре, не нарушив ни одной оси.
 ### Errors
 b | В этом случае оси связаны: отражение в другой диагонали можно составить из трёх отражений в уже имеющихся осях. Свободного выбора нет.
 c | Вторая диагональ получается последовательностью сохраняющих узор отражений, поэтому она тоже сохраняет его.
@@ -478,7 +478,7 @@ d | Направление вверх вернётся после полного
 ### Skill
 half-turn-point | Определять положение точки после половины оборота вокруг заданного центра
 ### Question
-На рисунке точка A расположена выше и левее центра O. Её поворачивают на половину оборота вокруг O. Где окажется образ A?
+Стрелку поворачивают на половину оборота вокруг O. Где окажется конец стрелки?
 ### Options
 a | Выше и левее O
 b | Выше и правее O
@@ -487,23 +487,23 @@ d | Ниже и левее O
 ### Answer
 c
 ### Hint
-При половине оборота центр остаётся посередине между точкой и её новым местом.
+Представь, что кончик стрелки движется по кругу вокруг O. Какая часть круга соответствует половине оборота?
 ### Theory
 turn
 ### Explanation
-Направление от O к A — вверх и влево. Противоположное направление — вниз и вправо. Образ A окажется ниже и правее O, а O будет серединой отрезка между точкой и образом.
+Стрелка сначала направлена вверх и влево от O. После половины оборота она смотрит в противоположную сторону. Конец стрелки окажется ниже и правее O.
 ### Errors
 a | Это исходная сторона центра, поворот ещё не выполнен.
 b | Изменена только левая сторона, но верх тоже должен стать низом.
 d | Изменён только верх, но левая сторона тоже должна стать правой.
 ### Figures
-[{"id":"halfturn-q","target":"question","description":"A находится выше и левее центра O.","shapes":[{"id":"a","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[30,70]},{"id":"o","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,50]},{"id":"radius","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[30,70],"to":[50,50]},{"id":"an","type":"label","color":"ink","at":[25,77],"text":"A"},{"id":"on","type":"label","color":"ink","at":[56,51],"text":"O"}]},{"id":"halfturn-e","target":"explanation","description":"A и её образ после половины оборота лежат по разные стороны O; O — середина отрезка между ними.","shapes":[{"id":"a","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[30,70]},{"id":"image","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[70,30]},{"id":"o","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,50]},{"id":"pair","type":"line","color":"ink","dashed":true,"strokeWidth":1,"from":[30,70],"to":[70,30]},{"id":"an","type":"label","color":"ink","at":[25,77],"text":"A"},{"id":"in","type":"label","color":"ink","at":[76,25],"text":"A′"},{"id":"on","type":"label","color":"ink","at":[56,51],"text":"O"}]}]
+[{"id":"halfturn-q","target":"question","description":"Стрелка направлена из O вверх и влево.","shapes":[{"id":"radius","type":"arrow","from":[50,50],"to":[30,70],"color":"ink","strokeWidth":2.5},{"id":"o","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,50]},{"id":"on","type":"label","color":"ink","at":[57,55],"text":"O"}]},{"id":"halfturn-e","target":"explanation","description":"Исходная стрелка направлена вверх и влево, а после поворота — вниз и вправо от O.","shapes":[{"id":"before","type":"arrow","from":[50,50],"to":[30,70],"color":"muted","strokeWidth":2.5},{"id":"after","type":"arrow","from":[50,50],"to":[70,30],"color":"blue","strokeWidth":2.5},{"id":"o","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,50]},{"id":"on","type":"label","color":"ink","at":[57,55],"text":"O"}]}]
 
 ## sym-rectangle-turn | 2
 ### Skill
 rotation-invariance | Проверять совпадение заданной фигуры с собой при повороте
 ### Question
-Прямоугольник без меток шире, чем выше. Его вращают вокруг середины. Какой самый маленький из названных поворотов совместит его с прежним местом?
+Длина и ширина прямоугольника различаются. Его поворачивают вокруг середины. Какой самый маленький из названных поворотов совместит его с прежним положением?
 ### Options
 a | Четверть оборота
 b | Половина оборота
@@ -522,13 +522,13 @@ a | Четверть оборота меняет местами разные ш�
 c | Три четверти оборота также меняют расположение длинных сторон.
 d | Полный оборот подходит, но половина — меньший подходящий поворот.
 ### Figures
-[{"id":"view","target":"question","description":"Непомеченный прямоугольник и его центр O.","shapes":[{"id":"rect","type":"polygon","points":[[15,30],[85,30],[85,70],[15,70]]},{"id":"o","type":"point","at":[50,50]},{"id":"on","type":"label","at":[58,50],"text":"O"}]}]
+[{"id":"view","target":"question","description":"Прямоугольник с отмеченной серединой.","shapes":[{"id":"rect","type":"polygon","points":[[15,30],[85,30],[85,70],[15,70]]},{"id":"o","type":"point","at":[50,50]}]}]
 
 ## sym-flag-turn | 3
 ### Skill
 successive-turns | Определять положение метки после последовательных поворотов
 ### Question
-У квадратной карточки только верхний правый угол помечен точкой. Карточку повернули вокруг середины сначала на четверть оборота по часовой стрелке, затем на половину оборота. В каком углу листа окажется метка?
+У квадратной карточки верхний правый угол помечен точкой. Карточку повернули вокруг середины сначала на четверть оборота по часовой стрелке, затем ещё на половину оборота. Где на рисунке окажется метка после двух поворотов?
 ### Options
 a | В верхнем правом
 b | В нижнем правом
@@ -553,7 +553,7 @@ c | Это результат половины оборота из началь�
 ### Skill
 half-turn-point | Определять положение точки после половины оборота вокруг заданного центра
 ### Question
-Точка A на одну клетку правее и на одну клетку выше точки O. Теперь поворачивают O на половину оборота вокруг A. Где окажется новое место O относительно его старого места?
+Точку A поворачивают вокруг O на половину оборота. Где окажется A относительно своего прежнего места?
 ### Options
 a | На две клетки правее и на две выше
 b | На одну клетку правее и на одну выше
@@ -566,19 +566,19 @@ a
 ### Theory
 turn
 ### Explanation
-От старого O до A нужно пройти одну клетку вправо и вверх. После A до нового O нужно пройти столько же в том же направлении. Новое место — на две клетки правее и на две выше старого O.
+До поворота A находится на одну клетку левее и на одну ниже O. После половины оборота точка окажется с противоположной стороны от O, на том же расстоянии: на одну клетку правее и на одну выше O. Между начальным и новым положениями A получается две клетки вправо и две вверх.
 ### Errors
-b | Так можно дойти лишь до центра A, то есть до половины пути.
-c | Это направление от A к старому O, а нужен путь через центр дальше.
-d | На месте остался бы центр A; O не является центром.
+b | Это положение центра O. После половины оборота расстояние от A до O сохраняется.
+c | Начальная точка находится левее и ниже O. После половины оборота новая точка будет правее и выше O.
+d | На месте остаётся центр O. Точка A окажется с противоположной стороны от O.
 ### Figures
-[{"id":"center-q","target":"question","description":"A на одну клетку правее и выше O; центр предстоящего поворота — A.","shapes":[{"id":"v0","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,20],"to":[20,80]},{"id":"v1","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[30,20],"to":[30,80]},{"id":"v2","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[40,20],"to":[40,80]},{"id":"v3","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[50,20],"to":[50,80]},{"id":"v4","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[60,20],"to":[60,80]},{"id":"v5","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[70,20],"to":[70,80]},{"id":"v6","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[80,20],"to":[80,80]},{"id":"h0","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,20],"to":[80,20]},{"id":"h1","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,30],"to":[80,30]},{"id":"h2","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,40],"to":[80,40]},{"id":"h3","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,50],"to":[80,50]},{"id":"h4","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,60],"to":[80,60]},{"id":"h5","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,70],"to":[80,70]},{"id":"h6","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,80],"to":[80,80]},{"id":"o","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[40,40]},{"id":"a","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,50]},{"id":"on","type":"label","color":"ink","at":[34,34],"text":"O"},{"id":"an","type":"label","color":"ink","at":[56,54],"text":"A"}]},{"id":"center-e","target":"explanation","description":"Половина оборота вокруг A переводит O через A в точку O′.","shapes":[{"id":"v0","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,20],"to":[20,80]},{"id":"v1","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[30,20],"to":[30,80]},{"id":"v2","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[40,20],"to":[40,80]},{"id":"v3","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[50,20],"to":[50,80]},{"id":"v4","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[60,20],"to":[60,80]},{"id":"v5","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[70,20],"to":[70,80]},{"id":"v6","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[80,20],"to":[80,80]},{"id":"h0","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,20],"to":[80,20]},{"id":"h1","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,30],"to":[80,30]},{"id":"h2","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,40],"to":[80,40]},{"id":"h3","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,50],"to":[80,50]},{"id":"h4","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,60],"to":[80,60]},{"id":"h5","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,70],"to":[80,70]},{"id":"h6","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,80],"to":[80,80]},{"id":"o","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[40,40]},{"id":"a","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,50]},{"id":"image","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[60,60]},{"id":"pair","type":"line","color":"ink","dashed":true,"strokeWidth":1,"from":[40,40],"to":[60,60]},{"id":"on","type":"label","color":"ink","at":[34,34],"text":"O"},{"id":"an","type":"label","color":"ink","at":[56,47],"text":"A"},{"id":"in","type":"label","color":"ink","at":[67,66],"text":"O′"}]}]
+[{"id":"center-q","target":"question","description":"A на одну клетку левее и ниже центра O.","shapes":[{"id":"v0","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,20],"to":[20,80]},{"id":"v1","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[30,20],"to":[30,80]},{"id":"v2","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[40,20],"to":[40,80]},{"id":"v3","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[50,20],"to":[50,80]},{"id":"v4","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[60,20],"to":[60,80]},{"id":"v5","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[70,20],"to":[70,80]},{"id":"v6","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[80,20],"to":[80,80]},{"id":"h0","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,20],"to":[80,20]},{"id":"h1","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,30],"to":[80,30]},{"id":"h2","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,40],"to":[80,40]},{"id":"h3","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,50],"to":[80,50]},{"id":"h4","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,60],"to":[80,60]},{"id":"h5","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,70],"to":[80,70]},{"id":"h6","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,80],"to":[80,80]},{"id":"o","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,50]},{"id":"a","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[40,40]},{"id":"on","type":"label","color":"ink","at":[56,54],"text":"O"},{"id":"an","type":"label","color":"ink","at":[34,34],"text":"A"}]},{"id":"center-e","target":"explanation","description":"На одной диагонали сетки отмечены A ниже и левее O и результат A′ выше и правее O. O — середина отрезка между ними.","shapes":[{"id":"v0","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,20],"to":[20,80]},{"id":"v1","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[30,20],"to":[30,80]},{"id":"v2","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[40,20],"to":[40,80]},{"id":"v3","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[50,20],"to":[50,80]},{"id":"v4","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[60,20],"to":[60,80]},{"id":"v5","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[70,20],"to":[70,80]},{"id":"v6","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[80,20],"to":[80,80]},{"id":"h0","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,20],"to":[80,20]},{"id":"h1","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,30],"to":[80,30]},{"id":"h2","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,40],"to":[80,40]},{"id":"h3","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,50],"to":[80,50]},{"id":"h4","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,60],"to":[80,60]},{"id":"h5","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,70],"to":[80,70]},{"id":"h6","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,80],"to":[80,80]},{"id":"o","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,50]},{"id":"a","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[40,40]},{"id":"image","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[60,60]},{"id":"pair","type":"line","color":"ink","dashed":true,"strokeWidth":1,"from":[40,40],"to":[60,60]},{"id":"on","type":"label","color":"ink","at":[56,47],"text":"O"},{"id":"an","type":"label","color":"ink","at":[34,34],"text":"A"},{"id":"in","type":"label","color":"ink","at":[67,66],"text":"A′"}]}]
 
 ## sym-missing-petal | 2
 ### Skill
 complete-half-turn | Дополнять узор до совпадения после половины оборота
 ### Question
-Четыре одинаковых кружка стоят вокруг центра: сверху, справа, снизу и слева. В верхнем и нижнем по две точки вдоль линии к центру, на одинаковых расстояниях от него. В правом одна точка у внешнего края, левый пуст. Нужно добавить точки только в левый кружок, чтобы узор совпадал после половины оборота. Сколько добавить?
+Четыре одинаковых кружка стоят вокруг центра. Нужно добавить точки только в левый кружок, чтобы узор совпадал после половины оборота. Сколько добавить?
 ### Options
 a | 0
 c | 1
@@ -597,13 +597,13 @@ a | Левый и правый кружки остались бы разными
 b | Две точки копировали бы верхний кружок, но он не противоположен левому.
 d | Три точки не совпадают с одной точкой справа.
 ### Figures
-[{"id":"view","target":"question","description":"Четыре кружка вокруг центра: верхний и нижний с двумя точками, правый с точкой у внешнего края, левый без точек.","shapes":[{"id":"up","type":"circle","center":[50,77],"radius":12},{"id":"down","type":"circle","center":[50,23],"radius":12},{"id":"right","type":"circle","center":[77,50],"radius":12},{"id":"left","type":"circle","center":[23,50],"radius":12},{"id":"u1","type":"point","at":[50,72]},{"id":"u2","type":"point","at":[50,82]},{"id":"d1","type":"point","at":[50,18]},{"id":"d2","type":"point","at":[50,28]},{"id":"r1","type":"point","at":[82,50]},{"id":"o","type":"point","at":[50,50]},{"id":"on","type":"label","at":[50,59],"text":"O"}]},{"id":"result","target":"explanation","description":"После дополнения у левого края левого кружка появилась одна точка.","shapes":[{"id":"up","type":"circle","center":[50,77],"radius":12},{"id":"down","type":"circle","center":[50,23],"radius":12},{"id":"right","type":"circle","center":[77,50],"radius":12},{"id":"left","type":"circle","center":[23,50],"radius":12},{"id":"u1","type":"point","at":[50,72]},{"id":"u2","type":"point","at":[50,82]},{"id":"d1","type":"point","at":[50,18]},{"id":"d2","type":"point","at":[50,28]},{"id":"r1","type":"point","at":[82,50]},{"id":"l1","type":"rotate","source":"r1","center":[50,50],"angle":180}]}]
+[{"id":"view","target":"question","description":"Четыре кружка вокруг отмеченного центра: в верхнем и нижнем по две точки, в правом одна, левый пуст.","shapes":[{"id":"up","type":"circle","center":[50,77],"radius":12},{"id":"down","type":"circle","center":[50,23],"radius":12},{"id":"right","type":"circle","center":[77,50],"radius":12},{"id":"left","type":"circle","center":[23,50],"radius":12},{"id":"u1","type":"point","at":[50,72]},{"id":"u2","type":"point","at":[50,82]},{"id":"d1","type":"point","at":[50,18]},{"id":"d2","type":"point","at":[50,28]},{"id":"r1","type":"point","at":[82,50]},{"id":"o","type":"point","at":[50,50]}]},{"id":"result","target":"explanation","description":"После дополнения у левого края левого кружка появилась одна точка.","shapes":[{"id":"up","type":"circle","center":[50,77],"radius":12},{"id":"down","type":"circle","center":[50,23],"radius":12},{"id":"right","type":"circle","center":[77,50],"radius":12},{"id":"left","type":"circle","center":[23,50],"radius":12},{"id":"u1","type":"point","at":[50,72]},{"id":"u2","type":"point","at":[50,82]},{"id":"d1","type":"point","at":[50,18]},{"id":"d2","type":"point","at":[50,28]},{"id":"r1","type":"point","at":[82,50]},{"id":"l1","type":"rotate","source":"r1","center":[50,50],"angle":180}]}]
 
 ## sym-letter-turn | 2
 ### Skill
 rotation-invariance | Проверять совпадение заданной фигуры с собой при повороте
 ### Question
-На карточке нарисована буква Н: две одинаковые вертикальные палочки и перекладина точно посередине. Украшений нет. Что произойдёт с рисунком после половины оборота вокруг его середины?
+На карточке нарисована буква Н. Что произойдёт с рисунком после половины оборота вокруг его середины?
 ### Options
 a | Совпадёт только перекладина
 b | Получится другая форма
@@ -628,7 +628,7 @@ c | Перекладина находится точно посередине и
 ### Skill
 rotation-center-fixed | Определять положение самого центра при повороте
 ### Question
-Квадратную карточку повернули вокруг точки O в её середине. Где окажется сама точка O?
+Точка O находится на пересечении диагоналей квадрата. Если повернуть квадрат вокруг точки O, где окажется эта точка?
 ### Options
 a | В верхнем углу карточки
 b | В нижнем углу карточки
@@ -637,7 +637,7 @@ d | В середине правой стороны
 ### Answer
 c
 ### Hint
-Представьте, что карточка закреплена кнопкой в O.
+—
 ### Theory
 turn
 ### Explanation
@@ -647,7 +647,7 @@ a | Угол перемещается вокруг O, но O не переход
 b | Поворот не переносит свой центр в нижний угол.
 d | Середина стороны вращается вокруг O, а не становится новым местом O.
 ### Figures
-[{"id":"view","target":"question","description":"Квадратная карточка с точкой O посередине.","shapes":[{"id":"sq","type":"polygon","points":[[20,20],[80,20],[80,80],[20,80]]},{"id":"o","type":"point","at":[50,50]},{"id":"o-name","type":"label","at":[50,59],"text":"O"}]}]
+[{"id":"view","target":"question","description":"Квадрат с двумя диагоналями. Точка O отмечена на их пересечении.","shapes":[{"id":"sq","type":"polygon","points":[[20,20],[80,20],[80,80],[20,80]]},{"id":"diag-one","type":"line","from":[20,20],"to":[80,80],"color":"muted","strokeWidth":1,"dashed":false},{"id":"diag-two","type":"line","from":[20,80],"to":[80,20],"color":"muted","strokeWidth":1,"dashed":false},{"id":"o","type":"point","at":[50,50]},{"id":"o-name","type":"label","at":[50,59],"text":"O"}]}]
 
 ## sym-quarter-mark | 3
 ### Skill
@@ -678,7 +678,8 @@ d | Направление стрелки тоже должно изменить
 ### Skill
 track-rotation-center | Учитывать, какой центр указан для каждого поворота
 ### Question
-На линии O и A разделены двумя клетками, A справа от O. Сначала точку P, стоящую в O, повернули на пол-оборота вокруг A. Затем полученную точку повернули на пол-оборота вокруг прежнего O. Где окажется P относительно O?
+Точку P, совпадающую с точкой O, повернули на пол-оборота вокруг A, а точка O осталась на месте.
+Затем полученную точку повернули на пол-оборота вокруг O. Где окажется P относительно O?
 ### Options
 a | На четыре клетки слева
 b | На две клетки слева
@@ -697,7 +698,7 @@ b | Такой ответ учитывает только расстояние �
 c | Два пол-оборота отменяют друг друга лишь при одном и том же центре.
 d | Это промежуточное место после первого шага; второй шаг переносит точку на другую сторону O.
 ### Figures
-[{"id":"view","target":"question","description":"Горизонтальная линия с клеточными делениями: O и P в одной точке, A на две клетки правее.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"o","type":"point","at":[40,50]},{"id":"on","type":"label","at":[37,39],"text":"O, P"},{"id":"a","type":"point","at":[60,50]},{"id":"a-name","type":"label","at":[60,59],"text":"A"}]}]
+[{"id":"view","target":"question","description":"Горизонтальная прямая с делениями через одну клетку. O и P совпадают, A на две клетки правее. По обе стороны O есть по пять клеток.","shapes":[{"id":"base","type":"line","from":[10,50],"to":[90,50],"color":"ink","strokeWidth":1.5,"dashed":false},{"id":"tick0","type":"line","from":[10,47],"to":[10,53],"color":"ink","strokeWidth":1.5,"dashed":false},{"id":"tick1","type":"line","from":[18,47],"to":[18,53],"color":"ink","strokeWidth":1.5,"dashed":false},{"id":"tick2","type":"line","from":[26,47],"to":[26,53],"color":"ink","strokeWidth":1.5,"dashed":false},{"id":"tick3","type":"line","from":[34,47],"to":[34,53],"color":"ink","strokeWidth":1.5,"dashed":false},{"id":"tick4","type":"line","from":[42,47],"to":[42,53],"color":"ink","strokeWidth":1.5,"dashed":false},{"id":"tick5","type":"line","from":[50,47],"to":[50,53],"color":"ink","strokeWidth":1.5,"dashed":false},{"id":"tick6","type":"line","from":[58,47],"to":[58,53],"color":"ink","strokeWidth":1.5,"dashed":false},{"id":"tick7","type":"line","from":[66,47],"to":[66,53],"color":"ink","strokeWidth":1.5,"dashed":false},{"id":"tick8","type":"line","from":[74,47],"to":[74,53],"color":"ink","strokeWidth":1.5,"dashed":false},{"id":"tick9","type":"line","from":[82,47],"to":[82,53],"color":"ink","strokeWidth":1.5,"dashed":false},{"id":"tick10","type":"line","from":[90,47],"to":[90,53],"color":"ink","strokeWidth":1.5,"dashed":false},{"id":"o","type":"point","at":[50,50],"color":"ink"},{"id":"on","type":"label","at":[50,39],"text":"O, P","color":"ink"},{"id":"a","type":"point","at":[66,50],"color":"ink"},{"id":"a-name","type":"label","at":[66,59],"text":"A","color":"ink"}]}]
 
 ## sym-turn-minimum | 2
 ### Skill
@@ -722,7 +723,7 @@ a | Совпадёт контур квадрата, но метка попадё
 b | Метка попадёт в противоположный угол, где первоначально её не было.
 c | Метка окажется в другом соседнем углу; весь рисунок не совпадёт.
 ### Figures
-[{"id":"view","target":"question","description":"Квадрат с единственной точкой возле верхнего левого угла и центром O.","shapes":[{"id":"sq","type":"polygon","points":[[20,20],[80,20],[80,80],[20,80]]},{"id":"mark","type":"circle","center":[28,72],"radius":2},{"id":"o","type":"point","at":[50,50]},{"id":"o-name","type":"label","at":[50,59],"text":"O"}]}]
+[{"id":"view","target":"question","description":"Квадрат с кружочком возле верхнего левого угла и отмеченной серединой.","shapes":[{"id":"sq","type":"polygon","points":[[20,20],[80,20],[80,80],[20,80]]},{"id":"mark","type":"circle","center":[28,72],"radius":2},{"id":"o","type":"point","at":[50,50]}]}]
 
 ## sym-turn-center-find | 3
 ### Skill
@@ -737,7 +738,7 @@ d | N
 ### Answer
 c
 ### Hint
-Центр должен быть одинаково далеко от начального и конечного положения и лежать между ними.
+Сравните путь от A до выбранного центра с путём от него до B.
 ### Theory
 turn
 ### Explanation
@@ -749,11 +750,11 @@ d | N не лежит посередине отрезка AB: расстояни
 ### Figures
 [{"id":"view","target":"question","description":"Клетчатое поле: A слева внизу, B справа вверху; K, L, M и отдельная точка N — кандидаты центра.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"a","type":"point","at":[20,30]},{"id":"a-name","type":"label","at":[20,39],"text":"A"},{"id":"b","type":"point","at":[80,70]},{"id":"bn","type":"label","at":[86,77],"text":"B"},{"id":"k","type":"point","at":[40,40]},{"id":"kn","type":"label","at":[35,33],"text":"K"},{"id":"l","type":"point","at":[50,70]},{"id":"ln","type":"label","at":[50,81],"text":"L"},{"id":"m","type":"point","at":[50,50]},{"id":"mn","type":"label","at":[56,47],"text":"M"},{"id":"n","type":"point","at":[80,40]},{"id":"nn","type":"label","at":[86,36],"text":"N"}]}]
 
-## sym-turn-unknown | 4
+## sym-turn-unknown | 3
 ### Skill
 infer-turn-from-mark | Восстанавливать поворот по метке и переносить другую деталь
 ### Question
-Квадратную карточку один раз повернули вокруг середины по часовой стрелке. Известно, что сделали один из трёх поворотов: на четверть, на половину или на три четверти оборота. Метка из верхнего левого угла оказалась в верхнем правом. До поворота стрелка в центре смотрела влево. Куда она смотрит теперь?
+Квадратную карточку один раз повернули вокруг середины по часовой стрелке. Кружочек из верхнего левого угла оказался в верхнем правом. До поворота стрелка в центре смотрела влево. Куда она смотрит теперь?
 ### Options
 a | Влево
 b | Вниз
@@ -774,31 +775,6 @@ c | Это половина оборота; при ней метка попал�
 ### Figures
 [{"id":"view","target":"question","description":"Исходная квадратная карточка с меткой в верхнем левом углу и стрелкой влево в центре.","shapes":[{"id":"sq","type":"polygon","points":[[20,20],[80,20],[80,80],[20,80]]},{"id":"mark","type":"circle","center":[25,75],"radius":2},{"id":"a","type":"arrow","from":[63,50],"to":[37,50],"strokeWidth":2.5}]}]
 
-## sym-two-centers | 4
-### Skill
-compose-half-turn-centers | Выводить общее перемещение после полуповоротов вокруг разных центров
-### Question
-На клетчатом поле проведена горизонтальная прямая. Центры K и L лежат на ней, K на одну клетку левее L. Любую точку P этой прямой сначала поворачивают на пол-оборота вокруг K, затем полученное место — на пол-оборота вокруг L. Как итоговое место связано с исходным для всех P, в том числе вне отрезка KL?
-### Options
-a | Всегда на две клетки правее
-b | Всегда на одну клетку правее
-c | Всегда на исходном месте
-d | Для разных P направление обязательно разное
-### Answer
-a
-### Hint
-Проверьте точку между центрами и точку вне них. Сравните оба результата относительно начального места.
-### Theory
-turn, composition
-### Explanation
-Можно мысленно вернуть второе зеркало-центр L в K: два полуповорота вокруг одного K вернули бы P на место. Но перенос центра второго полуповорота на одну клетку вправо переносит его результат на две клетки вправо: одна клетка до центра и ещё одна после него. Это не зависит от места P. Например, P=K сначала остаётся в K, затем оказывается на две клетки справа от K; для P=L первый шаг даёт точку на одну клетку слева от K, второй — на три справа от K, снова на две правее начала. Общее перемещение — две клетки вправо.
-### Errors
-b | Сдвиг центра на клетку меняет обе половины расстояния при полуповороте, поэтому итоговое смещение вдвое больше.
-c | Два полуповорота возвращают точку лишь при одинаковых центрах; K и L различны.
-d | Расстояние до центров может быть разным, но итоговый перенос от переставления центра второй операции один и тот же для всех P.
-### Figures
-[{"id":"view","target":"question","description":"Клетчатое поле с горизонтальной прямой: K и L на соседних узлах сетки. Начальное место P на прямой не задано.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"base","type":"line","from":[10,50],"to":[90,50]},{"id":"tick0","type":"line","from":[10,47],"to":[10,53]},{"id":"tick1","type":"line","from":[20,47],"to":[20,53]},{"id":"tick2","type":"line","from":[30,47],"to":[30,53]},{"id":"tick3","type":"line","from":[40,47],"to":[40,53]},{"id":"tick4","type":"line","from":[50,47],"to":[50,53]},{"id":"tick5","type":"line","from":[60,47],"to":[60,53]},{"id":"tick6","type":"line","from":[70,47],"to":[70,53]},{"id":"tick7","type":"line","from":[80,47],"to":[80,53]},{"id":"tick8","type":"line","from":[90,47],"to":[90,53]},{"id":"k","type":"point","at":[40,50]},{"id":"k-name","type":"label","at":[40,59],"text":"K"},{"id":"l","type":"point","at":[50,50]},{"id":"l-name","type":"label","at":[50,59],"text":"L"}]}]
-
 ## sym-turn-board | 5
 ### Skill
 repair-quarter-pattern | Находить минимальные изменения узора для четверти оборота
@@ -816,29 +792,29 @@ c
 ### Theory
 turn, minimal-completion
 ### Explanation
-Центральная стрелка остаётся в своей клетке, но меняет направление, поэтому её обязательно заменить кружком: одно изменение. Для углов можно оставить верхнюю левую стрелку вверх, верхнюю правую вправо и нижнюю правую вниз; нижнюю левую нужно направить влево: ещё одно изменение. У середин сторон верхняя стрелка вверх и нижняя вниз согласованы, но правую нужно направить вправо, левую — влево: ещё два изменения. Меньше двух изменений в этой группе нельзя: из четырёх возможных исходных направлений ни одно не согласует больше двух имеющихся стрелок. Замена всей четвёрки кружками потребовала бы четыре изменения. Всего минимум — четыре изменения.
+Центральная стрелка остаётся в своей клетке, но меняет направление, поэтому её обязательно заменить кружком: одно изменение. Для углов можно оставить верхнюю левую стрелку вверх, верхнюю правую вправо и нижнюю правую вниз; нижнюю левую нужно направить влево: ещё одно изменение. У середин сторон верхняя стрелка вверх и нижняя вниз согласованы, но правую нужно направить вправо, левую — влево: ещё два изменения. Меньше двух изменений в этой группе нельзя: из четырёх возможных исходных направлений ни одно не согласует больше двух имеющихся стрелок. Замена всей четвёрки кружками потребовала бы четыре изменения. Всего минимум — четыре изменения. На рисунке показан один из узоров, которые можно получить за четыре изменения. Синим отмечены три повёрнутые стрелки и кружок вместо центральной.
 ### Errors
 a | Одного исправления центра и одного угла недостаточно: середины сторон всё ещё не совпадут после четверти оборота.
 b | В группе середин сторон нельзя сохранить три стрелки: любые три содержат несовместимую пару. Нужно два изменения в этой группе.
 d | Четырёх достаточно: заменить центр кружком, повернуть нижнюю левую угловую и две боковые стрелки. Поэтому пять не минимум.
 ### Figures
-[{"id":"view","target":"question","description":"Квадратная сетка 3 на 3. Направления по рядам: вверх, вверх, вправо; вверх, вверх, вверх; вниз, вниз, вниз.","shapes":[{"id":"x0","type":"line","from":[12.5,12.5],"to":[12.5,87.5],"color":"muted"},{"id":"y0","type":"line","from":[12.5,12.5],"to":[87.5,12.5],"color":"muted"},{"id":"x1","type":"line","from":[37.5,12.5],"to":[37.5,87.5],"color":"muted"},{"id":"y1","type":"line","from":[12.5,37.5],"to":[87.5,37.5],"color":"muted"},{"id":"x2","type":"line","from":[62.5,12.5],"to":[62.5,87.5],"color":"muted"},{"id":"y2","type":"line","from":[12.5,62.5],"to":[87.5,62.5],"color":"muted"},{"id":"x3","type":"line","from":[87.5,12.5],"to":[87.5,87.5],"color":"muted"},{"id":"y3","type":"line","from":[12.5,87.5],"to":[87.5,87.5],"color":"muted"},{"id":"a00","type":"arrow","from":[25,68],"to":[25,82],"strokeWidth":2.5},{"id":"a01","type":"arrow","from":[50,68],"to":[50,82],"strokeWidth":2.5},{"id":"a02","type":"arrow","from":[68,75],"to":[82,75],"strokeWidth":2.5},{"id":"a10","type":"arrow","from":[25,43],"to":[25,57],"strokeWidth":2.5},{"id":"a11","type":"arrow","from":[50,43],"to":[50,57],"strokeWidth":2.5},{"id":"a12","type":"arrow","from":[75,43],"to":[75,57],"strokeWidth":2.5},{"id":"a20","type":"arrow","from":[25,32],"to":[25,18],"strokeWidth":2.5},{"id":"a21","type":"arrow","from":[50,32],"to":[50,18],"strokeWidth":2.5},{"id":"a22","type":"arrow","from":[75,32],"to":[75,18],"strokeWidth":2.5}]}]
+[{"id":"view","target":"question","description":"Квадратная сетка 3 на 3. Направления по рядам: вверх, вверх, вправо; вверх, вверх, вверх; вниз, вниз, вниз.","shapes":[{"id":"x0","type":"line","from":[32.8571,32.8571],"to":[32.8571,67.1429],"color":"muted"},{"id":"y0","type":"line","from":[32.8571,32.8571],"to":[67.1429,32.8571],"color":"muted"},{"id":"x1","type":"line","from":[44.2857,32.8571],"to":[44.2857,67.1429],"color":"muted"},{"id":"y1","type":"line","from":[32.8571,44.2857],"to":[67.1429,44.2857],"color":"muted"},{"id":"x2","type":"line","from":[55.7143,32.8571],"to":[55.7143,67.1429],"color":"muted"},{"id":"y2","type":"line","from":[32.8571,55.7143],"to":[67.1429,55.7143],"color":"muted"},{"id":"x3","type":"line","from":[67.1429,32.8571],"to":[67.1429,67.1429],"color":"muted"},{"id":"y3","type":"line","from":[32.8571,67.1429],"to":[67.1429,67.1429],"color":"muted"},{"id":"a00","type":"arrow","from":[38.5714,58.2286],"to":[38.5714,64.6286],"strokeWidth":2.5},{"id":"a01","type":"arrow","from":[50,58.2286],"to":[50,64.6286],"strokeWidth":2.5},{"id":"a02","type":"arrow","from":[58.2286,61.4286],"to":[64.6286,61.4286],"strokeWidth":2.5},{"id":"a10","type":"arrow","from":[38.5714,46.8],"to":[38.5714,53.2],"strokeWidth":2.5},{"id":"a11","type":"arrow","from":[50,46.8],"to":[50,53.2],"strokeWidth":2.5},{"id":"a12","type":"arrow","from":[61.4286,46.8],"to":[61.4286,53.2],"strokeWidth":2.5},{"id":"a20","type":"arrow","from":[38.5714,41.7714],"to":[38.5714,35.3714],"strokeWidth":2.5},{"id":"a21","type":"arrow","from":[50,41.7714],"to":[50,35.3714],"strokeWidth":2.5},{"id":"a22","type":"arrow","from":[61.4286,41.7714],"to":[61.4286,35.3714],"strokeWidth":2.5}]},{"id":"turn-board-solution","target":"explanation","description":"В центре кружок. Слева в среднем и нижнем рядах стрелки налево, справа в среднем ряду — направо. Эти четыре изменения показаны синим.","shapes":[{"id":"x0","type":"line","from":[32.8571,32.8571],"to":[32.8571,67.1429],"color":"muted"},{"id":"y0","type":"line","from":[32.8571,32.8571],"to":[67.1429,32.8571],"color":"muted"},{"id":"x1","type":"line","from":[44.2857,32.8571],"to":[44.2857,67.1429],"color":"muted"},{"id":"y1","type":"line","from":[32.8571,44.2857],"to":[67.1429,44.2857],"color":"muted"},{"id":"x2","type":"line","from":[55.7143,32.8571],"to":[55.7143,67.1429],"color":"muted"},{"id":"y2","type":"line","from":[32.8571,55.7143],"to":[67.1429,55.7143],"color":"muted"},{"id":"x3","type":"line","from":[67.1429,32.8571],"to":[67.1429,67.1429],"color":"muted"},{"id":"y3","type":"line","from":[32.8571,67.1429],"to":[67.1429,67.1429],"color":"muted"},{"id":"a00","type":"arrow","from":[38.5714,58.2286],"to":[38.5714,64.6286],"strokeWidth":2.5},{"id":"a01","type":"arrow","from":[50,58.2286],"to":[50,64.6286],"strokeWidth":2.5},{"id":"a02","type":"arrow","from":[58.2286,61.4286],"to":[64.6286,61.4286],"strokeWidth":2.5},{"id":"a10","type":"arrow","from":[41.7714,50],"to":[35.3714,50],"color":"blue","strokeWidth":2.5},{"id":"a11","type":"circle","center":[50,50],"radius":2.4,"color":"blue","strokeWidth":2.5},{"id":"a12","type":"arrow","from":[58.2286,50],"to":[64.6286,50],"color":"blue","strokeWidth":2.5},{"id":"a20","type":"arrow","from":[41.7714,38.5714],"to":[35.3714,38.5714],"color":"blue","strokeWidth":2.5},{"id":"a21","type":"arrow","from":[50,41.7714],"to":[50,35.3714],"strokeWidth":2.5},{"id":"a22","type":"arrow","from":[61.4286,41.7714],"to":[61.4286,35.3714],"strokeWidth":2.5}]}]
 
 # symmetry-combinations | Сочетания и узоры
 ## sym-two-mirrors | 3
 ### Skill
 compose-reflections | Определять результат последовательных отражений
 ### Question
-Две линии проходят через O: одна вертикально, другая горизонтально. Точку сначала отражают в вертикальной линии, потом в горизонтальной. Какое одно движение даст то же место для любой точки?
+Через точку O проходят две прямые: вертикальная и горизонтальная. Точку сначала отражают относительно вертикальной прямой, затем относительно горизонтальной. Какое одно движение даст тот же результат для любой точки?
 ### Options
 a | Сдвиг на одну клетку вправо
 b | Поворот на половину оборота вокруг O
-c | Отражение только в вертикальной линии
+c | Отражение относительно вертикальной прямой
 d | Поворот на четверть оборота вокруг O
 ### Answer
 b
 ### Hint
-Проследите точку, которая находится выше и правее O.
+Проследи точку A на рисунке. Отдельно проверь, что меняется при каждом отражении.
 ### Theory
 composition, mirror, turn
 ### Explanation
@@ -854,7 +830,7 @@ d | Четверть оборота переносит точку на сосе�
 ### Skill
 compose-reflections | Определять результат последовательных отражений
 ### Question
-Фигуру отразили относительно прямой, затем получившуюся фигуру ещё раз отразили относительно той же прямой. Какое утверждение об окончательном рисунке верно для любой исходной фигуры?
+Треугольник отразили относительно прямой, затем полученный треугольник ещё раз отразили относительно той же прямой. Где окажется треугольник после двух отражений?
 ### Options
 a | На исходном месте
 b | Дальше от прямой в два раза
@@ -871,40 +847,40 @@ composition, mirror, turn
 ### Errors
 b | Каждое отражение сохраняет расстояние до прямой, не удваивает его.
 c | На прямой остаются только точки, уже лежащие на ней.
-d | Совпадение с первым отражением возможно у симметричной фигуры, но не является общим результатом двух отражений. Для любой фигуры гарантирован возврат на исходное место.
+d | Первое отражение переносит треугольник на другую сторону прямой, а второе возвращает его на исходное место.
 ### Figures
-[{"id":"view","target":"question","description":"Неравнобедренный треугольник слева от зеркала l.","shapes":[{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"mirror-name","type":"label","at":[56,92],"text":"l"},{"id":"tri","type":"polygon","points":[[15,25],[40,25],[32,75]]}]},{"id":"result","target":"explanation","description":"Треугольник и первое отражение. Повторное отражение возвращает исходный контур.","shapes":[{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"mirror-name","type":"label","at":[56,92],"text":"l"},{"id":"tri","type":"polygon","points":[[15,25],[40,25],[32,75]]},{"id":"once","type":"reflect","source":"tri","axis":[[50,0],[50,100]]},{"id":"twice","type":"reflect","source":"once","axis":[[50,0],[50,100]]}]}]
+[{"id":"view","target":"question","description":"Прямоугольный треугольник слева от красной пунктирной прямой.","shapes":[{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"tri","type":"polygon","points":[[15,25],[40,25],[15,70]]}]},{"id":"result","target":"explanation","description":"Треугольник и первое отражение. Повторное отражение возвращает исходный контур.","shapes":[{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"tri","type":"polygon","points":[[15,25],[40,25],[15,70]]},{"id":"once","type":"reflect","source":"tri","axis":[[50,0],[50,100]]},{"id":"twice","type":"reflect","source":"once","axis":[[50,0],[50,100]]}]}]
 
-## sym-mirror-order | 4
+## sym-mirror-order | 3
 ### Skill
 compose-reflections | Определять результат последовательных отражений
 ### Question
-На рисунке вертикальная линия V и наклонная линия D пересекаются в O. D идёт из левого нижнего угла к правому верхнему под тем же наклоном к обеим сторонам клетки. Точка A находится на V выше O. Сравните два порядка: сначала V, затем D; сначала D, затем V. Где окажутся точки?
+Отрази A относительно V, а полученную точку — относительно D. Точку B отрази относительно D, а полученную точку — относительно V. С какой стороны от O окажутся точки?
 ### Options
 a | Обе справа от O
 b | Обе слева от O
-c | В первом случае справа, во втором слева
-d | В первом случае слева, во втором справа
+c | Результат для A справа, для B слева
+d | Результат для A слева, для B справа
 ### Answer
 c
 ### Hint
-Точка на зеркальной линии при отражении в этой линии остаётся на месте.
+Для каждой точки проверь, где она окажется после первого отражения. Затем выполни второе.
 ### Theory
 composition, mirror, turn
 ### Explanation
-При порядке V, D точка A сначала стоит на месте, а затем попадает вправо от O. При порядке D, V она сначала попадает вправо, затем отражается влево. В первом случае точка справа от O, во втором слева.
+A лежит на V, поэтому первое отражение оставляет её на месте. Отражение относительно D переносит её вправо от O. B лежит на D, поэтому её первое отражение тоже оставляет её на месте. Затем вертикальная прямая V переносит её влево. Результат для A находится справа от O, результат для B — слева.
 ### Errors
-a | Второе отражение V во втором порядке переносит правую точку влево.
-b | В первом порядке A сначала не движется, затем переходит вправо.
-d | Так поменяны местами результаты двух названных порядков.
+a | Точка B сначала остаётся на D, а затем переходит через V на левую сторону.
+b | Точка A сначала остаётся на V. При отражении относительно D она переходит вправо.
+d | От наклонной прямой D точка A отражается вправо. Точка B после отражения относительно вертикальной V окажется слева.
 ### Figures
-[{"id":"order-q","target":"question","description":"Вертикальная V и наклонная D пересекаются в O; A на V выше O.","shapes":[{"id":"v","type":"line","color":"red","dashed":true,"strokeWidth":2.5,"from":[50,10],"to":[50,90]},{"id":"d","type":"line","color":"red","dashed":true,"strokeWidth":2.5,"from":[20,20],"to":[80,80]},{"id":"o","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,50]},{"id":"a","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,70]},{"id":"vn","type":"label","color":"ink","at":[50,95],"text":"V"},{"id":"dn","type":"label","color":"ink","at":[85,85],"text":"D"},{"id":"on","type":"label","color":"ink","at":[43,57],"text":"O"},{"id":"an","type":"label","color":"ink","at":[43,74],"text":"A"}]},{"id":"order-e","target":"explanation","description":"Отражения V затем D дают точку справа; D затем V дают точку слева от O.","shapes":[{"id":"v","type":"line","color":"red","dashed":true,"strokeWidth":2.5,"from":[50,10],"to":[50,90]},{"id":"d","type":"line","color":"red","dashed":true,"strokeWidth":2.5,"from":[20,20],"to":[80,80]},{"id":"a","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,70]},{"id":"vfirst","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,70]},{"id":"vd","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[70,50]},{"id":"dfirst","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[70,50]},{"id":"dv","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[30,50]},{"id":"o","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,50]},{"id":"right","type":"label","color":"ink","at":[79,43],"text":"V→D"},{"id":"left","type":"label","color":"ink","at":[21,43],"text":"D→V"},{"id":"on","type":"label","color":"ink","at":[57,28],"text":"O"}]}]
+[{"id":"order-q","target":"question","description":"Вертикальная V и наклонная D, идущая снизу слева вверх вправо, пересекаются в O. A на V выше O, B на D справа вверху.","shapes":[{"id":"v","type":"line","color":"red","dashed":true,"strokeWidth":2.5,"from":[50,10],"to":[50,90]},{"id":"d","type":"line","color":"red","dashed":true,"strokeWidth":2.5,"from":[20,20],"to":[80,80]},{"id":"o","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,50]},{"id":"a","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,70]},{"id":"vn","type":"label","color":"ink","at":[50,95],"text":"V"},{"id":"dn","type":"label","color":"ink","at":[85,85],"text":"D"},{"id":"on","type":"label","color":"ink","at":[43,57],"text":"O"},{"id":"an","type":"label","color":"ink","at":[43,74],"text":"A"},{"id":"b","type":"point","at":[72,72],"color":"ink"},{"id":"bn","type":"label","at":[79,69],"text":"B","color":"ink"}]},{"id":"order-e","target":"explanation","description":"Начальные точки A и B. После двух отражений A′ оказалась справа от O, B′ — слева.","shapes":[{"id":"v","type":"line","color":"red","dashed":true,"strokeWidth":2.5,"from":[50,10],"to":[50,90]},{"id":"d","type":"line","color":"red","dashed":true,"strokeWidth":2.5,"from":[20,20],"to":[80,80]},{"id":"o","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,50]},{"id":"a","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,70]},{"id":"vn","type":"label","color":"ink","at":[50,95],"text":"V"},{"id":"dn","type":"label","color":"ink","at":[85,85],"text":"D"},{"id":"on","type":"label","color":"ink","at":[43,57],"text":"O"},{"id":"an","type":"label","color":"ink","at":[43,74],"text":"A"},{"id":"b","type":"point","at":[72,72],"color":"ink"},{"id":"bn","type":"label","at":[79,69],"text":"B","color":"ink"},{"id":"from-a","type":"point","at":[50,70],"color":"blue"},{"id":"from-b","type":"point","at":[72,72],"color":"blue"},{"id":"a-result","type":"reflect","source":"from-a","axis":[[20,20],[80,80]]},{"id":"b-result","type":"reflect","source":"from-b","axis":[[50,10],[50,90]]},{"id":"arn","type":"label","at":[77,46],"text":"A′","color":"blue"},{"id":"brn","type":"label","at":[20,72],"text":"B′","color":"blue"}]}]
 
 ## sym-mirror-vs-turn | 3
 ### Skill
 reflection-versus-turn | Различать образы фигуры при отражении и половине оборота
 ### Question
-На рисунке стрелка смотрит вправо, а точка нарисована над её хвостом. Сравнивают отражение всего рисунка в вертикальном зеркале и половину оборота вокруг середины стрелки. Чем отличаются результаты?
+На рисунке стрелка смотрит вправо, а точка нарисована над её хвостом. Сравнивают отражение всего рисунка относительно вертикальной прямой и половину оборота вокруг середины стрелки. Чем отличаются результаты?
 ### Options
 a | Направлением стрелки: только отражение даёт влево
 b | Оба рисунка полностью одинаковы
@@ -917,11 +893,11 @@ d
 ### Theory
 composition, mirror, turn
 ### Explanation
-Оба движения направят стрелку влево. Однако зеркало оставит точку над хвостом, а половина оборота перенесёт её под хвост. После отражения точка сверху, после поворота снизу.
+Оба движения направят стрелку влево. Однако при отражении точка останется над хвостом, а половина оборота перенесёт её под хвост. После отражения точка сверху, после поворота снизу.
 ### Errors
 a | Половина оборота тоже направляет стрелку влево.
 b | Различие видно по точке, даже если направления стрелок совпадут.
-c | Перепутано действие зеркала и половины оборота на верх и низ.
+c | Перепутано действие отражения и половины оборота на верх и низ.
 ### Figures
 [{"id":"arrow-q","target":"question","description":"Стрелка направлена вправо; отдельная точка находится над её хвостом.","shapes":[{"id":"arrow","type":"polygon","color":"ink","dashed":false,"strokeWidth":2.5,"fill":"soft","points":[[20,45],[55,45],[55,35],[75,50],[55,65],[55,55],[20,55]]},{"id":"mark","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[30,65]}]}]
 
@@ -929,7 +905,7 @@ c | Перепутано действие зеркала и половины о�
 ### Skill
 colored-axis | Проверять ось симметрии узора с учётом цветов
 ### Question
-Четыре одинаковых кружка стоят по углам квадрата. Слева сверху и снизу кружки красные, справа сверху и снизу — синие. Цвет при совмещении тоже должен совпадать. Какая линия через середину квадрата является осью этого узора?
+Четыре одинаковых кружка стоят в углах квадрата. При совмещении цвета тоже должны совпасть. Какая прямая через центр квадрата является осью симметрии узора?
 ### Options
 a | Только горизонтальная
 b | Только вертикальная
@@ -948,13 +924,13 @@ b | Вертикальная линия совмещает красные кру
 c | При отражении по диагоналям некоторые красные и синие кружки поменяются местами.
 d | Четыре оси есть у расположения без цвета, но условие требует сохранить цвета.
 ### Figures
-[{"id":"view","target":"question","description":"Четыре кружка по углам квадрата: оба левых красные К, оба правых синие С.","shapes":[{"id":"lu","type":"circle","center":[25,75],"radius":7,"color":"red","fill":"red"},{"id":"ld","type":"circle","center":[25,25],"radius":7,"color":"red","fill":"red"},{"id":"ru","type":"circle","center":[75,75],"radius":7,"color":"blue","fill":"blue"},{"id":"rd","type":"circle","center":[75,25],"radius":7,"color":"blue","fill":"blue"},{"id":"ku","type":"label","at":[25,90],"text":"К"},{"id":"kd","type":"label","at":[25,10],"text":"К"},{"id":"su","type":"label","at":[75,90],"text":"С"},{"id":"sd","type":"label","at":[75,10],"text":"С"}]}]
+[{"id":"view","target":"question","description":"Четыре кружка по углам квадрата: оба левых красные К, оба правых синие С.","shapes":[{"id":"frame","type":"polygon","points":[[25,25],[75,25],[75,75],[25,75]],"color":"muted","strokeWidth":1,"fill":"none"},{"id":"lu","type":"circle","center":[25,75],"radius":7,"color":"red","fill":"red"},{"id":"ld","type":"circle","center":[25,25],"radius":7,"color":"red","fill":"red"},{"id":"ru","type":"circle","center":[75,75],"radius":7,"color":"blue","fill":"blue"},{"id":"rd","type":"circle","center":[75,25],"radius":7,"color":"blue","fill":"blue"},{"id":"ku","type":"label","at":[25,90],"text":"К"},{"id":"kd","type":"label","at":[25,10],"text":"К"},{"id":"su","type":"label","at":[75,90],"text":"С"},{"id":"sd","type":"label","at":[75,10],"text":"С"}]}]
 
 ## sym-border-pattern | 1
 ### Skill
 reflected-pattern | Восстанавливать клеточный узор при отражении относительно прямой
 ### Question
-В пяти клетках слева направо стоят: красный круг, синий квадрат, незакрашенный треугольник, пусто, красный круг. Какую фигуру поставить вместо пропуска, чтобы ряд имел показанную вертикальную ось? Стороны квадратов горизонтальны и вертикальны; у треугольника вершина точно над серединой основания.
+Слева направо стоят: красный круг, синий квадрат, незакрашенный треугольник, пусто, красный круг. Какую фигуру поставить вместо пропуска, чтобы показанная вертикальная линия стала осью симметрии ряда?
 ### Options
 a | Красный круг
 b | Синий квадрат
@@ -979,12 +955,12 @@ d | Совпадения цвета недостаточно: форма дол�
 ### Skill
 complete-two-axes | Находить минимальное дополнение узора для двух осей симметрии
 ### Question
-На клетчатом листе отмечены O и три точки: две клетки левее O, две правее O и две выше O. Других точек нет. Требуется симметрия относительно обеих линий через O: вертикальной и горизонтальной. Какое наименьшее дополнение нужно?
+На клетчатом листе отмечен центр O и три точки. Требуется симметрия относительно вертикальной и горизонтальной красных линий, проходящих через O. Какое наименьшее дополнение нужно?
 ### Options
-a | Одна точка выше O
-b | По одной точке в каждом углу листа
+a | Одна точка на одну клетку ниже O
+b | Одна точка на две клетки ниже и одну правее O
 c | Одна точка на две клетки ниже O
-d | Ещё две точки слева и справа
+d | Две точки на одну клетку выше и ниже O
 ### Answer
 c
 ### Hint
@@ -994,9 +970,9 @@ whole-pattern, mirror, turn
 ### Explanation
 Левая и правая точки уже парны по вертикальной оси и лежат на горизонтальной. Верхней не хватает пары по горизонтальной: двух клеток ниже O. Добавления одной такой точки достаточно.
 ### Errors
-a | Новая верхняя точка не даёт нижней пары.
-b | Такие точки не восполняют недостающую пару и не являются минимальным дополнением.
-d | Пара слева и справа уже есть, а нижняя точка отсутствует.
+a | Верхняя точка находится в двух клетках от O. Точка в одной клетке ниже не будет её зеркальной парой.
+b | Расстояние вниз верно, но сдвиг вправо нарушает общий столбец зеркальной пары. Кроме того, новой точке не хватит пары по вертикальной оси.
+d | Эта новая пара сама симметрична, но у исходной точки в двух клетках выше O по-прежнему нет пары в двух клетках ниже.
 ### Figures
 [{"id":"add-q","target":"question","description":"Три точки: слева, справа и сверху от O на одинаковом расстоянии; две оси проходят через O.","shapes":[{"id":"v0","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,20],"to":[20,80]},{"id":"v1","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[30,20],"to":[30,80]},{"id":"v2","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[40,20],"to":[40,80]},{"id":"v3","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[50,20],"to":[50,80]},{"id":"v4","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[60,20],"to":[60,80]},{"id":"v5","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[70,20],"to":[70,80]},{"id":"v6","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[80,20],"to":[80,80]},{"id":"h0","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,20],"to":[80,20]},{"id":"h1","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,30],"to":[80,30]},{"id":"h2","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,40],"to":[80,40]},{"id":"h3","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,50],"to":[80,50]},{"id":"h4","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,60],"to":[80,60]},{"id":"h5","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,70],"to":[80,70]},{"id":"h6","type":"line","color":"muted","dashed":false,"strokeWidth":1,"from":[20,80],"to":[80,80]},{"id":"v","type":"line","color":"red","dashed":true,"strokeWidth":2.5,"from":[50,15],"to":[50,85]},{"id":"h","type":"line","color":"red","dashed":true,"strokeWidth":2.5,"from":[15,50],"to":[85,50]},{"id":"left","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[30,50]},{"id":"right","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[70,50]},{"id":"top","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,70]},{"id":"on","type":"label","color":"ink","at":[55,44],"text":"O"}]},{"id":"add-e","target":"explanation","description":"Нижняя точка достраивает верхнюю зеркальную пару; левая и правая уже образуют пару.","shapes":[{"id":"v","type":"line","color":"red","dashed":true,"strokeWidth":2.5,"from":[50,15],"to":[50,85]},{"id":"h","type":"line","color":"red","dashed":true,"strokeWidth":2.5,"from":[15,50],"to":[85,50]},{"id":"left","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[30,50]},{"id":"right","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[70,50]},{"id":"top","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,70]},{"id":"bottom","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,30]},{"id":"on","type":"label","color":"ink","at":[55,44],"text":"O"}]}]
 
@@ -1004,7 +980,7 @@ d | Пара слева и справа уже есть, а нижняя точ�
 ### Skill
 colored-transformations | Дополнять цветной узор для половины оборота и проверять его осевую симметрию
 ### Question
-Узор состоит из четырёх одинаковых кружков по углам квадрата. В метках К означает «красный», С — «синий»; верхний левый кружок красный, верхний правый синий. Нужно раскрасить два нижних так, чтобы узор совпадал после половины оборота. После этого будет ли вертикальная линия через середину его осью симметрии?
+Узор состоит из четырёх одинаковых кружков по углам квадрата. Нужно раскрасить два нижних так, чтобы узор совпадал после половины оборота. После этого будет ли вертикальная линия через середину его осью симметрии?
 ### Options
 a | Нижний левый красный, нижний правый синий. Ось есть.
 b | Нижний левый синий, нижний правый красный. Ось есть.
@@ -1029,9 +1005,9 @@ c | Нижний левый должен совпасть с верхним пр
 ### Skill
 colored-axis | Проверять ось симметрии узора с учётом цветов
 ### Question
-На рисунке два одинаковых кружка по разные стороны вертикальной линии l. Оба красные, оба на одной высоте и одинаково далеко от l. Совпадёт ли весь узор при сгибе по l?
+На рисунке два одинаковых кружка по разные стороны вертикальной линии m. Оба красные, оба на одной высоте и одинаково далеко от m. Совпадёт ли весь узор при сгибе по m?
 ### Options
-a | Нет, одинаковые цвета нарушают симметрию
+a | Нет, кружки можно совместить сдвигом, но сгиб их не совместит
 c | Да, весь узор совпадёт
 ### Answer
 c
@@ -1040,17 +1016,17 @@ c
 ### Theory
 mirror, whole-pattern
 ### Explanation
-Кружки одинаковы по размеру и цвету, их центры на одной высоте и на равных расстояниях от l. При сгибе каждый кружок точно попадёт на другой. Весь узор совпадёт.
+Кружки одинаковы по размеру и цвету, их центры на одной высоте и на равных расстояниях от m. При сгибе каждый кружок точно попадёт на другой. Весь узор совпадёт.
 ### Errors
-a | У зеркальных пар должны совпадать не только форма и размер, но и цвет. Одинаковые красные кружки здесь совпадут целиком.
+a | Сдвиг действительно может совместить один кружок с другим, но не исключает совпадения при сгибе. Здесь равные расстояния до m и одинаковая высота обеспечивают зеркальную пару.
 ### Figures
-[{"id":"view","target":"question","description":"Два одинаковых красных кружка с метками К по разные стороны линии l.","shapes":[{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"mirror-name","type":"label","at":[56,92],"text":"l"},{"id":"a","type":"circle","center":[25,50],"radius":10,"color":"red","fill":"red"},{"id":"b","type":"reflect","source":"a","axis":[[50,0],[50,100]]},{"id":"ka","type":"label","at":[25,71],"text":"К"},{"id":"kb","type":"label","at":[75,71],"text":"К"}]}]
+[{"id":"view","target":"question","description":"Два одинаковых красных кружка с метками К по разные стороны линии m.","shapes":[{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"mirror-name","type":"label","at":[56,92],"text":"m"},{"id":"a","type":"circle","center":[25,50],"radius":10,"color":"red","fill":"red"},{"id":"b","type":"reflect","source":"a","axis":[[50,0],[50,100]]},{"id":"ka","type":"label","at":[25,71],"text":"К"},{"id":"kb","type":"label","at":[75,71],"text":"К"}]}]
 
 ## sym-letter-axis | 2
 ### Skill
 exact-letter-axis | Находить оси симметрии точного начертания буквы
 ### Question
-Буква Е нарисована тремя равными горизонтальными палочками и одной вертикальной. Средняя палочка ровно посередине; все палочки имеют одинаковую толщину. Какие оси есть у этого точного рисунка?
+Буква Е нарисована тремя равными горизонтальными палочками и одной вертикальной. Какие оси симметрии есть у этой фигуры?
 ### Options
 a | Только горизонтальная
 b | Только вертикальная
@@ -1075,7 +1051,7 @@ d | Диагональное отражение меняет вертикаль�
 ### Skill
 distinguish-shape-symmetries | Различать осевую и поворотную симметрию заданных фигур
 ### Question
-На рисунке ромб Р, наклонный параллелограмм П и равнобедренный треугольник Т. Ромб не квадрат, параллелограмм не прямоугольник и не ромб. У какой фигуры есть поворотная симметрия на половину оборота, но нет осей симметрии?
+На рисунке ромб Р, наклонный параллелограмм П и равнобедренный треугольник Т. Ромб не квадрат, параллелограмм не прямоугольник и не ромб. Какая фигура после половины оборота совпадёт сама с собой, но не имеет осей симметрии?
 ### Options
 a | У ромба Р
 b | У треугольника Т
@@ -1094,13 +1070,13 @@ a | У ромба есть две диагональные оси, поэтом�
 b | У равнобедренного треугольника есть ось, но половина оборота не возвращает его на прежнее место.
 c | Параллелограмм подходит, но у ромба есть диагональные оси. Поэтому обе фигуры вместе выбирать нельзя.
 ### Figures
-[{"id":"view","target":"question","description":"Три контура с метками: Р — узкий ромб, П — наклонный параллелограмм, Т — равнобедренный треугольник.","shapes":[{"id":"r","type":"polygon","points":[[17,22],[7,50],[17,78],[27,50]]},{"id":"p","type":"polygon","points":[[38,35],[60,35],[69,65],[47,65]]},{"id":"t","type":"polygon","points":[[76,30],[94,30],[85,70]]},{"id":"rn","type":"label","at":[17,12],"text":"Р"},{"id":"pn","type":"label","at":[53,20],"text":"П"},{"id":"tn","type":"label","at":[85,18],"text":"Т"}]}]
+[{"id":"view","target":"question","description":"Три контура с метками: Р — узкий ромб, П — наклонный параллелограмм, Т — равнобедренный треугольник.","shapes":[{"id":"r","type":"polygon","points":[[15,30],[5,50],[15,70],[25,50]]},{"id":"p","type":"polygon","points":[[38,30],[58,30],[68,70],[48,70]]},{"id":"t","type":"polygon","points":[[80,30],[98,30],[89,70]]},{"id":"rn","type":"label","at":[15,18],"text":"Р"},{"id":"pn","type":"label","at":[53,18],"text":"П"},{"id":"tn","type":"label","at":[89,18],"text":"Т"}]}]
 
 ## sym-complete-outline | 3
 ### Skill
 complete-contour | Достраивать контур фигуры относительно заданной оси
 ### Question
-Показана левая часть контура узора до линии l. Какую из четырёх частей нужно добавить справа от l, чтобы весь контур имел ось l? Во всех вариантах l находится слева от добавляемой части.
+Показана левая часть контура узора до линии m. Какую из четырёх частей нужно добавить справа от m, чтобы весь контур имел ось симметрии m? Во всех вариантах m находится слева от добавляемой части.
 ### Options
 a | Рисунок 1
 b | Рисунок 2
@@ -1109,48 +1085,48 @@ d | Рисунок 4
 ### Answer
 b
 ### Hint
-Сопоставьте все выступы и расстояния до зеркала, а не только общую высоту.
+Сопоставьте все выступы и расстояния до прямой, а не только общую высоту.
 ### Theory
 mirror, whole-pattern
 ### Explanation
-Нужно сохранить высоту каждой ступеньки и отложить такое же расстояние вправо от l. Ближние вертикальные участки будут в двух клетках от l, средний выступ — в трёх. Нужен контур с такими же по высоте ступеньками, ближними участками в двух клетках справа и средним выступом в трёх.
+Нужно сохранить высоту каждой ступеньки и отложить такое же расстояние вправо от m. Ближние вертикальные участки будут в двух клетках от m, средний выступ — в трёх. Нужен контур с такими же по высоте ступеньками, ближними участками в двух клетках справа и средним выступом в трёх.
 ### Errors
-a | Верхняя и нижняя части имеют неверные расстояния до l: это другой контур.
+a | Верхняя и нижняя части имеют неверные расстояния до m: это другой контур.
 c | Средний выступ расположен на другой высоте, поэтому его пара слева не совпадёт.
 d | Весь добавленный контур отодвинут от оси и не соединится с исходными концами.
 ### Figures
-[{"id":"view","target":"question","description":"Ступенчатая левая часть контура, оба конца на вертикальной l.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"mirror-name","type":"label","at":[56,92],"text":"l"},{"id":"left","type":"polyline","points":[[50,20],[30,20],[30,40],[20,40],[20,60],[30,60],[30,80],[50,80]]}]},{"id":"option-0","target":"option:a","description":"Добавляемая ступенчатая часть 1 справа от линии l.","shapes":[{"id":"l","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"contour","type":"polyline","points":[[50,20],[60,20],[60,40],[80,40],[80,60],[60,60],[60,80],[50,80]]}]},{"id":"option-1","target":"option:b","description":"Добавляемая ступенчатая часть 2 справа от линии l.","shapes":[{"id":"l","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"contour","type":"polyline","points":[[50,20],[70,20],[70,40],[80,40],[80,60],[70,60],[70,80],[50,80]]}]},{"id":"option-2","target":"option:c","description":"Добавляемая ступенчатая часть 3 справа от линии l.","shapes":[{"id":"l","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"contour","type":"polyline","points":[[50,20],[70,20],[70,60],[80,60],[80,80],[50,80]]}]},{"id":"option-3","target":"option:d","description":"Добавляемая ступенчатая часть 4 справа от линии l.","shapes":[{"id":"l","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"contour","type":"polyline","points":[[60,20],[80,20],[80,40],[90,40],[90,60],[80,60],[80,80],[60,80]]}]}]
+[{"id":"view","target":"question","description":"Ступенчатая левая часть контура, оба конца на вертикальной m.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"mirror-name","type":"label","at":[56,92],"text":"m"},{"id":"left","type":"polyline","points":[[50,20],[30,20],[30,40],[20,40],[20,60],[30,60],[30,80],[50,80]],"strokeWidth":2.5}]},{"id":"option-0","target":"option:a","description":"Добавляемая ступенчатая часть 1 справа от линии m. Внутри показаны клетки сетки.","shapes":[{"id":"cell-v-60-40","type":"line","from":[60,40],"to":[60,60],"color":"muted","strokeWidth":1},{"id":"cell-v-70-40","type":"line","from":[70,40],"to":[70,60],"color":"muted","strokeWidth":1},{"id":"cell-h-30-50","type":"line","from":[50,30],"to":[60,30],"color":"muted","strokeWidth":1},{"id":"cell-h-40-50","type":"line","from":[50,40],"to":[60,40],"color":"muted","strokeWidth":1},{"id":"cell-h-50-50","type":"line","from":[50,50],"to":[80,50],"color":"muted","strokeWidth":1},{"id":"cell-h-60-50","type":"line","from":[50,60],"to":[60,60],"color":"muted","strokeWidth":1},{"id":"cell-h-70-50","type":"line","from":[50,70],"to":[60,70],"color":"muted","strokeWidth":1},{"id":"l","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"contour","type":"polyline","points":[[50,20],[60,20],[60,40],[80,40],[80,60],[60,60],[60,80],[50,80]],"strokeWidth":2.5}]},{"id":"option-1","target":"option:b","description":"Добавляемая ступенчатая часть 2 справа от линии m. Внутри показаны клетки сетки.","shapes":[{"id":"cell-v-60-20","type":"line","from":[60,20],"to":[60,80],"color":"muted","strokeWidth":1},{"id":"cell-v-70-40","type":"line","from":[70,40],"to":[70,60],"color":"muted","strokeWidth":1},{"id":"cell-h-30-50","type":"line","from":[50,30],"to":[70,30],"color":"muted","strokeWidth":1},{"id":"cell-h-40-50","type":"line","from":[50,40],"to":[70,40],"color":"muted","strokeWidth":1},{"id":"cell-h-50-50","type":"line","from":[50,50],"to":[80,50],"color":"muted","strokeWidth":1},{"id":"cell-h-60-50","type":"line","from":[50,60],"to":[70,60],"color":"muted","strokeWidth":1},{"id":"cell-h-70-50","type":"line","from":[50,70],"to":[70,70],"color":"muted","strokeWidth":1},{"id":"l","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"contour","type":"polyline","points":[[50,20],[70,20],[70,40],[80,40],[80,60],[70,60],[70,80],[50,80]],"strokeWidth":2.5}]},{"id":"option-2","target":"option:c","description":"Добавляемая ступенчатая часть 3 справа от линии m. Внутри показаны клетки сетки.","shapes":[{"id":"cell-v-60-20","type":"line","from":[60,20],"to":[60,80],"color":"muted","strokeWidth":1},{"id":"cell-v-70-60","type":"line","from":[70,60],"to":[70,80],"color":"muted","strokeWidth":1},{"id":"cell-h-30-50","type":"line","from":[50,30],"to":[70,30],"color":"muted","strokeWidth":1},{"id":"cell-h-40-50","type":"line","from":[50,40],"to":[70,40],"color":"muted","strokeWidth":1},{"id":"cell-h-50-50","type":"line","from":[50,50],"to":[70,50],"color":"muted","strokeWidth":1},{"id":"cell-h-60-50","type":"line","from":[50,60],"to":[70,60],"color":"muted","strokeWidth":1},{"id":"cell-h-70-50","type":"line","from":[50,70],"to":[80,70],"color":"muted","strokeWidth":1},{"id":"l","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"contour","type":"polyline","points":[[50,20],[70,20],[70,60],[80,60],[80,80],[50,80]],"strokeWidth":2.5}]},{"id":"option-3","target":"option:d","description":"Добавляемая ступенчатая часть 4 справа от линии m. Внутри показаны клетки сетки.","shapes":[{"id":"cell-left-edge","type":"line","from":[60,20],"to":[60,80],"color":"muted","strokeWidth":1},{"id":"cell-v-70-20","type":"line","from":[70,20],"to":[70,80],"color":"muted","strokeWidth":1},{"id":"cell-v-80-40","type":"line","from":[80,40],"to":[80,60],"color":"muted","strokeWidth":1},{"id":"cell-h-30-60","type":"line","from":[60,30],"to":[80,30],"color":"muted","strokeWidth":1},{"id":"cell-h-40-60","type":"line","from":[60,40],"to":[80,40],"color":"muted","strokeWidth":1},{"id":"cell-h-50-60","type":"line","from":[60,50],"to":[90,50],"color":"muted","strokeWidth":1},{"id":"cell-h-60-60","type":"line","from":[60,60],"to":[80,60],"color":"muted","strokeWidth":1},{"id":"cell-h-70-60","type":"line","from":[60,70],"to":[80,70],"color":"muted","strokeWidth":1},{"id":"l","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"contour","type":"polyline","points":[[60,20],[80,20],[80,40],[90,40],[90,60],[80,60],[80,80],[60,80]],"strokeWidth":2.5}]}]
 
-## sym-undo-move | 5
+## sym-undo-move | 4
 ### Skill
 compare-reverse-transformations | Проверять разные способы обращения отражения и сдвига
 ### Question
-Треугольник сначала отразили в неподвижной вертикальной линии l, затем сдвинули на шесть клеток вправо. Петя предлагает вернуть его так: сдвинуть на шесть клеток влево, затем отразить в l. Лена предлагает повторить исходные действия: отразить в l, затем сдвинуть на шесть клеток вправо. Чей способ гарантированно вернёт любой треугольник на исходное место?
+Треугольник сначала отразили относительно неподвижной вертикальной прямой m, затем сдвинули на две клетки вправо. Чтобы вернуть треугольник на место, Петя предлагает сдвинуть его на две клетки влево, а затем отразить относительно m. Лена предлагает повторить исходные действия, а потом ещё раз отразить треугольник относительно m и сдвинуть на две клетки вправо. Чей способ вернёт любой треугольник на исходное место?
 ### Options
 a | Только способ Пети
 b | Только способ Лены
 c | Оба способа
 d | Ни один из способов
 ### Answer
-c
+a
 ### Hint
-Проверьте оба способа на точке по одну сторону зеркала и на точке по другую. Зеркало всё время остаётся на прежнем месте.
+Проследи за одной вершиной на всех шагах каждого способа. У Лены после повтора есть ещё два действия.
 ### Theory
 composition, mirror
 ### Explanation
-Петя отменяет последний сдвиг и потом отражение: это возвращает каждую точку. Лена тоже права. При повторном отражении первый сдвиг вправо превращается в сдвиг влево на шесть клеток; два отражения в одной линии взаимно отменяются. Последний сдвиг вправо на шесть клеток отменяет оставшийся сдвиг влево. Равносильно можно заметить: отражение и последующий сдвиг поперёк зеркала вместе действуют как отражение в параллельной линии на три клетки правее l; повтор этого отражения возвращает исходную фигуру. Оба способа возвращают любой треугольник.
+Петя сдвигает треугольник влево и отменяет исходный сдвиг вправо. Затем отражение возвращает каждую вершину на место. У Лены после первого повтора треугольник тоже вернётся: второе отражение превратит первый сдвиг вправо в сдвиг влево, а следующий сдвиг вправо его отменит. Но Лена снова отражает и сдвигает треугольник. Он окажется там же, где после исходных действий. Например, вершина на прямой m опять будет в двух клетках справа. Подходит только способ Пети.
 ### Errors
-a | Способ Пети верен, но повторная последовательность Лены тоже возвращает фигуру: отражение меняет направление первого сдвига, и два противоположных сдвига отменяются.
-b | Способ Лены верен, но Петя тоже правильно отменяет действия в обратном порядке.
-d | Каждый из двух способов возвращает любую точку, значит, и весь треугольник. Нельзя отвергать оба.
+b | После повтора Лена снова выполняет исходную пару действий. Петя отменяет оба исходных действия в обратном порядке.
+c | Первого повтора Лене хватило бы. Дополнительное отражение и сдвиг снова перемещают треугольник.
+d | Сдвиг Пети влево отменяет исходный сдвиг вправо, а второе отражение отменяет первое.
 ### Figures
-[{"id":"view","target":"question","description":"Исходный неравнобедренный треугольник ABC у вертикальной l на сетке. Последовательность действий дана в тексте.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"mirror-name","type":"label","at":[56,92],"text":"l"},{"id":"t","type":"polygon","points":[[20,30],[40,30],[25,70]],"color":"blue","strokeWidth":2.5},{"id":"an","type":"label","at":[18,22],"text":"A"},{"id":"bn","type":"label","at":[42,22],"text":"B"},{"id":"cn","type":"label","at":[25,81],"text":"C"}]}]
+[{"id":"view","target":"question","description":"Прямоугольный треугольник на сетке слева от вертикали m. Нижняя сторона занимает одну клетку, вертикальная — две. Один угол лежит на m.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"mirror-name","type":"label","at":[56,92],"text":"m"},{"id":"t","type":"polygon","points":[[40,30],[50,30],[40,50]],"color":"blue","strokeWidth":2.5}]}]
 
 ## sym-fold-axis-hole | 4
 ### Skill
 folded-holes | Определять число отверстий после разворачивания дважды сложенного листа
 ### Question
-Лист сложили пополам слева направо, затем сверху вниз. Идеальный точечный прокол сделали на последнем горизонтальном сгибе, вдали от вертикального сгиба и краёв. Сколько разных точек прокола будет после разворачивания? Размер прокола считаем нулевым.
+Лист сложили пополам слева направо, потом сверху вниз. Иголкой сделали прокол прямо на последнем, горизонтальном сгибе, вдали от вертикального сгиба и краёв. Сколько разных точек прокола будет на развёрнутом листе?
 ### Options
 a | 1
 b | 2
@@ -1175,7 +1151,7 @@ d | Четыре было бы при проколе вне обоих сгиб�
 ### Skill
 close-combined-pattern | Находить минимальное дополнение для отражения и четверти оборота
 ### Question
-На сетке две одинаковые точки: A — на одну клетку вправо и две вверх от O; B — на три клетки вправо от O. Добавляйте только такие же точки. Нужно, чтобы узор совпадал и после четверти оборота вокруг O, и при отражении в вертикальной линии через O. Какое наименьшее число точек надо добавить? Сам O не считается частью узора.
+На сетке показаны две точки узора. Добавьте такие же точки, чтобы узор совпадал с собой и после четверти оборота вокруг O, и после отражения относительно вертикальной линии через O. Какое наименьшее число точек надо добавить? O отмечает центр поворота.
 ### Options
 a | 6
 b | 8
@@ -1188,19 +1164,19 @@ c
 ### Theory
 mirror, turn, minimal-completion
 ### Explanation
-Повороты A дают четыре места: на одну вправо и две вверх; на две влево и одну вверх; на одну влево и две вниз; на две вправо и одну вниз. Отражение даёт ещё четыре, не совпадающие с ними: расстояния «одна и две» меняются сторонами. Для группы A нужно всего восемь точек, значит добавить семь. Для B нужны четыре места на расстоянии три клетки: справа, сверху, слева, снизу; вертикальное отражение новых мест уже не добавляет. Там надо добавить три. Группы не пересекаются. Минимум — семь плюс три, то есть десять точек.
+Начнём с точки, которая на одну клетку правее и на две выше O. Три последовательных поворота на четверть оборота дают ещё три положения. Отражения всех четырёх положений дают четыре новых. Для этой точки надо добавить семь. Точка на три клетки справа от O при поворотах даёт ещё три положения: вверху, слева и внизу. Отражение новых мест для неё не добавляет. Две группы не пересекаются. Минимум — семь плюс три, то есть десять точек. На рисунке добавленные точки отмечены синим.
 ### Errors
-a | Так получится, если замкнуть только повороты каждой точки и не проверить отражения новых мест группы A.
-b | Для A и B нужны группы разного размера: восемь и четыре; считать обе по одинаковой схеме нельзя.
-d | Двенадцать — общее число точек готового узора, но две точки уже есть; спрашивается число добавляемых.
+a | Так получится, если учесть только повороты двух точек и пропустить места, которые добавляет отражение.
+b | Для двух исходных точек нужны группы разного размера: восемь и четыре места. Два места уже заняты исходными точками.
+d | Двенадцать — общее число точек готового узора. Две точки уже есть, поэтому добавить нужно десять.
 ### Figures
-[{"id":"view","target":"question","description":"Сетка с O в середине; A на одну клетку справа и две выше, B на три справа. Вертикаль через O пунктирная.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"mirror-name","type":"label","at":[56,92],"text":"l"},{"id":"o","type":"point","at":[50,50]},{"id":"o-name","type":"label","at":[50,59],"text":"O"},{"id":"a","type":"point","at":[60,70]},{"id":"a-name","type":"label","at":[60,79],"text":"A"},{"id":"b","type":"point","at":[80,50]},{"id":"b-name","type":"label","at":[80,59],"text":"B"}]}]
+[{"id":"view","target":"question","description":"Две точки на сетке: одна на клетку вправо и две вверх от O, другая на три клетки вправо. Вертикаль проходит через O.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"o","type":"point","at":[50,50],"color":"muted"},{"id":"o-name","type":"label","at":[46,58],"text":"O"},{"id":"a","type":"point","at":[60,70]},{"id":"b","type":"point","at":[80,50]}]},{"id":"orbit-solution","target":"explanation","description":"Готовый узор совпадает при четверти оборота и отражении. Синим отмечены десять добавленных точек; две исходные точки и центр O сохранены.","shapes":[{"id":"gx-10","type":"line","from":[10,10],"to":[10,90],"color":"muted","strokeWidth":1},{"id":"gy-10","type":"line","from":[10,10],"to":[90,10],"color":"muted","strokeWidth":1},{"id":"gx-20","type":"line","from":[20,10],"to":[20,90],"color":"muted","strokeWidth":1},{"id":"gy-20","type":"line","from":[10,20],"to":[90,20],"color":"muted","strokeWidth":1},{"id":"gx-30","type":"line","from":[30,10],"to":[30,90],"color":"muted","strokeWidth":1},{"id":"gy-30","type":"line","from":[10,30],"to":[90,30],"color":"muted","strokeWidth":1},{"id":"gx-40","type":"line","from":[40,10],"to":[40,90],"color":"muted","strokeWidth":1},{"id":"gy-40","type":"line","from":[10,40],"to":[90,40],"color":"muted","strokeWidth":1},{"id":"gx-50","type":"line","from":[50,10],"to":[50,90],"color":"muted","strokeWidth":1},{"id":"gy-50","type":"line","from":[10,50],"to":[90,50],"color":"muted","strokeWidth":1},{"id":"gx-60","type":"line","from":[60,10],"to":[60,90],"color":"muted","strokeWidth":1},{"id":"gy-60","type":"line","from":[10,60],"to":[90,60],"color":"muted","strokeWidth":1},{"id":"gx-70","type":"line","from":[70,10],"to":[70,90],"color":"muted","strokeWidth":1},{"id":"gy-70","type":"line","from":[10,70],"to":[90,70],"color":"muted","strokeWidth":1},{"id":"gx-80","type":"line","from":[80,10],"to":[80,90],"color":"muted","strokeWidth":1},{"id":"gy-80","type":"line","from":[10,80],"to":[90,80],"color":"muted","strokeWidth":1},{"id":"gx-90","type":"line","from":[90,10],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"gy-90","type":"line","from":[10,90],"to":[90,90],"color":"muted","strokeWidth":1},{"id":"mirror","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"o","type":"point","at":[50,50],"color":"muted"},{"id":"o-name","type":"label","at":[46,58],"text":"O"},{"id":"a","type":"point","at":[60,70]},{"id":"b","type":"point","at":[80,50]},{"id":"added-1","type":"point","at":[30,60],"color":"blue"},{"id":"added-2","type":"point","at":[40,30],"color":"blue"},{"id":"added-3","type":"point","at":[70,40],"color":"blue"},{"id":"added-4","type":"point","at":[40,70],"color":"blue"},{"id":"added-5","type":"point","at":[30,40],"color":"blue"},{"id":"added-6","type":"point","at":[60,30],"color":"blue"},{"id":"added-7","type":"point","at":[70,60],"color":"blue"},{"id":"added-8","type":"point","at":[50,80],"color":"blue"},{"id":"added-9","type":"point","at":[20,50],"color":"blue"},{"id":"added-10","type":"point","at":[50,20],"color":"blue"}]}]
 
-## sym-pattern-reverse | 4
+## sym-pattern-reverse | 3
 ### Skill
 distinguish-pattern-invariance | Проверять, какие симметрии сохраняются после изменения узора
 ### Question
-На бумаге четыре одинаковых кружка в углах квадрата. Верхний левый и нижний правый красные, два остальных синие. Оба красных кружка одновременно перекрасили в синий. Как изменилось число осей симметрии узора? Цвет до и после перекраски нужно учитывать.
+На рисунке четыре одинаковых кружка в углах квадрата. Оба красных кружка перекрасили в синий. Как изменилось число осей симметрии узора? Учитывай цвета до и после перекрашивания.
 ### Options
 a | Было 0, стало 4
 b | Было 2, стало 2
@@ -1224,25 +1200,25 @@ c | До перекраски вертикальная и горизонталь
 # Theory Library
 ## mirror | Как найти зеркальную пару
 ### Body
-Представьте зеркало, стоящее на клетчатом листе. Точка и её отражение находятся по разные стороны зеркала, но одинаково далеко от него. Если соединить их, зеркало пересечёт этот отрезок посередине и под прямым углом. Так можно проверить пару, даже если рисунок выглядит необычно.
+Представьте зеркало, стоящее на клетчатом листе. Линия, вдоль которой стоит зеркало, помогает понять отражение на плоскости. Точка и её отражение находятся по разные стороны этой прямой на одинаковом расстоянии от неё. Если соединить их отрезком, прямая пересечёт его посередине и под прямым углом. Так можно проверить пару, даже если рисунок выглядит необычно.
 
 ![figure:mirror-pair]
 
-На рисунке A и B — зеркальная пара относительно линии l. Пунктир показывает одинаковое расстояние до зеркала. При вертикальном зеркале точка остаётся в том же ряду, но меняется левая и правая сторона. При горизонтальном зеркале сохраняется место по горизонтали, а верх меняется с низом. Точка прямо на зеркале остаётся на месте: расстояние до него равно нулю.
+На рисунке A и B — зеркальная пара относительно линии m. Пунктир показывает одинаковое расстояние до прямой. При отражении относительно вертикальной прямой точка остаётся в том же ряду, но меняется левая и правая сторона. При отражении относительно горизонтальной прямой сохраняется место по горизонтали, а верх меняется с низом. Точка прямо на прямой остаётся на месте: расстояние до неё равно нулю.
 
 #### От одной точки к фигуре
 Чтобы отразить узор, находят пару для каждой его точки или клетки. Размеры, длины и соседство сохраняются. Но отражение не является обычным сдвигом: у стрелки, буквы или ступеньки может поменяться направление «лево–право».
 
-Например, если клетка стоит на три клетки выше горизонтального зеркала, её пара будет на три клетки ниже в том же столбце. Сначала определите зеркало, затем считайте расстояние поперёк него. При наклонном зеркале считать только строки или только столбцы недостаточно: одинаковым должно быть кратчайшее расстояние до линии.
+Например, если клетка стоит на три клетки выше горизонтальной прямой, её пара будет на три клетки ниже в том же столбце. Сначала найдите прямую отражения, затем посчитайте расстояние до неё по перпендикуляру. При отражении относительно наклонной прямой считать только строки или только столбцы недостаточно: одинаковым должно быть кратчайшее расстояние до линии.
 
-**Ось симметрии** — такое зеркало, которое совмещает весь узор с ним самим. Равенство двух площадей по сторонам линии ещё не доказывает этого. Проверьте каждую характерную деталь и границу, а не только одну удачно совпавшую точку.
+**Ось симметрии** — прямая, при отражении относительно которой весь узор совпадает сам с собой. Равенство двух площадей по сторонам линии ещё не доказывает этого. Проверьте каждую характерную деталь и границу, а не только одну удачно совпавшую точку.
 
 #### Отрезок и окружность
-У отрезка сначала находят образы обоих концов и соединяют их. Конец на зеркале остаётся неподвижным; пересечение отрезка с зеркалом не означает, что весь отрезок останется на месте.
+У отрезка сначала находят образы обоих концов и соединяют их. Конец на прямой остаётся неподвижным; пересечение отрезка с прямой не означает, что весь отрезок останется на месте.
 
 Радиус окружности — расстояние от её центра до любого места на круглом контуре. При отражении центр переходит в зеркальное место, а радиус сохраняется, потому что отражение не растягивает рисунок. Так можно построить весь круглый контур, не отражая каждую его точку отдельно.
 ### Figures
-[{"id":"mirror-pair","description":"Точки A и B на одинаковом расстоянии по разные стороны вертикального зеркала l.","shapes":[{"id":"axis","type":"line","color":"red","dashed":false,"strokeWidth":2.5,"from":[50,15],"to":[50,85]},{"id":"a","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[25,55]},{"id":"b","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[75,55.000000000000014]},{"id":"distance","type":"line","color":"ink","dashed":true,"strokeWidth":1.5,"from":[25,55],"to":[75,55]},{"id":"an","type":"label","color":"ink","at":[25,66],"text":"A"},{"id":"bn","type":"label","color":"ink","at":[75,66],"text":"B"},{"id":"ln","type":"label","color":"ink","at":[55,90],"text":"l"}]}]
+[{"id":"mirror-pair","description":"Точки A и B на одинаковом расстоянии по разные стороны вертикальной прямой m.","shapes":[{"id":"axis","type":"line","color":"red","dashed":true,"strokeWidth":2.5,"from":[50,15],"to":[50,85]},{"id":"a","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[25,55]},{"id":"b","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[75,55.000000000000014]},{"id":"distance","type":"line","color":"ink","dashed":true,"strokeWidth":1.5,"from":[25,55],"to":[75,55]},{"id":"an","type":"label","color":"ink","at":[25,66],"text":"A"},{"id":"bn","type":"label","color":"ink","at":[75,66],"text":"B"},{"id":"ln","type":"label","color":"ink","at":[55,90],"text":"m"}]}]
 
 ## turn | Поворот: центр, направление и часть оборота
 ### Body
@@ -1286,32 +1262,32 @@ c | До перекраски вертикальная и горизонталь
 ### Body
 Когда движения выполняются подряд, второе действует на уже полученный рисунок. Удобно следить за одной точкой с меткой: сначала найти первое новое место, затем двигать именно его. Возвращаться ко входной точке для второго шага — значит решать другую задачу.
 
-Два отражения в одном и том же зеркале возвращают исходный рисунок. Первое меняет местами каждую зеркальную пару, второе меняет её обратно. Это верно и для точек на зеркале: они оба раза остаются на месте.
+Два отражения относительно одной и той же прямой возвращают исходный рисунок. Первое меняет местами каждую зеркальную пару, второе меняет её обратно. Это верно и для точек на прямой: они оба раза остаются на месте.
 
-#### Разные зеркала
-Для вертикального и горизонтального зеркал через один центр последовательные отражения меняют и левое с правым, и верх с низом. Такой результат совпадает с половиной оборота вокруг их пересечения. Но для других двух пересекающихся зеркал порядок может дать разные повороты. Сначала нарисуйте промежуточное место и проверьте обе последовательности.
+#### Две пересекающиеся прямые
+Два отражения относительно пересекающихся вертикальной и горизонтальной прямых меняют и левое с правым, и верх с низом. Такой результат совпадает с половиной оборота вокруг их пересечения. Но для пересекающихся прямых под другим углом порядок может дать разные повороты. Сначала нарисуйте промежуточное место и проверьте обе последовательности.
 
 Сравнивая отражение и поворот, выбирайте рисунок с несколькими различимыми деталями. Одна стрелка может в обоих случаях смотреть в ту же сторону, но метка сбоку окажется в разных местах. Совпадение одной детали не доказывает одинаковости движений для всего узора.
 
-Полезная проверка — взять точку на одном зеркале. Отражение в нём сначала ничего не меняет, но отражение в другом зеркале может увести точку с первой линии. Поэтому перестановка шагов не обязана сохранять результат. Эти рассуждения используют конкретные движения, а не правило «два действия всегда можно поменять местами».
+Полезная проверка — взять точку на одной из прямых. Отражение относительно неё сначала ничего не меняет, но отражение относительно второй прямой может увести точку с первой линии. Поэтому перестановка шагов не обязана сохранять результат. Эти рассуждения используют конкретные движения, а не правило «два действия всегда можно поменять местами».
 
 ![figure:two-mirrors]
 
-Здесь A сначала переходит через вертикальную линию в B, а затем через горизонтальную в C. O находится посередине между A и C: оба отражения вместе дают полуповорот. Эта схема относится к двум перпендикулярным зеркалам.
+Здесь A сначала переходит через вертикальную линию в B, а затем через горизонтальную в C. O находится посередине между A и C: оба отражения вместе дают полуповорот. Эта схема относится к двум перпендикулярным прямым.
 
 #### Как отменить последовательность
-Последнее движение отменяют первым. Если рисунок сначала отразили, затем сдвинули, сначала надо отменить сдвиг, потом выполнить отражение в прежнем зеркале. Проверяйте и место, и ориентацию.
+Последнее движение отменяют первым. Если рисунок сначала отразили, затем сдвинули, сначала надо отменить сдвиг, потом выполнить отражение относительно той же прямой. Проверяйте и место, и ориентацию.
 
 У полуповоротов тоже важно положение центров. Если центр второго полуповорота сдвинуть, конечное место сместится на удвоенное расстояние между старым и новым центром. До центра добавляется одна такая часть пути и после него ещё одна; направление сдвига результата совпадает с направлением переноса второго центра.
 
-#### Как перенести само зеркало
-Если сначала отразить весь рисунок в одной линии, затем применить другое зеркало и после этого отразить обратно в первой линии, итог равносилен отражению в перенесённом втором зеркале. Первый и последний шаг меняют положение всей схемы, в том числе наклон второго зеркала. Например, горизонтальное отражение меняет наклон диагонали квадрата на противоположный. Если каждое из трёх использованных отражений сохраняет узор, сохраняет его и получившееся новое зеркало. Это свойство всех точек, а совпадение одной пробной точки служит только иллюстрацией.
+#### Как меняется прямая отражения
+Сначала отразите рисунок относительно первой прямой, затем относительно второй и ещё раз относительно первой. Вместе эти три шага дают одно отражение относительно той прямой, в которую первая переводит вторую. Первый и последний шаг меняют положение всей схемы, в том числе наклон второй прямой. Например, горизонтальное отражение меняет наклон диагонали квадрата на противоположный. Если каждое из трёх использованных отражений сохраняет узор, его сохраняет и отражение относительно полученной прямой. Это свойство всех точек, а совпадение одной пробной точки служит только иллюстрацией.
 ### Figures
 [{"id":"two-mirrors","description":"Точки A, B и C последовательно в трёх четвертях относительно перпендикулярных линий через O.","shapes":[{"id":"v","type":"line","from":[50,10],"to":[50,90],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"h","type":"line","from":[10,50],"to":[90,50],"dashed":true,"color":"red","strokeWidth":2.5},{"id":"o","type":"point","at":[50,50]},{"id":"on","type":"label","at":[57,44],"text":"O"},{"id":"a","type":"point","at":[25,75]},{"id":"a-name","type":"label","at":[25,84],"text":"A"},{"id":"b","type":"point","at":[75,75]},{"id":"bn","type":"label","at":[75,87],"text":"B"},{"id":"c","type":"point","at":[75,25]},{"id":"cn","type":"label","at":[75,14],"text":"C"},{"id":"ab","type":"arrow","from":[30,75],"to":[70,75],"strokeWidth":2.5},{"id":"bc","type":"arrow","from":[75,70],"to":[75,30],"strokeWidth":2.5}]}]
 
 ## folds | Что происходит с отверстиями при разворачивании
 ### Body
-Сгиб можно понимать как зеркало: при разворачивании место в сложенной половине получает отражённую пару. Если прокол сделан через несколько слоёв, нужно проследить, куда попадает каждый слой на полном листе. Счёт слоёв помогает, но совпадения у сгибов требуют отдельной проверки.
+При разворачивании листа место в сложенной половине получает пару по другую сторону линии сгиба. Если прокол сделан через несколько слоёв, нужно проследить, куда попадает каждый слой на полном листе. Счёт слоёв помогает, но совпадения у сгибов требуют отдельной проверки.
 
 Начните с последнего сгиба и разворачивайте лист в обратном порядке. На каждом шаге переносите все полученные отверстия зеркально относительно только что раскрываемой линии. Рисунок на полном листе должен иметь пары по тем сгибам, которые создали эти копии.
 
@@ -1334,7 +1310,7 @@ c | До перекраски вертикальная и горизонталь
 
 ![figure:four-places]
 
-На схеме точка справа от O после четвертей оборота последовательно переходит вверх, влево и вниз. Четыре места замыкаются: следующий поворот вернёт исходное. Вертикальное зеркало новых мест для такой группы уже не создаёт. Если исходная точка стояла не на горизонтали, не на вертикали и не на диагонали через O, зеркало может добавить другую четвёрку. Это нужно проверить, а не всегда умножать число на два.
+На схеме точка справа от O после четвертей оборота последовательно переходит вверх, влево и вниз. Четыре места замыкаются: следующий поворот вернёт исходное. Отражение относительно вертикали через O новых мест для такой группы уже не создаёт. Если исходная точка стояла не на горизонтали, не на вертикали и не на диагонали через O, отражение относительно вертикали может добавить другую четвёрку. Это нужно проверить, а не всегда умножать число на два.
 
 #### Почему дополнение минимально
 Каждое найденное место обязательно: без него какое-то из требуемых движений не совместит узор с собой. Когда все места добавлены и дальнейшие проверки ничего нового не дают, дополнения достаточно. Поэтому число добавленных деталей равно числу разных обязательных мест минус число уже имеющихся. Одинаковое место нельзя считать дважды, даже если к нему привели разные движения.
@@ -1343,4 +1319,4 @@ c | До перекраски вертикальная и горизонталь
 
 Если требуется ровно одна ось, недостаточно сохранить выбранную. Надо проверить и остальные возможные оси: новое дополнение может создать лишнюю симметрию. Минимальное дополнение, любое допустимое дополнение и дополнение с ровно одной осью — разные требования.
 ### Figures
-[{"id":"four-places","description":"Четыре одинаковые точки справа, сверху, слева и снизу от O; стрелки показывают последовательные четверти оборота.","shapes":[{"id":"o","type":"point","at":[50,50]},{"id":"on","type":"label","at":[58,43],"text":"O"},{"id":"p","type":"point","at":[80,50]},{"id":"p1","type":"rotate","source":"p","center":[50,50],"angle":90},{"id":"p2","type":"rotate","source":"p1","center":[50,50],"angle":90},{"id":"p3","type":"rotate","source":"p2","center":[50,50],"angle":90},{"id":"a","type":"arc","center":[50,50],"radius":22,"start":0,"end":90}]}]
+[{"id":"four-places","description":"Четыре одинаковые точки справа, сверху, слева и снизу от O; дуга соединяет направления вправо и вверх.","shapes":[{"id":"o","type":"point","at":[50,50]},{"id":"on","type":"label","at":[58,43],"text":"O"},{"id":"p","type":"point","at":[80,50]},{"id":"p1","type":"rotate","source":"p","center":[50,50],"angle":90},{"id":"p2","type":"rotate","source":"p1","center":[50,50],"angle":90},{"id":"p3","type":"rotate","source":"p2","center":[50,50],"angle":90},{"id":"a","type":"arc","center":[50,50],"radius":22,"start":0,"end":90}]}]

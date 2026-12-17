@@ -1,0 +1,41 @@
+{
+  "data": {
+    "result": {
+      "catalog": 8,
+      "cardId": "Карточка: ev-roc-vs-pr",
+      "questionOk": true,
+      "explanationOk": true,
+      "articles": [
+        {
+          "id": "roc-pr",
+          "theme": "clarity",
+          "formulaErrors": 0,
+          "pageOverflow": false
+        },
+        {
+          "id": "roc-pr",
+          "theme": "night-ops",
+          "formulaErrors": 0,
+          "pageOverflow": false
+        },
+        {
+          "id": "nn-regularization",
+          "theme": "clarity",
+          "formulaErrors": 0,
+          "pageOverflow": false
+        },
+        {
+          "id": "nn-regularization",
+          "theme": "night-ops",
+          "formulaErrors": 0,
+          "pageOverflow": false
+        }
+      ],
+      "viewport": [
+        360,
+        800
+      ],
+      "runtime": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) @nimbalyst/electron/0.84.5 Chrome/156.0.8078.100 Electron/45.4.1 Safari/537.36"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "diana_tree": {
+      "command": "python",
+      "args": [
+        "-B",
+        "-S",
+        "-X",
+        "utf8",
+        "D:\\Agents\\Test\\.claude\\skills\\chair-core\\scripts\\mcp_tree.py",
+        "--workspace",
+        "D:\\Agents\\Test"
+      ],
+      "type": "stdio"
+    }
+  }
+}

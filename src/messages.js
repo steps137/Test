@@ -3,6 +3,11 @@
     'use strict';
     // Columns are en / ua / ru. Authored bank content never passes through this dictionary.
     const strings = {
+        queryTitle:['Invalid HTML parameters','Помилка в параметрах HTML','Ошибка в параметрах HTML'],
+        queryInvalid:['The following parameters were ignored. Check their names and values.','Ці параметри пропущено. Перевірте назви й значення.','Эти параметры пропущены. Проверьте названия и значения.'],
+        queryValid:['Supported parameters','Допустимі параметри','Допустимые параметры'],
+        queryCheck:['check or check=1 opens card review. check=0 switches it off.','check або check=1 відкриває перегляд карток. check=0 вимикає його.','check или check=1 включает просмотр карточек. check=0 выключает его.'],
+        queryDebug:['debug=1 highlights correct answers before the attempt. debug=0 switches it off.','debug=1 позначає правильні відповіді до спроби. debug=0 вимикає підсвічування.','debug=1 выделяет правильные ответы до попытки. debug=0 выключает выделение.'],
         appName:['Knowledge','Знання','Знания'],
         pageTitle:['Knowledge — adaptive practice','Знання — адаптивна практика','Знания — адаптивная практика'],
         skip:['Skip to content','До вмісту','К содержимому'],
@@ -11,40 +16,69 @@
         darkTheme:['Switch to dark theme','Увімкнути темну тему','Включить тёмную тему'],
         adaptivePractice:['Adaptive practice','Адаптивна практика','Адаптивная практика'],
         intro:['Choose a test. Difficulty adapts to your answers in each subtopic.','Виберіть тест. Складність змінюватиметься за відповідями в кожній підтемі.','Выберите набор. Сложность подстроится под ответы в каждой подтеме.'],
-        chooseTest:['Choose a test','Вибір тесту','Выбор теста'],
-        fileOpen:['Choose file','Вибрати файл','Выбрать файл'],pasteOpen:['Paste text','Вставити текст','Вставить текст'],
-        dropHelp:['Drop one Markdown file in this area.','Перетягніть один Markdown-файл у цю область.','Можно перетащить один Markdown-файл в эту область.'],
+        chooseMaterial:['Tests and lectures','Тести й лекції','Тесты и лекции'],
+        fileOpen:['Choose file','Вибрати файл','Выбрать файл'],help:['Help','Допомога','Помощь'],
+        dropHelp:['Drop a Markdown test or lecture here.','Можна перетягнути сюди Markdown-файл із тестом або лекцією.','Можно перетащить сюда Markdown-файл с тестом или лекцией.'],
+        lectureOpen:['Lecture','Лекція','Лекция'],
+        reopenLecture:['Open lecture','Відкрити лекцію','Открыть лекцию'],
+        reopenLectureNamed:['Open lecture: {0}','Відкрити лекцію: {0}','Открыть лекцию: {0}'],
+        lecturePreview:['Lecture preview','Попередній перегляд лекції','Предпросмотр лекции'],
+        lectureLoaded:['Opened lecture: {0}','Відкрито лекцію: {0}','Открыта лекция: {0}'],
+        lectureLoadError:['Could not open the lecture. {0}','Не вдалося відкрити лекцію. {0}','Не удалось открыть лекцию. {0}'],
+        lectureCheckLine:['Check line {0}.','Перевірте рядок {0}.','Проверьте строку {0}.'],
+        lectureUnknownElement:['Line {0}: Show refers to an undeclared element «{1}».','Рядок {0}: Show посилається на неоголошений елемент «{1}».','Строка {0}: Show ссылается на необъявленный элемент «{1}».'],
+        lectureFileRetry:['Check the lecture format and open the file again.','Перевірте формат лекції та відкрийте файл знову.','Проверьте формат лекции и откройте файл снова.'],
+        lectureSource:['Lecture: {0}','Лекція: {0}','Лекция: {0}'],
+        lectureChapterId:['Chapter: {0}','Розділ: {0}','Глава: {0}'],
+        lecturePosition:['Slide: {0} · Block: {1}','Слайд: {0} · Блок: {1}','Слайд: {0} · Блок: {1}'],
+        lectureClose:['Close lecture','Закрити лекцію','Закрыть лекцию'],
+        lectureContents:['Contents','Зміст','Оглавление'],
+        lectureChapterSlides:['Slides in {0}','Слайди теми «{0}»','Слайды темы «{0}»'],
+        lecturePlayback:['Lecture controls','Керування лекцією','Управление лекцией'],
+        lecturePause:['Pause','Пауза','Пауза'],
+        lecturePlay:['Play','Відтворити','Воспроизвести'],
+        lectureRestart:['Replay lecture','Повторити лекцію','Повторить лекцию'],
+        lectureRepeat:['Repeat block','Повторити блок','Повторить блок'],
+        lectureListen:['Turn on audio','Увімкнути звук','Включить звук'],
+        lectureMute:['Turn off audio','Вимкнути звук','Выключить звук'],
+        lectureAudioBlocked:['Select “Turn on audio” to play narration.','Натисніть «Увімкнути звук», щоб почути озвучення.','Нажмите «Включить звук», чтобы запустить озвучку.'],
+        lectureAudioFailed:['Audio did not play. Continuing with text.','Не вдалося відтворити звук. Показ триває в текстовому режимі.','Не удалось воспроизвести звук. Показ продолжается в текстовом режиме.'],
+        lecturePrevBlock:['Previous block','Попередній блок','Предыдущий блок'],
+        lectureNextBlock:['Next block','Наступний блок','Следующий блок'],
+        lectureTranscript:['Text','Текст','Текст'],
         readyTests:['Ready-made tests','Готові тести','Готовые тесты'],sets:['Tests: {0}','Тестів: {0}','Наборов: {0}'],
+        catalogInfo:['Information','Інформація','Информация'],catalogFilters:['Filters','Фільтри','Фильтры'],
         subject:['Subject','Предмет','Предмет'],topic:['Topic','Тема','Тема'],educationLevel:['Level','Рівень','Уровень'],language:['Language','Мова','Язык'],cards:['Cards','Карток','Карточек'],
         reset:['Reset','Скинути','Сбросить'],all:['All','Усі','Все'],
         catalogRegion:['Ready-made test table','Таблиця готових тестів','Таблица готовых тестов'],
         catalogCaption:['Choose a test row with a click, Enter or Space. Headers sort the table.','Виберіть рядок тесту натисканням, Enter або пробілом. Заголовки сортують таблицю.','Выберите строку теста нажатием, Enter или пробелом. Заголовки сортируют таблицу.'],
         difficulty:['Difficulty {0}','Складність {0}','Сложность {0}'],
         subtopics:['Subtopics','Підтем','Подтем'],
-        emptyTitle:['Start with a ready-made test','Почніть із готового прикладу','Начните с готового примера'],
-        emptyHelp:['Expand “Ready-made tests” and choose a test, or load your own file. Difficulty adapts to your answers in each subtopic.','Розкрийте «Готові тести» та виберіть тест або завантажте власний файл. Складність змінюватиметься за відповідями в кожній підтемі.','Раскройте «Готовые тесты» и выберите набор. Или загрузите свой файл. Сложность подстроится под ответы в каждой подтеме.'],
-        authorBefore:['For your own topic, give ChatGPT the ','Для власної теми передайте ChatGPT ','Для своей темы передайте ChatGPT '],
-        authorLink:['authoring instruction','інструкцію створення','инструкцию генерации'],
-        authorAfter:[', your topic and preparation level.',', тему та рівень підготовки.',', тему и уровень подготовки.'],
-        memoryWarning:['Results disappear when this page is closed or reloaded.','Результати зникнуть після закриття або оновлення сторінки.','Результаты исчезнут при закрытии или обновлении страницы.'],
-        setup:['PRACTICE SETTINGS','НАЛАШТУВАННЯ ПРАКТИКИ','НАСТРОЙКА ПРАКТИКИ'],
+        helpStartTitle:['Start with a ready-made test','Почніть із готового прикладу','Начните с готового примера'],
+        helpStart:['Choose a ready-made test or upload your own file.','Виберіть готовий тест або завантажте власний файл.','Выберите готовый тест или загрузите свой файл.'],
+        authorBefore:['To create your own tests, ','Щоб створити власні тести, ','Чтобы создать свои тесты, '],
+        authorLink:['download the authoring skill (ZIP)','завантажте скіл автора (ZIP)','скачайте скил автора (ZIP)'],
+        authorAfter:[' and upload it to ChatGPT or Claude.',' і додайте архів у ChatGPT або Claude.',' и загрузите архив в ChatGPT или Claude.'],
+        helpAuthorLevel:['In the chat, specify the subject, topic and level (primary, middle or high school, higher education, or expert). You can also describe your audience in your own words.','У чаті вкажіть предмет, тему й рівень (початкова, середня, старша чи вища школа або експертний рівень). Цільову аудиторію можна також описати своїми словами.','В чате укажите предмет, тему и уровень (начальная, средняя, старшая или высшая школа либо экспертный уровень). Целевую аудиторию можно также описать своими словами.'],
+        helpAuthorNotes:['The chat may create two files. If it does, ignore the *.notes.md file.','Чат може створити два файли. У такому разі пропустіть файл *.notes.md.','Чат может создать два файла. В этом случае проигнорируйте файл *.notes.md.'],
         whatTest:['Subtopics to practice','Що перевіримо','Что проверим'],
-        topicHelp:['Each selected subtopic has its own quota. Cards never repeat.','Кожна вибрана підтема має власну квоту. Картки не повторюються.','У каждой выбранной подтемы своя квота. Карточки не повторяются.'],
         reviewTopicHelp:['Review every card in the selected subtopics.','Перегляньте всі картки вибраних підтем.','Просмотрите все карточки выбранных подтем.'],
-        mode:['Mode','Режим','Режим'],learning:['Learning','Навчання','Обучение'],diagnostic:['Diagnostic','Діагностика','Диагностика'],
-        learningHelp:['Immediate feedback. Open solutions when needed.','Правильність одразу. Розв’язання — за кнопкою.','Правильность сразу. Решение — по кнопке.'],
-        diagnosticHelp:['All results and explanations at the end.','Усі результати й пояснення — наприкінці.','Все результаты и объяснения — в конце.'],
+        learning:['Learning','Навчання','Обучение'],
+        testMetadata:['Subject: {0} · {1} · {2}','Предмет: {0} · {1} · {2}','Предмет: {0} · {1} · {2}'],
         perTopic:['Questions per subtopic','Питань на підтему','Вопросов на подтему'],
+        quotaIncrease:['Increase question count','Збільшити кількість питань','Увеличить количество вопросов'],
+        quotaDecrease:['Decrease question count','Зменшити кількість питань','Уменьшить количество вопросов'],
         order:['Subtopic order','Порядок підтем','Порядок подтем'],sequential:['Sequential','Послідовно','Последовательно'],random:['Random','Випадково','Случайно'],
         start:['Start practice','Почати практику','Начать практику'],
         adaptationHelp:['Each subtopic starts at difficulty 1. Each independent correct answer raises the difficulty; an error or “Don’t know” lowers it, within 1–5. A hint before answering keeps the difficulty unchanged.','Кожна підтема починається зі складності 1. Кожна самостійна правильна відповідь підвищує складність; помилка або «Не знаю» знижує її в межах 1–5. Підказка до відповіді залишає складність без змін.','Старт со сложности 1 в каждой подтеме. Каждый самостоятельный верный ответ повышает сложность; ошибка или «Не знаю» понижают, в пределах 1–5. Подсказка до ответа сохраняет сложность.'],
         cardReview:['Card review','Перевірка карток','Проверка карточек'],reviewHelp:['Review includes every card in the selected subtopics, in bank order then increasing difficulty. Quotas and random order do not apply; no answers or scores are recorded.','Перевірка охоплює всі картки вибраних підтем у порядку банку, далі за зростанням складності. Квоти й випадковий порядок не діють; відповіді та бали не записуються.','Просмотр включает все карточки выбранных подтем в порядке банка, затем по возрастанию сложности. Квоты и случайный порядок не действуют; ответы и баллы не записываются.'],
         previousCard:['Previous card','Попередня картка','Предыдущая карточка'],nextCard:['Next card','Наступна картка','Следующая карточка'],exitReview:['Back to settings','До налаштувань','К настройке'],reviewPosition:['Card {0} of {1}','Картка {0} з {1}','Карточка {0} из {1}'],reviewProgress:['Card review progress','Поступ перевірки карток','Позиция просмотра карточек'],
-        averageScore:['Average score','Середній бал','Средний балл'],averageScoreValue:['Average score: {0}','Середній бал: {0}','Средний балл: {0}'],scoreNumber:['{0}','{0}','{0}'],
+        averageScore:['Average score','Середній бал','Средний балл'],averageScoreValue:['Average score: {0}','Середній бал: {0}','Средний балл: {0}'],scoreNumber:['{0}','{0}','{0}'],metricDetails:['{0} · {1}','{0} · {1}','{0} · {1}'],
         finish:['Finish early','Завершити достроково','Завершить досрочно'],
         answeredProgress:['Questions answered','Питань із відповіддю','Отвечено вопросов'],question:['Question','Питання','Вопрос'],questionNumber:['Question {0}','Питання {0}','Вопрос {0}'],position:['Question {0} of {1}','Питання {0} з {1}','Вопрос {0} из {1}'],
         questionRegion:['Question text','Умова питання','Условие вопроса'],actionsRegion:['Answer and actions','Відповідь і дії','Ответ и действия'],optionsRegion:['Question and answer options','Питання та варіанти відповіді','Вопрос и варианты ответа'],chooseAnswer:['Choose one answer','Виберіть одну відповідь','Выберите один ответ'],
-        answer:['Answer','Відповісти','Ответить'],next:['Next','Далі','Дальше'],unknown:['Don’t know','Не знаю','Не знаю'],hint:['Hint','Підказка','Подсказка'],theory:['Theory','Теорія','Теория'],explain:['Explain','Поясни','Объясни'],explanation:['Explanation','Пояснення','Объяснение'],
+        next:['Next','Далі','Дальше'],unknown:['Don’t know','Не знаю','Не знаю'],hint:['Hint','Підказка','Подсказка'],theory:['Theory','Теорія','Теория'],explain:['Explain','Поясни','Объясни'],explanation:['Explanation','Пояснення','Объяснение'],
+        correctOption:['Correct option','Правильний варіант','Правильный вариант'],wrongOption:['Incorrect option','Неправильний варіант','Неправильный вариант'],
         noHint:['The author has not provided a hint for this card.','Для цієї картки авторську підказку не передбачено.','Для этой карточки авторская подсказка не предусмотрена.'],
         noTheory:['This test has no separate theory.','У цьому тесті немає окремої теорії.','В этом наборе нет отдельной теории.'],
         firstAnswer:['Answer or choose “Don’t know” first.','Спочатку дайте відповідь або натисніть «Не знаю».','Сначала ответьте или нажмите «Не знаю».'],
@@ -55,14 +89,12 @@
         accepted:['Answer recorded. Review will be available at the end.','Відповідь прийнято. Розбір буде доступний після завершення.','Ответ принят. Разбор будет доступен после завершения.'],
         correct:['Correct','Правильно','Верно'],wrong:['Incorrect','Неправильно','Неверно'],unknownAnswer:['Answer: don’t know','Відповідь: не знаю','Ответ: не знаю'],errors:['Errors','Помилки','Ошибки'],
         results:['RESULTS OF THIS SESSION','РЕЗУЛЬТАТИ ЦЬОГО ПРОХОДЖЕННЯ','РЕЗУЛЬТАТЫ ЭТОГО ПРОХОЖДЕНИЯ'],byTopic:['By subtopic','За підтемами','По подтемам'],byDifficulty:['By question difficulty','За складністю питань','По сложности вопросов'],repeat:['What to review','Що повторити','Что повторить'],review:['Answer review','Розбір відповідей','Разбор ответов'],back:['Set up a new session','До налаштувань нового проходження','К настройкам нового прохождения'],
-        footer:['Learn at your own pace. Data stays in this page’s memory.','Навчайтеся у власному темпі. Дані залишаються в пам’яті цієї сторінки.','Учитесь в своём темпе. Данные остаются в памяти этой страницы.'],
         source:['Test: {0}','Тест: {0}','Тест: {0}'],cardId:['Card: {0}','Картка: {0}','Карточка: {0}'],
-        cancel:['Cancel','Скасувати','Отмена'],confirm:['Confirm','Підтвердити','Подтвердить'],close:['Close','Закрити','Закрыть'],pasteTitle:['Paste Markdown','Вставити Markdown','Вставить Markdown'],pasteLabel:['Test content','Вміст тесту','Содержимое набора'],pasteImport:['Load text','Завантажити текст','Загрузить текст'],task:['Problem','Задача','Задача'],noScript:['Enable JavaScript in your browser to use this app.','Для роботи карток увімкніть JavaScript у браузері.','Для работы карточек включите JavaScript в браузере.'],
+        cancel:['Cancel','Скасувати','Отмена'],confirm:['Confirm','Підтвердити','Подтвердить'],close:['Close','Закрити','Закрыть'],task:['Problem','Задача','Задача'],noScript:['Enable JavaScript in your browser to use this app.','Для роботи карток увімкніть JavaScript у браузері.','Для работы карточек включите JavaScript в браузере.'],
         checking:['Validating test…','Перевіряємо тест…','Проверяем набор…'],
         replaceTitle:['Load a new test?','Завантажити новий тест?','Загрузить новый набор?'],replaceMessage:['The current session and its answers will be lost. Results are not saved.','Поточне проходження та його відповіді буде втрачено. Результати не зберігаються.','Текущее прохождение и его ответы будут потеряны. Результаты не сохраняются.'],
         cancelled:['Import cancelled. The current session remains in memory.','Завантаження скасовано. Поточне проходження збережено в пам’яті.','Загрузка отменена. Текущее прохождение сохранено в памяти.'],loaded:['Loaded {0}. {1} cards; subtopics: {2}.','Завантажено {0}. Карток: {1}; підтем: {2}.','Загружен {0}. {1} карточек; подтем: {2}.'],
         loadError:['Could not load the test. {0}','Не вдалося завантажити тест. {0}','Не удалось загрузить набор. {0}'],retry:['Correct the file and load it again. The current test and answers are unchanged.','Виправте файл і завантажте знову. Поточний тест і відповіді не змінено.','Исправьте набор и загрузите снова. Текущий набор и ответы не изменены.'],
-        file:['file','файл','файл'],pastedText:['pasted text','вставлений текст','текст из поля'],
         noMatches:['No tests match these filters. Change the filters or choose Reset.','За вибраними фільтрами тестів немає. Змініть фільтри або натисніть «Скинути».','Наборов по выбранным фильтрам нет. Измените фильтры или нажмите «Сбросить».'],selectTest:['Choose test: {0}','Вибрати тест: {0}','Выбрать тест: {0}'],
         cardCount:['{0} cards','Карток: {0}','{0} карточек'],pieces:['{0} items','{0} шт.','{0} шт.'],
         quotaHelp:['Enter a positive whole number. Planned total: {0}.','Введіть додатне ціле число. Разом заплановано: {0}.','Введите положительное целое число. Всего запланировано: {0}.'],
@@ -198,11 +230,12 @@
 "error.core_46":["Answer or choose “Don’t know” first.","Спочатку дайте відповідь або виберіть «Не знаю».","Сначала ответьте или выберите «Не знаю»."]
     };
     const languages=Object.freeze(['en','ua','ru']);
+    const contentLanguages=Object.freeze([...languages,'es']);
     /** Map public ua to the standard Ukrainian language tag used by HTML and Intl.
      * @param {string|null} language - Public language code, or unknown author language.
      * @returns {string} BCP 47 language tag (und for unknown content).
      */
-    function htmlLanguage(language) {return language==='ua'?'uk':languages.includes(language)?language:'und';}
+    function htmlLanguage(language) {return language==='ua'?'uk':contentLanguages.includes(language)?language:'und';}
     /** Choose the first supported browser preference; never persists a selection.
      * @param {Array<string>} preferences - Ordered browser language preferences.
      * @returns {string} en, ua or ru; unsupported preferences fall back to ru.
@@ -226,7 +259,7 @@
      */
     function translate(code,params=[],language='ru') {
         if(!Object.hasOwn(strings,code))throw new Error('Unknown message: '+code);
-        if(code==='scoreNumber')return params[0]===null ? '—' : new Intl.NumberFormat(htmlLanguage(language),{minimumFractionDigits:1,maximumFractionDigits:1}).format(params[0]);
+        if(code==='scoreNumber')return params[0]===null ? '—' : new Intl.NumberFormat('en',{minimumFractionDigits:1,maximumFractionDigits:1,useGrouping:false}).format(params[0]);
         const template=strings[code][Math.max(0,languages.indexOf(language))];
         return template.replace(/\{(\d+)\}/g,(_,index)=>{const value=params[index];return value?.code?translate(value.code,value.params,language):typeof value==='number'?new Intl.NumberFormat(htmlLanguage(language)).format(value):String(value??'');});
     }
@@ -251,6 +284,6 @@
      * @returns {string} Safe user-facing error text.
      */
     function formatError(failure,language) {const message=fromError(failure);return translate(message.code,message.params,language);}
-    const api=Object.freeze({languages,htmlLanguage,initialLanguage,descriptor,translate,error,fromError,formatError});
+    const api=Object.freeze({languages,contentLanguages,htmlLanguage,initialLanguage,descriptor,translate,error,fromError,formatError});
     if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.FlashcardsMessages=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

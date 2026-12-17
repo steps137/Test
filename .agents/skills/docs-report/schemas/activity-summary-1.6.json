@@ -1,0 +1,377 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "activity-summary-1.6",
+  "type": "object",
+  "required": [
+    "schema",
+    "task",
+    "rows",
+    "total",
+    "unresolved"
+  ],
+  "properties": {
+    "schema": {
+      "const": "activity-summary-1.6"
+    },
+    "task": {
+      "type": "string"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "agent",
+          "in",
+          "cached_in",
+          "out",
+          "cost",
+          "model_call_count",
+          "first_input_tokens",
+          "first_cached_input_tokens",
+          "turn_start_usage"
+        ],
+        "properties": {
+          "in": {
+            "type": "object",
+            "required": [
+              "value",
+              "partial"
+            ],
+            "properties": {
+              "value": {
+                "type": [
+                  "integer",
+                  "string",
+                  "null"
+                ]
+              },
+              "partial": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "cached_in": {
+            "type": "object",
+            "required": [
+              "value",
+              "partial"
+            ],
+            "properties": {
+              "value": {
+                "type": [
+                  "integer",
+                  "string",
+                  "null"
+                ]
+              },
+              "partial": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "out": {
+            "type": "object",
+            "required": [
+              "value",
+              "partial"
+            ],
+            "properties": {
+              "value": {
+                "type": [
+                  "integer",
+                  "string",
+                  "null"
+                ]
+              },
+              "partial": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "cost": {
+            "type": "object",
+            "required": [
+              "value",
+              "partial"
+            ],
+            "properties": {
+              "value": {
+                "type": [
+                  "integer",
+                  "string",
+                  "null"
+                ]
+              },
+              "partial": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "model_call_count": {
+            "type": "object",
+            "required": [
+              "value",
+              "partial"
+            ],
+            "properties": {
+              "value": {
+                "type": [
+                  "integer",
+                  "string",
+                  "null"
+                ]
+              },
+              "partial": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "first_input_tokens": {
+            "type": "object",
+            "required": [
+              "value",
+              "partial"
+            ],
+            "properties": {
+              "value": {
+                "type": [
+                  "integer",
+                  "string",
+                  "null"
+                ]
+              },
+              "partial": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "first_cached_input_tokens": {
+            "type": "object",
+            "required": [
+              "value",
+              "partial"
+            ],
+            "properties": {
+              "value": {
+                "type": [
+                  "integer",
+                  "string",
+                  "null"
+                ]
+              },
+              "partial": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "agent": {
+            "type": "string"
+          },
+          "turn_start_usage": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "turn_id",
+                "first_input_tokens",
+                "first_cached_input_tokens",
+                "first_output_tokens",
+                "timestamp",
+                "partial"
+              ],
+              "properties": {
+                "turn_id": {
+                  "type": "string"
+                },
+                "first_input_tokens": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "first_cached_input_tokens": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "first_output_tokens": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "timestamp": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "partial": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "runtime_observations": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "total": {
+      "type": "object",
+      "required": [
+        "in",
+        "cached_in",
+        "out",
+        "cost",
+        "model_call_count"
+      ],
+      "properties": {
+        "in": {
+          "type": "object",
+          "required": [
+            "value",
+            "partial"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "integer",
+                "string",
+                "null"
+              ]
+            },
+            "partial": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "cached_in": {
+          "type": "object",
+          "required": [
+            "value",
+            "partial"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "integer",
+                "string",
+                "null"
+              ]
+            },
+            "partial": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "out": {
+          "type": "object",
+          "required": [
+            "value",
+            "partial"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "integer",
+                "string",
+                "null"
+              ]
+            },
+            "partial": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "cost": {
+          "type": "object",
+          "required": [
+            "value",
+            "partial"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "integer",
+                "string",
+                "null"
+              ]
+            },
+            "partial": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "model_call_count": {
+          "type": "object",
+          "required": [
+            "value",
+            "partial"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "integer",
+                "string",
+                "null"
+              ]
+            },
+            "partial": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "unresolved": {
+      "type": "boolean"
+    },
+    "mode": {
+      "enum": [
+        "full",
+        "reporting"
+      ]
+    },
+    "runtime_observability": {
+      "type": "object"
+    },
+    "session_readiness": {
+      "type": "object",
+      "properties": {
+        "session_history_state": {
+          "enum": [
+            "fresh",
+            "continuing",
+            "unknown"
+          ]
+        },
+        "root_session_control": {
+          "enum": [
+            "available",
+            "unavailable",
+            "unknown"
+          ]
+        }
+      }
+    }
+  }
+}

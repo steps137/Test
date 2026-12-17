@@ -1,0 +1,86 @@
+## 4. Writing the question
+
+**Edition:** 6.9
+
+Choose the form by the knowledge tested: a fundamental fact, a cause or mechanism, interpreting data, applying a rule, choosing a method, comparing alternatives, diagnosing an error, a counterexample, transfer. Do not require every form in every subtopic and do not reduce everything to "why?"; simple questions give the adaptation a base. Thought experiments, real situations, unexpected consequences, apparent paradoxes and contrasting explanations are welcome. Remove details that do not affect the solution, unless separating the essential is exactly what is tested.
+
+A card is self-contained as a whole: its text and visible figures together supply the data, assumptions, units, required precision, goal and context. Do not refer to a missing figure, another card, an external link or an unstated standard. If a needed diagram cannot be expressed in the format or described in words, replace the item. Do not define the tested concept in the statement; explain only necessary auxiliary notation.
+
+**Reading burden.** Match sentence length and vocabulary to the audience, especially in primary school. Each phrase must help identify the task, supply necessary information or prevent a plausible alternative reading that would change the answer. Remove repetition, decorative context and defensive qualifications such as "there are no decorations" when the actual figure already settles the matter. Use terms for the objects and actions present: call a line a fold line only when folding is part of the task. Essential qualifications remain; brevity must not create ambiguity or omit reasoning from teaching materials.
+
+**Text and figure.** Do not retell positions, colours or patterns that are already clear in the visible figure. State what the learner must do and any information the figure cannot establish reliably; mark exact values or relations explicitly when needed. The separate accessible `description` still describes essential visible objects and relations (§7). Use letters, numbers and other labels only when they identify something needed in the question, options or the material where that figure appears. A label needed only for the solution belongs in its figure, not in the question figure.
+
+Correctness must follow from the stated conditions, not from the author's intent. For engineering items state the relevant regimes; for data and ML items the goal of evaluation, data origin and splits; for changeable rules and specifications the version or date. Prefer stable principles unless the currency of a fact is itself what is tested.
+
+Where the answer depends on interpretation (history, law, literature, engineering practice), secure uniqueness explicitly: tie the question to a named source, standard, school or date; state the criterion for "best"; or phrase it so that contested readings do not change the answer. If a reasonable specialist could defend another option, rewrite the question.
+
+| Weak | Stronger | Why |
+|---|---|---|
+| "Which shape is better?" | "Rectangles 2 × 6 cm and 3 × 4 cm have equal areas. Are their perimeters equal?" | The criterion is given: areas 12 cm² each, perimeters 16 and 14 cm. |
+| "Why is a rhombus always a square?" | "One angle of a rhombus is right. Is that enough for it to be a square?" | The false premise is removed; under this condition all angles are right. |
+| "Compute the determinant of a 6 × 6 matrix." | "One row of a square matrix equals the sum of two others. What can be said about the determinant?" | Tests linear dependence: the determinant is zero without computation. |
+| "What is a rotation?" — when the goal is application | "An arrow points up. Where does it point after a quarter turn clockwise?" | Tests applying the transformation: right. |
+| "Is every model answer reliable?" | "The probability of the next token is given. Is it enough to establish the truth of the completed statement?" | Separates continuation probability from factual support. |
+
+These show directions of improvement, not templates.
+
+## 5. Answer options
+
+Default to four options: one key and three distractors. Two to six are allowed when the content justifies it; never add obviously weak alternatives. If three good distractors do not emerge, rework the question first; explain any reduced number in the notes.
+
+A distractor is a full part of the task. It should be the plausible result of faulty reasoning: confusing close concepts, partial understanding of a mechanism, the wrong method, a rule applied outside its scope, an ignored condition, reversed causality, a typical computational error. A person rejects it through subject knowledge, not because it looks absurd; eliminating options on subject grounds is a legitimate strategy. Random guessing among options is unavoidable — eliminate guessing from surface cues.
+
+Find the key yourself first, then the conclusions a person with partial knowledge would reach, and keep the most plausible. For hard items, look for competing explanations or methods that a reasonably informed person might select, including methods that would work under different conditions but fail here. Each should fail for a specific substantive reason, not simply omit arbitrary details that the question never required. A distractor is a hypothesis about the cause of an error: never claim without data that a misconception is common.
+
+Options are semantically distinct and comparable in answer type, grammar, units, precision, abstraction and detail. Do not betray the key by precise wording among vague ones, by length, by echoing the question or by being the only reasonable numeric range — but do not force artificial length symmetry either. Avoid "all of the above", "none of the above", jokes and inappropriate absolutes. Close options are fine when the difference is substantive and is what is tested; do not substitute untangling wording for testing knowledge. Spread key IDs roughly evenly across the bank; order numeric options ascending where possible.
+
+Check every option literally under all conditions: exactly one is correct. Not allowed: equivalent forms, unstated premises, correct options of different completeness, overlapping ranges, options that are correct under a reasonable reading. In a decision item, state the goal and constraints so that uniqueness is justified. An ambiguous statement is not fixed by an explanation after the answer.
+
+**Example.** A square's diagonal is 10 cm; its area is 50 cm² because the square of the diagonal is twice the square of the side. Options 100, 25, 50 and 100√2 cm²: 100 arises from taking the diagonal as the side, 25 from taking half the diagonal as the side, 100√2 from carrying the √2 factor from lengths over to area. These are possible error paths, not established causes; a negative area would not replace them. For a reflection item, compare the results of reflecting, translating and rotating the same figure, specifying the axis or centre, direction and uniqueness conditions.
+
+**Conceptual contrast — RAG (easy).** Question: What does the retrieval stage of a typical RAG system do when answering a question? Weak options: “finds relevant passages”, “makes the screen brighter”, “changes the computer's clock”, “creates random numbers”. A learner can guess without knowing RAG. Stronger options: “selects relevant passages from an external collection”; “updates model weights using the collection”; “compresses the existing conversation into a shorter summary”; “selects the next token from the model's output distribution”. These describe real but different functions. The first is the key; the others test distinctions between retrieval, training, context management and generation. Keep this question at the foundational end of the scale rather than adding a convoluted scenario.
+
+**Conceptual contrast — evidence evaluation.** Question: A RAG system includes a report that gives the number 40 for 2024; the answer asserts 40 for 2025 and cites that report. Assume the report is authentic. Which check directly establishes whether the cited passage supports the dated claim? Weak distractors would suggest deleting the citation or changing the screen display. Stronger alternatives can represent distinct checks: source authenticity, retrieval relevance, textual entailment with the correct time scope (the key), or agreement of the number and year with an independent source. All are recognisable evaluation operations; only entailment with the correct time scope decides whether the cited passage supports the dated claim. Because the question stresses dates, more than one option mentions the year, so the time scope does not single out the key. State the goal precisely so authenticity or retrieval relevance are not alternative correct answers. Re-rate the difficulty with the finished options; professional terminology alone does not make it a hard item.
+
+## 6. The card as a micro-lesson
+
+A card has three materials with different jobs: the hint points to the next step, the theory gives a transferable principle, the solution applies it to this case. Add a review of each wrong option. Prepare everything regardless of display order.
+
+**Hint.** One or two sentences: recall a relation, consider a special case, isolate a quantity, rephrase, check an assumption. Leave the decisive step to the learner: do not name the answer, perform the key computation or give the tested definition. Check the hint together with the options — it must not reduce solving to matching words. If no useful hint is possible without revealing the answer, put `—`.
+
+### Theory — a reusable library of educational articles
+
+Theory is a library inside the same bank. Each article has a stable local ID, a meaningful title, a formatted Body and its own Figures (A.7). A card's Theory field contains ordered references, not copied prose. Different cards, skills, difficulties and subtopics can use the same article; one card can need several articles. Design the library with the conceptual foundation and anchors. Identify semantic repetition and missing links, not just equal strings. Do not create one article per Skill or numerical variation. Split an extension only when it has a distinct learning purpose; minimising article count must not reduce explanatory sufficiency.
+
+Assume the reader has the bank's basic preparation, but may not know or may misunderstand this particular idea. Start from an accessible foothold, define unfamiliar terms and restore the missing connections. An article must make sense without the originating question or its options and without requiring an unseen article. Give brief prerequisite support or sufficient ordered references at card level. Do not copy exact answers of other cards using their numbers and wording.
+
+Explain the idea through a connected account: its meaning, a useful representation, how or why it works, how to apply it, and material conditions or limits where needed. These are resources for reasoning, not mandatory identical subheadings. A bare definition, formula, named rule or retold solution is insufficient when the learner needs a missing connection. Use a worked example, comparison, consequence or counterexample when it adds understanding; every article need not use every device. Mathematical constructions and short derivations, scientific models and their conditions, or engineering information flows should match the subject and audience. Do not introduce advanced prerequisites for decoration.
+
+Illustrations participate in reasoning. Squares on the sides of a right triangle show the meaning of Pythagoras; a valid rearrangement or short derivation additionally explains its basis. Do not call a picture of the claim a proof. Place each local figure where the text uses it, explain the important objects and relationships in prose, and check the actual rendering. Several figures may support successive steps of one article.
+
+Use connected short paragraphs, meaningful subheadings, selective emphasis, useful lists/tables, formulas and code only as supported by A.7. Composition follows the idea. Length is determined by a sufficient explanation of one idea: do not pad it, and do not omit essential transitions merely for brevity. There is no word or paragraph quota. Technical size limits protect import/rendering and are not pedagogical targets.
+
+Hint, Explanation and Errors keep their individual jobs. The solution remains understandable without opening the library; theory is optional and independently opened. Reading is not evidence of mastery: instructional benefit requires independent application in a new situation. Global libraries across banks, article version histories and prerequisite graphs are outside this format.
+
+**Solution (`Explanation` field).** Show why the key follows from the conditions: for a calculation, the essential intermediate values; for a conceptual item, the decisive argument, applicability condition or counterexample. Do not skip important steps or belabour the obvious. The solution is understandable without the theory but does not repeat it. End with the answer — a number with units or a clear statement — without referring to an option's letter, position or ID: options are shuffled.
+
+**Error review (`Errors` field).** For each wrong option: which rule, condition or relation it violates and what should have been considered; where possible, how such a result could arise. Write "This result arises if…", not "You forgot…"; never shame or judge the person. Each review stands alone and does not depend on option position or other reviews.
+
+Contrast on the same item. Weak: the solution "Area 50 cm²" gives a result without grounds; the hint "Divide 100 by 2" takes the step for the learner; the theory "A square is a shape" transfers nothing. Strong: the materials of the card in B.1.
+
+The test of instructional quality is whether the person can, after the materials, solve a new item on the same principle independently. Reading an explanation does not prove mastery.
+
+## 7. Illustrations
+
+Use a figure when it helps pose the task, show essential relations or explain the solution. It tests subject knowledge, not the ability to parse a cluttered composition: keep only what is needed. One figure per card target; gather related parts into its `shapes`. An article can contain several local figures at separate explicit positions (A.7).
+
+**Legibility.** Main and article figures fit within 320 × 320 CSS px, with 12 px vertical margins; option figures fit within 132 × 132 CSS px or the actual narrower width. Essentials must be readable without zooming or scrolling, stretching or cropping. The current app shrinks geometry but keeps bold labels at 17 CSS px (14 px in options), with a surface-coloured backing. Space labels using the actual rendered scale: cropping and available width can change the mapping from the 0…100 field. At scale s CSS px per coordinate unit, measured text width w and height h need at least w/s and h/s units plus margins. Keep labels short, especially in options; lines, points and arrows distinct; labels clear of important geometry. Simplify an illegible figure. If measurement or preview is unavailable, use generous spacing and record rendering as unverified; character counts and nominal coordinate scale do not prove fit.
+
+**Accuracy.** Positions, labels, quantities and notation agree with the statement and the key. Coordinates of exact constructions are checked; build reflections and rotations with the format's operations from the source figure. If sizes or angles cannot be judged from the figure, say "not to scale" in the question and state the needed numbers explicitly. For a graph, give the meaning of the axes, the range, units and scale when the answer depends on them.
+
+**Placement.** A card figure belongs to the question, an option, the hint, the solution or an error review; article figures are placed within Body. Constructions revealing the solution belong only after the attempt. Option figures are bound to option IDs and survive shuffling. Keep only necessary objects and labels (§4). The accessible `description` names essential visible objects and relations without hinting at the answer; it does not replace visible task data. Supply those through text or unambiguous figure labels and geometry.
+
+**Colour.** Use colour to distinguish objects, groups, states or relations. If colour is part of the statement, show it directly: red as `red`, blue as `blue` (not `accent`, whose hue depends on the theme). Duplicate colour with labels, shape or line style, preserving the mathematical meaning. For mirrors, proposed symmetry axes and fold lines, use a conspicuous red dashed line, usually strokeWidth 2.5, with a muted thin grid; a red candidate line does not assert that it is an axis. Colours are consistent across the card's figures, distinguishable in light and dark themes, and do not reveal the answer in the question or options.
+
+**Verification.** If an app preview is available, check the figure at the reference width, in its actual place and in both themes. If not, check label geometry by the rule above and state in the notes that visual verification was not done. Syntactic validity confirms neither accuracy nor legibility.
+

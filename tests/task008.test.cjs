@@ -1,4 +1,4 @@
-/** TASK_008 requirement oracles for score arithmetic, isolated review and offline instruction. */
+/** Regression oracles for score arithmetic, isolated review and offline authoring download. */
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const {Session,CardReview,parseDocument}=require('../src/core.js');
@@ -17,7 +17,7 @@ test('2 correct, 5 wrong and 4 unknown divide by three actual answers; untested/
  session.answer('a');session.next();session.answer('b');session.next();session.answer(null);session.next();session.finish();
  const s=session.summary();assert.equal(s.scoreSum,2);assert.equal(s.total,3);assert.equal(s.planned,4);assert.equal(s.averageScore,2/3);
  assert.deepEqual(s.topics.map(t=>t.averageScore),[2,0,0,null]);
- for(const language of ['en','ua','ru'])assert.equal(messages.translate('scoreNumber',[s.averageScore],language),language==='en'?'0.7':'0,7');
+ for(const language of ['en','ua','ru'])assert.equal(messages.translate('scoreNumber',[s.averageScore],language),'0.7');
  assert.equal(messages.translate('scoreNumber',[null],'ru'),'—');
 });
 test('unequal topic sizes use source sums, assisted correctness earns its level and repeat hint cannot double count',()=>{
@@ -47,13 +47,12 @@ test('every old/future format is rejected with localized supported-format guidan
   assert.ok(failure);for(const language of messages.languages)assert.match(messages.formatError(failure,language),/adaptive-cards-v6/);
  }
 });
-test('standalone instruction is complete UTF-8 source with safe script escaping, including hostile closing tags',()=>{
- const source=fs.readFileSync('docs/lib/CARDS_INSTRUCTION.md','utf8').replace(/\r\n?/g,'\n');
- const extract=html=>JSON.parse(html.match(/globalThis.FlashcardsInstruction = ([\s\S]*?);<\/script>/)[1]);
- assert.equal(extract(assemble()),source);
- const original=fs.readFileSync,hostile='</script><script>throw 42</script>\u2028\u2029';
- try {
-  fs.readFileSync=function(file,encoding){return String(file).replaceAll('\\','/').endsWith('docs/lib/CARDS_INSTRUCTION.md')?hostile:original.call(fs,file,encoding);};
-  const html=assemble();assert.equal(extract(html),hostile);assert.ok(!html.includes(hostile));
- } finally {fs.readFileSync=original;}
+test('standalone HTML downloads only the exact authoring archive',()=>{
+ const source=fs.readFileSync('docs/lib/zip/card-bank-authoring.zip');
+ const html=assemble();
+ const embedded=html.match(/globalThis.FlashcardsAuthoringZip = "([A-Za-z0-9+/=]+)";<\/script>/);
+ assert.ok(embedded,'the authoring archive is embedded as base64');
+ assert.deepEqual(Buffer.from(embedded[1],'base64'),source);
+ assert.deepEqual([...html.matchAll(/<a\b[^>]*\bdownload="([^"]+)"/g)].map(match=>match[1]),['card-bank-authoring.zip']);
+ assert.doesNotMatch(html,/globalThis\.FlashcardsInstruction\b/);
 });

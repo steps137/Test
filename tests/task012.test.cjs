@@ -1,4 +1,4 @@
-/** Requirement-derived formula, packaging and preserved quantum-bank invariants for TASK_012. */
+/** Requirement-derived formula, packaging and quantum-bank invariants. */
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
 const math=require('../src/math.js'),core=require('../src/core.js'),build=require('../scripts/build.cjs');
@@ -48,9 +48,10 @@ test('vendor integrity and all 20 font faces survive standalone packaging withou
     assert.ok(!/<script[^>]+src=|<link[^>]+href=["'](?!data:)/.test(html));
 });
 
-test('quantum typesetting preserves original structure, keys, Skill, article identities and every figure',()=>{
+test('the expanded quantum bank keeps its reviewed structure, keys, skills, articles and figures',()=>{
     const deck=core.parseDocument(fs.readFileSync(require('node:path').join(__dirname,'../app/tests/quantum-mechanics-ru.md'),'utf8'));
     const structure={metadata:deck.metadata,topics:deck.topics,cards:deck.cards.map(c=>({id:c.id,topicId:c.topicId,level:c.level,skill:c.skill,options:c.options.map(o=>o.id),answer:c.answer,theoryRefs:c.theoryRefs,errors:c.errors.map(e=>e.id),illustrations:c.illustrations})),articles:deck.theoryLibrary.map(a=>({id:a.id,title:a.title,illustrations:a.illustrations}))};
-    assert.equal(crypto.createHash('sha256').update(JSON.stringify(structure)).digest('hex'),'c550623cd4b29e3a45e212155757689a1f98668d2111ee29da77f75a4023f66f');
-    assert.equal(deck.cards.length,24);assert.equal(deck.theoryLibrary.length,11);
+    assert.equal(deck.cards.length,54);
+    assert.equal(deck.theoryLibrary.length,20);
+    assert.equal(crypto.createHash('sha256').update(JSON.stringify(structure)).digest('hex'),'56b139d98881807414b9b034fbd2282baa3094fa1561df6c63a24c118e46f73e');
 });

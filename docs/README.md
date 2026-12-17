@@ -5,7 +5,7 @@
 | `context/` | Current agent memory, STATE and durable HISTORY. |
 | `architecture/` | Current architecture, module ownership and capability routing. |
 | `contracts/` | Public interfaces and shared invariants. |
-| `lib/` | Reusable user instructions, including the card-generation instruction. |
+| `lib/` | Reusable user instructions, including [Study Unit Creator for tests and lectures](lib/study-unit-creator/SKILL.md) and its [distribution notes](lib/card-bank/README.md). |
 | `tasks/` | Authorized work and acceptance criteria. |
 | `reports/` | Results, verification and limits of a specific TASK. |
 | `reviews/` | Independent reviews and acceptance checks. |

@@ -1,2 +1,4 @@
 # Keep the verified upstream distribution byte-identical on Windows checkouts.
 vendor/katex/** -text
+docs/lib/study-unit-creator/assets/flashcards-template.html text eol=lf
+docs/lib/study-unit-creator/vendor/katex/** -text

@@ -1,0 +1,22 @@
+# Original bug closure and targeted regressions
+
+This contract applies to TASKs fixing original user complaints; ordinary TASKs do not need a new register. Identify unique original IDs/text and original action(s): gesture/control/location, expected outcome, adjacent previously working actions, final artifact/revision and environment. Arrow-open without typing and text-entry are separate required actions; a new autocomplete route cannot silently replace the old gesture. Source/build/unit PASS are different evidence classes from rendered/user/dynamic behavior.
+
+Four ISSUE states, independent of Task/test/AC/accounting: OPEN when current original behavior is observed broken or no solution; PARTLY_FIXED only with observed working mandatory ORIGINAL part and another observed broken original part; AWAITING_QA when implemented but original action on current final artifact is unknown; CLOSED only sufficient relevant final-artifact evidence for all original mandatory actions. QA_BLOCKED/FIX_BLOCKED explain, not a fifth status. A test that successfully DETECTS a bug may be test PASS while issue remains OPEN. Invalid test oracle is corrected without certifying product behavior. Reopen on a new observed regression with build/ref, not speculation. User confirmation of the original visual issue may close it while independent new accessibility AC stays pending.
+
+Keep three facts separate: the latest owner observation (date, action and build
+when known), the historical STATE issue entry, and formal CLOSED against acceptance
+criteria. A newer report of improved responsiveness is evidence for that observed
+action; stale STATE must not erase it. It does not certify untested actions or all
+closure criteria. If build/action is unknown, preserve the observation and its
+limits instead of silently treating it as final-artifact QA or no evidence.
+
+For a shared-component change, define the minimal affected prior-action smoke (e.g. previous RU first tap alongside new EN behavior, list arrow and typing in editor/filter). Run only affected actions/adjacent invariants after functional change; historical/other APK screenshots do not certify current artifact. One good scenario can cover several criteria; no fixed32screenshots/full UI suite. Independent criteria remain testable when SAF grant/one channel is blocked. Explain blocker in reader language, e.g. test app lacks a granted test-folder URI; don't generalize to unrelated UI actions.
+
+Suggestion quality separates coverage→generation→ranking→UI-visible limit/casing→accessible action/effect. Existing source action tags or larger internal candidate limits do not prove popup visibility/usability. Verify independent typo and controls, first tap as well as second, replace/add/ignore separately; screenshots establish only visible content, not unseen dictionary/scroll behavior. Keep exact artifact/environment/source refs and oracle validation.
+
+Performance closure needs comparable dynamic first/repeat rendering, scroll/return and resource creation/release/repeated loads with responsiveness/stop criteria. Record harness/device/recording conditions; different harnesses or simultaneous recording confounds prohibit causal speed claims. Idle screenshot is geometry evidence, not dynamic performance. Emulator163create/release does not quantify tablet slowdown. Proposal/analysis complete never PRODUCT FIXED.
+
+Bug-fix REPORT begins unique counts total=OPEN+PARTLY_FIXED+AWAITING_QA+CLOSED; unclosed originals FIRST: initial action/text, current failure/unknown, change, evidence boundary, next closure step. CLOSED follows briefly with artifact/environment/action/ref, technical details and canonical Activity later. Optional scripts/issue_status.py validates declared structured witnesses/counts; it does NOT authenticate runtime events or replace actual QA/reduced evidence. Keep existing evidence_reducer scope/included/omitted/loss notes; expand when it hides original behavior. No new role or compulsory universal QA JSON.
+
+Optional validator performance witnesses: original action declares metric/unit; measurements declare matching metric/unit with finite nonnegative before/after values; stop_criterion declares matching metric/unit and maximum. Outcome must match the measured after value against maximum; before/after harness/surface/environment/recording_mode are nonempty equal identities. This is a bounded structured criterion, not automatic causality or authentication; other metric/oracle types require independent documented QA instead of forcing them through this helper.

@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 490 1070 390" width="1070" height="390" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">Календар</title>
+  <desc id="desc">Три кроки одного слайда. Від тридцятого квітня до другого травня.</desc>
+  <rect x="20" y="490" width="1070" height="390" fill="#f5f7fb" />
+  <text x="32" y="520.24" font-size="23" fill="#192740" text-anchor="start">Календар</text>
+  <rect x="32" y="540" width="332" height="326" rx="20" stroke="#d2dae5" fill="#ffffff" stroke-width="1" />
+  <text x="49" y="566.2" font-size="15" fill="#52627a" text-anchor="start">Крок 1 · Знаходимо дату</text>
+  <text x="49" y="603" font-size="25" fill="#192740" text-anchor="start">Від квітня до травня</text>
+  <polyline points="49,620 347,620" stroke="#d2dae5" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="96.5" y="656.96" font-size="17" fill="#52627a" text-anchor="middle">Вт</text>
+  <rect x="53" y="670" width="87" height="74" rx="20" stroke="#09695f" fill="#e7f7f2" stroke-width="1" />
+  <text x="96.5" y="700.88" font-size="26" fill="#09695f" text-anchor="middle">30</text>
+  <text x="96.5" y="727.32" font-size="14" fill="#09695f" text-anchor="middle">квітня</text>
+  <text x="197.5" y="656.96" font-size="17" fill="#52627a" text-anchor="middle">Ср</text>
+  <rect x="154" y="670" width="87" height="74" rx="20" stroke="#d2dae5" fill="#ffffff" stroke-width="1" stroke-dasharray="6 5" />
+  <text x="298.5" y="656.96" font-size="17" fill="#52627a" text-anchor="middle">Чт</text>
+  <rect x="255" y="670" width="87" height="74" rx="20" stroke="#d2dae5" fill="#ffffff" stroke-width="1" stroke-dasharray="6 5" />
+  <rect x="47" y="791" width="302" height="58" rx="19.333333333333332" stroke="#edf4ff" fill="#edf4ff" stroke-width="1" />
+  <text x="58" y="817.08" font-size="16" fill="#192740" text-anchor="start">Починаємо у вівторок,</text>
+  <text x="58" y="837.08" font-size="16" fill="#192740" text-anchor="start">тридцятого квітня.</text>
+  <rect x="388" y="540" width="332" height="326" rx="20" stroke="#d2dae5" fill="#ffffff" stroke-width="1" />
+  <text x="405" y="566.2" font-size="15" fill="#52627a" text-anchor="start">Крок 2 · Один день уперед</text>
+  <text x="405" y="603" font-size="25" fill="#192740" text-anchor="start">Від квітня до травня</text>
+  <polyline points="405,620 703,620" stroke="#d2dae5" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="452.5" y="656.96" font-size="17" fill="#52627a" text-anchor="middle">Вт</text>
+  <rect x="409" y="670" width="87" height="74" rx="20" stroke="#d2dae5" fill="#ffffff" stroke-width="1" />
+  <text x="452.5" y="700.88" font-size="26" fill="#192740" text-anchor="middle">30</text>
+  <text x="452.5" y="727.32" font-size="14" fill="#52627a" text-anchor="middle">квітня</text>
+  <text x="553.5" y="656.96" font-size="17" fill="#52627a" text-anchor="middle">Ср</text>
+  <rect x="510" y="670" width="87" height="74" rx="20" stroke="#09695f" fill="#e7f7f2" stroke-width="1" />
+  <text x="553.5" y="700.88" font-size="26" fill="#09695f" text-anchor="middle">1</text>
+  <text x="553.5" y="727.32" font-size="14" fill="#09695f" text-anchor="middle">травня</text>
+  <text x="654.5" y="656.96" font-size="17" fill="#52627a" text-anchor="middle">Чт</text>
+  <rect x="611" y="670" width="87" height="74" rx="20" stroke="#d2dae5" fill="#ffffff" stroke-width="1" stroke-dasharray="6 5" />
+  <polyline points="464,772 549,772" stroke="#09695f" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <polyline points="538.143,777.111 549,772 538.143,766.889" stroke="#09695f" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="506" y="761.56" font-size="12" fill="#09695f" text-anchor="middle">+1 день</text>
+  <rect x="403" y="791" width="302" height="58" rx="19.333333333333332" stroke="#edf4ff" fill="#edf4ff" stroke-width="1" />
+  <text x="414" y="817.08" font-size="16" fill="#192740" text-anchor="start">Далі середа,</text>
+  <text x="414" y="837.08" font-size="16" fill="#192740" text-anchor="start">перше травня.</text>
+  <rect x="744" y="540" width="332" height="326" rx="20" stroke="#d2dae5" fill="#ffffff" stroke-width="1" />
+  <text x="761" y="566.2" font-size="15" fill="#52627a" text-anchor="start">Крок 3 · Ще один день</text>
+  <text x="761" y="603" font-size="25" fill="#192740" text-anchor="start">Від квітня до травня</text>
+  <polyline points="761,620 1059,620" stroke="#d2dae5" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="808.5" y="656.96" font-size="17" fill="#52627a" text-anchor="middle">Вт</text>
+  <rect x="765" y="670" width="87" height="74" rx="20" stroke="#d2dae5" fill="#ffffff" stroke-width="1" />
+  <text x="808.5" y="700.88" font-size="26" fill="#192740" text-anchor="middle">30</text>
+  <text x="808.5" y="727.32" font-size="14" fill="#52627a" text-anchor="middle">квітня</text>
+  <text x="909.5" y="656.96" font-size="17" fill="#52627a" text-anchor="middle">Ср</text>
+  <rect x="866" y="670" width="87" height="74" rx="20" stroke="#d2dae5" fill="#ffffff" stroke-width="1" />
+  <text x="909.5" y="700.88" font-size="26" fill="#192740" text-anchor="middle">1</text>
+  <text x="909.5" y="727.32" font-size="14" fill="#52627a" text-anchor="middle">травня</text>
+  <text x="1010.5" y="656.96" font-size="17" fill="#52627a" text-anchor="middle">Чт</text>
+  <rect x="967" y="670" width="87" height="74" rx="20" stroke="#09695f" fill="#e7f7f2" stroke-width="1" />
+  <text x="1010.5" y="700.88" font-size="26" fill="#09695f" text-anchor="middle">2</text>
+  <text x="1010.5" y="727.32" font-size="14" fill="#09695f" text-anchor="middle">травня</text>
+  <polyline points="820,772 905,772" stroke="#09695f" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <polyline points="894.143,777.111 905,772 894.143,766.889" stroke="#09695f" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="862" y="761.56" font-size="12" fill="#09695f" text-anchor="middle">+1 день</text>
+  <polyline points="921,772 1006,772" stroke="#09695f" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <polyline points="995.143,777.111 1006,772 995.143,766.889" stroke="#09695f" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="963" y="761.56" font-size="12" fill="#09695f" text-anchor="middle">+1 день</text>
+  <rect x="759" y="791" width="302" height="58" rx="19.333333333333332" stroke="#edf4ff" fill="#edf4ff" stroke-width="1" />
+  <text x="770" y="817.08" font-size="16" fill="#192740" text-anchor="start">Четвер, друге травня.</text>
+  <text x="770" y="837.08" font-size="16" fill="#192740" text-anchor="start">Місяць змінився, порядок днів — ні.</text>
+</svg>

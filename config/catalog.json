@@ -24,7 +24,8 @@
     "id": "symmetry",
     "baseLanguage": "ru",
     "files": [
-      "app/tests/symmetry-ru.md"
+      "app/tests/symmetry-ru.md",
+      "app/tests/symmetry-ua.md"
     ]
   },
   {
@@ -47,6 +48,34 @@
     "baseLanguage": "ru",
     "files": [
       "app/tests/chem-organic-high-ru.md"
+    ]
+  },
+  {
+    "id": "machine-learning",
+    "baseLanguage": "ru",
+    "files": [
+      "app/tests/machine-learning-ru.md"
+    ]
+  },
+  {
+    "id": "physics-mechanics-hs",
+    "baseLanguage": "ru",
+    "files": [
+      "app/tests/physics-mechanics-hs-ru.md"
+    ]
+  },
+  {
+    "id": "llm-agents-middle",
+    "baseLanguage": "ru",
+    "files": [
+      "app/tests/llm-agents-middle-ru.md"
+    ]
+  },
+  {
+    "id": "time-measures",
+    "baseLanguage": "ua",
+    "files": [
+      "app/tests/time-measures-ua.md"
     ]
   }
 ]

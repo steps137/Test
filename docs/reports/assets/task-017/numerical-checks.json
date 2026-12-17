@@ -1,0 +1,26 @@
+{
+  "posterior": 0.038834951456310676,
+  "optimalThreshold": 0.09090909090909091,
+  "wrongRoundedDecisionAt": 0.0905,
+  "absoluteErrorVariance": [
+    21,
+    525
+  ],
+  "ridge": {
+    "lambda01": [
+      0.9519276534983341,
+      0.04283674440742508
+    ],
+    "lambda1": [
+      0.7249999999999999,
+      0.22500000000000012
+    ]
+  },
+  "aucWithReversedPair": 0,
+  "aucAfterTyingPair": 0.5,
+  "prevalence": 0.19999999999999996,
+  "mlpParameters": 26,
+  "convParameters": 448,
+  "convWidth": 28,
+  "softmax": 0.7869860421615985
+}

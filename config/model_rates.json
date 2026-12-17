@@ -1,0 +1,195 @@
+{
+  "gpt-6-sol": {
+    "rate_id": "gpt-6-sol-standard-2026-10-08",
+    "currency": "USD",
+    "unit": "per_million_tokens",
+    "source_ref": "https://developers.openai.com/api/docs/models/gpt-6-sol",
+    "effective_date": "2026-10-08",
+    "date_basis": "verified_on_release_date",
+    "input_per_million": 2,
+    "cached_input_per_million": 0.2,
+    "output_per_million": 10,
+    "long_context": {
+      "above_input_tokens": 272000,
+      "input_multiplier": 2,
+      "output_multiplier": 1.5
+    },
+    "estimate_basis": "Standard text-token API equivalent; no cache-write/tool/regional/fast/batch charges. Not subscription billing."
+  },
+  "gpt-6.1-sol": {
+    "rate_id": "gpt-6.1-sol-standard-2026-10-08",
+    "currency": "USD",
+    "unit": "per_million_tokens",
+    "source_ref": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+    "effective_date": "2026-10-08",
+    "date_basis": "verified_on_release_date",
+    "input_per_million": 2,
+    "cached_input_per_million": 0.1,
+    "output_per_million": 10,
+    "long_context": {
+      "above_input_tokens": 272000,
+      "input_multiplier": 2,
+      "output_multiplier": 1.5
+    },
+    "estimate_basis": "Standard text-token API equivalent; no cache-write/tool/regional/fast/batch charges. Not subscription billing."
+  },
+  "gpt-6-astra": {
+    "rate_id": "gpt-6-astra-standard-2026-10-08",
+    "currency": "USD",
+    "unit": "per_million_tokens",
+    "source_ref": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+    "effective_date": "2026-10-08",
+    "date_basis": "verified_on_release_date",
+    "input_per_million": 10,
+    "cached_input_per_million": 1,
+    "output_per_million": 50,
+    "long_context": {
+      "above_input_tokens": 272000,
+      "input_multiplier": 2,
+      "output_multiplier": 1.5
+    },
+    "estimate_basis": "Standard text-token API equivalent; no cache-write/tool/regional/fast/batch charges. Not subscription billing."
+  },
+  "gpt-6-luna": {
+    "rate_id": "gpt-6-luna-standard-2026-10-08",
+    "currency": "USD",
+    "unit": "per_million_tokens",
+    "source_ref": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "effective_date": "2026-10-08",
+    "date_basis": "verified_on_release_date",
+    "input_per_million": 0.1,
+    "cached_input_per_million": 0.01,
+    "output_per_million": 0.5,
+    "long_context": {
+      "above_input_tokens": 272000,
+      "input_multiplier": 2,
+      "output_multiplier": 1.5
+    },
+    "estimate_basis": "Standard text-token API equivalent; no cache-write/tool/regional/fast/batch charges. Not subscription billing."
+  },
+  "gpt-5.6-sol": {
+    "rate_id": "gpt-5.6-sol-standard-2026-10-08",
+    "currency": "USD",
+    "unit": "per_million_tokens",
+    "source_ref": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+    "effective_date": "2026-10-08",
+    "date_basis": "verified_on_release_date",
+    "input_per_million": 4,
+    "cached_input_per_million": 0.4,
+    "output_per_million": 20,
+    "long_context": {
+      "above_input_tokens": 272000,
+      "input_multiplier": 2,
+      "output_multiplier": 1.5
+    },
+    "estimate_basis": "Standard text-token API equivalent; no cache-write/tool/regional/fast/batch charges. Not subscription billing.",
+    "promotion_note": "Promotional pricing published at least through 2026-11-21; reverify afterwards."
+  },
+  "claude-opus-5-5": {
+    "input_per_million": 4,
+    "cached_input_per_million": 0.2,
+    "cache_creation_5m_per_million": 5,
+    "cache_creation_1h_per_million": 8,
+    "output_per_million": 20,
+    "provider": "anthropic",
+    "rate_id": "claude-opus-5-5-api-2026-11-15",
+    "currency": "USD",
+    "unit": "per_million_tokens",
+    "source_ref": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "model_id_source": "https://platform.claude.com/docs/en/models/overview",
+    "effective_date": "2026-11-15",
+    "verified_on": "2026-11-15",
+    "date_basis": "verification_date; historical_effective_date_not_asserted",
+    "estimate_basis": "First-party Claude API token equivalent at observed mode/geo; excludes non-token tools and subscription billing.",
+    "fast_multiplier": 2
+  },
+  "claude-sonnet-5-5": {
+    "input_per_million": 2,
+    "cached_input_per_million": 0.1,
+    "cache_creation_5m_per_million": 2.5,
+    "cache_creation_1h_per_million": 4,
+    "output_per_million": 10,
+    "provider": "anthropic",
+    "rate_id": "claude-sonnet-5-5-api-2026-11-15",
+    "currency": "USD",
+    "unit": "per_million_tokens",
+    "source_ref": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "model_id_source": "https://platform.claude.com/docs/en/models/overview",
+    "effective_date": "2026-11-15",
+    "verified_on": "2026-11-15",
+    "date_basis": "verification_date; historical_effective_date_not_asserted",
+    "estimate_basis": "First-party Claude API token equivalent at observed mode/geo; excludes non-token tools and subscription billing."
+  },
+  "claude-haiku-5-5": {
+    "input_per_million": 0.1,
+    "cached_input_per_million": 0.01,
+    "cache_creation_5m_per_million": 0.125,
+    "cache_creation_1h_per_million": 0.2,
+    "output_per_million": 0.5,
+    "provider": "anthropic",
+    "rate_id": "claude-haiku-5-5-api-2026-11-15",
+    "currency": "USD",
+    "unit": "per_million_tokens",
+    "source_ref": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "model_id_source": "https://platform.claude.com/docs/en/models/overview",
+    "effective_date": "2026-11-15",
+    "verified_on": "2026-11-15",
+    "date_basis": "verification_date; historical_effective_date_not_asserted",
+    "estimate_basis": "First-party Claude API token equivalent at observed mode/geo; excludes non-token tools and subscription billing.",
+    "long_context": {
+      "above_input_tokens": 100000,
+      "all_token_multiplier": 5
+    }
+  },
+  "gpt-6.2-sol": {
+    "rate_id": "gpt-6.2-sol-standard-2026-12-08",
+    "currency": "USD",
+    "unit": "per_million_tokens",
+    "source_ref": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "effective_date": "2026-12-08",
+    "date_basis": "verification_date; historical_effective_date_not_asserted",
+    "input_per_million": 2,
+    "cached_input_per_million": 0.1,
+    "output_per_million": 10,
+    "long_context": {
+      "above_input_tokens": 272000,
+      "input_multiplier": 2,
+      "output_multiplier": 1.5
+    },
+    "estimate_basis": "Standard text-token API equivalent; no cache-write/tool/regional/fast/batch charges. Not subscription billing."
+  },
+  "gpt-6.2-astra": {
+    "rate_id": "gpt-6.2-astra-standard-2026-12-08",
+    "currency": "USD",
+    "unit": "per_million_tokens",
+    "source_ref": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+    "effective_date": "2026-12-08",
+    "date_basis": "verification_date; historical_effective_date_not_asserted",
+    "input_per_million": 8,
+    "cached_input_per_million": 0.4,
+    "output_per_million": 40,
+    "long_context": {
+      "above_input_tokens": 272000,
+      "input_multiplier": 2,
+      "output_multiplier": 1.5
+    },
+    "estimate_basis": "Standard text-token API equivalent; no cache-write/tool/regional/fast/batch charges. Not subscription billing."
+  },
+  "gpt-6.1-terra": {
+    "rate_id": "gpt-6.1-terra-standard-2026-12-08",
+    "currency": "USD",
+    "unit": "per_million_tokens",
+    "source_ref": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+    "effective_date": "2026-12-08",
+    "date_basis": "verification_date; historical_effective_date_not_asserted",
+    "input_per_million": 1,
+    "cached_input_per_million": 0.05,
+    "output_per_million": 5,
+    "long_context": {
+      "above_input_tokens": 272000,
+      "input_multiplier": 2,
+      "output_multiplier": 1.5
+    },
+    "estimate_basis": "Standard text-token API equivalent; no cache-write/tool/regional/fast/batch charges. Not subscription billing."
+  }
+}

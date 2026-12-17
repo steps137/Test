@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bounded evidence transport; domain payload is intentionally open",
+  "type": "object",
+  "required": ["schema", "status", "source_ref", "total", "included", "omitted", "summary", "loss_notes", "expand_hint"],
+  "properties": {
+    "schema": {"const": "evidence-reducer-1.0"},
+    "status": {"enum": ["ok", "partial", "error"]},
+    "source_ref": {"type": "string", "minLength": 1},
+    "total": {"type": ["integer", "null"], "minimum": 0},
+    "included": {"type": "integer", "minimum": 0},
+    "omitted": {"type": ["integer", "null"], "minimum": 0},
+    "summary": {"type": "object"},
+    "fragments": {"type": "array"},
+    "regions_or_ranges": {"type": "array"},
+    "loss_notes": {"type": "array", "items": {"type": "string"}},
+    "expand_hint": {"type": "string", "minLength": 1}
+  },
+  "anyOf": [{"required": ["fragments"]}, {"required": ["regions_or_ranges"]}]
+}

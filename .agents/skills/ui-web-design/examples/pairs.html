@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Blind observation fixtures; expected mapping is kept outside this page. -->
+<html lang="ru" data-theme="clarity" data-density="compact">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контрольные пары A/B</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/themes.css">
+  <link rel="stylesheet" href="../assets/layout.css">
+  <link rel="stylesheet" href="/examples/pairs.css">
+</head>
+<body><main class="pairs-workshop">
+  <header class="page-heading"><div><p class="eyebrow">Независимое наблюдение</p><h1>Контрольные пары</h1><p class="subtitle">Для каждого случая запишите различия A/B, влияние на чтение или действие и предпочтительный вариант. Сначала сохраните наблюдение, затем откройте ожидаемое соответствие.</p></div><a class="text-button" href="/">К мастерской</a></header>
+  <p class="subtle">Статическая страница: Clarity / compact. Приёмка отрисовки ожидается. Для проверки других тем изменяется только data-theme у html; содержание пары сохраняется.</p>
+  <section class="pair-case section-gap" aria-labelledby="case1"><h2 id="case1">Случай 1</h2><div class="pair-columns">
+    <article class="card"><h3>Вариант A</h3><div class="legacy-toolbar section-gap"><div class="style-control"><label for="p1a-theme">Стиль мастерской</label><select id="p1a-theme"><option>Clarity</option></select><small>Дополнительное пояснение под первым полем занимает несколько строк.</small></div><div class="style-control"><label for="p1a-density">Плотность</label><select id="p1a-density"><option>Компактно</option></select></div></div></article>
+    <article class="card"><h3>Вариант B</h3><div class="pair-toolbar section-gap"><div class="appearance-field style-control"><label for="p1b-theme">Стиль мастерской</label><select id="p1b-theme"><option>Clarity</option></select><small>Дополнительное пояснение под первым полем занимает несколько строк.</small></div><div class="appearance-field style-control"><label for="p1b-density">Плотность</label><select id="p1b-density"><option>Компактно</option></select><small></small></div></div></article>
+  </div></section>
+  <section class="pair-case section-gap" aria-labelledby="case2"><h2 id="case2">Случай 2</h2><div class="pair-columns">
+    <article class="card"><h3>Вариант A</h3><p>Встреча в четверг, 19:00</p><p class="subtle section-gap">Место встречи можно изменить до среды. Пожалуйста, проверьте номер зала.</p></article>
+    <article class="card"><h3>Вариант B</h3><p>Встреча в четверг, 19:00</p><p class="faint-copy section-gap">Место встречи можно изменить до среды. Пожалуйста, проверьте номер зала.</p></article>
+  </div></section>
+  <section class="pair-case section-gap" aria-labelledby="case3"><h2 id="case3">Случай 3</h2><div class="pair-columns">
+    <article class="card"><h3>Вариант A</h3><div class="pair-status-list varied-status section-gap"><span class="status-badge failed">Ошибка</span><span class="status-badge running">В работе</span><span class="status-badge done">Завершено</span><span class="status-badge queued">В очереди</span></div></article>
+    <article class="card"><h3>Вариант B</h3><div class="pair-status-list status-cell section-gap"><span class="status-badge failed">Ошибка</span><span class="status-badge running">В работе</span><span class="status-badge done">Завершено</span><span class="status-badge queued">В очереди</span></div></article>
+  </div></section>
+  <section class="pair-case section-gap" aria-labelledby="case4"><h2 id="case4">Случай 4</h2><div class="pair-columns">
+    <article class="card pair-host"><h3>Вариант A</h3><div class="mini-panels aligned-panels section-gap"><section class="card"><header><h4>Длинный заголовок читательской встречи с дополнительным пояснением</h4></header><div><p>Основной текст.</p></div><footer><button class="text-button" type="button">Открыть</button></footer></section><section class="card"><header><h4>Заметки</h4></header><div><p>Основной текст.</p></div><footer><p>Здесь пояснение без действия, которое может занимать несколько строк.</p></footer></section></div></article>
+    <article class="card pair-host"><h3>Вариант B</h3><div class="mini-panels independent-panels section-gap"><section class="card"><header><h4>Длинный заголовок читательской встречи с дополнительным пояснением</h4></header><div><p>Основной текст.</p></div><footer><button class="text-button" type="button">Открыть</button></footer></section><section class="card"><header><h4>Заметки</h4></header><div><p>Основной текст.</p></div><footer><p>Здесь пояснение без действия, которое может занимать несколько строк.</p></footer></section></div></article>
+  </div></section>
+  <section class="pair-case section-gap" aria-labelledby="case5"><h2 id="case5">Случай 5</h2><div class="pair-columns">
+    <article class="card"><h3>Вариант A</h3><div class="button-group section-gap"><button class="button secondary" type="button"><svg class="icon oversized-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Скачать</button><button class="icon-button" type="button" aria-label="Закрыть пример A"><svg class="icon undersized-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></article>
+    <article class="card"><h3>Вариант B</h3><div class="button-group section-gap"><button class="button secondary" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Скачать</button><button class="icon-button" type="button" aria-label="Закрыть пример B"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></article>
+  </div></section>
+  <p class="subtle section-gap">Кнопки в статических парах показывают геометрию и состояния; скачивание и закрытие не привязаны к данным.</p>
+</main></body>
+</html>

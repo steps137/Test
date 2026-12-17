@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "slides": {
+    "calendar-transition": {
+      "sceneSha256": "b384a33c40a7229a53bad40c2198c318e414f0df0931e12c10a35db281b96b07",
+      "audioSha256": "a9be2d560ab6354fbe295661900cef9160cf44ab18c0e68952d031ae60153eb4",
+      "durationMs": 17290,
+      "marks": [
+        {
+          "blockId": "last-day",
+          "startMs": 200
+        },
+        {
+          "blockId": "new-month",
+          "startMs": 4710
+        },
+        {
+          "blockId": "second-day",
+          "startMs": 11620
+        }
+      ]
+    },
+    "clock-reading": {
+      "sceneSha256": "1f2f72138b4562e8327476309ae7a95f51f25657588c4054c9cb40ac3f198a9c",
+      "audioSha256": "34c94c0245125321a8313faa29b8ec718a936a41d3704368c4d939f97be6530c",
+      "durationMs": 21060,
+      "marks": [
+        {
+          "blockId": "minute-hand",
+          "startMs": 200
+        },
+        {
+          "blockId": "count-by-five",
+          "startMs": 5190
+        },
+        {
+          "blockId": "read-time",
+          "startMs": 14190
+        }
+      ]
+    },
+    "months-of-year": {
+      "sceneSha256": "9b12cec89aae8cd9e174e2a3bfa51ed995ff8cb20e6d686845f7bbfaaea26c5b",
+      "audioSha256": "811070f82686be8225d0fd59ce135da2742a938bdbb9ef2e64ce57f9165765bc",
+      "durationMs": 14730,
+      "marks": [
+        {
+          "blockId": "begin-year",
+          "startMs": 485
+        },
+        {
+          "blockId": "middle-year",
+          "startMs": 4660
+        },
+        {
+          "blockId": "turn-year",
+          "startMs": 8750
+        }
+      ]
+    },
+    "days-in-month": {
+      "sceneSha256": "e38e3f24f77b5b3b66202dacd6df3b6d35b2c61c49268aff3a899b95b957e964",
+      "audioSha256": "5472fd281ce395e38b884bf4ffb358ca19ce67258dd7d412e8bb7d1e77766f9f",
+      "durationMs": 15600,
+      "marks": [
+        {
+          "blockId": "thirty",
+          "startMs": 200
+        },
+        {
+          "blockId": "thirty-one",
+          "startMs": 5000
+        },
+        {
+          "blockId": "february-length",
+          "startMs": 9700
+        }
+      ]
+    },
+    "leap-year": {
+      "sceneSha256": "5961b0904a2243bdf414c963ff02b97fbe6223633a590a098f19d92d8b1ae1c8",
+      "audioSha256": "21df01c27f704aa887693dbae70e4f483e18dedff1e3abbeba50ff1a553f7cd8",
+      "durationMs": 15550,
+      "marks": [
+        {
+          "blockId": "ordinary-february",
+          "startMs": 200
+        },
+        {
+          "blockId": "leap-february",
+          "startMs": 5010
+        },
+        {
+          "blockId": "year-total",
+          "startMs": 9750
+        }
+      ]
+    },
+    "clock-fractions": {
+      "sceneSha256": "e01a4c492505616a04072c684088702a5bb896937716c536f1bcf875b38f29b6",
+      "audioSha256": "10447b85487c816da82b6a83d78b55dd93566a4e48f2dc3d26ad1b96914a5043",
+      "durationMs": 14010,
+      "marks": [
+        {
+          "blockId": "full-turn",
+          "startMs": 205
+        },
+        {
+          "blockId": "quarter-hour",
+          "startMs": 4680
+        },
+        {
+          "blockId": "half-hour",
+          "startMs": 9800
+        }
+      ]
+    },
+    "clock-day-evening": {
+      "sceneSha256": "1ba54e857a6489625b484a3f7669ffc4e5bfd1ae0e2868b30604b3da6219ff86",
+      "audioSha256": "a9078a36e8656317737e0f198209a0a03444be6f825d0c5c72c0ba92c757e038",
+      "durationMs": 15970,
+      "marks": [
+        {
+          "blockId": "morning-seven",
+          "startMs": 440
+        },
+        {
+          "blockId": "evening-seven",
+          "startMs": 5150
+        },
+        {
+          "blockId": "add-twelve",
+          "startMs": 10830
+        }
+      ]
+    },
+    "units-ladder": {
+      "sceneSha256": "9f8d1b4676fdf15b77a60826a6ba58892e96e0cc25f781d167ec150a6f13f258",
+      "audioSha256": "5f30a494f812dfe0950f6314b6faea01eec280bc66ecec4af949f38e32b4afba",
+      "durationMs": 13280,
+      "marks": [
+        {
+          "blockId": "seconds-minute",
+          "startMs": 200
+        },
+        {
+          "blockId": "minutes-hour",
+          "startMs": 4710
+        },
+        {
+          "blockId": "hours-day",
+          "startMs": 9380
+        }
+      ]
+    },
+    "units-compare": {
+      "sceneSha256": "87c9a46ce2a35100b3f29b4937efc554dc8783435c8c76ce8535e6b08211bd6e",
+      "audioSha256": "b465493f9b5f901d9e1641ee529125d0dd655557c76c4efe8a26d0856f24c4f3",
+      "durationMs": 17610,
+      "marks": [
+        {
+          "blockId": "different-units",
+          "startMs": 525
+        },
+        {
+          "blockId": "convert-to-seconds",
+          "startMs": 6970
+        },
+        {
+          "blockId": "compare-seconds",
+          "startMs": 12820
+        }
+      ]
+    },
+    "duration-across-hour": {
+      "sceneSha256": "e62fd7fa0ce74bd1a5bbe4123e3d10e621c915242f5a7dcc1d7d63102ffd0b63",
+      "audioSha256": "66c165ccf4a8b8b5ac9d6e4f5eb6fef371d47b7d65b9c218107cc99fa3544b8a",
+      "durationMs": 17410,
+      "marks": [
+        {
+          "blockId": "mark-times",
+          "startMs": 455
+        },
+        {
+          "blockId": "split-at-hour",
+          "startMs": 7350
+        },
+        {
+          "blockId": "sum-segments",
+          "startMs": 13520
+        }
+      ]
+    },
+    "duration-start-end": {
+      "sceneSha256": "f215e19295e51f5fe77c67339904112af801e8caeca8215bef824ac35557e897",
+      "audioSha256": "0bbb7d7d6bd6dc122e9cca3bb56381a1046189243f1bda494590a96aac49e943",
+      "durationMs": 19850,
+      "marks": [
+        {
+          "blockId": "known-start",
+          "startMs": 200
+        },
+        {
+          "blockId": "find-end",
+          "startMs": 6840
+        },
+        {
+          "blockId": "find-start",
+          "startMs": 13080
+        }
+      ]
+    }
+  }
+}

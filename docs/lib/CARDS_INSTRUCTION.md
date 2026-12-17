@@ -1,7 +1,8 @@
-# Adaptive Test Author — Instruction
+# Adaptive Card Banks — Methodology
 
-**Edition:** 6.4 · 2026-12-07
-**Output format:** `adaptive-cards-v6` (Appendix A). This file is self-sufficient for the author. Independent review of a set follows the Independent Review Protocol in Appendix C; the process owner runs it, not the author. This edition defines the authoring requirements; actual app compatibility and checks must be reported from evidence.
+**Edition:** 6.9
+
+§0–2 cover workflow, purpose and scope. Use §3–9 for difficulty, card design and delivery. Appendix A specifies `adaptive-cards-v6`. The process owner arranges independent review under Appendix C. Use observed checks when reporting app compatibility.
 
 ## 0. Workflow and deliverables
 
@@ -9,7 +10,7 @@ Use one methodology in three assigned modes: **Author** creates the bank; **Revi
 
 1. Determine the assignment parameters, including the card language, and agree the bank structure before writing cards or pilot items (§2.1); reuse an existing agreement or explicit delegation.
 2. Build the conceptual foundation, coverage map and reusable theory library (§2.2, §6) together with the pilot anchors.
-3. Design the difficulty range before mass generation: define both endpoints and create pilot anchors for all five levels in each main adaptive subtopic (§3.3). Check them with their actual answer options and estimate the needed volume (§2.3).
+3. Pilot the agreed difficulty range under §3.3, then refine the volume estimate under §2.3.
 4. Complete the set deliberately for the planned difficulty levels and gaps in the map.
 5. Compare and revise difficulty across the whole set; test the range against the mandatory acceptance criteria (§3.5).
 6. Self-check and run the checklist (§8). Fix substantive failures before reporting the bank as methodologically ready for a full adaptive pilot. Independent review and product acceptance remain separate.
@@ -51,15 +52,17 @@ Before writing questions, build the conceptual foundation of each subtopic: basi
 
 Then draw up the coverage map: boundaries, priorities, excluded directions, skills to test and essential supporting knowledge. Phrase each skill as the action the question actually tests and give it an ID — it goes into the card's `Skill` field (A.2). Use a meaningful, reusable unit of competence: narrow enough to support a specific inference, broad enough that distinct tasks can test the same ability. Reuse a skill ID only when its statement and the actual competence tested are the same; do not invent a new ID for each variation or group unrelated abilities under a broad label. If several concepts are needed, identify the primary tested action, or define an integrated action when their combination is the point of the item. Record supporting knowledge in the notes, not in new card fields. Skill IDs and statements are internal assessment metadata: never show either to the learner before the answer or include them in a blind reviewer presentation. They can reveal the method or the key. A skill tag does not by itself establish mastery or transfer. A skill label must not claim more competence than the item tests.
 
-In the finished map, list for each skill its card IDs, their difficulties, linked article IDs and what a wrong answer might indicate. Plan articles by the ideas needed across cards: Skill identifies the assessed action, not the identity of a lesson. Check for gaps, imbalances and hidden duplicates. Add a difficulty plan for each main adaptive subtopic.
+Keep one coverage map in the notes. For each skill, give its ID and assessed action, the supporting knowledge, and the possible meaning of an error. Within that entry, list each card with its subtopic, difficulty and ordered article IDs. A shared article can serve several skills. Use this map to find gaps, imbalances and hidden duplicates and to plan the difficulty range of each main adaptive subtopic.
 
-Determine the number of subtopics from the content, audience and purpose of the bank. A subtopic groups related knowledge and skills for which it makes sense to adapt question difficulty separately. Do not merge unrelated skills to reduce the number of sections or split material to make sections equally sized. Plan a meaningful difficulty range of 1–5 for each main adaptive subtopic; each individual skill need not span all five levels. Do not try to cover a broad field with a small set: choose what matters and state the boundaries of coverage explicitly.
+Determine the number of subtopics from the content, audience and purpose of the bank. A subtopic groups related knowledge and skills for which it makes sense to adapt question difficulty separately. Do not merge unrelated skills to reduce the number of sections or split material to make sections equally sized. Plan the range at subtopic level (§3.3). Individual skills may cover fewer levels. Do not try to cover a broad field with a small set: choose what matters and state the boundaries of coverage explicitly.
 
 ### 2.3. Volume and time
 
-Estimate the bank size from the agreed structure, coverage of knowledge and skills, difficulty distribution and the supply of distinct questions needed for adaptive trajectories without immediate repetition. For example, 3 subtopics × 5 difficulty levels × 3 cards give 45 cards. This illustrates a calculation; it does not prescribe the number of subtopics, bank size or equal numbers of cards at each combination of subtopic and difficulty. After structure agreement, write the pilot anchors across all five levels (§3.3), check the map and their quality, then refine the estimate. Every important concept and relation needs enough diagnosis, but no duplicates. Add cards to close specific coverage or difficulty gaps; do not fill a grid artificially.
+Estimate volume from the agreed coverage and intended sessions. For example, three subtopics with three distinct cards at each of five levels yield 45 cards. Use counts to find gaps that need another substantive question. Refine the estimate after the pilot.
 
-Distinguish the size of the bank from the number of questions in one session: a session uses only part of the bank. If the requested volume is too small for full coverage, preserve the customer's limit and explicitly identify subtopics, skills or difficulty levels that are only partially covered or absent. Mark the bank as partial or limited-purpose, not as a complete adaptive bank. A small bank is exhausted quickly by repeated sessions.
+Record the expected number of items per session (and per subtopic where relevant), the intended number of sessions and when repeats are acceptable. For each subtopic intended for adaptive practice with revisits, trace a plausible sequence that returns to a previously visited level. For a single-pass assignment, state that limit and check its planned sequence. List the eligible card IDs at each visit and check that a fresh item is available whenever the intended use requires one. For example, a learner who goes from level 1 to 2 and back to 1 needs a second level-1 card to practise there without repetition. This is a planning check. Describe any assumptions about item selection.
+
+If the customer's limit cannot support the proposed coverage or trajectories, keep the limit. Agree a narrower scope under §2.1 where necessary and identify the missing coverage or repeat point in the notes. Mark the bank partial or limited-purpose while the shortfall remains.
 
 A session lasts 15–20 minutes. An item takes tens of seconds to a few minutes; the hardest may take longer, but never require external research, a large programming project or heavy calculation.
 
@@ -69,15 +72,17 @@ Cards with the same skill are related: after an explanation an app with related-
 
 ## 3. Education level and difficulty
 
+**Edition:** 6.9
+
 ### 3.1. Education level — what knowledge is assumed
 
-| Level | Guide for concepts, methods and depth |
-|---|---|
-| Primary school (Начальная школа) | About 7–10 years. Concrete representations, familiar situations, elementary concepts and actions; minimal abstraction unrelated to the item's goal. |
-| Middle school (Средняя школа) | About 11–15 years. Systematic basic knowledge, simple models, rules and dependencies, first meaningful application. |
-| High school (Старшая школа) | About 16–18 years. Developed conceptual apparatus, abstract models, quantitative and logical relations, independent use of learned methods. |
-| University (Высшая школа) | A student in the relevant field. University-level knowledge, theoretical foundations, formal methods, analysis of assumptions and applications. |
-| Expert (Эксперт) | A practising specialist or equivalent. Deep specialised knowledge, professional and research methods, model limitations, fine distinctions, atypical situations. |
+| Level | Usual preparation and depth |
+| --- | --- |
+| Primary school | About 7–10 years. Concrete representations, familiar situations, elementary concepts and actions. Limit abstraction to the learning goal. |
+| Middle school | About 11–15 years. Systematic foundations, simple models, rules and dependencies, and initial meaningful application. |
+| High school | About 16–18 years. Developed concepts, abstract models, quantitative and logical relationships, and independent use of methods. |
+| University | Student in the field. Theoretical foundations, formal methods, analysis of assumptions, and applications. |
+| Expert | Practising specialist or equivalent. Deep subject knowledge, professional and research methods, model limits, fine distinctions, and atypical cases. |
 
 These are levels of subject preparation, not age, degree or intelligence; their boundaries depend on the discipline, and people with the same formal education know different things. Use a curriculum, programme or audience profile if one is given; never invent a standard and never change the level yourself. When the topic fits the level typically, no extra profile is needed. When the combination is atypical (e.g. quantum mechanics for primary school), clarify the admissible prior knowledge and depth before starting.
 
@@ -103,11 +108,13 @@ Do not raise a score through rare terms, narrow specialisation, verbosity, awkwa
 
 A broad and coherent difficulty range is a primary design requirement of a full adaptive bank, not a side effect of rating finished cards.
 
-Every subtopic of the bank is a main adaptive subtopic unless the assignment explicitly designates it otherwise (for example, as a short supplementary block); record any such designation in the notes. For each main adaptive subtopic, define the lower and upper endpoints relative to the audience and the topic. The lower endpoint tests foundational knowledge without requiring narrow specialisation. The upper endpoint is the hardest reasonable short-task challenge for a well-prepared person in that audience, not a research problem, an obscure fact or the standard of the world's best specialists. Do not reserve difficulty 5 for exceptional achievements outside the intended scope.
+Every subtopic is a main adaptive subtopic unless the assignment explicitly designates it otherwise (for example, as a short supplementary block); record exceptions in the notes. Define its endpoints using §3.2: foundational entry and a substantial short-task challenge for a strong member of the intended audience. Do not reserve difficulty 5 for research problems, obscure facts or exceptional achievements outside that audience's scope.
 
-Before generating the full bank, create a pilot ladder of representative items at levels 1, 2, 3, 4 and 5 in each such subtopic. Choose meaningful content for each step and compare the actual final questions with their options, not just the intended tasks without options. Check that a less-prepared learner has a realistic entry point, that a competent learner faces progressively more demanding tasks, and that a strong learner meets an intellectually substantial challenge at level 5. Fill the bank against these anchors and the coverage map. Revisit the anchors if the pilot reveals weak distractors, a gap, or an inappropriate endpoint.
+For a full adaptive bank, create a pilot item with its actual options at each of levels 1–5 in every main adaptive subtopic before mass generation. Check that the sequence offers an accessible entry, progressively greater demands and a substantial short challenge. Use valid pilot items in the final bank. Revise them if the options give away the method, the jump is too large or an endpoint misses the audience.
 
-Use audience-relative judgement: a task can be a difficult test of understanding in an accessible language even when its formal solution is short. Difficulty may rise through greater depth of knowledge, less obvious application or more independent reasoning; narrow specialisation, rarity and reading burden alone are not reasons to raise a score. Aim for clearly perceptible progression with sufficiently close neighbouring steps for gradual adaptation. Do not manufacture difficulty by making the question ambiguous. Do not compress the range out of caution or stretch it by arbitrary relabelling.
+For an explicitly limited assignment, pilot the agreed subtopics and levels within the card budget. Select examples that test the intended entry, upper challenge or a doubtful transition wherever those are in scope. Count retained pilot cards towards the requested total. Record which levels and transitions the pilot covered and which remain unchecked. For example, a six-card assignment across three subtopics can pilot the two agreed levels in each without first writing fifteen cards.
+
+Make neighbouring steps perceptibly different but close enough for gradual adaptation. Apply the substantive difficulty criteria in §3.2; do not compress the range out of caution or stretch it by arbitrary relabelling. A short solution can still require a difficult insight.
 
 ### 3.4. Reference ladders
 
@@ -167,7 +174,7 @@ Testing is adaptive: after successes the system serves harder items, after error
 
 **Mandatory difficulty-range acceptance criteria for a full adaptive bank.** A bank passes the author's range check only if all of the following hold:
 
-- All five levels are represented by valid, substantively distinct tasks in each main adaptive subtopic (not in every skill). The bank contains enough items for its intended adaptive use. The basic conceptual foundation is actually tested at the lower levels.
+- All five levels are represented by valid, substantively distinct tasks in each main adaptive subtopic (not in every skill). The volume check in §2.3 demonstrates that the planned sessions and revisits can be completed within the stated repeat policy. The basic conceptual foundation is actually tested at the lower levels.
 - The endpoints are appropriate: level 1 is genuinely accessible to a person with basic familiarity in the relevant topic; level 5 is a real challenge for a strong member of the audience, but within the stated subject preparation and short-test constraints.
 - The four transitions between adjacent levels have a defensible increase in the required understanding, application or reasoning. The range is not merely five labels on similarly demanding tasks. Check for large jumps and inconsistencies across subtopics; individual differences in mastery may cause overlap, which is not itself a defect.
 - The progression survives the actual visible answer options. Superficial clues, implausible distractors or answers supplied by the question do not create a valid lower level or a genuinely difficult upper level.
@@ -176,13 +183,21 @@ Record a representative anchor ID at each level and a concise reason for each ad
 
 If a required level is missing, or the substantive difficulty range is compressed, repair the content and recheck it. A bank that still fails these criteria is not ready as a full adaptive bank, even when every card is individually correct. Report the precise deficiency, and mark the result partial or limited-purpose if scope or volume prevents repair. Only an explicitly limited assignment may omit parts of the five-level range by design; do not silently redefine a main subtopic as limited to bypass the check. A small syntax example is not a full bank.
 
+For a borderline rating, especially at the 3–4 and 4–5 boundaries, record the shortest valid solution with the final options visible. Name the decisive inference and the concrete skill or prior practice that would make the task one level easier for this audience. For example, a learner who already uses a common piece as a unit and rebases a fraction on the remainder may solve a ribbon problem routinely, while another learner has to discover both steps. Use this comparison to justify the chosen level and flag uncertainty for review.
+
 Record the rationale for anchors, material score changes, borderline cases, and the outcome of the range check in the notes (§9), not in the cards.
 
 ## 4. Writing the question
 
+**Edition:** 6.9
+
 Choose the form by the knowledge tested: a fundamental fact, a cause or mechanism, interpreting data, applying a rule, choosing a method, comparing alternatives, diagnosing an error, a counterexample, transfer. Do not require every form in every subtopic and do not reduce everything to "why?"; simple questions give the adaptation a base. Thought experiments, real situations, unexpected consequences, apparent paradoxes and contrasting explanations are welcome. Remove details that do not affect the solution, unless separating the essential is exactly what is tested.
 
-A card is self-contained: the statement includes all data, assumptions, units, required precision, goal and context. Never refer to a missing figure, another card, an external link or an unstated standard. If a needed diagram cannot be expressed in the format or described in words, replace the item. Do not define the tested concept in the statement; explain only auxiliary notation.
+A card is self-contained as a whole: its text and visible figures together supply the data, assumptions, units, required precision, goal and context. Do not refer to a missing figure, another card, an external link or an unstated standard. If a needed diagram cannot be expressed in the format or described in words, replace the item. Do not define the tested concept in the statement; explain only necessary auxiliary notation.
+
+**Reading burden.** Match sentence length and vocabulary to the audience, especially in primary school. Each phrase must help identify the task, supply necessary information or prevent a plausible alternative reading that would change the answer. Remove repetition, decorative context and defensive qualifications such as "there are no decorations" when the actual figure already settles the matter. Use terms for the objects and actions present: call a line a fold line only when folding is part of the task. Essential qualifications remain; brevity must not create ambiguity or omit reasoning from teaching materials.
+
+**Text and figure.** Do not retell positions, colours or patterns that are already clear in the visible figure. State what the learner must do and any information the figure cannot establish reliably; mark exact values or relations explicitly when needed. The separate accessible `description` still describes essential visible objects and relations (§7). Use letters, numbers and other labels only when they identify something needed in the question, options or the material where that figure appears. A label needed only for the solution belongs in its figure, not in the question figure.
 
 Correctness must follow from the stated conditions, not from the author's intent. For engineering items state the relevant regimes; for data and ML items the goal of evaluation, data origin and splits; for changeable rules and specifications the version or date. Prefer stable principles unless the currency of a fact is itself what is tested.
 
@@ -248,17 +263,19 @@ The test of instructional quality is whether the person can, after the materials
 
 Use a figure when it helps pose the task, show essential relations or explain the solution. It tests subject knowledge, not the ability to parse a cluttered composition: keep only what is needed. One figure per card target; gather related parts into its `shapes`. An article can contain several local figures at separate explicit positions (A.7).
 
-**Legibility.** Design main figures for a graphic area up to 320 × 320 CSS pixels, with 12 px of vertical margins. Everything essential must be readable at the actual available width without zooming or scrolling; never stretch or crop essentials. Use the actual rendered scale for label spacing: the 0…100 coordinate field is not necessarily mapped to 300 px, because a renderer may crop the viewport to the occupied geometry or use a smaller graphic area. The current app fits main figures and article figures into 320 × 320 CSS px, and option figures into 132 × 132 CSS px. It shrinks geometry to the available width while keeping bold labels at 17 CSS px (14 CSS px in options), with a surface-coloured backing. As a preliminary estimate only, a full 100-unit field drawn at 300 px gives 3 px per unit; this estimate cannot guarantee fit. At scale s CSS px per coordinate unit, a measured text width w and height h require at least w/s and h/s coordinate units, plus margins. If measurement or preview is unavailable, use short labels, generous spacing and record the unverified rendering; do not treat a character-count rule as visual verification. Figures inside options are smaller: check them at 132 × 132 CSS px or the actual narrower option width and limit labels to a few characters. Lines, points and arrows do not merge; labels do not cover anything significant; margins do not eat the useful area; proportions fit the content. If a figure is illegible at the needed size, simplify it or choose another representation.
+**Legibility.** Main and article figures fit within 320 × 320 CSS px, with 12 px vertical margins; option figures fit within 132 × 132 CSS px or the actual narrower width. Essentials must be readable without zooming or scrolling, stretching or cropping. The current app shrinks geometry but keeps bold labels at 17 CSS px (14 px in options), with a surface-coloured backing. Space labels using the actual rendered scale: cropping and available width can change the mapping from the 0…100 field. At scale s CSS px per coordinate unit, measured text width w and height h need at least w/s and h/s units plus margins. Keep labels short, especially in options; lines, points and arrows distinct; labels clear of important geometry. Simplify an illegible figure. If measurement or preview is unavailable, use generous spacing and record rendering as unverified; character counts and nominal coordinate scale do not prove fit.
 
 **Accuracy.** Positions, labels, quantities and notation agree with the statement and the key. Coordinates of exact constructions are checked; build reflections and rotations with the format's operations from the source figure. If sizes or angles cannot be judged from the figure, say "not to scale" in the question and state the needed numbers explicitly. For a graph, give the meaning of the axes, the range, units and scale when the answer depends on them.
 
-**Placement.** A card figure belongs to the question, an option, the hint, the solution or an error review; theory illustrations belong to the article and are placed within its Body; constructions that reveal the solution belong only to materials shown after the attempt. Option figures are bound to option IDs and survive shuffling. The `description` field is the accessible description: it names the visible essential objects and relations without hinting at the answer. Essential data belong in the question or option text and in figure labels.
+**Placement.** A card figure belongs to the question, an option, the hint, the solution or an error review; article figures are placed within Body. Constructions revealing the solution belong only after the attempt. Option figures are bound to option IDs and survive shuffling. Keep only necessary objects and labels (§4). The accessible `description` names essential visible objects and relations without hinting at the answer; it does not replace visible task data. Supply those through text or unambiguous figure labels and geometry.
 
 **Colour.** Use colour to distinguish objects, groups, states or relations. If colour is part of the statement, show it directly: red as `red`, blue as `blue` (not `accent`, whose hue depends on the theme). Duplicate colour with labels, shape or line style, preserving the mathematical meaning. For mirrors, proposed symmetry axes and fold lines, use a conspicuous red dashed line, usually strokeWidth 2.5, with a muted thin grid; a red candidate line does not assert that it is an axis. Colours are consistent across the card's figures, distinguishable in light and dark themes, and do not reveal the answer in the question or options.
 
 **Verification.** If an app preview is available, check the figure at the reference width, in its actual place and in both themes. If not, check label geometry by the rule above and state in the notes that visual verification was not done. Syntactic validity confirms neither accuracy nor legibility.
 
 ## 8. Self-check
+
+**Edition:** 6.9
 
 Review the set as a subject expert, as a test designer and as a test taker.
 
@@ -280,31 +297,35 @@ After editing a shared article, recheck all incoming links and the relevant idea
 - [ ] Every card has exactly one correct option under a literal reading of the statement.
 - [ ] Every distractor is a plausible error with a review; no "all/none", jokes or giveaway cues.
 - [ ] The statement is self-contained and does not define the tested concept.
+- [ ] Reading burden fits the audience: no avoidable repetition of the figure, unused labels, unnecessary terms or qualifications; essential conditions and accessible descriptions remain.
 - [ ] The hint does not take the decisive step, the theory transfers, the solution never cites an option letter.
 - [ ] Each card has sufficient ordered local article references; every article is self-contained and adequately explained, with all figures placed and checked.
 - [ ] Every card has a meaningful skill; the coverage map in the notes matches the file, covers the conceptual foundation and excludes irrelevant specialised content.
-- [ ] The difficulty range was designed before full generation; anchors were checked against the final cards and scores compared within and across subtopics.
-- [ ] A full adaptive bank passes all four mandatory range criteria (§3.5); all five levels and all adjacent transitions are justified for each main adaptive subtopic. Otherwise the deficiency is explicit and the bank is not labelled full or ready for a full adaptive pilot.
+- [ ] The notes identify the pilot anchors and the outcome of the final range check (§3.3 and §3.5). A full adaptive bank meets all four criteria. A partial or limited-purpose bank states its coverage and gaps.
 - [ ] Figures: labels sized by the rule, descriptions do not reveal the answer, colours from the statement are `red`/`blue`.
 - [ ] The whole bank is in one card language, confirmed or recorded as an assumption.
 - [ ] The file passed the v6 parser, or the notes say no parser was available.
 - [ ] The notes and message separate "did" from "verified".
 
-**Limits of inference from answers.** A correct choice confirms solving this item with these options — not solving it without options, not practical skill, not mastery of the topic. A wrong choice suggests difficulty but does not establish its cause. Distinguish an independent answer, an answer after a hint and solving a new item after studying the materials. A short test does not precisely measure the overall boundary of knowledge.
+**Limits of inference from answers.** A correct choice records that the learner selected the key among the options shown. It provides limited evidence about the assessed skill. One response cannot distinguish the intended reasoning from another valid route or a lucky guess, establish practical mastery, or pinpoint the cause of an error. Interpret an independent answer, an answer after a hint and a new item solved after instruction separately. A short test gives only an approximate picture of the learner’s knowledge.
 
 ## 9. Deliverables
 
-1. **Bank** — a separate UTF-8 file `app/tests/<test-id>-<language>.md` in v6, with language `en`, `ua` or `ru`: importable content only, no outer code fence, preamble or report (Body may contain supported fenced code). Use `ua` for Ukrainian in filenames; its browser/HTML language tag is `uk`. Each logical test has a stable `test-id` and an explicitly configured base language. Each available version is a separate file; missing translations are allowed. The build derives metadata and counts from validated files and embeds all configured versions into the standalone HTML. Manual import loads only the supplied file. If a file cannot be created, output the full text as one code block.
-2. **Notes** — `app/tests/<test-id>.notes.md`, a working document beside the bank, not imported or listed in the catalogue. One notes file accompanies the logical test and its available language versions. Contents: parameters and material assumptions (including how the card language was chosen); the agreed or explicitly delegated bank structure, its rationale, coverage limits and material approved changes; the coverage map (skill → action → card IDs with difficulties → possible meaning of an error); the planned and final difficulty distribution by subtopic, anchor IDs and transition rationale, score changes, borderline cases, and the outcome of the mandatory range check (or explicit partial/limited-purpose status); article design, prerequisites, Skill → card → article map, reasons for merging/splitting ideas and any unused articles; sources and the claims they support; checks performed with results and tools, unresolved limitations, independent review status.
+1. **Bank** — a separate UTF-8 file `app/tests/<test-id>-<language>.md` in v6, with language `en`, `ua`, `ru`, or `es`. Supply importable content only, without an outer code fence, preamble, or report. Body may contain supported fenced code. Use `ua` for Ukrainian filenames and `uk` for its HTML language tag. Each logical test has a stable `test-id` and an explicitly configured base language. Supply each available version in a separate file. Missing translations are allowed. The build derives metadata and counts from validated files and embeds all configured versions into the standalone HTML. Manual import loads only the supplied file. If a file cannot be created, output the full text as one code block.
+2. **Notes** — `app/tests/<test-id>.notes.md` accompanies the logical test and its available languages. Keep it beside the bank and outside the catalogue. Record the parameters and assumptions, including language choice, the agreed or delegated structure, its rationale, boundaries and approved changes. Maintain the single coverage map from §2.2. Alongside it, give the volume assumptions and revisit check (§2.3), planned and final difficulty distribution, pilot anchors, transition reasons, material score changes, borderline cases and the range-check result (§3.5). For limited work, identify gaps. Explain article design decisions, including merged, split or unused articles. List sources with the claims they support, checks with their tools and outcomes, unresolved limitations and independent review status.
 3. **Short message** — subject, topic, level, language, scope; number of cards and distribution by subtopic and difficulty, missing levels and deviations from the assignment; the outcome of the range check and any partial/limited-purpose status; main limitations and independent review status; pointer to the notes.
 
 Do not publish the set or change the app without instruction. Never claim that a card is accepted, that difficulty was measured or that the file was tested in any environment without direct evidence; state where and with what the file was actually checked.
 
 ### Translation as a separate operation
 
-Translate a bank only when the customer requests that operation. Preserve meaning, test identity, subtopic/card/skill/article/figure/option IDs, their order and links, answer keys, difficulty levels and the complete set of items. Translate learner-facing text, including metadata titles, subtopic names, skill statements, questions, options, hints, articles, explanations, error reviews, descriptions and semantic figure labels. Preserve geometry, formulas' mathematical meaning and technical/schema tokens. Do not silently add, remove or redesign questions while translating. Compare structure and validate the entire translated file before presenting it as a full language version; an incomplete or structurally divergent file is not a complete translation. Missing languages may remain absent. Producing a new bank or changing its structure still follows §2.1.
+Translate a bank when the customer requests a language version. Preserve its meaning, test identity, complete item set, subtopic/card/skill/article/figure/option IDs, order, links, keys and difficulty levels. Translate the title, subtopic names, internal skill statements and learner-facing text, including options, feedback, accessible descriptions and semantic figure labels. Follow §2.1 for catalogue names and keep geometry, mathematical meaning and schema tokens intact.
+
+Solve each translated question with its final options under §3.5 and §5. Check that the same key is uniquely justified and the wording still requires comparable reasoning. Grammatical agreement can identify the key, and two distinct source terms can become synonyms in translation. Rephrase within the original meaning and recheck. If equivalent wording remains elusive, record the affected card ID and discrepancy in the shared notes and seek agreement on an adaptation before changing the item, key or score. Keep that language version pending while the discrepancy is unresolved. Present a complete translation after the content check, structural comparison and validation of the entire file. Missing languages may remain absent. Changes to bank structure follow §2.1.
 
 # Appendix A. Format adaptive-cards-v6
+
+**Edition:** 6.9
 
 V6 extends strict v5 with a local Theory Library, ordered article references and safe Markdown only in article Body. It retains English headings, Skill, all five metadata fields, the literal-dollar escape, v5 vector primitives and label restrictions. Old text does not acquire Markdown. A v6 parser is required. Field headings and reserved labels are fixed English tokens whatever the card language.
 
@@ -423,11 +444,31 @@ Supported Body Markdown is deliberately bounded:
 
 Article field markers and headers inside fenced code or a display formula do not terminate Body. The exact unprotected `### Figures` ends it. Other structural headings #–###, `---`, malformed fences/tables/figure markers and nested/indented blocks are rejected. Unsupported inline syntax, links, remote images and raw HTML remain literal text: no HTML/SVG/CSS parsing, clickable resource or external request is created. Content uses only permitted DOM nodes and validated formulas/vectors. Errors identify the article/card and a line or Body-relative location; they preserve the previously active bank, answers and source name. Tables, code and long formulas scroll within the dialog.
 
+For example, an article about the file format can quote a figure marker inline. In the excerpt below, the fenced lines, including the apparent field boundaries, are literal code. The final unquoted `### Figures` ends the Body.
+
+````markdown
+### Body
+A marker such as `![figure:absent]` can be quoted as data.
+
+```text
+### Figures
+# Theory Library
+## not-an-article | Literal
+![figure:absent]
+$not-a-formula
+<script>literal</script>
+```
+### Figures
+[]
+````
+
 # Appendix B. Samples
 
-Four complete syntax banks of different levels (one set, one level). The card language here is Russian while the format tokens are English: tokens never follow the card language. These are samples of syntax and quality, not ready-made sets. The sample keys are justified by direct calculation or reasoning from the stated conditions. Actual rendered verification is reported separately from import checks. These tiny examples do not meet the volume/range requirements of a full bank.
+Three complete syntax banks for different education levels (one bank, one level). The card language here is Russian while the format tokens are English: tokens never follow the card language. These are samples of syntax and quality, not ready-made sets. The sample keys are justified by direct calculation or reasoning from the stated conditions. Actual rendered verification is reported separately from import checks. These tiny examples do not meet the volume/range requirements of a full bank.
 
-## B.1. Middle school: calculation with a figure
+## B.1. Middle school: shared articles and figures
+
+Two geometry cards share an article. The second links to two articles in reading order. A table connects the side and diagonal of a square to its area, and two figures illustrate successive steps of the Pythagorean argument.
 
 ````markdown
 ---
@@ -438,6 +479,26 @@ topic: "Геометрия"
 education_level: "Средняя школа"
 ---
 # square | Площадь и диагональ
+## hypotenuse | 2
+### Skill
+find-hypotenuse | Найти гипотенузу по катетам
+### Question
+Катеты прямоугольного треугольника равны 9 и 12 см. Какова гипотенуза?
+### Options
+a | 15 см
+b | 21 см
+### Answer
+a
+### Hint
+Сравните квадраты длин.
+### Theory
+pythagorean-theorem
+### Explanation
+Квадрат гипотенузы $9^2+12^2=225$, поэтому длина равна 15 см.
+### Errors
+b | Сумма катетов — длина ломаной, а не гипотенузы.
+### Figures
+[]
 ## square-diagonal | 2
 ### Skill
 area-from-diagonal | Находить площадь квадрата по диагонали через теорему Пифагора
@@ -508,7 +569,7 @@ d | Множитель $\sqrt{2}$ связывает длины диагонал
 | Гипотенуза $c$ | Сложить $a^2+b^2$ |
 | Катет $b$ | Вычесть $c^2-a^2$ |
 ### Figures
-[{"id":"squares","description":"Квадраты на катетах a, b и гипотенузе c прямоугольного треугольника.","shapes":[{"id":"triangle","type":"polygon","color":"ink","dashed":false,"strokeWidth":1.5,"fill":"none","points":[[40,40],[64,40],[40,72]]},{"id":"a-square","type":"polygon","color":"blue","dashed":false,"strokeWidth":1.5,"fill":"none","points":[[40,40],[64,40],[64,16],[40,16]]},{"id":"b-square","type":"polygon","color":"red","dashed":false,"strokeWidth":1.5,"fill":"none","points":[[40,40],[40,72],[8,72],[8,40]]},{"id":"c-square","type":"polygon","color":"ink","dashed":false,"strokeWidth":1.5,"fill":"soft","points":[[64,40],[40,72],[72,96],[96,64]]},{"id":"a-name","type":"label","color":"blue","at":[52,28],"text":"a²"},{"id":"b-name","type":"label","color":"red","at":[24,56],"text":"b²"},{"id":"c-name","type":"label","color":"ink","at":[68,68],"text":"c²"}]},{"id":"dissection","description":"Четыре равных треугольника в большом квадрате оставляют в центре квадрат на гипотенузе.","shapes":[{"id":"outer","type":"polygon","color":"ink","dashed":false,"strokeWidth":1.5,"fill":"none","points":[[15,15],[85,15],[85,85],[15,85]]},{"id":"inner","type":"polygon","color":"ink","dashed":false,"strokeWidth":1.5,"fill":"soft","points":[[45,15],[85,45],[55,85],[15,55]]},{"id":"left-name","type":"label","color":"ink","at":[30,9],"text":"a"},{"id":"right-name","type":"label","color":"ink","at":[65,9],"text":"b"},{"id":"center-name","type":"label","color":"ink","at":[50,50],"text":"c²"}]}]
+[{"id":"squares","description":"Квадраты на катетах a, b и гипотенузе c прямоугольного треугольника.","shapes":[{"id":"triangle","type":"polygon","points":[[40,40],[64,40],[40,72]]},{"id":"a-square","type":"polygon","color":"blue","points":[[40,40],[64,40],[64,16],[40,16]]},{"id":"b-square","type":"polygon","color":"red","points":[[40,40],[40,72],[8,72],[8,40]]},{"id":"c-square","type":"polygon","fill":"soft","points":[[64,40],[40,72],[72,96],[96,64]]},{"id":"a-name","type":"label","color":"blue","at":[52,28],"text":"a²"},{"id":"b-name","type":"label","color":"red","at":[24,56],"text":"b²"},{"id":"c-name","type":"label","at":[68,68],"text":"c²"}]},{"id":"dissection","description":"Четыре равных треугольника в большом квадрате оставляют в центре квадрат на гипотенузе.","shapes":[{"id":"outer","type":"polygon","points":[[15,15],[85,15],[85,85],[15,85]]},{"id":"inner","type":"polygon","fill":"soft","points":[[45,15],[85,45],[55,85],[15,55]]},{"id":"left-name","type":"label","at":[30,9],"text":"a"},{"id":"right-name","type":"label","at":[65,9],"text":"b"},{"id":"center-name","type":"label","at":[50,50],"text":"c²"}]}]
 ````
 
 ## B.2. Expert: conceptual item on model selection
@@ -550,8 +611,6 @@ d | Здесь оценивают фиксированную обученную 
 # Theory Library
 ## selection-evaluation | Почему отбор меняет независимость оценки
 ### Body
-Оценка качества на конечной выборке содержит случайную составляющую. Если выбрать максимум из многих оценок, можно предпочесть вариант, которому повезло именно на этих данных. Это похоже на отбор самого удачного результата из повторных шумных измерений: часть преимущества может относиться к шуму, а не к объекту.
-
 Выбор модели по измеренному качеству на конечной выборке использует информацию этой выборки даже без обучения на ней весов. Если оценки содержат случайные ошибки, отбор по максимуму может предпочитать варианты, которым повезло со случайными особенностями данных. Это один из источников оптимистического смещения оценки качества («проклятие победителя»). Его величина зависит от неопределённости оценок, различий между моделями и зависимости их ошибок; она не обязана расти при каждом добавлении конфигурации. Например, копии одной модели дают одинаковые оценки и не создают дополнительного эффекта отбора.
 
 Для независимой оценки именно выбранной модели зафиксируйте её и используйте новую репрезентативную выборку, не участвовавшую в отборе. Вложенная перекрёстная проверка может оценивать процедуру обучения и выбора, но не заменяет автоматически независимую оценку конкретного уже обученного экземпляра.
@@ -576,7 +635,7 @@ education_level: "Начальная школа"
 ### Skill
 color-symmetry | Проверять симметрии цветного узора с учётом цветов
 ### Question
-Четыре одинаковых кружка стоят в углах квадрата. На рисунке К — красный, С — синий: верхний левый кружок красный, верхний правый синий. Нижние кружки нужно раскрасить в красный или синий так, чтобы после поворота на пол-оборота вокруг центра квадрата каждый кружок попадал на кружок того же цвета. Линия считается осью симметрии узора, если при отражении относительно неё каждый кружок попадает на кружок того же цвета. Сколько осей симметрии будет у получившегося узора?
+Раскрасьте нижние кружки в красный или синий так, чтобы узор совпал с собой после поворота на пол-оборота вокруг центра квадрата. Сколько осей симметрии будет у получившегося узора? К — красный, С — синий.
 ### Options
 a | 0
 b | 1
@@ -619,7 +678,7 @@ d | Четыре оси у квадрата без учёта цвета. Вер
 
 ![figure:mirror-pair]
 
-На рисунке A и B — зеркальная пара относительно линии l. Пунктир показывает одинаковое расстояние до зеркала. При вертикальном зеркале точка остаётся в том же ряду, но меняется левая и правая сторона. При горизонтальном зеркале сохраняется место по горизонтали, а верх меняется с низом. Точка прямо на зеркале остаётся на месте: расстояние до него равно нулю.
+На рисунке A и B — зеркальная пара относительно линии l. Красный пунктир обозначает зеркало. Зеркало пересекает тонкий отрезок AB под прямым углом в его середине. Поэтому A и B одинаково далеки от зеркала. При вертикальном зеркале точка остаётся в том же ряду, но меняется левая и правая сторона. При горизонтальном зеркале сохраняется место по горизонтали, а верх меняется с низом. Точка прямо на зеркале остаётся на месте: расстояние до него равно нулю.
 
 #### От одной точки к фигуре
 Чтобы отразить узор, находят пару для каждой его точки или клетки. Размеры, длины и соседство сохраняются. Но отражение не является обычным сдвигом: у стрелки, буквы или ступеньки может поменяться направление «лево–право».
@@ -628,7 +687,7 @@ d | Четыре оси у квадрата без учёта цвета. Вер
 
 **Ось симметрии** — такое зеркало, которое совмещает весь узор с ним самим. Равенство двух площадей по сторонам линии ещё не доказывает этого. Проверьте каждую характерную деталь и границу, а не только одну удачно совпавшую точку.
 ### Figures
-[{"id":"mirror-pair","description":"Точки A и B на одинаковом расстоянии по разные стороны вертикального зеркала l.","shapes":[{"id":"axis","type":"line","color":"ink","dashed":false,"strokeWidth":1.5,"from":[50,15],"to":[50,85]},{"id":"a","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[25,55]},{"id":"b","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[75,55.000000000000014]},{"id":"distance","type":"line","color":"ink","dashed":true,"strokeWidth":1.5,"from":[25,55],"to":[75,55]},{"id":"an","type":"label","color":"ink","at":[25,66],"text":"A"},{"id":"bn","type":"label","color":"ink","at":[75,66],"text":"B"},{"id":"ln","type":"label","color":"ink","at":[55,90],"text":"l"}]}]
+[{"id":"mirror-pair","description":"Точки A и B на одинаковом расстоянии по разные стороны вертикального зеркала l.","shapes":[{"id":"axis","type":"line","from":[50,15],"to":[50,85],"color":"red","dashed":true,"strokeWidth":2.5},{"id":"a","type":"point","at":[25,55]},{"id":"b","type":"point","at":[75,55]},{"id":"distance","type":"line","color":"muted","strokeWidth":1,"from":[25,55],"to":[75,55]},{"id":"an","type":"label","at":[25,66],"text":"A"},{"id":"bn","type":"label","at":[75,66],"text":"B"},{"id":"ln","type":"label","at":[55,90],"text":"l"}]}]
 
 ## turn | Поворот: центр, направление и часть оборота
 ### Body
@@ -645,156 +704,19 @@ d | Четыре оси у квадрата без учёта цвета. Вер
 
 Фигура имеет поворотную симметрию, когда после указанного поворота совпадает со своим прежним местом. Совпадение одного контура недостаточно, если внутри есть цвет или метка. Проверять надо весь рисунок.
 ### Figures
-[{"id":"turn-pair","description":"Поворот точки A вокруг O на четверть оборота против часовой стрелки приводит к точке B.","shapes":[{"id":"o","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,50]},{"id":"a","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[80,50]},{"id":"b","type":"point","color":"ink","dashed":false,"strokeWidth":1.5,"at":[50,80]},{"id":"oa","type":"line","color":"ink","dashed":true,"strokeWidth":1.5,"from":[50,50],"to":[80,50]},{"id":"ob","type":"line","color":"ink","dashed":true,"strokeWidth":1.5,"from":[50,50],"to":[50,80]},{"id":"arc","type":"arc","color":"ink","dashed":false,"strokeWidth":1.5,"center":[50,50],"radius":20,"start":0,"end":90},{"id":"on","type":"label","color":"ink","at":[43,43],"text":"O"},{"id":"an","type":"label","color":"ink","at":[86,50],"text":"A"},{"id":"bn","type":"label","color":"ink","at":[50,90],"text":"B"}]}]
+[{"id":"turn-pair","description":"Поворот точки A вокруг O на четверть оборота против часовой стрелки приводит к точке B.","shapes":[{"id":"o","type":"point","at":[50,50]},{"id":"a","type":"point","at":[80,50]},{"id":"b","type":"point","at":[50,80]},{"id":"oa","type":"line","dashed":true,"from":[50,50],"to":[80,50]},{"id":"ob","type":"line","dashed":true,"from":[50,50],"to":[50,80]},{"id":"arc","type":"arc","center":[50,50],"radius":20,"start":0,"end":90},{"id":"on","type":"label","at":[43,43],"text":"O"},{"id":"an","type":"label","at":[86,50],"text":"A"},{"id":"bn","type":"label","at":[50,90],"text":"B"}]}]
 ````
 
-
-## B.4. Shared identity, ordered articles and literal code
-
-Two distinct cards share one article; the second opens two articles in a specified order. Two figures appear at successive reasoning steps. The other article includes a table and code that resembles the bank grammar.
-
-````markdown
----
-title: Общая теория — пример
-format: adaptive-cards-v6
-subject: Математика
-topic: Геометрия
-education_level: Средняя школа
----
-# triangles | Прямоугольные треугольники
-## hypotenuse | 2
-### Skill
-find-hypotenuse | Найти гипотенузу по катетам
-### Question
-Катеты прямоугольного треугольника равны 9 и 12 см. Какова гипотенуза?
-### Options
-a | 15 см
-b | 21 см
-### Answer
-a
-### Hint
-Сравните квадраты длин.
-### Theory
-pythagorean-theorem
-### Explanation
-Квадрат гипотенузы $9^2+12^2=225$, поэтому длина равна 15 см.
-### Errors
-b | Сумма катетов — длина ломаной, а не гипотенузы.
-### Figures
-[]
-## square-diagonal | 3
-### Skill
-square-area-diagonal | Найти площадь квадрата по диагонали
-### Question
-Диагональ квадрата равна 6 см. Какова его площадь?
-### Options
-a | 18 квадратных сантиметров
-b | 36 квадратных сантиметров
-### Answer
-a
-### Hint
-Диагональ делит квадрат на два прямоугольных треугольника.
-### Theory
-square-area, pythagorean-theorem
-### Explanation
-Если сторона $a$, то $2a^2=6^2$. Площадь квадрата $a^2=18$ квадратных сантиметров.
-### Errors
-b | Квадрат диагонали вдвое больше площади квадрата.
-### Figures
-[]
-# Theory Library
-## pythagorean-theorem | Почему складываются квадраты катетов
-### Body
-Прямой угол — угол в четверть оборота. Стороны, которые его образуют, называют **катетами**; противоположную сторону — **гипотенузой**. Обозначим катеты $a,b$, гипотенузу $c$.
-
-#### Сначала смысл, затем основание
-На каждой стороне можно построить квадрат. Теорема Пифагора говорит, что сумма площадей двух квадратов на катетах равна площади квадрата на гипотенузе: $a^2+b^2=c^2$. Квадраты на рисунке показывают, какие площади сравниваются. Сам рисунок ещё не доказывает равенство.
-
-![figure:squares]
-
-Для обоснования уложим четыре одинаковых прямоугольных треугольника в квадрат со стороной $a+b$. Между ними остаётся квадрат: его стороны равны $c$, а углы прямые, поскольку два острых угла исходного треугольника вместе дают прямой угол.
-
-![figure:dissection]
-
-Площадь большого квадрата равна $(a+b)^2$. Четыре треугольника занимают $4\cdot\frac{ab}{2}=2ab$. Поэтому оставшаяся площадь $c^2=(a+b)^2-2ab=a^2+b^2$. Теперь равенство следует из подсчёта одной и той же площади двумя способами.
-
-#### Как применять и когда остановиться
-Если катеты равны 5 и 12, квадрат гипотенузы равен $25+144=169$, а сама длина равна 13. Для неизвестного катета нужно вычесть из $c^2$ квадрат известного катета и лишь затем извлечь корень.
-
-- Сначала найдите прямой угол и гипотенузу.
-- Сопоставьте обозначения с рисунком, а не с порядком чисел.
-- Проверьте единицы: квадрат длины имеет единицы площади.
-
-> Равенство квадратов относится к прямоугольному треугольнику. Для произвольного треугольника этой предпосылки нет.
-
-| Неизвестная сторона | Первое действие |
-| --- | --- |
-| Гипотенуза $c$ | Сложить $a^2+b^2$ |
-| Катет $b$ | Вычесть $c^2-a^2$ |
-
-#### Буквальный пример записи
-Это текстовый образец данных. Он показывает, что код внутри статьи не исполняется и не превращает свои маркеры в заголовки или рисунки.
-
-```text
-### Figures
-# Theory Library
-![figure:absent]
-$not-a-formula
-```
-### Figures
-[
- {"id":"squares","description":"Квадраты на катетах a, b и гипотенузе c прямоугольного треугольника.","shapes":[
-  {"id":"triangle","type":"polygon","points":[[40,40],[64,40],[40,72]]},
-  {"id":"a-square","type":"polygon","points":[[40,40],[64,40],[64,16],[40,16]],"color":"blue"},
-  {"id":"b-square","type":"polygon","points":[[40,40],[40,72],[8,72],[8,40]],"color":"red"},
-  {"id":"c-square","type":"polygon","points":[[64,40],[40,72],[72,96],[96,64]],"fill":"soft"},
-  {"id":"a-name","type":"label","at":[52,28],"text":"a²","color":"blue"},
-  {"id":"b-name","type":"label","at":[24,56],"text":"b²","color":"red"},
-  {"id":"c-name","type":"label","at":[68,68],"text":"c²"}
- ]},
- {"id":"dissection","description":"Четыре равных треугольника в большом квадрате оставляют в центре квадрат на гипотенузе.","shapes":[
-  {"id":"outer","type":"polygon","points":[[15,15],[85,15],[85,85],[15,85]]},
-  {"id":"inner","type":"polygon","points":[[45,15],[85,45],[55,85],[15,55]],"fill":"soft"},
-  {"id":"left-name","type":"label","at":[30,9],"text":"a"},
-  {"id":"right-name","type":"label","at":[65,9],"text":"b"},
-  {"id":"center-name","type":"label","at":[50,50],"text":"c²"}
- ]}
-]
-## square-area | Площадь квадрата и его диагональ
-### Body
-Площадь измеряет, сколько единичных квадратов покрывает фигуру. У квадрата со стороной $a$ в каждом ряду $a$ единиц и столько же рядов, поэтому $S=a^2$. Для нецелых сторон тот же смысл сохраняется при дроблении единицы.
-
-Диагональ соединяет противоположные вершины. Она делит квадрат на два равных прямоугольных треугольника, у каждого оба катета равны стороне квадрата. Поэтому квадрат диагонали равен сумме двух одинаковых квадратов стороны: $d^2=2a^2$, откуда $S=\frac{d^2}{2}$. Величина $d$ — длина, $S$ — площадь; их нельзя подменять друг другом.
-
-| Что известно | Что вычисляем |
-| --- | --- |
-| Сторона $a$ | $S=a^2$ |
-| Диагональ $d$ | $S=d^2/2$ |
-
-Например, при диагонали 10 мм площадь равна 50 квадратным миллиметрам. Это не общая формула площади прямоугольника: его стороны могут быть различными, и одна диагональ не определяет площадь.
-
-#### Буквальный код формата
-Строки ниже — образец данных, а не исполняемые команды. Внутри code формулы и структурные маркеры остаются буквальными, как и inline code `![figure:absent] $x$`.
-
-```text
-### Figures
-# Theory Library
-## not-an-article | Literal
-![figure:absent]
-$not-a-formula
-<script>literal</script>
-```
-### Figures
-[]
-````
 
 # Appendix C. Independent Review Protocol
 
+**Edition:** 6.9
+
 The process owner arranges review by a reviewer who did not author the bank. Author self-check, an independent review and product acceptance are separate results. This protocol defines the minimum review sequence and does not authorize launching agents or services by itself.
 
-1. Freeze the complete bank and record its revision or content hash, assignment, audience, language and intended use. Prepare a separate blind presentation without damaging the importable file: topic IDs/titles, card IDs, questions, options with their IDs, and only question/option figures with their accessible descriptions. Exclude difficulty scores, skill IDs/statements, keys, hints, article references/IDs/titles, the entire Theory Library, solutions, error reviews, notes containing answers, and post-attempt figures. Provide the assignment and this instruction to the reviewer. Mark any previously seen items; reviewing them again is not a new blind solution.
-2. Before receiving the complete bank, the reviewer solves every blind item and fixes their own answer, ambiguity findings, necessary preparation and provisional difficulty with the actual options visible. An uncertain or unsolved item is recorded as such. A frozen first-stage result must precede disclosure of keys or author ratings.
-3. Then disclose the complete bank and notes. Check the unique key, every distractor, teaching materials, all articles and incoming links, prerequisite sufficiency, avoidable semantic duplicates, placement/meaning of figures, supported formatting, sources, skill scope and supporting prerequisites. Compare ratings within and across subtopics and test all mandatory range criteria in §3.5. Distinguish a difference in judgement from a demonstrable defect; reviewer agreement is not empirical calibration.
+1. Freeze the bank by revision or content hash. Record the assignment, audience, language and intended use. Give the reviewer this instruction and the assignment criteria, reserving any answer-bearing assignment material for step 3. For the blind presentation, show each question, its options, question/option figures and their accessible descriptions, with the same substantive information a learner has before answering. Use neutral review labels for subtopics, cards and options (for example, Block 1, Item 7, A–D). Keep the mapping to original IDs with the process owner until step 3. Preserve learner-visible subtopic titles and meaningful labels inside figures. Strip internal IDs from filenames and figure metadata, as well as scores, skills, keys, hints, theory, explanations, error reviews, answer-bearing notes and post-attempt figures.
+2. Before disclosure, the reviewer records a choice or “uncertain/unsolved” for each item, with ambiguity findings, necessary preparation and provisional difficulty using the actual options. Record any item previously seen or recognisable from a worked example in this instruction or the assignment, and any key or decisive clue already disclosed. Count such items separately from fresh blind solutions. Freeze this record before revealing original IDs, keys or author ratings.
+3. Release the mapping, full bank and notes. Reconcile the frozen answers by ID. Review all items, including previously exposed ones, for key uniqueness, distractors, teaching materials, every article and its incoming links, prerequisite sufficiency, semantic duplicates, figure placement and meaning, formatting, sources and skill scope. Compare difficulty within and across subtopics and apply all mandatory range criteria in §3.5 for a full adaptive bank or document the agreed limits and gaps. If fresh blind evidence is required for an exposed item, use a reviewer who can genuinely receive it unseen. Where the required instruction itself discloses the answer, report that limit. Distinguish reviewer judgement, demonstrable defects and empirical calibration.
 4. In Improve mode, use these same disclosed quality criteria to repair the assigned scope, preserving IDs except for substantively new items and recording reasons for changes. Such repair is self-improvement; independent claims still require a different reviewer. A change to one shared article requires rechecking every incoming link.
 5. The owner resolves findings on substantive evidence, records accepted and rejected findings with reasons, and has affected items rechecked after changes. Recheck adjacent difficulty anchors when content changes affect the ladder; a local fix does not automatically require repeating all unchanged items. Preserve the reviewed revision and the exact scope of each recheck.
-6. Report the actual result and remaining gaps. A successful format import is not subject review, and a subject review is not rendered product acceptance. If no independent review occurred, retain the status “author self-check; no independent review”.
+6. Report fresh blind coverage, previously exposed items, uncertain or unsolved items and the scope of the disclosed review. Identify any remaining gaps. A successful format import is not subject review, and a subject review is not rendered product acceptance. If no independent review occurred, retain the status “author self-check; no independent review”.

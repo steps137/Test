@@ -5,6 +5,7 @@ const messages=require('../src/messages.js'),core=require('../src/core.js'),math
 test('browser preferences map Ukrainian to ua, support regional tags and fall back to ru',()=>{
  for(const [input,expected]of [[['en-US'],'en'],[['uk-UA'],'ua'],[['ua'],'ua'],[['RU-ru'],'ru'],[['de','fr'],'ru'],[[],'ru'],[['de','en-GB'],'en']])assert.equal(messages.initialLanguage(input),expected);
  assert.equal(messages.htmlLanguage('ua'),'uk');assert.equal(messages.htmlLanguage(null),'und');
+ assert.equal(messages.htmlLanguage('es'),'es');assert.equal(messages.initialLanguage(['es-ES','en-US']),'en');
 });
 test('errors preserve Error compatibility and nested context in every UI language',()=>{
  for(const action of [()=>core.parseDocument('bad'),()=>math.parseFormula('\\unsupported'),()=>vector.parseIllustrations('bad',{}),()=>theory.parseBody('![figure:missing]',[])]) {

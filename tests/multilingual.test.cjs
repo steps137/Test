@@ -6,11 +6,11 @@ const {buildCatalog}=require('../scripts/build.cjs');
 const source=require('./fixture-v6.cjs').practice();
 const read=file=>{const deck=parseDocument(source);return {source,filename:file.split('/').at(-1),deck,metadata:deck.metadata,count:deck.cards.length,levels:[1,1,1,1,1]};};
 function config(languages,baseLanguage=languages[0]) {return [{id:'sample',baseLanguage,files:languages.map(lang=>'app/tests/sample-'+lang+'.md')}];}
-test('one/two/three variants remain one logical test with explicit non-Russian base and ordered availability',()=>{
- for(const languages of [['en'],['ua','en'],['ru','ua','en']]) {
+test('one to four variants remain one logical test with explicit base and ordered availability',()=>{
+ for(const languages of [['en'],['ua','en'],['ru','ua','en'],['es','ru','ua','en']]) {
   const [entry]=buildCatalog(config(languages),read);
   assert.equal(entry.id,'sample');assert.equal(entry.baseLanguage,languages[0]);
-  assert.deepEqual(entry.languages,['en','ua','ru'].filter(lang=>languages.includes(lang)));
+  assert.deepEqual(entry.languages,['en','ua','ru','es'].filter(lang=>languages.includes(lang)));
   assert.equal(entry.count,parseDocument(source).cards.length);
   assert.equal(Object.keys(entry.variants).length,languages.length);
   assert.ok(!('deck' in entry.variants[languages[0]]));

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema",
+    "task",
+    "revision",
+    "plan_id",
+    "completed",
+    "open_findings",
+    "next_block"
+  ],
+  "properties": {
+    "schema": {
+      "const": "qa-checkpoint-1.0"
+    },
+    "task": {
+      "type": "string"
+    },
+    "revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "plan_id": {
+      "type": "string"
+    },
+    "completed": {
+      "type": "array"
+    },
+    "open_findings": {
+      "type": "array"
+    },
+    "next_block": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "worker_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

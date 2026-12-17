@@ -1,0 +1,78 @@
+{
+  "hashes": {
+    "app/tests/symmetry-ru.md": "f5fdd7b2a319a27d42ee233638bdf1c3d011092b664a550da5062e723378d1d0",
+    "app/tests/symmetry-ua.md": "685062f848b9161a4ced488e34d677ba6b6a2f6b440c032905b9af845841dc9f"
+  },
+  "cards": 49,
+  "articles": 6,
+  "figures": 77,
+  "topics": [
+    {
+      "id": "reflection",
+      "count": 18,
+      "levels": [
+        2,
+        11,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "rotation",
+      "count": 15,
+      "levels": [
+        3,
+        4,
+        5,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "symmetry-combinations",
+      "count": 16,
+      "levels": [
+        2,
+        4,
+        6,
+        3,
+        1
+      ]
+    }
+  ],
+  "changed": [
+    "sym-false-axis",
+    "sym-segment-hinge",
+    "sym-tilted-pair",
+    "sym-circle-axes",
+    "sym-half-turn",
+    "sym-turn-fixed",
+    "sym-turn-center-find",
+    "sym-turn-unknown",
+    "sym-two-centers",
+    "sym-mirror-order",
+    "sym-minimum-add",
+    "sym-pattern-pair",
+    "sym-undo-move",
+    "sym-pattern-reverse"
+  ],
+  "unchangedOtherBanks": true,
+  "oracles": {
+    "axisCounts": [
+      0,
+      1,
+      0,
+      2
+    ],
+    "cornerCost": 1,
+    "sideCost": 2,
+    "minimumArrowChanges": 4,
+    "orbitA": 8,
+    "orbitB": 4,
+    "minimumAddedPoints": 10,
+    "twoCenters": true,
+    "undoMoves": true,
+    "forcedFourthAxis": true
+  }
+}

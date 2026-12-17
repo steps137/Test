@@ -1,0 +1,5 @@
+interface:
+  display_name: "Diana Chair Core"
+  short_description: "Required project reasoning and decision support for the main Chair"
+policy:
+  allow_implicit_invocation: false

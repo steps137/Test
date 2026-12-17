@@ -1,0 +1,7 @@
+interface:
+  display_name: "Code Documentation Audit"
+  short_description: "Audit docs against source and bootstrap living docs"
+  default_prompt: "Use $code-docs-audit to audit documentation against current source in audit-only mode."
+
+policy:
+  allow_implicit_invocation: false

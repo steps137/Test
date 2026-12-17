@@ -19,6 +19,13 @@ files.push('docs/tasks/TASK_011_00_pedagogy_catalog.md','docs/reports/REPORT_011
 files.push('docs/tasks/TASK_012_00_katex_quantum.md','docs/reports/REPORT_012_00_katex_quantum.md','vendor/katex/README.md');
 files.push('docs/tasks/TASK_013_00_organic_chemistry_catalog.md','docs/reports/REPORT_013_00_organic_chemistry_catalog.md');
 files.push('docs/tasks/TASK_014_00_inline_formula_scroll.md','docs/reports/REPORT_014_00_inline_formula_scroll.md');
+files.push('docs/tasks/TASK_017_00_machine_learning_review.md','docs/reports/REPORT_017_00_machine_learning_review.md');
+files.push('docs/tasks/TASK_036_00_lecture_pilot.md','docs/reports/REPORT_036_00_lecture_pilot.md','docs/lib/card-bank/references/lecture-format.md','docs/lib/card-bank/card-bank-authoring/SKILL.md','docs/lib/card-bank/card-bank-review/SKILL.md');
+files.push('docs/tasks/TASK_037_00_study_unit_creator.md','docs/reports/REPORT_037_00_study_unit_creator.md','docs/lib/card-bank/README.md','docs/lib/study-unit-creator/SKILL.md','docs/lib/study-unit-creator/references/resume.md','docs/lib/study-unit-creator/references/lecture-format.md','docs/lib/study-unit-creator/references/lecture-method.md');
+files.push('docs/tasks/TASK_038_00_study_unit_html.md','docs/reports/REPORT_038_00_study_unit_html.md','docs/lib/study-unit-creator/references/html-export.md');
+files.push('docs/tasks/TASK_039_00_lecture_controls.md','docs/reports/REPORT_039_00_lecture_controls.md');
+files.push('docs/tasks/TASK_040_00_lecture_format_draft.md','docs/reports/REPORT_040_00_lecture_format_draft.md','docs/tasks/TASK_041_00_mechanics_lecture_pilot.md');
+files.push('docs/reports/REPORT_041_00_mechanics_lecture_pilot.md','app/lectures/physics-mechanics-hs-ru.md');
 const failures=[];let links=0;
 
 /** Exclude fenced examples using their actual delimiter, preserving inner shorter fences.
@@ -47,7 +54,9 @@ for(const file of files){
 }
 const index=JSON.parse(fs.readFileSync(path.join(root,'docs/architecture/ROUTING_INDEX.json'),'utf8'));
 const moduleIds=new Set(index.modules.map(m=>m.id));
-for(const item of [...index.modules.map(m=>({refs:[m.card]})),...index.capabilities.map(c=>({refs:[...c.contracts,c.tool.entry_point.path,...c.tool.verification_refs],owner:c.owner}))]){
+for(const item of [...index.modules.map(m=>({refs:[m.card]})),...index.capabilities.map(c=>({
+ refs:[...c.contracts,...(c.tool ? [c.tool.entry_point.path,...c.tool.verification_refs] : [])],owner:c.owner
+}))]){
  if(item.owner&&!moduleIds.has(item.owner))failures.push(`unknown owner ${item.owner}`);
  for(const ref of item.refs)if(!fs.existsSync(path.join(root,ref)))failures.push(`routing missing ${ref}`);
 }

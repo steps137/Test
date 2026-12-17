@@ -1,0 +1,253 @@
+{
+  "sha256": "0aa760cf1d77b35efce0992956507d735e066e8471548523096b1b25e19d0020",
+  "cards": 111,
+  "articles": 36,
+  "skills": 70,
+  "levels": [
+    25,
+    34,
+    37,
+    15,
+    0
+  ],
+  "changedCards": [
+    "data-target-column",
+    "data-test-purpose",
+    "data-one-hot",
+    "data-final-test",
+    "data-ordinal-codes",
+    "data-class-weights",
+    "data-stratify",
+    "data-select-before-cv",
+    "data-target-leak",
+    "data-group-split",
+    "data-missing-informative",
+    "data-oversample-cv",
+    "data-target-encoding",
+    "data-rolling-centered",
+    "data-prior-correction",
+    "data-point-in-time",
+    "models-knn-vote",
+    "models-logreg-output",
+    "models-forest-what",
+    "models-tree-boundary",
+    "models-knn-k1",
+    "models-boosting-sequential",
+    "models-pca-direction",
+    "models-xor",
+    "models-kmeans-rings",
+    "models-svm-support",
+    "models-forest-vs-boosting-trees",
+    "models-knn-dimension",
+    "models-nb-duplicate",
+    "models-logreg-separable",
+    "models-mdi-bias",
+    "models-correlated-importance",
+    "models-stumps-additive",
+    "tr-loss-purpose",
+    "tr-kfold",
+    "tr-l2-effect",
+    "tr-l1-sparsity",
+    "tr-learning-curve",
+    "tr-knn-bias-variance",
+    "tr-log-loss",
+    "tr-scaling-gd",
+    "tr-random-search",
+    "tr-nested-cv",
+    "tr-val-loss-vs-accuracy",
+    "tr-l2-unscaled",
+    "tr-gd-condition",
+    "tr-ensemble-correlation",
+    "tr-winners-curse",
+    "ev-confusion-fn",
+    "ev-precision-def",
+    "ev-mae-calc",
+    "ev-auc-random",
+    "ev-accuracy-imbalance",
+    "ev-r2-meaning",
+    "ev-f1-calc",
+    "ev-rmse-mae",
+    "ev-roc-vs-pr",
+    "ev-threshold-cost",
+    "ev-calibration-diagram",
+    "ev-auc-monotone",
+    "ev-shift-type",
+    "ev-paired-comparison",
+    "ev-calibrated-useless",
+    "ev-segment-paradox",
+    "ev-prevalence-estimate",
+    "nn-softmax-sum",
+    "nn-dropout-def",
+    "nn-backprop-role",
+    "nn-why-nonlinearity",
+    "nn-sigmoid-saturation",
+    "nn-embedding",
+    "nn-backprop-chain",
+    "nn-vanishing",
+    "nn-symmetric-init",
+    "nn-eval-mode",
+    "nn-receptive-field",
+    "nn-augmentation-label",
+    "nn-dead-relu",
+    "nn-overfit-batch",
+    "nn-batchnorm-small",
+    "nn-residual",
+    "nn-softmax-grad",
+    "nn-random-labels",
+    "nn-gradcheck-kink"
+  ],
+  "changedArticles": [
+    "decision-trees",
+    "ensembles",
+    "overfitting",
+    "regularization",
+    "hyperparameter-search",
+    "roc-pr",
+    "regression-metrics",
+    "calibration",
+    "distribution-shift",
+    "activation-functions",
+    "backprop",
+    "vanishing-gradients",
+    "nn-regularization",
+    "nn-debugging"
+  ],
+  "longestBefore": 66,
+  "longestAfter": 12,
+  "articleIncoming": [
+    {
+      "id": "decision-trees",
+      "cards": [
+        "models-tree-predict",
+        "models-tree-boundary",
+        "models-xor",
+        "models-tree-extrapolate",
+        "models-mdi-bias",
+        "models-stumps-additive"
+      ]
+    },
+    {
+      "id": "ensembles",
+      "cards": [
+        "models-forest-what",
+        "models-boosting-sequential",
+        "models-tree-extrapolate",
+        "models-forest-vs-boosting-trees",
+        "models-stumps-additive",
+        "tr-ensemble-correlation"
+      ]
+    },
+    {
+      "id": "overfitting",
+      "cards": [
+        "models-forest-vs-boosting-trees",
+        "tr-overfit-def",
+        "tr-underfit",
+        "tr-early-stopping",
+        "tr-learning-curve",
+        "tr-knn-bias-variance",
+        "tr-ensemble-correlation",
+        "nn-random-labels"
+      ]
+    },
+    {
+      "id": "regularization",
+      "cards": [
+        "tr-l2-effect",
+        "tr-early-stopping",
+        "tr-l1-sparsity",
+        "tr-l2-unscaled"
+      ]
+    },
+    {
+      "id": "hyperparameter-search",
+      "cards": [
+        "tr-hyperparam",
+        "tr-random-search",
+        "tr-nested-cv",
+        "tr-winners-curse"
+      ]
+    },
+    {
+      "id": "roc-pr",
+      "cards": [
+        "ev-auc-random",
+        "ev-roc-vs-pr",
+        "ev-auc-pairs",
+        "ev-auc-monotone",
+        "ev-calibrated-useless"
+      ]
+    },
+    {
+      "id": "regression-metrics",
+      "cards": [
+        "ev-mae-calc",
+        "ev-r2-meaning",
+        "ev-rmse-mae"
+      ]
+    },
+    {
+      "id": "calibration",
+      "cards": [
+        "data-prior-correction",
+        "tr-val-loss-vs-accuracy",
+        "ev-calibration-diagram",
+        "ev-calibrated-useless"
+      ]
+    },
+    {
+      "id": "distribution-shift",
+      "cards": [
+        "data-point-in-time",
+        "ev-shift-type",
+        "ev-label-shift-precision",
+        "ev-prevalence-estimate"
+      ]
+    },
+    {
+      "id": "activation-functions",
+      "cards": [
+        "nn-why-nonlinearity",
+        "nn-sigmoid-saturation",
+        "nn-vanishing",
+        "nn-dead-relu"
+      ]
+    },
+    {
+      "id": "backprop",
+      "cards": [
+        "nn-backprop-role",
+        "nn-backprop-chain",
+        "nn-gradcheck-kink"
+      ]
+    },
+    {
+      "id": "vanishing-gradients",
+      "cards": [
+        "nn-vanishing",
+        "nn-symmetric-init",
+        "nn-dead-relu",
+        "nn-residual"
+      ]
+    },
+    {
+      "id": "nn-regularization",
+      "cards": [
+        "nn-dropout-def",
+        "nn-eval-mode",
+        "nn-augmentation-label",
+        "nn-batchnorm-small",
+        "nn-random-labels"
+      ]
+    },
+    {
+      "id": "nn-debugging",
+      "cards": [
+        "nn-overfit-batch",
+        "nn-gradcheck-kink"
+      ]
+    }
+  ],
+  "changedHints": 21,
+  "changedOptionSets": 60
+}

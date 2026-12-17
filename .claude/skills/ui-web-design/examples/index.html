@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- Independent component workshop; no dashboard model, data or controller. -->
+<html lang="ru" data-theme="clarity" data-density="compact">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мастерская компонентов — common candidate</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/themes.css">
+  <link rel="stylesheet" href="../assets/layout.css">
+  <link rel="stylesheet" href="/examples/demo.css">
+  <script type="module" src="/examples/demo.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workshop">К компонентам</a>
+  <main id="workshop" class="workshop">
+    <header class="page-heading">
+      <div><p class="eyebrow">Кандидат 0.1.1 · runtime 0.3.0</p><h1>Мастерская компонентов</h1><p class="subtitle">Независимая библиотека для небольшого читального клуба.</p></div>
+      <a class="text-button" href="/examples/pairs.html">Контрольные пары</a>
+    </header>
+    <p class="draft-note">DRAFT_NOT_BROWSER_VERIFIED — примеры подготовлены для проверки реальной отрисовки.</p>
+    <section class="appearance-controls section-gap" aria-label="Оформление мастерской">
+      <div class="appearance-field style-control"><label for="theme">Визуальный стиль мастерской</label><select id="theme" data-theme-select><option value="clarity">Clarity</option><option value="night-ops">Night Ops</option><option value="paper-ink">Paper &amp; Ink</option><option value="flat-game">Flat game</option><option value="simple">Simple</option></select><small>Пояснение занимает отдельный общий трек и может переноситься на несколько строк.</small></div>
+      <div class="appearance-field style-control"><label for="density">Плотность</label><select id="density" data-density-select><option value="compact">Компактно</option><option value="standard">Стандартно</option><option value="spacious">Просторно</option></select><small>Размеры текстовых ролей сохраняются.</small></div>
+      <button id="reset-panels" class="button secondary appearance-reset" type="button">Сбросить панели</button>
+    </section>
+    <section class="card section-gap" aria-labelledby="controls-title">
+      <header class="card-heading"><h2 id="controls-title">Действие, поле и информация</h2><span class="chip">Справочная метка</span></header>
+      <div class="control-comparison">
+        <label for="book-search">Название книги<input id="book-search" value="Северный сад" autocomplete="off"></label>
+        <label for="format">Формат<select id="format"><option>Бумажная книга</option><option>Электронная книга</option></select></label>
+        <button class="button primary" type="button" id="demo-action"><span data-icon="check"></span>Отметить</button>
+        <button class="button secondary" type="button" disabled>Недоступно</button>
+        <button class="icon-button" id="open-dialog" type="button" aria-label="Открыть заметку"><span data-icon="external"></span></button>
+      </div>
+      <div class="button-group section-gap"><span class="status-badge done">Доступно</span><span class="chip">Только для чтения</span><button class="text-button" id="text-action" type="button">Показать подтверждение</button></div>
+      <p class="subtle section-gap">Проверьте default, hover, нажатие, disabled и клавиатурный фокус. Статус и метка не являются действиями.</p>
+      <p id="action-result" class="section-gap" role="status" aria-live="polite">Действий пока нет.</p>
+    </section>
+    <section class="charts-grid panel-row section-gap" aria-label="Соседние панели книг">
+      <article class="card panel"><header class="card-heading"><h2>Книга месяца с длинным названием и пояснением для проверки общего заголовка</h2></header><div class="panel-body"><p class="metric-value">18 <span>читателей</span></p><p>Встреча посвящена книге «Северный сад».</p><p class="subtle">Вспомогательный текст остаётся читаемым при каждой плотности.</p></div><footer class="panel-footer"><button type="button" class="text-button" data-open-note>Читать заметку <span data-icon="right"></span></button></footer></article>
+      <div id="charts-splitter" class="splitter vertical" role="separator" aria-label="Ширина панелей книг" aria-orientation="vertical" tabindex="0"></div>
+      <article class="card panel"><header class="card-heading"><h2>Следующая встреча</h2></header><div class="panel-body"><p>Четверг, 19:00</p><p class="subtle">Зал читального клуба, второй этаж.</p></div><footer class="panel-footer"><p>Запись откроется после выбора следующей книги. Здесь нет нижнего действия; пояснение сохраняет общую область футера и может занимать несколько строк.</p></footer></article>
+    </section>
+    <section class="card table-card section-gap" aria-labelledby="catalog-title">
+      <header class="card-heading table-heading"><h2 id="catalog-title">Каталог мастерской</h2><span class="chip">4 синтетические записи</span></header>
+      <div id="table-container" class="table-scroll" role="region" aria-label="Каталог с локальной прокруткой" tabindex="0">
+        <table><caption class="sr-only">Независимые примеры статусов книг; полосы прогресса сохраняют содержательную длину</caption><thead><tr><th scope="col">Название</th><th scope="col">Статус</th><th scope="col">Прочитано</th><th scope="col">Примечание</th></tr></thead><tbody>
+          <tr><td>Северный сад</td><td class="status-cell"><span class="status-badge failed">Ошибка</span></td><td><progress value="20" max="100" aria-label="Северный сад: прочитано 20 процентов">20%</progress></td><td>Нужно уточнить издание</td></tr>
+          <tr><td>Тихая гавань</td><td class="status-cell"><span class="status-badge running">В работе</span></td><td><progress value="60" max="100" aria-label="Тихая гавань: прочитано 60 процентов">60%</progress></td><td>Обсуждение в четверг</td></tr>
+          <tr><td>Зелёный атлас</td><td class="status-cell"><span class="status-badge done">Завершено</span></td><td><progress value="100" max="100" aria-label="Зелёный атлас: прочитано 100 процентов">100%</progress></td><td>Заметка доступна</td></tr>
+          <tr><td>Письма о море</td><td class="status-cell"><span class="status-badge queued">В очереди</span></td><td><progress value="0" max="100" aria-label="Письма о море: прочитано 0 процентов">0%</progress></td><td>Следующий месяц</td></tr>
+        </tbody></table>
+      </div>
+      <div id="table-splitter" class="splitter horizontal" role="separator" aria-label="Высота каталога" aria-orientation="horizontal" tabindex="0"></div>
+      <footer class="table-footer"><p class="subtle">Статусы одной колонки образуют общее семейство. Таблица прокручивается внутри своей области.</p></footer>
+    </section>
+    <section class="support-grid panel-row section-gap" aria-label="Соседние справочные панели">
+      <article class="card panel"><header class="card-heading"><h2>Правила клуба</h2></header><div class="panel-body"><p>Сохраняйте пометки и отмечайте источники цитат.</p></div><footer class="panel-footer"><p>Информация без действия.</p></footer></article>
+      <div id="support-splitter" class="splitter vertical" role="separator" aria-label="Ширина справочных панелей" aria-orientation="vertical" tabindex="0"></div>
+      <article class="card panel"><header class="card-heading"><h2>Вопросы к встрече и дополнительные темы для общего обсуждения</h2></header><div class="panel-body"><p>Как меняется место действия? Какие детали повторяются?</p></div><footer class="panel-footer"><button class="text-button" type="button" data-open-note>Открыть вложенную цитату</button></footer></article>
+    </section>
+    <footer class="page-footer"><p>Материалы кандидата · браузерная приёмка ожидается.</p><a class="text-button" href="/examples/pairs.html">Наблюдение A/B</a></footer>
+  </main>
+  <dialog id="note-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top"><p class="eyebrow">Читательская заметка</p><button id="close-dialog" class="icon-button" type="button" aria-label="Закрыть заметку" autofocus><span data-icon="close"></span></button></div>
+    <h2 id="dialog-title">Две глубины цитирования</h2>
+    <p>Это синтетический текст для проверки переноса и сохранения размера текста.</p>
+    <blockquote class="quote"><p>«Сад оказался ближе, чем мы ожидали».</p><cite class="quote-source">Из заметки участника</cite><blockquote><p>«На старой карте сад обозначен длинным названием: Северный_сад_за_границей_старого_города_с_дополнительным_пояснением».</p><cite class="quote-source">Цитата внутри заметки</cite></blockquote><p>Оба уровня используют основную текстовую роль.</p></blockquote>
+    <div class="dialog-style"><label for="dialog-theme">Стиль<select id="dialog-theme" data-theme-select><option value="clarity">Clarity</option><option value="night-ops">Night Ops</option><option value="paper-ink">Paper &amp; Ink</option><option value="flat-game">Flat game</option><option value="simple">Simple</option></select></label><label for="dialog-density">Плотность<select id="dialog-density" data-density-select><option value="compact">Компактно</option><option value="standard">Стандартно</option><option value="spacious">Просторно</option></select></label></div>
+  </dialog>
+</body>
+</html>

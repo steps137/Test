@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "runtime-observation-1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "task",
+    "runtime_id",
+    "event_id",
+    "timestamp",
+    "kind",
+    "evidence_ref"
+  ],
+  "properties": {
+    "task": {
+      "type": "string"
+    },
+    "runtime_id": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidence_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "pattern": "^[^\\n]*$"
+    },
+    "coverage_start": {
+      "type": "string"
+    },
+    "coverage_end": {
+      "type": "string"
+    },
+    "schema": {
+      "const": "runtime-observation-1.0"
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.:/-]{1,100}$"
+    },
+    "kind": {
+      "enum": [
+        "policy",
+        "approval_request",
+        "telemetry_coverage",
+        "fork",
+        "release_confirmed",
+        "close_observed",
+        "slot",
+        "compaction",
+        "task_started",
+        "task_complete"
+      ]
+    },
+    "field": {
+      "enum": [
+        "fork_mode",
+        "parent_id",
+        "sandbox_policy",
+        "approval_policy",
+        "permission_profile",
+        "auto_review",
+        "slot_state"
+      ]
+    },
+    "value": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "operation_class": {
+      "enum": [
+        "workspace_write",
+        "process_exec",
+        "network",
+        "other"
+      ]
+    },
+    "target_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "channel": {
+      "const": "approval"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "policy"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "field",
+          "value"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "approval_request"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "operation_class",
+          "target_hash"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "telemetry_coverage"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "channel",
+          "value"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "fork"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "value"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "slot"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "value"
+        ]
+      }
+    }
+  ]
+}

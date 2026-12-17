@@ -13,14 +13,39 @@
     let deck = null, session = null, importVersion = 0, cancelConfirmation = null, sourceName = '';
     let testGroup = null, testLanguage = null;
     let audioContext = null;
-    let instructionUrl = null;
-    const debugParam = new URLSearchParams(location.search).get('debug');
-    const debug = debugParam === '1';
-    const check = new URLSearchParams(location.search).get('check') === '1';
+    let authoringZipUrl = null;
+    const queryOptions = new Map([
+        ['check', {values:['', '0', '1'], description:'queryCheck'}],
+        ['debug', {values:['0', '1'], description:'queryDebug'}],
+    ]);
+    const {enabled, invalid:invalidParameters} = readQuery(location.search);
+    const debug = enabled.has('debug'), check = enabled.has('check');
+    const testFilename = new RegExp('^(.+)-(' + messages.contentLanguages.join('|') + ')\\.(?:md|markdown)$', 'i');
     const catalog = globalThis.FlashcardsCatalog;
+    const lectureTopics = new Map(catalog.map(item => [item, new Set(
+        Object.values(globalThis.FlashcardsLectures?.[item.id] ?? {}).flatMap(lecture => lecture.chapters.map(chapter => chapter.id))
+    ).size]));
     const modalTriggers = new WeakMap();
     let catalogCollator = new Intl.Collator(messages.htmlLanguage(language),{numeric:true,sensitivity:'base'});
-    let catalogSort = {key:'subject',direction:1}, pendingCatalogItem = null;
+    const defaultCatalogSort = {keys:['subject','topic','education_level'],direction:1};
+    let catalogSort = defaultCatalogSort, pendingCatalogItem = null;
+    let activeScreen = null, lectureReturn = null, lecturePlayer = null;
+    let importedLecture = null, importedLectureName = '', lecturePosition = null;
+
+    /** Apply recognised flags once each and keep invalid entries for a literal diagnostic.
+     * @param {string} search - Browser query string, including an optional initial question mark.
+     * @returns {{enabled:Set<string>, invalid:string[]}} Enabled flags and ignored entries.
+     */
+    function readQuery(search) {
+        const parameters = new URLSearchParams(search), enabled = new Set(), invalid = [];
+        for (const key of new Set(parameters.keys())) {
+            const values = parameters.getAll(key), option = queryOptions.get(key);
+            if (!option || values.length !== 1 || !option.values.includes(values[0])) {
+                for (const value of values) invalid.push(value === '' ? key : key + '=' + value);
+            } else if (values[0] !== '0') enabled.add(key);
+        }
+        return {enabled, invalid};
+    }
 
     /** Update a safe text property or attribute, retaining only weak references for later localization.
      * @param {HTMLElement} node - Existing owned text/attribute target; input nodes are never replaced.
@@ -59,24 +84,21 @@
         if(globalThis.scrollTo)globalThis.scrollTo(pageX,pageY);
     }
 
-    /** Identify pasted content consistently, including from file:// without Web Crypto.
-     * Not a security digest: FNV-1a 64 over UTF-8 after BOM/line-ending normalization.
-     * @param {string} text - Complete validated source.
-     * @returns {string} Reproducible content ID with byte length.
-     */
-    function contentId(text) {
-        const bytes=new TextEncoder().encode(text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n'));
-        let hash=0xcbf29ce484222325n;
-        for(const byte of bytes) hash=BigInt.asUintN(64,(hash ^ BigInt(byte))*0x100000001b3n);
-        return 'text-'+hash.toString(16).padStart(16,'0')+'-'+bytes.length;
-    }
-
-    /** Keep source identity and the displayed author's card ID selectable and separate from position.
+    /** Keep the source and current author's IDs selectable in the page footer.
      * @param {object|null} card - Visible practice card, or null outside practice.
      */
     function renderIdentity(card=null) {
-        write($('footer-test'),sourceName ? m('source',[sourceName]) : '');
+        const lecture=activeScreen==='lecture' ? lectureReturn : null;
+        const source=lecture
+            ? m(lecture.test ? 'source' : 'lectureSource',[lecture.source])
+            : sourceName ? m('source',[sourceName]) : '';
+        const position=lecture ? lecturePosition : null;
+        write($('footer-test'),source);
         write($('footer-card'),card ? m('cardId',[card.id]) : '');
+        write($('footer-lecture'),position
+            ? position.chapterId ? m('lectureChapterId',[position.chapterId])
+                : m('lecturePosition',[position.slideId,position.blockId])
+            : '');
     }
 
     /** Keep practice height stable between cards, capped at 780 CSS px.
@@ -131,11 +153,18 @@
     }
 
     /** Switch the primary screen and focus its heading without scrolling during practice.
-     * @param {string} screen - empty/setup/test/results.
+     * @param {string|null} screen - setup/lecture/test/results, or null for the initial catalog.
      * @param {string} heading - Optional focus destination ID.
      */
     function show(screen,heading) {
-        for (const id of ['empty','setup','test','results']) $(id).hidden = id !== screen;
+        if(activeScreen==='lecture' && screen!=='lecture') {
+            lecturePlayer.close();
+            lectureReturn=null;
+        }
+        activeScreen=screen;
+        for (const id of ['setup','lecture','test','results']) $(id).hidden = id !== screen;
+        if(screen==='lecture' && lectureReturn.settings) $('setup').hidden=false;
+        renderImportedLectureAction();
         renderIdentity(screen==='test' ? session.current.card : null);
         fitPractice();
         if (heading) $(heading).focus({preventScroll:screen==='test'});
@@ -181,16 +210,21 @@
         } catch { /* Visual feedback and session progress do not depend on audio. */ }
     }
 
-    /** Show and focus learning feedback without scrolling; no key enters diagnostic DOM.
-     * @param {string} outcome - Committed correct/wrong/unknown result.
+    /** Mark the committed choice and correct option, then announce the outcome in the answers panel.
+     * @param {object} record - Committed answer with the card key, selected option and outcome.
      */
-    function showAnswerIndicator(outcome) {
-        const indicator=$('answer-indicator');
-        const glyph=element('span',{correct:'✓',wrong:'✕',unknown:'?'}[outcome]);
-        glyph.setAttribute('aria-hidden','true');
-        indicator.className='answer-indicator '+outcome;
-        indicator.replaceChildren(glyph,element('span',outcome==='unknown' ? m('unknownAnswer') : outcomes[outcome],'sr-only'));
-        indicator.hidden=false; indicator.focus({preventScroll:true});
+    function showAnswerFeedback(record) {
+        for(const label of $('options').children) {
+            const id=label.children[0].value;
+            const result=id===record.card.answer ? 'correct' : id===record.choice ? 'wrong' : null;
+            if(!result) continue;
+            label.dataset.result=result;
+            if(id===record.choice) label.dataset.highlight='1';
+            label.append(element('span',m(result==='correct'?'correctOption':'wrongOption'),'sr-only'));
+        }
+        const status=$('answer-status');
+        write(status,record.outcome==='unknown' ? m('unknownAnswer') : outcomes[record.outcome]);
+        status.focus({preventScroll:true});
     }
 
     /** Open a single native modal and remember its initiating control.
@@ -251,41 +285,52 @@
         });
     }
 
-    /** Validate then replace, only if this is still the latest import request.
-     * @param {Promise<string>} source - Pending strict UTF-8 read or supplied text.
-     * @param {string} name - Source filename (basename), or descriptive label for paste.
-     * @param {boolean} fromPaste - Keep paste errors in its modal; close it before confirmation.
+    /** Validate and update the appropriate slot, only if this is still the latest import request.
+     * @param {Promise<string>} source - Pending strict UTF-8 read or text from the catalog.
+     * @param {string} name - Source filename (basename).
      * @param {object|null} group - Validated logical catalog test, or null for a standalone import.
      * @param {string|null} variantLanguage - Known catalog language; manual files use only a known suffix.
-     * @returns {Promise<boolean>} Whether a deck was applied.
+     * @returns {Promise<boolean>} Whether the test or lecture was opened.
      */
-    async function importDeck(source,name,fromPaste=false,group=null,variantLanguage=null) {
+    async function importMaterial(source,name,group=null,variantLanguage=null) {
         const version=++importVersion;
+        let lectureSource=false;
         if (cancelConfirmation) cancelConfirmation();
-        $('import-error').hidden=true; $('paste-error').hidden=true;
+        $('import-error').hidden=true;
         write($('import-status'),m('checking'));
         try {
             const text=await source;
             if(version!==importVersion) return false;
+            const candidateName=name.split(/[\\/]/).at(-1);
+            lectureSource=!group && globalThis.FlashcardsLecture.isLectureSource(text);
+            if(lectureSource) {
+                const lecture=globalThis.FlashcardsLecture.parseLecture(text);
+                write($('import-status'),m('lectureLoaded',[candidateName]));
+                $('catalog').open=false;
+                setImportedLecture(lecture,candidateName);
+                return true;
+            }
             const candidate=parseDocument(text);
-            const candidateName=fromPaste ? contentId(text) : name.split(/[\\/]/).at(-1);
-            if(fromPaste && $('paste-dialog').open) closeModal('paste-dialog');
             if(session && !session.done) {
                 const accepted=await confirmAction(m('replaceTitle'),m('replaceMessage'));
                 if(version!==importVersion) return false;
                 if(!accepted) { write($('import-status'),m('cancelled')); return false; }
             }
             deck=candidate; session=null; sourceName=candidateName; testGroup=group;
-            testLanguage=variantLanguage || (!fromPaste && typeof name==='string' ? /-(en|ua|ru)\.(?:md|markdown)$/i.exec(name)?.[1]?.toLowerCase() : null) || null;
+            testLanguage=variantLanguage || testFilename.exec(candidateName)?.[2].toLowerCase() || null;
             write($('import-status'),m('loaded',[name,deck.cards.length,deck.topics.length]));
             $('catalog').open=false;
             setup(); return true;
         } catch(error) {
             if(version!==importVersion) return false;
-            const target=fromPaste && $('paste-dialog').open ? $('paste-error') : $('import-error');
-            write(target,m('loadError',[messages.fromError(error)]));
+            const target=$('import-error');
+            const line=lectureSource && /^Lecture line (\d+):/.exec(error.message)?.[1];
+            const lectureDetail = error.unknownElement && line
+                ? m('lectureUnknownElement',[Number(line), error.unknownElement])
+                : line ? m('lectureCheckLine',[Number(line)]) : '';
+            write(target,lectureSource ? m('lectureLoadError',[lectureDetail]) : m('loadError',[messages.fromError(error)]));
             target.hidden=false; target.focus();
-            write($('import-status'),m('retry'));
+            write($('import-status'),m(lectureSource ? 'lectureFileRetry' : 'retry'));
             fitPractice();
             return false;
         }
@@ -303,7 +348,7 @@
         else if(!/\.(md|markdown)$/i.test(file.name)) source=Promise.reject(messages.error('error.extension'));
         else if(file.size>2*1024*1024) source=Promise.reject(messages.error('error.fileSize'));
         else source=file.arrayBuffer().then(buffer=>{try{return new TextDecoder('utf-8',{fatal:true}).decode(buffer);}catch{throw messages.error('error.utf8');}});
-        void importDeck(source,file?.name || m('file'));
+        void importMaterial(source,file?.name || '');
     }
 
     /** Fill a native filter while preserving its value when still available.
@@ -325,37 +370,49 @@
         pendingCatalogItem=item;
         const selectedLanguage=item.variants ? (item.variants[language] ? language : item.baseLanguage) : null;
         const variant=item.variants?.[selectedLanguage] || item;
-        try { await importDeck(Promise.resolve(variant.source),variant.filename,false,item.variants?item:null,selectedLanguage); }
+        try { await importMaterial(Promise.resolve(variant.source),variant.filename,item.variants?item:null,selectedLanguage); }
         finally { if(pendingCatalogItem===item) pendingCatalogItem=null; }
     }
 
     /** Derive filter associations, then stably sort rows without changing the active deck. */
     function renderCatalog() {
+        const showInformation=$('catalog-info').checked;
         const subject=$('filter-subject').value;
         const topics=subject ? catalog.filter(item=>item.metadata.subject===subject).map(item=>item.metadata.topic) : catalog.map(item=>item.metadata.topic);
         fillFilter('filter-topic',topics);
         const matches=catalog.filter(item=>(!subject || item.metadata.subject===subject) && (!$('filter-topic').value || item.metadata.topic===$('filter-topic').value) && (!$('filter-level').value || item.metadata.education_level===$('filter-level').value));
-        if(catalogSort) matches.sort((a,b)=>{
-            const {key,direction}=catalogSort;
-            const result=key==='count' ? a.count-b.count : key==='topicCount' ? a.topicCount-b.topicCount : /^level-[1-5]$/.test(key) ? a.levels[Number(key.at(-1))-1]-b.levels[Number(key.at(-1))-1] : key==='languages' ? catalogCollator.compare((a.languages||[]).join(','),(b.languages||[]).join(',')) : catalogCollator.compare(a.metadata[key],b.metadata[key]);
-            return result*direction || catalog.indexOf(a)-catalog.indexOf(b);
+        const {keys,direction}=catalogSort;
+        matches.sort((a,b)=>{
+            for(const key of keys) {
+                const result=key==='lectureTopicCount' ? lectureTopics.get(a)-lectureTopics.get(b)
+                    : key==='count' || key==='topicCount' ? a[key]-b[key]
+                    : /^level-[1-5]$/.test(key) ? a.levels[Number(key.at(-1))-1]-b.levels[Number(key.at(-1))-1]
+                    : key==='languages' ? catalogCollator.compare((a.languages||[]).join(','),(b.languages||[]).join(','))
+                    : catalogCollator.compare(a.metadata[key],b.metadata[key]);
+                if(result) return result*direction;
+            }
+            return catalog.indexOf(a)-catalog.indexOf(b);
         });
         write($('catalog-count'),m('sets',[matches.length]));
         for(const button of document.querySelectorAll('[data-catalog-sort]')) {
-            const active=catalogSort?.key===button.dataset.catalogSort;
-            button.parentElement.setAttribute('aria-sort',active ? (catalogSort.direction===1?'ascending':'descending') : 'none');
-            write(button.querySelector('.sort-direction'),active ? (catalogSort.direction===1?' ↑':' ↓') : ' ↕');
+            const key=button.dataset.catalogSort;
+            const active=keys[0]===key;
+            button.parentElement.hidden=!showInformation && key.startsWith('level-');
+            button.parentElement.setAttribute('aria-sort',active ? (direction===1?'ascending':'descending') : 'none');
+            write(button.querySelector('.sort-direction'),active ? (direction===1?' ↑':' ↓') : ' ↕');
         }
         $('catalog-list').replaceChildren();
         if(!matches.length) {
             const row=element('tr'),cell=element('td',m('noMatches'),'muted');
-            cell.colSpan=11; row.append(cell); $('catalog-list').append(row);
+            cell.colSpan=showInformation ? 12 : 7; row.append(cell); $('catalog-list').append(row);
         }
         for(const item of matches) {
             const row=element('tr','','catalog-entry'); row.tabIndex=0;
             row.setAttribute('aria-label',item.metadata.title);
             row.lang=messages.htmlLanguage(item.baseLanguage);
-            for(const value of [item.metadata.subject,item.metadata.topic,item.metadata.education_level,(item.languages||[]).join(', '),item.topicCount,item.count,...item.levels]) {
+            const values=[item.metadata.subject,item.metadata.topic,item.metadata.education_level,(item.languages||[]).join(', '),lectureTopics.get(item),item.topicCount,item.count];
+            if(showInformation) values.push(...item.levels);
+            for(const value of values) {
                 const cell=element('td',typeof value==='number'?m('number',[value]):value);
                 if(typeof value==='string')cell.lang=messages.htmlLanguage(item.baseLanguage);row.append(cell);
             }
@@ -374,6 +431,9 @@
         const selected=preserve ? selectedTopics() : deck.topics.map(topic=>topic.id);
         write($('deck-title'),deck.title); write($('deck-count'),m('cardCount',[deck.cards.length]));
         $('deck-title').lang=messages.htmlLanguage(testLanguage);
+        const {subject,topic,education_level}=deck.metadata;
+        const metadata=m('testMetadata',[subject,topic,education_level]);
+        write($('setup-test-meta'),metadata); write($('practice-test-meta'),metadata);
         $('topics').replaceChildren();
         for (const topic of deck.topics) {
             const label = element('label','','topic');
@@ -396,6 +456,7 @@
             label.append(input,element('span',code));container.append(label);
             input.addEventListener('change',()=>{
                 if(!input.checked || !testGroup || session)return;
+                if(activeScreen==='lecture') show('setup');
                 const variant=testGroup.variants[code],candidate=parseDocument(variant.source);
                 deck=candidate;testLanguage=code;sourceName=variant.filename;setup(true);
                 write($('import-status'),m('loaded',[variant.filename,deck.cards.length,deck.topics.length]));
@@ -408,6 +469,108 @@
      */
     function selectedTopics() { return [...document.querySelectorAll('input[name=topic]:checked')].map(input=>input.value); }
 
+    /** Match an imported lecture to the active bank and verify chapter IDs against its topics.
+     * @returns {object|null} Matching imported lecture for practice, when available.
+     */
+    function pairedImportedLecture() {
+        if(!deck || !importedLecture) return null;
+        const bankId=testGroup?.id || testFilename.exec(sourceName)?.[1];
+        return globalThis.FlashcardsLecture.matchesBank(importedLecture,bankId,testLanguage,deck.topics) ? importedLecture : null;
+    }
+
+    /** Select lecture chapters in bank topic order.
+     * @param {object|null} lecture - Available lecture for the active bank.
+     * @param {Array<object>} selected - Selected bank topics in their original order.
+     * @returns {object|null} Player input, or null if no chapter matches the selected topics.
+     */
+    function lectureSelection(lecture,selected) {
+        if(!lecture) return null;
+        const byId=new Map(lecture.chapters.map(chapter=>[chapter.id,chapter]));
+        const chapters=selected.map(topic=>byId.get(topic.id)).filter(Boolean);
+        return chapters.length ? {...lecture,chapters} : null;
+    }
+
+    /** @returns {string|null} Base route, including when a lecture temporarily covers that route. */
+    function lectureHostScreen() { return lectureReturn ? lectureReturn.screen : activeScreen; }
+
+    /** Keep the standalone reopen action available when settings do not offer the imported lecture. */
+    function renderImportedLectureAction() {
+        const paired=activeScreen==='setup' && pairedImportedLecture();
+        const ids=paired ? selectedTopics() : [];
+        const matchedInSettings=paired && paired.chapters.some(chapter=>ids.includes(chapter.id));
+        $('imported-lecture').hidden=!importedLecture || activeScreen==='lecture' || Boolean(matchedInSettings);
+    }
+
+    /** Prefer imported chapters when selected, with the embedded catalog lecture as fallback.
+     * @param {Array<object>} selected - Selected topics in their original order.
+     * @returns {object|null} Settings player input or null when no chapter matches the selection.
+     */
+    function settingsLectureSelection(selected) {
+        return lectureSelection(pairedImportedLecture(),selected) ||
+            lectureSelection(globalThis.FlashcardsLectures?.[testGroup?.id]?.[testLanguage],selected);
+    }
+
+    /** Store a parsed lecture independently of the current deck and display it immediately.
+     * @param {object} lecture - Validated imported or preloaded lecture for the independent slot.
+     * @param {string} [name] - Original Markdown basename, when opened from a file.
+     */
+    function setImportedLecture(lecture,name=`${lecture.bankId}-${lecture.language}.md`) {
+        importedLecture=lecture;
+        importedLectureName=name;
+        write($('imported-lecture-open'),m('reopenLectureNamed',[lecture.title]),'aria-label');
+        $('imported-lecture-open').title=lecture.title;
+        if(deck) updateSettings();
+        openImportedLecture('file-open');
+    }
+
+    /** Open the stored lecture with a practice route only when returning to matching settings.
+     * @param {string} focus - Control to refocus after standalone viewing.
+     */
+    function openImportedLecture(focus) {
+        if(!importedLecture) return;
+        const paired=pairedImportedLecture();
+        if(lectureHostScreen()==='setup' && paired) {
+            const ids=selectedTopics();
+            const selection=lectureSelection(paired,deck.topics.filter(topic=>ids.includes(topic.id)));
+            if(selection) {
+                showLecture(selection,{preview:false,canPractice:!$('start').disabled},'lecture-open');
+                return;
+            }
+        }
+        showLecture(importedLecture,{preview:true,canPractice:false},focus);
+    }
+
+    /**
+     * Open the shared player without changing imported practice data or the previous route.
+     * @param {object} lecture - Parsed lecture with its display chapters.
+     * @param {object} options - Preview flag and practice availability.
+     * @param {string} focus - Control to refocus after leaving the lecture.
+     */
+    function showLecture(lecture,options,focus) {
+        lecturePlayer ??= new globalThis.FlashcardsLecturePlayer.LecturePlayer($('lecture'), {
+            write, message:m, htmlLanguage:messages.htmlLanguage, back:leaveLecture,
+            practice:()=>$('settings').requestSubmit($('start')),
+            position:position=>{
+                lecturePosition=position;
+                if(activeScreen==='lecture') renderIdentity();
+            }
+        });
+        const settings=!options.preview;
+        const test=settings || lecture===pairedImportedLecture();
+        lectureReturn={screen:lectureHostScreen(),focus,settings,test,source:test ? sourceName : importedLectureName};
+        lecturePlayer.open(lecture,options);
+        for(const attribute of ['title','aria-label']) write($('lecture-practice'),m(check?'cardReview':'start'),attribute);
+        if(lecture===globalThis.FlashcardsStandaloneLecture) $('lecture-preview-label').hidden=true;
+        show('lecture','lecture-heading');
+        $('lecture').scrollIntoView({block:'start'});
+    }
+
+    /** Stop playback and restore the previous screen and its originating action. */
+    function leaveLecture() {
+        if(!lectureReturn) return;
+        show(lectureReturn.screen,lectureReturn.focus);
+    }
+
     /** Recompute availability and actionable validation after any settings edit. */
     function updateSettings() {
         if (!deck) return;
@@ -419,13 +582,16 @@
         write($('length-hint'),m('quotaHelp',[total]));
         write($('length'),m('quotaHelp',[total]),'title');
         $('review-help').hidden=!check;
-        write($('topic-help'),m(check?'reviewTopicHelp':'topicHelp'));
-        $('practice-settings').hidden=check;
+        $('topic-help').hidden=!check;
         $('practice-quota').hidden=check;
         $('practice-order').hidden=check;
+        $('quota-down').disabled=length<=1;
         $('adaptation-help').hidden=check;
-        write($('start'),m(check?'cardReview':'start'));
+        write($('start-label'),m(check?'cardReview':'start'));
         $('start').disabled = !valid;
+        if(activeScreen==='lecture' && lectureReturn.settings) $('lecture-practice').disabled=!valid;
+        $('lecture-open').hidden=!settingsLectureSelection(selected);
+        renderImportedLectureAction();
         const limited=selected.filter(topic=>topic.count<length);
         const warning = !ids.length ? m('selectTopic') : !valid ? m('invalidQuota') : !check && limited.length ? m('limited',[limited.map(topic=>topic.title+': '+new Intl.NumberFormat(messages.htmlLanguage(language)).format(topic.count)).join('; ')]) : '';
         write($('settings-warning'),warning); $('settings-warning').hidden = !warning;
@@ -438,17 +604,16 @@
         const reviewing=session.mode==='review';
         const position=reviewing?session.index:session.records.length;
         write($('theory-title'),m('theory')); $('theory-body').classList.remove('theory-article');
-        for(const id of ['hint-body','theory-body','explanation-question','explanation-body']) $(id).replaceChildren();
+        for(const id of ['hint-body','theory-body','explanation-body']) $(id).replaceChildren();
         $('answer-scroll').scrollTop=0; $('question-text').scrollTop=0;
-        write($('test-mode'),m(reviewing?'cardReview':session.mode==='learning'?'learning':'diagnostic'));
+        write($('test-mode'),m(reviewing?'cardReview':'learning'));
         write($('finish'),m(reviewing?'exitReview':'finish'));
         write($('position'),m(reviewing?'reviewPosition':'position',[position+1,session.length]));
         $('progress').max=session.length; $('progress').value=reviewing?position+1:position;
         write($('progress'),m(reviewing?'reviewProgress':'answeredProgress'),'aria-label');
         write($('question-topic'),deck.topics.find(topic=>topic.id===card.topicId).title);
         $('question-topic').lang=messages.htmlLanguage(testLanguage);
-        $('question-level').hidden=session.mode==='diagnostic';
-        write($('question-level'),session.mode!=='diagnostic' ? card.level+'/5' : '');
+        write($('question-level'),card.level+'/5');
         write($('question-heading'),m('questionNumber',[position+1]));
         renderPart($('question-text'),card,'question',card.question);
         $('options').replaceChildren(); $('answers').disabled=reviewing;
@@ -456,24 +621,20 @@
             const label=element('label','','option');
             if((debug || reviewing) && option.id===card.answer) label.classList.add('debug-correct');
             const input=element('input'); input.type='radio'; input.name='answer'; input.value=option.id;
+            const marker=element('span','','option-mark'); marker.setAttribute('aria-hidden','true');
             const content=element('span','','rich'); renderPart(content,card,'option:'+option.id,option.text);
-            label.append(input,content); $('options').append(label);
+            label.append(input,marker,content); $('options').append(label);
         }
-        write($('submit-answer'),m('answer')); $('submit-answer').disabled=true; $('unknown').disabled=false;
-        $('explain').disabled=true; write($('explain'),session.mode==='diagnostic' ? m('diagnosticExplain') : m('firstAnswer'),'title');
-        $('hint').disabled=session.mode==='diagnostic' || !card.hint;
-        write($('hint'),session.mode==='diagnostic' ? m('diagnosticHint') : card.hint ? '' : m('noHint'),'title');
-        $('theory').disabled=true;
-        write($('theory'),!hasTheory(card) ? m('noTheory') : session.mode==='diagnostic' ? m('diagnosticTheory') : m('firstAnswer'),'title');
-        $('answer-indicator').hidden=true; $('answer-indicator').replaceChildren();
+        $('next-question').hidden=true; $('next-question').disabled=true;
+        $('unknown').disabled=false; $('unknown').hidden=reviewing;
+        $('hint').disabled=!card.hint; write($('hint'),'','title');
+        for(const id of ['theory','explain']) {$(id).hidden=!reviewing; $(id).disabled=!reviewing; write($(id),'','title');}
         write($('answer-status'),'');
-        $('feedback').hidden=true;
-        $('submit-answer').hidden=reviewing; $('unknown').hidden=reviewing;
         $('previous-card').hidden=!reviewing; $('next-card').hidden=!reviewing;
         if(reviewing) {
             $('previous-card').disabled=session.index===0; $('next-card').disabled=session.index===session.length-1;
-            for(const id of ['hint','theory','explain']) {$(id).disabled=false;write($(id),'','title');}
-        } else if(session.mode==='learning' && !card.hint) write($('hint'),'','title');
+            $('hint').disabled=false;
+        }
         show('test','question-heading');
     }
 
@@ -544,7 +705,6 @@
      */
     function explain(record) {
         if(!record) return;
-        renderPart($('explanation-question'),record.card,'question',record.card.question);
         const body=$('explanation-body'); body.replaceChildren();
         if(record.outcome==='wrong') {
             const mistake=element('div','','distractor');
@@ -555,31 +715,42 @@
         openModal('explanation-dialog',$('explanation-close'));
     }
 
-    /** Commit once; the same primary button subsequently advances without another answer.
+    /** Commit once and open the next-question controls while keeping the current card visible.
      * @param {string|null} choice - Stable option ID or explicit unknown.
      */
     function submit(choice) {
         if(!session || session.done || session.mode==='review' || session.current.answered) return;
         const record=session.answer(choice);
         $('answers').disabled=true; $('unknown').disabled=true;
-        $('submit-answer').disabled=false; write($('submit-answer'),m('next'));
-        $('explain').disabled=session.mode!=='learning';
-        write($('explain'),session.mode==='diagnostic' ? m('diagnosticExplain') : '','title');
-        $('theory').disabled=session.mode!=='learning' || !hasTheory(record.card);
-        write($('theory'),!hasTheory(record.card) ? m('noTheory') : session.mode==='diagnostic' ? m('diagnosticTheory') : '','title');
-        if(session.mode==='learning' && record.outcome==='correct') {
+        for(const id of ['theory','explain','next-question']) $(id).hidden=false;
+        $('next-question').disabled=false; $('explain').disabled=false;
+        $('theory').disabled=!hasTheory(record.card);
+        write($('theory'),hasTheory(record.card) ? '' : m('noTheory'),'title');
+        if(record.outcome==='correct') {
             $('hint').disabled=true;
             write($('hint'),m('correctHint'),'title');
         }
         $('progress').value=session.records.length;
-        if(session.mode==='diagnostic') {
-            $('feedback').hidden=false;
-            write($('answer-status'),m('accepted'));
-            $('answer-status').focus({preventScroll:true});
-        } else {
-            showAnswerIndicator(record.outcome);
-            if(record.outcome!=='unknown') void playAnswerSound(record.outcome);
+        showAnswerFeedback(record);
+        if(record.outcome!=='unknown') void playAnswerSound(record.outcome);
+    }
+
+    /** Move focus between unanswered options without activating their native radio selection.
+     * @param {KeyboardEvent} event - Keyboard event from an answer radio or its container.
+     */
+    function navigateAnswers(event) {
+        const input=event.target;
+        if(input.name!=='answer' || $('answers').disabled) return;
+        if(event.key==='Enter') {
+            event.preventDefault();
+            if(!event.repeat) input.click();
+            return;
         }
+        const direction={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[event.key];
+        if(!direction) return;
+        event.preventDefault();
+        const options=[...$('options').children].map(label=>label.children[0]);
+        options[(options.indexOf(input)+direction+options.length)%options.length].focus();
     }
     /** Create a topic metric with counts as a textual equivalent to its bar.
      * @param {object} item - Aggregated count group.
@@ -590,11 +761,12 @@
         const title = element('div','','metric-title');
         const authorTitle=element('strong',item.title);authorTitle.lang=messages.htmlLanguage(testLanguage);
         title.append(authorTitle,element('span',item.total ? m('metric',[item.correct,item.total]) : m('untested'))); box.append(title);
-        box.append(element('small',m('averageScoreValue',[m('scoreNumber',[item.averageScore])])));
         if (item.total) {
             const bar = element('div','','bar'); bar.setAttribute('aria-hidden','true');
             const fill = element('div','','bar-fill'); fill.style.width = `${100*item.correct/item.total}%`; bar.append(fill); box.append(bar);
-            box.append(element('small',m('metricErrors',[item.wrong,item.unknown])));
+            box.append(element('small',m('metricDetails',[m('metricErrors',[item.wrong,item.unknown]),m('averageScoreValue',[m('scoreNumber',[item.averageScore])])])));
+        } else {
+            box.append(element('small',m('averageScoreValue',[m('scoreNumber',[item.averageScore])])));
         }
         return box;
     }
@@ -655,27 +827,41 @@
     arrangePractice();
     window.addEventListener('resize',arrangePractice);
     $('catalog').addEventListener('toggle',fitPractice);
+    $('catalog-info').addEventListener('change',()=>{
+        if(!$('catalog-info').checked && catalogSort.keys[0].startsWith('level-')) catalogSort=defaultCatalogSort;
+        renderCatalog();
+    });
+    $('catalog-filters').addEventListener('change',()=>{
+        $('catalog-filter-fields').hidden=!$('catalog-filters').checked;
+        fitPractice();
+    });
     fillFilter('filter-subject',catalog.map(item=>item.metadata.subject));
     fillFilter('filter-level',catalog.map(item=>item.metadata.education_level));
     for(const id of ['filter-subject','filter-topic','filter-level']) $(id).addEventListener('change',renderCatalog);
     for(const button of document.querySelectorAll('[data-catalog-sort]')) button.addEventListener('click',()=>{
         const key=button.dataset.catalogSort;
-        catalogSort={key,direction:catalogSort?.key===key ? -catalogSort.direction : 1};
+        catalogSort={keys:[key],direction:catalogSort.keys[0]===key ? -catalogSort.direction : 1};
         renderCatalog();
     });
     $('filter-reset').addEventListener('click',()=>{for(const id of ['filter-subject','filter-topic','filter-level']) $(id).value=''; renderCatalog();});
     renderCatalog();
+    $('catalog').hidden=!catalog.length;
     $('file-open').addEventListener('click',()=>$('file').click());
     // Reuse at most one URL while this page is visible; pagehide releases it, including bfcache.
-    $('author-instruction').addEventListener('click',()=>{
-        instructionUrl=instructionUrl || URL.createObjectURL(new Blob([globalThis.FlashcardsInstruction],{type:'text/markdown;charset=utf-8'}));
-        $('author-instruction').href=instructionUrl;
+    const authorSkillLink=$('author-skill');
+    const authoringZip=globalThis.FlashcardsAuthoringZip;
+    $('author-download').hidden=!authoringZip;
+    if(authoringZip) authorSkillLink.addEventListener('click',()=>{
+        if(!authoringZipUrl) {
+            const bytes=Uint8Array.from(atob(authoringZip),character=>character.charCodeAt(0));
+            authoringZipUrl=URL.createObjectURL(new Blob([bytes],{type:'application/zip'}));
+        }
+        authorSkillLink.href=authoringZipUrl;
     });
     $('file').addEventListener('change',()=>{if($('file').files.length) importFiles($('file').files); $('file').value='';});
-    $('paste-open').addEventListener('click',()=>{ $('paste-error').hidden=true; openModal('paste-dialog',$('paste')); });
-    $('paste-cancel').addEventListener('click',()=>closeModal('paste-dialog'));
-    $('paste-close').addEventListener('click',()=>closeModal('paste-dialog'));
-    $('paste-form').addEventListener('submit',event=>{event.preventDefault(); void importDeck(Promise.resolve($('paste').value),m('pastedText'),true);});
+    $('help-open').addEventListener('click',()=>openModal('help-dialog',$('help-close')));
+    $('help-close').addEventListener('click',()=>closeModal('help-dialog'));
+    $('query-close').addEventListener('click',()=>closeModal('query-dialog'));
     $('explanation-close').addEventListener('click',()=>closeModal('explanation-dialog'));
     $('hint-close').addEventListener('click',()=>closeModal('hint-dialog'));
     $('theory-close').addEventListener('click',()=>closeModal('theory-dialog'));
@@ -696,15 +882,30 @@
     document.addEventListener('dragend',resetDrag); window.addEventListener('blur',resetDrag);
     $('settings').addEventListener('input',updateSettings);
     $('settings').addEventListener('change',updateSettings);
+    $('imported-lecture-open').addEventListener('click',()=>openImportedLecture('imported-lecture-open'));
+    $('lecture-open').addEventListener('click',()=>{
+        if(!deck) return;
+        const ids=selectedTopics();
+        const selection=settingsLectureSelection(deck.topics.filter(topic=>ids.includes(topic.id)));
+        if(selection) showLecture(selection,{preview:false,canPractice:!$('start').disabled},'lecture-open');
+    });
+    for(const [id,step] of [['quota-up','stepUp'],['quota-down','stepDown']]) $(id).addEventListener('click',()=>{
+        $('length')[step](); updateSettings();
+    });
     $('settings').addEventListener('submit',event=>{
         event.preventDefault(); updateSettings(); if($('start').disabled) return;
-        session=check ? new CardReview(deck,selectedTopics()) : new Session(deck,{topicIds:selectedTopics(),perTopic:$('length').valueAsNumber,order:$('order').value,mode:document.querySelector('input[name=mode]:checked').value}); renderQuestion();
+        session=check ? new CardReview(deck,selectedTopics()) : new Session(deck,{topicIds:selectedTopics(),perTopic:$('length').valueAsNumber,order:$('order').value,mode:'learning'});
+        renderQuestion();
+        $('test').scrollIntoView({block:'start'});
     });
-    $('answer-form').addEventListener('change',()=>{if(session && session.mode!=='review' && !session.current.answered) $('submit-answer').disabled=!document.querySelector('input[name=answer]:checked');});
-    $('answer-form').addEventListener('submit',event=>{
-        event.preventDefault(); if(!session || session.done || session.mode==='review') return;
-        if(session.current.answered) {session.next(); if(session.done) renderResults(); else renderQuestion();}
-        else {const input=document.querySelector('input[name=answer]:checked'); if(input) submit(input.value);}
+    $('options').addEventListener('keydown',navigateAnswers);
+    $('options').addEventListener('change',event=>{
+        const input=event.target;
+        if(input.name==='answer' && input.checked) submit(input.value);
+    });
+    $('next-question').addEventListener('click',()=>{
+        if(!session?.current?.answered || session.done) return;
+        session.next(); if(session.done) renderResults(); else renderQuestion();
     });
     $('unknown').addEventListener('click',()=>submit(null));
     for(const [id,direction]of [['previous-card',-1],['next-card',1]])$(id).addEventListener('click',()=>{if(session?.mode==='review' && session.move(direction))renderQuestion();});
@@ -719,7 +920,23 @@
     });
     $('back').addEventListener('click',()=>{session=null; setup();});
     window.addEventListener('beforeunload',event=>{if(session && !session.done && session.mode!=='review') {event.preventDefault(); event.returnValue='';}});
-    window.addEventListener('pagehide',()=>{const context=audioContext; audioContext=null; if(context) void context.close().catch(()=>{});if(instructionUrl){URL.revokeObjectURL(instructionUrl);instructionUrl=null;$('author-instruction').href='#';}});
+    window.addEventListener('pagehide',()=>{
+        leaveLecture();
+        const context=audioContext; audioContext=null; if(context) void context.close().catch(()=>{});
+        if(authoringZipUrl) {
+            URL.revokeObjectURL(authoringZipUrl);
+            authoringZipUrl=null;
+            authorSkillLink.href='#';
+        }
+    });
     for(const control of document.querySelectorAll('[data-ui-language]'))control.addEventListener('change',()=>setLanguage(control.value));
     setLanguage(language);
+    if(globalThis.FlashcardsStandaloneLecture) setImportedLecture(globalThis.FlashcardsStandaloneLecture);
+    if(invalidParameters.length) {
+        $('query-invalid').append(...invalidParameters.map(value=>{
+            const item=element('li');item.append(element('code',value));return item;
+        }));
+        $('query-valid').append(...[...queryOptions.values()].map(option=>element('li',m(option.description))));
+        openModal('query-dialog',$('query-close'));
+    }
 })();

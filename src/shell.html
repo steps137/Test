@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; form-action 'none'; base-uri 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; media-src data:; form-action 'none'; base-uri 'none'">
     <title data-i18n="pageTitle">Знания — адаптивная практика</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23345cde'/%3E%3Cpath d='M16 9Q10 5 5 8v17q5-3 11 0 6-3 11 0V8q-5-3-11 1Zm0 0v16' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
     <style>/* BUILD:KATEX_CSS */</style>
@@ -15,19 +15,29 @@
     <header class="site-header"><a class="brand" href="#main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C8 2 4 3 2 4v16c3-2 7-2 10 0 3-2 7-2 10 0V4c-2-1-6-2-10 1Zm0 0v15"/></svg><span><span data-i18n="appName">Знания</span></span></a><div class="header-controls"><label class="ui-language"><span class="sr-only" data-i18n="uiLanguage"><span data-i18n="uiLanguage">Язык интерфейса</span></span><select data-ui-language aria-label="Язык интерфейса" data-i18n-aria-label="uiLanguage"><option value="en" lang="en">en</option><option value="ua" lang="uk">ua</option><option value="ru" lang="ru">ru</option></select></label><button id="theme" class="secondary icon-button" type="button" aria-label="Включить тёмную тему" data-i18n-aria-label="darkTheme" title="Включить тёмную тему"><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></div></header>
     <main id="main">
         <section id="drop-zone" class="panel import-panel" aria-labelledby="import-title">
-            <h2 id="import-title"><span data-i18n="chooseTest">Выбор теста</span></h2>
-            <div class="import-actions"><button id="file-open" class="secondary" type="button"><span data-i18n="fileOpen">Выбрать файл</span></button><button id="paste-open" class="secondary" type="button"><span data-i18n="pasteOpen">Вставить текст</span></button><input id="file" type="file" accept=".md,.markdown" hidden></div>
-            <p id="import-status" class="full muted" role="status"><span data-i18n="dropHelp">Можно перетащить один Markdown-файл в эту область.</span></p>
+            <h2 id="import-title"><span data-i18n="chooseMaterial">Тесты и лекции</span></h2>
+            <div class="import-actions">
+                <button id="file-open" class="secondary labelled-icon" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 19V5h6l2 2h10v4M3 19h16l3-8H6Z"/></svg><span data-i18n="fileOpen">Выбрать файл</span></button>
+                <button id="help-open" class="secondary labelled-icon" type="button" aria-haspopup="dialog" aria-controls="help-dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 1 1 4.9 2.3c-1.2.9-2 1.4-2 2.7m0 3h.01"/></svg><span data-i18n="help">Помощь</span></button>
+                <input id="file" type="file" accept=".md,.markdown" hidden>
+            </div>
+            <div id="imported-lecture" class="full" hidden><button id="imported-lecture-open" class="secondary" type="button" data-i18n="reopenLecture">Открыть лекцию</button></div>
+            <p id="import-status" class="full muted" role="status"><span data-i18n="dropHelp">Можно перетащить сюда Markdown-файл с тестом или лекцией.</span></p>
             <p id="import-error" class="full error" role="alert" tabindex="-1" hidden></p>
-            <details id="catalog" class="catalog full">
-                <summary><span data-i18n="readyTests"><span data-i18n="readyTests">Готовые тесты</span></span> · <span id="catalog-count" role="status"></span></summary>
-                <div class="filters"><label><span data-i18n="subject">Предмет</span><select id="filter-subject"></select></label><label><span data-i18n="topic">Тема</span><select id="filter-topic"></select></label><label><span data-i18n="educationLevel">Уровень</span><select id="filter-level"></select></label><button id="filter-reset" class="secondary" type="button"><span data-i18n="reset">Сбросить</span></button></div>
+            <details id="catalog" class="catalog full" open>
+                <summary><span data-i18n="readyTests">Готовые тесты</span> · <span id="catalog-count" role="status"></span></summary>
+                <div class="catalog-controls">
+                    <label><input id="catalog-info" type="checkbox" aria-controls="catalog-table"><span data-i18n="catalogInfo">Информация</span></label>
+                    <label><input id="catalog-filters" type="checkbox" aria-controls="catalog-filter-fields"><span data-i18n="catalogFilters">Фильтры</span></label>
+                </div>
+                <div id="catalog-filter-fields" class="filters" hidden><label><span data-i18n="subject">Предмет</span><select id="filter-subject"></select></label><label><span data-i18n="topic">Тема</span><select id="filter-topic"></select></label><label><span data-i18n="educationLevel">Уровень</span><select id="filter-level"></select></label><button id="filter-reset" class="secondary" type="button"><span data-i18n="reset">Сбросить</span></button></div>
                 <div class="catalog-scroll" role="region" aria-label="Таблица готовых тестов" data-i18n-aria-label="catalogRegion" tabindex="0">
-                    <table class="catalog-table"><caption class="sr-only"><span data-i18n="catalogCaption">Выберите строку теста нажатием, Enter или пробелом. Заголовки сортируют таблицу.</span></caption><thead><tr>
+                    <table id="catalog-table" class="catalog-table"><caption class="sr-only"><span data-i18n="catalogCaption">Выберите строку теста нажатием, Enter или пробелом. Заголовки сортируют таблицу.</span></caption><thead><tr>
                         <th scope="col" aria-sort="none"><button type="button" class="secondary" data-catalog-sort="subject"><span data-i18n="subject">Предмет</span><span class="sort-direction" aria-hidden="true"> ↕</span></button></th>
                         <th scope="col" aria-sort="none"><button type="button" class="secondary" data-catalog-sort="topic"><span data-i18n="topic">Тема</span><span class="sort-direction" aria-hidden="true"> ↕</span></button></th>
                         <th scope="col" aria-sort="none"><button type="button" class="secondary" data-catalog-sort="education_level"><span data-i18n="educationLevel">Уровень</span><span class="sort-direction" aria-hidden="true"> ↕</span></button></th>
                         <th scope="col" aria-sort="none"><button type="button" class="secondary" data-catalog-sort="languages"><span data-i18n="language">Язык</span><span class="sort-direction" aria-hidden="true"> ↕</span></button></th>
+                    <th scope="col" aria-sort="none"><button type="button" class="secondary" data-catalog-sort="lectureTopicCount"><span data-i18n="lectureOpen">Лекция</span><span class="sort-direction" aria-hidden="true"> ↕</span></button></th>
                         <th scope="col" aria-sort="none"><button type="button" class="secondary" data-catalog-sort="topicCount"><span data-i18n="subtopics">Подтем</span><span class="sort-direction" aria-hidden="true"> ↕</span></button></th>
                         <th scope="col" aria-sort="none"><button type="button" class="secondary" data-catalog-sort="count"><span data-i18n="cards">Карточек</span><span class="sort-direction" aria-hidden="true"> ↕</span></button></th>
                         <th scope="col" aria-sort="none"><button type="button" class="secondary" data-catalog-sort="level-1" aria-label="Сложность 1" data-i18n-aria-label="difficulty" data-i18n-params="[1]">1<span class="sort-direction" aria-hidden="true"> ↕</span></button></th>
@@ -39,43 +49,129 @@
                 </div>
             </details>
         </section>
-        <section id="empty" class="empty"><h2 data-i18n="emptyTitle"></h2><p data-i18n="emptyHelp"></p><p><span data-i18n="authorBefore"></span><a id="author-instruction" href="#" download="CARDS_INSTRUCTION.md" data-i18n="authorLink"></a><span data-i18n="authorAfter"></span></p><p class="muted" data-i18n="memoryWarning"></p></section>
         <section id="setup" hidden aria-labelledby="deck-title">
-            <div class="section-heading"><div><p class="eyebrow"><span data-i18n="setup">НАСТРОЙКА ПРАКТИКИ</span></p><h2 id="deck-title" tabindex="-1"></h2></div><span id="deck-count" class="pill"></span></div>
+            <div class="section-heading"><div><h2 id="deck-title" tabindex="-1"></h2><p id="setup-test-meta" class="test-meta"></p></div><span id="deck-count" class="pill"></span></div>
             <form id="settings" class="panel settings-grid" novalidate>
-                <fieldset><legend><span data-i18n="whatTest">Что проверим</span></legend><p id="topic-help" class="muted" data-i18n="topicHelp"><span data-i18n="topicHelp">У каждой выбранной подтемы своя квота. Карточки не повторяются.</span></p><div id="topics"></div></fieldset>
-                <div class="settings-right"><p id="review-help" class="notice" data-i18n="reviewHelp" hidden></p><fieldset id="practice-settings"><legend><span data-i18n="mode">Режим</span></legend><label class="mode"><input type="radio" name="mode" value="learning" checked><span><strong><span data-i18n="learning">Обучение</span></strong><small><span data-i18n="learningHelp">Правильность сразу. Решение — по кнопке.</span></small></span></label><label class="mode"><input type="radio" name="mode" value="diagnostic"><span><strong><span data-i18n="diagnostic">Диагностика</span></strong><small><span data-i18n="diagnosticHelp">Все результаты и объяснения — в конце.</span></small></span></label></fieldset>
-                <div class="settings-fields"><div id="practice-quota" class="setting-field"><label for="length" data-i18n="perTopic"><span data-i18n="perTopic">Вопросов на подтему</span></label><div class="quota-control"><input id="length" type="number" min="1" step="1" value="5" required aria-describedby="length-hint"><span id="length-hint" class="field-tooltip" role="tooltip"></span></div></div><div class="setting-field" role="group" aria-labelledby="test-language-label"><span id="test-language-label" data-i18n="language"><span data-i18n="language">Язык</span></span><div id="test-language-options" class="language-options"></div></div></div><label id="practice-order" class="order-field" for="order"><span data-i18n="order"><span data-i18n="order">Порядок</span></span><select id="order"><option value="sequential" data-i18n="sequential"><span data-i18n="sequential">Последовательно</span></option><option value="random" data-i18n="random"><span data-i18n="random">Случайно</span></option></select></label><p id="settings-warning" class="notice" role="status" hidden></p><button id="start" type="submit"><span data-i18n="start"><span data-i18n="start">Начать практику</span></span> <span aria-hidden="true">→</span></button></div>
+                <fieldset><legend><span data-i18n="whatTest">Что проверим</span></legend><p id="topic-help" class="muted" data-i18n="reviewTopicHelp" hidden>Просмотрите все карточки выбранных подтем.</p><div id="topics"></div></fieldset>
+                <div><p id="review-help" class="notice" data-i18n="reviewHelp" hidden></p>
+                <div class="settings-fields">
+                    <div id="practice-quota" class="setting-field"><label for="length" data-i18n="perTopic">Вопросов на подтему</label><div class="quota-control"><div class="quota-input"><input id="length" type="number" min="1" step="1" value="5" required aria-describedby="length-hint"><div class="quota-stepper"><button id="quota-up" class="secondary" type="button" aria-label="Увеличить количество" data-i18n-aria-label="quotaIncrease"><span aria-hidden="true">+</span></button><button id="quota-down" class="secondary" type="button" aria-label="Уменьшить количество" data-i18n-aria-label="quotaDecrease"><span aria-hidden="true">−</span></button></div></div><span id="length-hint" class="field-tooltip" role="tooltip"></span></div></div>
+                    <div class="setting-field" role="group" aria-labelledby="test-language-label"><span id="test-language-label" data-i18n="language">Язык</span><div id="test-language-options" class="language-options"></div></div>
+                    <div id="practice-order" class="setting-field"><label for="order" data-i18n="order">Порядок подтем</label><select id="order"><option value="sequential" data-i18n="sequential">Последовательно</option><option value="random" data-i18n="random">Случайно</option></select></div>
+                </div>
+                <p id="settings-warning" class="notice" role="status" hidden></p></div>
+                <div class="settings-start actions"><button id="lecture-open" class="secondary" type="button" data-i18n="lectureOpen" hidden>Лекция</button><button id="start" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5H6v16h12V5h-2M9 3h6v4H9zM9 14l2 2 4-5"/></svg><span id="start-label" data-i18n="start">Начать практику</span></button></div>
             </form><p id="adaptation-help" class="footnote" data-i18n="adaptationHelp"><span data-i18n="adaptationHelp">Старт с уровня 1. Каждый самостоятельный успех повышает цель; ошибка или «Не знаю» понижают. Подсказка до ответа сохраняет цель.</span></p>
         </section>
+        <section id="lecture" hidden aria-labelledby="lecture-heading">
+            <div class="section-heading">
+                <div><p id="lecture-preview-label" class="eyebrow" data-i18n="lecturePreview" hidden></p><h2 id="lecture-heading" tabindex="-1"></h2></div>
+            </div>
+            <div id="lecture-frame" class="lecture-frame">
+                <article id="lecture-stage" class="panel lecture-stage" aria-labelledby="lecture-slide-title">
+                    <div id="lecture-scene" class="lecture-slide">
+                        <h3 id="lecture-slide-title" tabindex="-1"></h3>
+                        <figure id="lecture-slide-figure">
+                            <img id="lecture-slide-image" alt="">
+                            <figcaption id="lecture-slide-caption" class="rich"></figcaption>
+                        </figure>
+                        <p id="lecture-step-caption" class="lecture-step-caption"></p>
+                        <div id="lecture-slide-elements" class="lecture-elements" hidden></div>
+                    </div>
+                </article>
+                <section class="panel lecture-side" aria-labelledby="lecture-contents-heading">
+                    <nav id="lecture-contents" class="lecture-contents" aria-labelledby="lecture-contents-heading">
+                        <h3 id="lecture-contents-heading" class="card-heading" data-i18n="lectureContents"></h3>
+                        <ul id="lecture-contents-list" class="lecture-tree"></ul>
+                    </nav>
+                    <div class="practice-footer lecture-footer">
+                        <div class="actions lecture-controls" role="group" data-i18n-aria-label="lecturePlayback">
+                            <button id="lecture-toggle" class="icon-button" type="button">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path id="lecture-pause-icon" d="M9 5v14m6-14v14"/><path id="lecture-repeat-icon" d="M3 11a9 9 0 1 1 2.6 7.4M3 4v7h7" hidden/><path id="lecture-play-icon" d="m8 5 12 7-12 7Z" fill="currentColor" hidden/></svg>
+                            </button>
+                            <button id="lecture-prev-block" class="secondary icon-button" type="button" data-i18n-aria-label="lecturePrevBlock" data-i18n-title="lecturePrevBlock">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
+                            </button>
+                            <button id="lecture-next-block" class="secondary icon-button" type="button" data-i18n-aria-label="lectureNextBlock" data-i18n-title="lectureNextBlock">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                            </button>
+                            <button id="lecture-listen" class="secondary icon-button" type="button">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4Z"/><path id="lecture-muted-icon" d="m16 10 4 4m0-4-4 4"/><path id="lecture-sound-icon" d="M15 9a4 4 0 0 1 0 6m3-8a7 7 0 0 1 0 10" hidden/></svg>
+                            </button>
+                        </div>
+                        <div class="actions lecture-route">
+                            <button id="lecture-back" class="secondary icon-button" type="button">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 7 4 12l5 5m-5-5h10a5 5 0 0 1 5 5v2"/></svg>
+                            </button>
+                            <button id="lecture-practice" class="secondary icon-button" type="button" data-i18n-aria-label="start" data-i18n-title="start">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5H6v16h12V5h-2M9 3h6v4H9zM9 14l2 2 4-5"/></svg>
+                            </button>
+                        </div>
+                        <p id="lecture-audio-status" class="muted" role="status" hidden></p>
+                    </div>
+                </section>
+            </div>
+            <details id="lecture-transcript" class="panel lecture-transcript">
+                <summary data-i18n="lectureTranscript"></summary>
+                <ol id="lecture-transcript-list"></ol>
+            </details>
+        </section>
         <section id="test" hidden aria-labelledby="question-heading">
-            <div class="section-heading"><h2 id="test-mode" class="practice-title"></h2><button id="finish" type="button" class="quiet"><span data-i18n="finish">Завершить досрочно</span></button></div>
+            <div class="section-heading"><div><h2 id="test-mode" class="practice-title"></h2><p id="practice-test-meta" class="test-meta"></p></div><button id="finish" type="button" class="quiet"><span data-i18n="finish">Завершить досрочно</span></button></div>
             <div class="progress-line"><span id="position"></span><progress id="progress" max="1" value="0" aria-label="Отвечено вопросов" data-i18n-aria-label="answeredProgress"></progress></div>
             <h2 id="question-heading" class="sr-only" tabindex="-1"><span data-i18n="question">Вопрос</span></h2>
-            <form id="answer-form">
+            <div id="answer-form">
                 <div id="question-grid" class="question-grid">
                     <article id="question-panel" class="panel question-panel" aria-labelledby="question-topic">
-                        <div class="question-meta"><h3 id="question-topic" class="card-heading"></h3><span class="indicator-slot"><span id="answer-indicator" role="status" aria-live="polite" tabindex="-1" hidden></span></span></div>
+                        <div class="question-meta"><h3 id="question-topic" class="card-heading"></h3></div>
                         <div id="question-text" class="rich question-text" tabindex="0" role="region" aria-label="Условие вопроса" data-i18n-aria-label="questionRegion"></div>
                         <div class="level-slot"><span id="question-level" class="muted"></span></div>
                     </article>
                     <section class="panel answers-panel" aria-label="Ответ и действия" data-i18n-aria-label="actionsRegion">
                         <div id="answer-scroll" tabindex="0" role="region" aria-label="Вопрос и варианты ответа" data-i18n-aria-label="optionsRegion"><fieldset id="answers"><legend class="card-heading"><span data-i18n="chooseAnswer">Выберите один ответ</span></legend><div id="options"></div></fieldset></div>
                         <div class="practice-footer">
-                            <div class="practice-status"><div id="feedback" aria-live="polite" hidden><p id="answer-status" tabindex="-1"></p></div></div>
-                            <div class="actions practice-actions"><button id="previous-card" type="button" class="secondary icon-button" aria-label="Предыдущая карточка" data-i18n-aria-label="previousCard" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><button id="next-card" type="button" class="secondary icon-button" aria-label="Следующая карточка" data-i18n-aria-label="nextCard" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button><button id="submit-answer" type="submit" disabled><span data-i18n="answer">Ответить</span></button><button id="unknown" type="button" class="secondary"><span data-i18n="unknown">Не знаю</span></button><button id="hint" type="button" class="secondary" aria-haspopup="dialog" disabled><span data-i18n="hint">Подсказка</span></button><button id="theory" type="button" class="secondary" aria-haspopup="dialog" disabled><span data-i18n="theory">Теория</span></button><button id="explain" type="button" class="secondary" aria-haspopup="dialog" disabled><span data-i18n="explain">Объясни</span></button></div>
+                            <p id="answer-status" class="sr-only" role="status" tabindex="-1"></p>
+                            <div class="actions practice-actions">
+                                <button id="previous-card" type="button" class="secondary icon-button" aria-label="Предыдущая карточка" data-i18n-aria-label="previousCard" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
+                                <button id="next-card" type="button" class="secondary icon-button" aria-label="Следующая карточка" data-i18n-aria-label="nextCard" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+                                <button id="unknown" type="button" class="secondary" data-i18n="unknown">Не знаю</button>
+                                <button id="hint" type="button" class="secondary" aria-haspopup="dialog" data-i18n="hint" disabled>Подсказка</button>
+                                <button id="theory" type="button" class="secondary" aria-haspopup="dialog" data-i18n="theory" disabled hidden>Теория</button>
+                                <button id="explain" type="button" class="secondary" aria-haspopup="dialog" data-i18n="explain" disabled hidden>Объясни</button>
+                                <button id="next-question" type="button" data-i18n="next" disabled hidden>Дальше</button>
+                            </div>
                         </div>
                     </section>
                 </div>
-            </form>
+            </div>
         </section>
         <section id="results" hidden aria-labelledby="results-title"><h2 id="results-title" class="eyebrow" tabindex="-1"><span data-i18n="results">РЕЗУЛЬТАТЫ ЭТОГО ПРОХОЖДЕНИЯ</span></h2><p id="results-count"></p><div id="score" class="score-grid"></div><div class="results-grid"><section class="panel"><h3><span data-i18n="byTopic">По подтемам</span></h3><div id="topic-results"></div></section><section class="panel"><h3><span data-i18n="byDifficulty">По сложности вопросов</span></h3><div id="level-results"></div></section></div><section class="panel"><h3><span data-i18n="repeat">Что повторить</span></h3><ul id="recommendations"></ul></section><section class="panel"><h3><span data-i18n="review">Разбор ответов</span></h3><div id="review"></div></section><button id="back" type="button" class="secondary"><span data-i18n="back">К настройкам нового прохождения</span></button></section>
-    </main><footer><div class="footer-identifiers"><span id="footer-test"></span><span class="identity-separator" aria-hidden="true"> · </span><span id="footer-card"></span></div><span data-i18n="footer">Учитесь в своём темпе. Данные остаются в памяти этой страницы.</span></footer>
+    </main><footer><div class="footer-identifiers"><span id="footer-test"></span><span class="identity-separator" aria-hidden="true"> · </span><span id="footer-card"></span><span id="footer-lecture"></span></div></footer>
     <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message"><div class="dialog-heading"><h2 id="confirm-title"><span data-i18n="finishTitle"></span></h2><button id="confirm-close" class="secondary icon-button" type="button" aria-label="Закрыть" data-i18n-aria-label="close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="dialog-body"><p id="confirm-message"></p><div class="actions"><button id="confirm-cancel" class="secondary" type="button" autofocus><span data-i18n="cancel">Отмена</span></button><button id="confirm-ok" type="button"><span data-i18n="confirm">Подтвердить</span></button></div></div></dialog>
-    <dialog id="paste-dialog" aria-labelledby="paste-title"><div class="dialog-heading"><h2 id="paste-title"><span data-i18n="pasteTitle"></span></h2><button id="paste-close" class="secondary icon-button" type="button" aria-label="Закрыть" data-i18n-aria-label="close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="dialog-body"><form id="paste-form"><label for="paste"><span data-i18n="pasteLabel">Содержимое набора</span></label><textarea id="paste" rows="10" spellcheck="false"></textarea><p id="paste-error" class="error" role="alert" tabindex="-1" hidden></p><div class="actions"><button id="paste-import" type="submit"><span data-i18n="pasteImport">Загрузить текст</span></button><button id="paste-cancel" class="secondary" type="button"><span data-i18n="cancel">Отмена</span></button></div></form></div></dialog>
+    <dialog id="query-dialog" aria-labelledby="query-title" aria-describedby="query-description">
+        <div class="dialog-heading"><h2 id="query-title" data-i18n="queryTitle">Ошибка в параметрах HTML</h2></div>
+        <div class="dialog-body query-body">
+            <p id="query-description" data-i18n="queryInvalid">Проверьте эти параметры.</p>
+            <ul id="query-invalid"></ul>
+            <p data-i18n="queryValid">Допустимые параметры</p>
+            <ul id="query-valid"></ul>
+            <button id="query-close" autofocus type="button" data-i18n="close">Закрыть</button>
+        </div>
+    </dialog>
+    <dialog id="help-dialog" aria-labelledby="help-title">
+        <div class="dialog-heading"><h2 id="help-title" data-i18n="help">Помощь</h2><button id="help-close" class="secondary icon-button" type="button" aria-label="Закрыть" data-i18n-aria-label="close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="dialog-body help-body">
+            <h3 data-i18n="helpStartTitle"></h3>
+            <p data-i18n="helpStart"></p>
+            <p id="author-download"><span data-i18n="authorBefore"></span><a id="author-skill" href="#" download="card-bank-authoring.zip" data-i18n="authorLink"></a><span data-i18n="authorAfter"></span></p>
+            <p data-i18n="helpAuthorLevel"></p>
+            <p data-i18n="helpAuthorNotes"></p>
+            <p class="help-attribution muted">(c) QuData.com</p>
+        </div>
+    </dialog>
     <dialog id="hint-dialog" aria-labelledby="hint-title"><div class="dialog-heading"><h2 id="hint-title"><span data-i18n="hint"></span></h2><button id="hint-close" class="secondary icon-button" type="button" aria-label="Закрыть" data-i18n-aria-label="close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="hint-body" class="dialog-body rich"></div></dialog>
     <dialog id="theory-dialog" aria-labelledby="theory-title"><div class="dialog-heading"><h2 id="theory-title"><span data-i18n="theory"></span></h2><button id="theory-close" class="secondary icon-button" type="button" aria-label="Закрыть" data-i18n-aria-label="close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="theory-body" class="dialog-body rich"></div></dialog>
-    <dialog id="explanation-dialog" aria-labelledby="explanation-title"><div class="dialog-heading"><h2 id="explanation-title"><span data-i18n="explanation"></span></h2><button id="explanation-close" class="secondary icon-button" type="button" aria-label="Закрыть" data-i18n-aria-label="close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="dialog-body"><section class="task-repeat"><h3><span data-i18n="task">Задача</span></h3><div id="explanation-question" class="rich"></div></section><div id="explanation-body"></div></div></dialog>
+    <dialog id="explanation-dialog" aria-labelledby="explanation-title"><div class="dialog-heading"><h2 id="explanation-title"><span data-i18n="explanation"></span></h2><button id="explanation-close" class="secondary icon-button" type="button" aria-label="Закрыть" data-i18n-aria-label="close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="dialog-body"><div id="explanation-body"></div></div></dialog>
     <noscript><span data-i18n="noScript">Для работы карточек включите JavaScript в браузере.</span></noscript>
     <!-- BUILD:KATEX_LICENSE -->
     <script>/* BUILD:KATEX */</script>
@@ -87,6 +183,10 @@
     <script>/* BUILD:THEORY_RENDERER */</script>
     <script>/* BUILD:CORE */</script>
     <script>globalThis.FlashcardsCatalog = /* BUILD:CATALOG */;</script>
-    <script>globalThis.FlashcardsInstruction = /* BUILD:INSTRUCTION */;</script>
+    <script>globalThis.FlashcardsAuthoringZip = /* BUILD:AUTHORING_ZIP */;</script>
+    <script>/* BUILD:LECTURE */</script>
+    <script>/* BUILD:LECTURE_PLAYER */</script>
+    <script>globalThis.FlashcardsLectures = /* BUILD:LECTURES */;</script>
+    <script>globalThis.FlashcardsStandaloneLecture = /* BUILD:STANDALONE_LECTURE */;</script>
     <script>/* BUILD:UI */</script>
 </body></html>

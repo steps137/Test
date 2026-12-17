@@ -1,0 +1,3 @@
+# Python source documentation
+
+Use project-consistent module/class/function docstrings (Google/NumPy/reST; do not mix). Explain module role/entry points and public/non-trivial callable behavior. Describe non-obvious arguments, units/ranges/default/null meaning; result/sentinel, exceptions and input/state mutation. Type hints are supplementary, not semantic explanations. For generators/async describe yielded values, consumption/ownership, cancellation/resource cleanup and side effects where relevant. Keep trivial helpers concise, generated code exempt unless the project says otherwise. Check docstrings against actual branches/tests, not tag counts.

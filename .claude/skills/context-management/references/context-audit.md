@@ -1,0 +1,21 @@
+# Context audit and recovery
+
+Use only for an explicit audit/recovery request or a concrete missing, stale or contradictory context. Technical migration creates the working-memory skeleton; it does not silently launch this potentially substantial work.
+
+1. Define scope and inventory historical TASK/REPORT, attached review evidence, PROJECT_HISTORY/STATE, existing common/direction contexts. Record inaccessible items. For a full audit review all inventoried reports sequentially in manageable batches; do not load the whole archive into one prompt. Consult contracts, current code/data/revisions where a material claim requires it. Do not recompute historical costs.
+2. Extract persistent directions, early design decisions, rejected alternatives and their conditions, assumptions, unresolved questions, outcomes, stopping points and relationships. Maintain a compact evidence index while reading. A later statement is not automatically more authoritative; historical PASS is not proof of the current revision.
+3. Check current applicability against actual sources. Separate confirmed facts, accepted decisions and hypotheses. Keep conflicting or unavailable evidence explicit rather than inventing consensus. Detect lost directions and memory dominated by recent unrelated tasks.
+4. Reconcile PROJECT_CONTEXT and direction files: eliminate duplicates/obsolete claims, restore useful earlier decisions, connect cross-direction effects, record verification date/scope/revision and resume instructions. Do not rewrite old TASK/REPORT. Correct human STATE only for established discrepancies; retain HISTORY and append a correction if needed.
+5. Return one short audit result: covered and uncovered evidence, updated files, restored directions, corrected assumptions, unresolved contradictions and limits. Partial coverage must be called partial. No routine sibling reports or new agent role.
+
+Acceptance: a fresh agent can select direction A after several B tasks, resume A with its stopping point and essential rationale, then return to B. Test a missing direction, outdated assumption, contradictory evidence and unavailable source. Context economy and output quality improvements are hypotheses until measured; cached token share alone is not a context quality score.
+
+If a fresh main session cannot be opened by the current interface, complete the recoverable handoff and provide a short continuation command naming the relevant AGENTS/context paths, revision and next step. Record which controls were unavailable; recovery does not establish a memory reset. Independent verification, when warranted, defaults to `fork_turns: none` where supported and loads the critical instructions from the compact package. No full transcript inheritance is required for a bounded recovery check.
+
+## Current-context freshness contract
+
+Keep six semantic areas in PROJECT_CONTEXT: purpose/architecture; ONE current stage dated with verified baseline/result versus unverified work; durable decisions/constraints and sources; development environment with dated verified routes; open issues and next safe step; minimal source/direction navigation. Small projects may combine sections. STATE is concise current truth, HISTORY milestones, REPORT evidence, architecture current code; do not duplicate their logs/tables.
+
+After each TASK compare affected current source/contracts/STATE, REPLACE superseded current state rather than prepending another TASK diary. Retain durable safety/data/API/user constraints, rationale and open risks with evidence. Move only needed stopping points into context; keep detailed counters/revisions/QA history in REPORT/HISTORY. Recheck stale claims like no Git or missing search against actual sources; absent sources mean UNVERIFIED/needs reconciliation and exact needed input, never guessed truth. Prior successful environment routes are historical until freshly verified.
+
+Directions exist only for actual persistent branches; keep activation pointers in root, not one context per TASK. Validate 4–6 handoff/navigation questions without old REPORT history: current state, prohibitions, architecture, open blocker, next safe step. Never substitute a historical sample for current project sources. Measure accuracy/omissions/read needs if comparing contexts; token economy remains a hypothesis.
