@@ -1,11 +1,11 @@
 /** Current deliverable acceptance: exact bank composition and author-format compatibility. */
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {parseDocument,Session,CardReview}=require('../src/core.js');
+const {parseDocument,Session,LessonSession,CardReview}=require('../src/core.js');
 const lectureFormat=require('../src/lecture.js');
 const root=path.resolve(__dirname,'..');
 const files=JSON.parse(fs.readFileSync(path.join(root,'config/catalog.json'),'utf8')).flatMap(entry=>entry.files);
-test('the catalog embeds eleven v6 tests with their expected subjects and sizes',()=>{
+test('the catalog embeds twelve v6 tests with their expected subjects and sizes',()=>{
  assert.deepEqual(files,[
   'app/tests/geometry-ru.md',
   'app/tests/llm-agents-ru.md',
@@ -19,7 +19,9 @@ test('the catalog embeds eleven v6 tests with their expected subjects and sizes'
   'app/tests/machine-learning-ru.md',
   'app/tests/physics-mechanics-hs-ru.md',
   'app/tests/llm-agents-middle-ru.md',
-  'app/tests/time-measures-ua.md'
+  'app/tests/time-measures-ua.md',
+  'app/tests/ingenuity-ru.md',
+  'app/tests/ingenuity-ua.md'
  ]);
  const expected=[
   ['Математика','Геометрия','Средняя школа'],
@@ -33,7 +35,9 @@ test('the catalog embeds eleven v6 tests with their expected subjects and sizes'
   ['Компьютер','Машинное обучение','Эксперт'],
   ['Физика','Механика','Старшая школа'],
   ['Компьютер','LLM и Агенты','Средняя школа'],
-  ['Математика','Меры времени','Начальная школа']
+  ['Математика','Меры времени','Начальная школа'],
+  ['Математика','Сообразительность','Начальная школа'],
+  ['Математика','Сообразительность','Начальная школа']
  ];
  files.filter(file=>file!=='app/tests/symmetry-ua.md').forEach((file,i)=>{
   const deck=parseDocument(fs.readFileSync(path.join(root,file),'utf8'));
@@ -46,7 +50,7 @@ test('the catalog embeds eleven v6 tests with their expected subjects and sizes'
    assert.deepEqual(deck.topics.map(topic=>topic.count),[28,25,44,29]);
    assert.deepEqual([1,2,3,4,5].map(level=>deck.cards.filter(card=>card.level===level).length),[26,44,35,13,8]);
   }
-   else assert.equal(deck.cards.length,[36,null,54,48,66,66,75,86,111,62,60,60][i]);
+   else assert.equal(deck.cards.length,[36,null,54,48,66,66,75,86,111,62,60,60,6,6][i]);
   if(i===2) {
    assert.deepEqual(deck.topics.map(topic=>[topic.id,topic.count]),[
     ['quantum-math',13],['quantum-states',14],['quantum-measurements',13],['quantum-dynamics',14]
@@ -182,7 +186,7 @@ function uiHarness(catalog,responsive=false,browserLanguages=['ru'],search='',as
  class ObservedSession extends Session{constructor(deck,settings){super(deck,settings,()=>0);sessions.push(this);}}
  let parseCalls=0;
  const events={},blobs=[],revoked=[];let narrow=false;
- const sandbox={document:doc,navigator:{languages:browserLanguages},FlashcardsMessages:require('../src/messages.js'),window:{addEventListener(type,handler){events[type]=handler;}},location:{search},URLSearchParams,TextEncoder,TextDecoder,Intl,Option:class extends Node{constructor(text,value){super('option');this.textContent=text;this.value=value;}},FlashcardsCore:{parseDocument(source){parseCalls++;return parseDocument(source);},Session:ObservedSession,CardReview},FlashcardsMath:{renderContent(node,text,format){renderCalls.push({text,format});node.textContent=text;node.replaceChildren();}},FlashcardsVectorRenderer:{renderDiagram(node,diagram){const figure=new Node('figure');figure.diagram=diagram;node.append(figure);}},FlashcardsTheoryRenderer:{renderContent(node,text){sandbox.FlashcardsMath.renderContent(node,text,'adaptive-cards-v6');},renderArticle(node,article){renderCalls.push({text:article.body.replace(/\n!\[figure:[^\]]+\]/g,''),format:'adaptive-cards-v6'});node.textContent=article.body.replace(/\n!\[figure:[^\]]+\]/g,'');node.replaceChildren();for(const diagram of article.illustrations){const figure=new Node('figure');figure.diagram=diagram;node.append(figure);}}},FlashcardsCatalog:catalog};
+ const sandbox={document:doc,navigator:{languages:browserLanguages},FlashcardsMessages:require('../src/messages.js'),window:{addEventListener(type,handler){events[type]=handler;}},location:{search},URLSearchParams,TextEncoder,TextDecoder,Intl,Option:class extends Node{constructor(text,value){super('option');this.textContent=text;this.value=value;}},FlashcardsCore:{parseDocument(source){parseCalls++;return parseDocument(source);},Session:ObservedSession,LessonSession,CardReview},FlashcardsMath:{renderContent(node,text,format){renderCalls.push({text,format});node.textContent=text;node.replaceChildren();}},FlashcardsVectorRenderer:{renderDiagram(node,diagram){const figure=new Node('figure');figure.diagram=diagram;node.append(figure);}},FlashcardsTheoryRenderer:{renderContent(node,text){sandbox.FlashcardsMath.renderContent(node,text,'adaptive-cards-v6');},renderArticle(node,article){renderCalls.push({text:article.body.replace(/\n!\[figure:[^\]]+\]/g,''),format:'adaptive-cards-v6'});node.textContent=article.body.replace(/\n!\[figure:[^\]]+\]/g,'');node.replaceChildren();for(const diagram of article.illustrations){const figure=new Node('figure');figure.diagram=diagram;node.append(figure);}}},FlashcardsCatalog:catalog};
  sandbox.AudioContext=class {constructor(){this.state='running';this.currentTime=0;this.destination={};}createOscillator(){tones++;return {frequency:{},connect(){},start(){},stop(){},disconnect(){}};}createGain(){return {gain:{setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){}},connect(){},disconnect(){}};}close(){return Promise.resolve();}};
  sandbox.Blob=Blob;sandbox.atob=atob;sandbox.FlashcardsAuthoringZip=assets.zip??'UEsDBAD/gA==';sandbox.URL={createObjectURL(blob){blobs.push(blob);return 'blob:fixture-'+blobs.length;},revokeObjectURL(url){revoked.push(url);}};
  sandbox.FlashcardsLecture=lectureFormat;

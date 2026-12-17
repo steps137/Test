@@ -50,6 +50,22 @@
 
 .test-meta{margin:4px 0 0;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
 .settings-start{grid-column:1/-1;justify-self:center;margin-block:2px 6px;max-width:100%}
+.lesson-setup{grid-column:1/-1;min-width:0;border-top:1px solid var(--line);padding-top:12px}
+.lesson-settings{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px}
+.lesson-group{border:1px solid var(--line);padding:0 12px 10px;min-width:0}
+.lesson-group legend{font-size:1rem;margin-bottom:4px;padding-inline:4px}
+.lesson-fields{display:flex;flex-wrap:wrap;align-items:end;gap:8px}
+.lesson-group label{display:grid;gap:4px;font-size:14px;min-width:0}
+.lesson-source{flex:1 1 10rem}
+.lesson-count{width:5.5rem}
+.lesson-limit{margin:8px 0 0}
+.lesson-overview{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin-top:8px}
+.lesson-lecture{display:flex;gap:8px;min-height:44px;align-items:center;cursor:pointer}
+#lesson-total{font-weight:650;margin:6px 0}
+#lesson-results-groups p{margin:4px 0}
+.lesson-result-overview>span{display:block}
+.lesson-review-kind{margin-inline-end:.5em}
+@media(max-width:639px){.lesson-settings{grid-template-columns:minmax(0,1fr)}}
 #start{display:grid;grid-template-columns:20px minmax(0,1fr) 20px;gap:8px;align-items:center;text-align:center}
 #start svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .quota-input,#max-difficulty{width:4rem;max-width:100%}

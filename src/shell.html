@@ -61,7 +61,30 @@
                     <div class="setting-field settings-language" role="group" aria-labelledby="test-language-label"><span id="test-language-label" data-i18n="language">Язык</span><div id="test-language-options" class="language-options"></div></div>
                 </div>
                 <p id="settings-warning" class="notice" role="status" hidden></p></div>
-                <div class="settings-start actions"><button id="lecture-open" class="secondary" type="button" data-i18n="lectureOpen" hidden>Лекция</button><button id="start" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5H6v16h12V5h-2M9 3h6v4H9zM9 14l2 2 4-5"/></svg><span id="start-label" data-i18n="start">Начать практику</span></button></div>
+                <section id="lesson-setup" class="lesson-setup" aria-labelledby="lesson-heading" hidden>
+                    <h3 id="lesson-heading" tabindex="-1" data-i18n="lessonContents">Состав урока</h3>
+                    <div class="lesson-settings">
+                        <fieldset class="lesson-group">
+                            <legend data-i18n="lessonReview">Повторение</legend>
+                            <div class="lesson-fields">
+                                <label class="lesson-source"><span data-i18n="topic">Тема</span><select id="lesson-review-bank"></select></label>
+                                <label id="lesson-review-topic-field" class="lesson-source" hidden><span data-i18n="lessonSubtopic">Подтема</span><select id="lesson-review-topic"></select></label>
+                                <label id="lesson-review-count-field" hidden><span data-i18n="questionCount">Вопросов</span><input id="lesson-review-count" class="lesson-count" type="number" min="1" step="1" value="1" inputmode="numeric" aria-describedby="lesson-review-limit"></label>
+                            </div>
+                            <p id="lesson-review-limit" class="muted lesson-limit" hidden></p>
+                        </fieldset>
+                        <fieldset class="lesson-group">
+                            <legend data-i18n="lessonPuzzle">Сообразительность</legend>
+                            <label id="lesson-puzzle-count-field"><span data-i18n="questionCount">Вопросов</span><input id="lesson-puzzle-count" class="lesson-count" type="number" min="0" step="1" value="0" inputmode="numeric" aria-describedby="lesson-puzzle-limit"></label>
+                            <p id="lesson-puzzle-limit" class="muted lesson-limit" hidden></p>
+                        </fieldset>
+                    </div>
+                    <div class="lesson-overview">
+                        <label id="lesson-lecture-field" class="lesson-lecture" hidden><input id="lesson-lecture" type="checkbox"><span data-i18n="lessonLecture">Лекция перед заданиями</span></label>
+                        <p id="lesson-total" role="status" aria-atomic="true"></p>
+                    </div>
+                </section>
+                <div class="settings-start actions"><button id="lecture-open" class="secondary" type="button" data-i18n="lectureOpen" hidden>Лекция</button><button id="lesson-toggle" class="secondary" type="button" aria-expanded="false" aria-controls="lesson-setup" hidden>Собрать урок</button><button id="start" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5H6v16h12V5h-2M9 3h6v4H9zM9 14l2 2 4-5"/></svg><span id="start-label">Начать практику</span></button></div>
             </form><p id="adaptation-help" class="footnote" data-i18n="adaptationHelp"><span data-i18n="adaptationHelp">Старт с уровня 1. Каждый самостоятельный успех повышает цель; ошибка или «Не знаю» понижают. Подсказка до ответа сохраняет цель.</span></p>
         </section>
         <section id="lecture" hidden aria-labelledby="lecture-heading">
@@ -124,7 +147,7 @@
             <div id="answer-form">
                 <div id="question-grid" class="question-grid">
                     <article id="question-panel" class="panel question-panel" aria-labelledby="question-topic">
-                        <div class="question-meta"><h3 id="question-topic" class="card-heading"></h3></div>
+                        <div class="question-meta"><span id="lesson-question-kind" class="eyebrow" hidden></span><h3 id="question-topic" class="card-heading"></h3></div>
                         <div id="question-text" class="rich question-text" tabindex="0" role="region" aria-label="Условие вопроса" data-i18n-aria-label="questionRegion"></div>
                         <div class="level-slot"><span id="question-level" class="muted"></span></div>
                     </article>
@@ -136,6 +159,7 @@
                                 <button id="previous-card" type="button" class="secondary icon-button" aria-label="Предыдущая карточка" data-i18n-aria-label="previousCard" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
                                 <button id="next-card" type="button" class="secondary icon-button" aria-label="Следующая карточка" data-i18n-aria-label="nextCard" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
                                 <button id="unknown" type="button" class="secondary" data-i18n="unknown">Не знаю</button>
+                                <button id="lesson-skip" type="button" class="secondary" data-i18n="lessonSkip" hidden>Пропустить</button>
                                 <button id="hint" type="button" class="secondary" aria-haspopup="dialog" data-i18n="hint" disabled>Подсказка</button>
                                 <button id="theory" type="button" class="secondary" aria-haspopup="dialog" data-i18n="theory" disabled hidden>Теория</button>
                                 <button id="explain" type="button" class="secondary" aria-haspopup="dialog" data-i18n="explain" disabled hidden>Объясни</button>
@@ -146,7 +170,7 @@
                 </div>
             </div>
         </section>
-        <section id="results" hidden aria-labelledby="results-title"><h2 id="results-title" class="eyebrow" tabindex="-1"><span data-i18n="results">РЕЗУЛЬТАТЫ ЭТОГО ПРОХОЖДЕНИЯ</span></h2><p id="results-count"></p><div id="score" class="score-grid"></div><div class="results-grid"><section class="panel"><h3><span data-i18n="byTopic">По подтемам</span></h3><div id="topic-results"></div></section><section class="panel"><h3><span data-i18n="byDifficulty">По сложности вопросов</span></h3><div id="level-results"></div></section></div><section class="panel"><h3><span data-i18n="repeat">Что повторить</span></h3><ul id="recommendations"></ul></section><section class="panel"><h3><span data-i18n="review">Разбор ответов</span></h3><div id="review"></div></section><button id="back" type="button" class="secondary"><span data-i18n="back">К настройкам нового прохождения</span></button></section>
+        <section id="results" hidden aria-labelledby="results-title"><h2 id="results-title" class="eyebrow" tabindex="-1"><span data-i18n="results">РЕЗУЛЬТАТЫ ЭТОГО ПРОХОЖДЕНИЯ</span></h2><p id="results-count"></p><div id="score" class="score-grid"></div><section id="lesson-results" class="panel" aria-labelledby="lesson-results-heading" hidden><h3 id="lesson-results-heading" data-i18n="lessonExtras">Дополнительные задания</h3><div id="lesson-results-groups"></div></section><div class="results-grid"><section class="panel"><h3><span data-i18n="byTopic">По подтемам</span></h3><div id="topic-results"></div></section><section class="panel"><h3><span data-i18n="byDifficulty">По сложности вопросов</span></h3><div id="level-results"></div></section></div><section class="panel"><h3><span data-i18n="repeat">Что повторить</span></h3><ul id="recommendations"></ul></section><section class="panel"><h3><span data-i18n="review">Разбор ответов</span></h3><div id="review"></div></section><button id="back" type="button" class="secondary"><span data-i18n="back">К настройкам нового прохождения</span></button></section>
     </main><footer><div class="footer-identifiers"><span id="footer-test"></span><span class="identity-separator" aria-hidden="true"> · </span><span id="footer-card"></span><span id="footer-lecture"></span></div></footer>
     <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message"><div class="dialog-heading"><h2 id="confirm-title"><span data-i18n="finishTitle"></span></h2><button id="confirm-close" class="secondary icon-button" type="button" aria-label="Закрыть" data-i18n-aria-label="close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="dialog-body"><p id="confirm-message"></p><div class="actions"><button id="confirm-cancel" class="secondary" type="button" autofocus><span data-i18n="cancel">Отмена</span></button><button id="confirm-ok" type="button"><span data-i18n="confirm">Подтвердить</span></button></div></div></dialog>
     <dialog id="query-dialog" aria-labelledby="query-title" aria-describedby="query-description">

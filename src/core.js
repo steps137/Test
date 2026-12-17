@@ -1,4 +1,4 @@
-/** Strict v6 import, adaptive sessions and isolated card review; no DOM, persistence or network. */
+/** Strict v6 import, adaptive practice and lessons, and isolated card review; no DOM, persistence or network. */
 (function (root) {
     'use strict';
     const messages = typeof module !== 'undefined' && module.exports ? require('./messages.js') : root.FlashcardsMessages;
@@ -257,8 +257,10 @@
          */
         draw() {
             const remaining = this.pool.filter(card => !this.seen.has(card.id));
-            if (!remaining.length || this.records.length >= this.length) { this.done = true; this.current = null; return; }
-            const topic = this.topics.find(item => item.id === this.schedule[this.records.length]);
+            // A displayed puzzle can consume its position without contributing an answer record.
+            const position = this.seen.size;
+            if (!remaining.length || position >= this.length) { this.done = true; this.current = null; return; }
+            const topic = this.topics.find(item => item.id === this.schedule[position]);
             const target = this.states[topic.id].level;
             const candidates = remaining.filter(card => card.topicId === topic.id);
             const levels = [...new Set(candidates.map(card => card.level))].sort((a,b) => Math.abs(a-target)-Math.abs(b-target) || a-b);
@@ -323,6 +325,168 @@
                 levels:[1,2,3,4,5].map(level=>({level,...statistics(this.records.filter(r=>r.card.level===level))}))};
         }
     }
+
+    /** A learning run composed of independent main, review and puzzle practice streams. */
+    class LessonSession {
+        #main;
+        #supplements;
+        #schedule;
+        #position = 0;
+        #completed = 0;
+        #done = false;
+
+        /** Create the run and show the first main question.
+         * @param {object} mainDeck - Validated deck; all decks remain read-only to the run.
+         * @param {object} settings - Session options with learning mode and unique selected topic IDs.
+         * @param {Array<object>} supplements - At most one entry per review/puzzle kind and distinct source names.
+         * Each entry has kind, validated deck, unique topicIds, positive total count within the shared difficulty limit and source label.
+         * @param {Function} random - Source returning values in [0,1); supplemental draws use a separate stream.
+         * @throws {Error} When the run settings or supplement selections are invalid.
+         */
+        constructor(mainDeck, settings, supplements = [], random = Math.random) {
+            if (settings?.mode !== 'learning' || !Array.isArray(settings.topicIds) ||
+                new Set(settings.topicIds).size !== settings.topicIds.length || !Array.isArray(supplements) ||
+                !Array.isArray(mainDeck?.topics) || !Array.isArray(mainDeck?.cards) ||
+                typeof random !== 'function') throw messages.error('error.core_43',[]);
+            const kinds = new Set();
+            const sources = new Set();
+            for (const supplement of supplements) {
+                const {kind, deck, topicIds, count, source} = supplement ?? {};
+                if (!['review','puzzle'].includes(kind) || kinds.has(kind) ||
+                    typeof source !== 'string' || !source.trim() || sources.has(source) ||
+                    !Array.isArray(deck?.topics) || !Array.isArray(deck?.cards) || !Array.isArray(topicIds) ||
+                    new Set(topicIds).size !== topicIds.length || !Number.isSafeInteger(count) || count < 1) {
+                    throw messages.error('error.core_43',[]);
+                }
+                kinds.add(kind);
+                sources.add(source);
+            }
+
+            // Seed a separate reproducible generator with the first main sample, preserving the main draw sequence.
+            let supplementSeed;
+            const mainRandom = () => {
+                const sample = random();
+                supplementSeed ??= Math.floor(sample * 2 ** 32);
+                return sample;
+            };
+            const supplementRandom = () => {
+                supplementSeed = (Math.imul(supplementSeed,1664525) + 1013904223) >>> 0;
+                return supplementSeed / 2 ** 32;
+            };
+            const main = new Session(mainDeck,settings,mainRandom);
+            this.#main = {kind:'main',deck:mainDeck,source:null,session:main};
+            this.#supplements = supplements.map(({kind,deck,topicIds,count,source}) => ({
+                kind,deck,source,skipped:0,
+                session:new Session(deck,{mode:main.mode,order:main.order,maxDifficulty:main.maxDifficulty,topicIds,length:count},supplementRandom)
+            }));
+            this.#schedule = this.#buildSchedule();
+            this.length = this.#schedule.length;
+            this.mode = main.mode;
+            this.records = [];
+            this.#labelCurrent();
+        }
+
+        /** Alternate available supplements and distribute them across gaps after main positions.
+         * @returns {Array<object>} Stream at each planned position; that stream draws its own cards.
+         */
+        #buildSchedule() {
+            const extraStreams = [];
+            const longest = Math.max(0,...this.#supplements.map(stream => stream.session.length));
+            for (let index = 0; index < longest; index++) {
+                for (const stream of this.#supplements) {
+                    if (index < stream.session.length) extraStreams.push(stream);
+                }
+            }
+            const mainLength = this.#main.session.length;
+            const schedule = [];
+            let extra = 0;
+            for (let main = 1; main <= mainLength; main++) {
+                schedule.push(this.#main);
+                while (extra < extraStreams.length &&
+                    Math.max(1,Math.round((extra + 1) * mainLength / (extraStreams.length + 1))) === main) {
+                    schedule.push(extraStreams[extra++]);
+                }
+            }
+            return schedule;
+        }
+
+        /** Attach lesson context to the displayed question while preserving its identity through feedback. */
+        #labelCurrent() {
+            const stream = this.#schedule[this.#position];
+            if (!stream) return;
+            const {kind,deck,source,session} = stream;
+            Object.assign(session.current,{kind,deck,source,skipped:false});
+        }
+
+        /** @returns {object|null} Current Session question with kind, deck, source and skip status. */
+        get current() { return this.done ? null : this.#schedule[this.#position].session.current; }
+
+        /** @returns {boolean} Whether the run has ended. */
+        get done() { return this.#done; }
+
+        /** @returns {number} Zero-based displayed position; length after ordinary completion. */
+        get position() { return this.#position; }
+
+        /** @returns {number} Number of answered or explicitly skipped positions. */
+        get completed() { return this.#completed; }
+
+        /** @returns {boolean} Whether the current unanswered question is assisted. */
+        markHintUsed() {
+            return !this.done && this.#schedule[this.#position].session.markHintUsed();
+        }
+
+        /** Commit one answer to the current stream and record it in lesson order.
+         * @param {string|null} choice - Option ID, or null for “don't know”.
+         * @returns {object} Session answer record with kind, deck, source and zero-based lesson position.
+         * @throws {Error} When no answer is available or the choice is invalid.
+         */
+        answer(choice) {
+            if (this.done) throw messages.error('error.core_44',[]);
+            const {kind,deck,source,session} = this.#schedule[this.#position];
+            const record = {...session.answer(choice),kind,deck,source,position:this.#position};
+            this.records.push(record);
+            this.#completed++;
+            return record;
+        }
+
+        /** Keep a skipped puzzle displayed for feedback until next(); no answer or adaptation is recorded.
+         * @returns {boolean} Whether an unanswered puzzle was skipped.
+         */
+        skipPuzzle() {
+            const current = this.current;
+            if (current?.kind !== 'puzzle' || current.answered) return false;
+            current.answered = true;
+            current.skipped = true;
+            this.#schedule[this.#position].skipped++;
+            this.#completed++;
+            return true;
+        }
+
+        /** Advance after an answer or explicit puzzle skip.
+         * @throws {Error} If the current question is still awaiting an answer.
+         */
+        next() {
+            if (this.done) return;
+            this.#schedule[this.#position].session.next();
+            this.#position++;
+            this.#done = this.#position === this.length;
+            this.#labelCurrent();
+        }
+
+        /** End the run, preserving completed answers and explicit skips. */
+        finish() {
+            this.#done = true;
+            this.#main.session.finish();
+            for (const {session} of this.#supplements) session.finish();
+        }
+
+        /** @returns {object} Main-only Session stats plus separate supplement stats and skip counts. */
+        summary() {
+            const supplements = this.#supplements.map(({kind,session,skipped}) => ({kind,...session.summary(),skipped}));
+            return {...this.#main.session.summary(),supplements};
+        }
+    }
+
     /** Read-only traversal, deliberately without answer, adaptation, score or result APIs. */
     class CardReview {
         /** Include all selected topics in bank order, then stable ascending difficulty.
@@ -351,7 +515,7 @@
         /** End review without creating test results. */
         finish() { this.done = true; }
     }
-    const api = Object.freeze({parseDocument,shuffle,Session,CardReview});
+    const api = Object.freeze({parseDocument,shuffle,Session,LessonSession,CardReview});
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.FlashcardsCore = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

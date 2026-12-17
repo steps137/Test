@@ -77,5 +77,13 @@
     "files": [
       "app/tests/time-measures-ua.md"
     ]
+  },
+  {
+    "id": "ingenuity",
+    "baseLanguage": "ru",
+    "files": [
+      "app/tests/ingenuity-ru.md",
+      "app/tests/ingenuity-ua.md"
+    ]
   }
 ]

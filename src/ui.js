@@ -1,7 +1,7 @@
 /** Page controller: transactional file import, accessible controls and disposable in-memory sessions. */
 (function () {
     'use strict';
-    const {parseDocument,Session,CardReview} = globalThis.FlashcardsCore;
+    const {parseDocument,Session,LessonSession,CardReview} = globalThis.FlashcardsCore;
     const {renderContent} = globalThis.FlashcardsTheoryRenderer;
     const {renderDiagram} = globalThis.FlashcardsVectorRenderer;
     const $ = id => document.getElementById(id);
@@ -22,6 +22,9 @@
     const debug = enabled.has('debug'), check = enabled.has('check');
     const testFilename = new RegExp('^(.+)-(' + messages.contentLanguages.join('|') + ')\\.(?:md|markdown)$', 'i');
     const catalog = globalThis.FlashcardsCatalog;
+    const puzzleBankId = 'ingenuity';
+    const lessonDecks = new WeakMap();
+    let lessonPlan = [], lessonReviewSource = null;
     const lectureTopics = new Map(catalog.map(item => [item, new Set(
         Object.values(globalThis.FlashcardsLectures?.[item.id] ?? {}).flatMap(lecture => lecture.chapters.map(chapter => chapter.id))
     ).size]));
@@ -91,7 +94,7 @@
         const lecture=activeScreen==='lecture' ? lectureReturn : null;
         const source=lecture
             ? m(lecture.test ? 'source' : 'lectureSource',[lecture.source])
-            : sourceName ? m('source',[sourceName]) : '';
+            : sourceName ? m('source',[card && session.current?.source || sourceName]) : '';
         const position=lecture ? lecturePosition : null;
         write($('footer-test'),source);
         write($('footer-card'),card ? m('cardId',[card.id]) : '');
@@ -441,7 +444,12 @@
             const title=element('span',topic.title);title.lang=messages.htmlLanguage(testLanguage);
             label.append(input,title,element('small',m('pieces',[topic.count]))); $('topics').append(label);
         }
-        if(!preserve) {$('length').value=5;$('max-difficulty').value='5';$('order').value='sequential';}
+        if(!preserve) {
+            $('length').value=5; $('max-difficulty').value='5'; $('order').value='sequential';
+            $('lesson-setup').hidden=true; $('lesson-lecture').checked=false;
+            $('lesson-review-bank').value=''; $('lesson-review-topic').value='';
+            $('lesson-review-count').value='1'; $('lesson-puzzle-count').value='0';
+        }
         if(!preserve)renderTestLanguages();
         updateSettings(); if(!preserve)show('setup','deck-title');else renderIdentity();
     }
@@ -559,7 +567,7 @@
         const test=settings || lecture===pairedImportedLecture();
         lectureReturn={screen:lectureHostScreen(),focus,settings,test,source:test ? sourceName : importedLectureName};
         lecturePlayer.open(lecture,options);
-        for(const attribute of ['title','aria-label']) write($('lecture-practice'),m(check?'cardReview':'start'),attribute);
+        for(const attribute of ['title','aria-label']) write($('lecture-practice'),m(check?'cardReview':$('lesson-setup').hidden?'start':'lessonPractice'),attribute);
         if(lecture===globalThis.FlashcardsStandaloneLecture) $('lecture-preview-label').hidden=true;
         show('lecture','lecture-heading');
         $('lecture').scrollIntoView({block:'start'});
@@ -569,6 +577,86 @@
     function leaveLecture() {
         if(!lectureReturn) return;
         show(lectureReturn.screen,lectureReturn.focus);
+        if(activeScreen==='setup') updateSettings();
+    }
+
+    /** Update source choices without replacing the select or disturbing an unchanged choice.
+     * @param {HTMLSelectElement} control - Owned source control.
+     * @param {Array<object>} choices - Stable IDs and display names.
+     * @param {string} placeholder - Message for the empty/default choice.
+     */
+    function lessonChoices(control,choices,placeholder) {
+        const options=[...control.options];
+        if(options.length===choices.length+1 && choices.every((choice,index)=>options[index+1].value===choice.id && options[index+1].textContent===choice.title)) return;
+        const previous=control.value;
+        const empty=element('option',m(placeholder)); empty.value='';
+        control.replaceChildren(empty,...choices.map(choice=>{
+            const option=element('option',choice.title); option.value=choice.id;
+            return option;
+        }));
+        if(choices.some(choice=>choice.id===previous)) control.value=previous;
+    }
+
+    /** Read the current composition from matching catalog variants and count eligible cards.
+     * @param {number} mainCount - Final number of main questions after its existing caps.
+     * @param {number} maxDifficulty - Upper difficulty bound for every lesson source.
+     * @param {object|null} lecture - Selected chapters, if available.
+     * @returns {boolean} Whether composition fields permit starting the lesson.
+     */
+    function updateLesson(mainCount,maxDifficulty,lecture) {
+        const builder=$('lesson-setup'),toggle=$('lesson-toggle');
+        toggle.hidden=check;
+        toggle.setAttribute('aria-expanded',String(!builder.hidden));
+        write(toggle,m(builder.hidden?'lessonBuild':'lessonCollapse'));
+        lessonPlan=[];
+        if(builder.hidden || check) return true;
+
+        const ownId=testGroup?.id || testFilename.exec(sourceName)?.[1]?.toLowerCase();
+        const peers=catalog.filter(item=>item.id!==ownId && item.metadata.education_level===deck.metadata.education_level && item.variants[testLanguage]);
+        const reviewBanks=peers.filter(item=>item.id!==puzzleBankId);
+        const reviewBank=$('lesson-review-bank'),reviewTopic=$('lesson-review-topic');
+        lessonChoices(reviewBank,reviewBanks.map(item=>({id:item.id,title:item.variants[testLanguage].metadata.title})),reviewBanks.length?'lessonNoReview':'lessonUnavailable');
+        reviewBank.disabled=!reviewBanks.length;
+        const reviewVariant=reviewBanks.find(item=>item.id===reviewBank.value)?.variants[testLanguage] || null;
+        if(reviewVariant!==lessonReviewSource) {
+            reviewTopic.value='';
+            lessonReviewSource=reviewVariant;
+        }
+        const puzzleVariant=peers.find(item=>item.id===puzzleBankId)?.variants[testLanguage];
+        let valid=true;
+        const counts={review:0,puzzle:0};
+        for(const [kind,variant,min] of [['review',reviewVariant,1],['puzzle',puzzleVariant,0]]) {
+            const input=$(`lesson-${kind}-count`), limit=$(`lesson-${kind}-limit`);
+            $(`lesson-${kind}-count-field`).hidden=!variant;
+            input.disabled=!variant;
+            input.removeAttribute('aria-invalid');
+            limit.hidden=true;
+            if(kind==='review') $('lesson-review-topic-field').hidden=!variant;
+            if(!variant) {
+                if(kind==='puzzle') {write(limit,m('lessonUnavailable'));limit.hidden=false;}
+                continue;
+            }
+            if(!lessonDecks.has(variant)) lessonDecks.set(variant,parseDocument(variant.source));
+            const extraDeck=lessonDecks.get(variant);
+            if(kind==='review') lessonChoices(reviewTopic,extraDeck.topics,'lessonAllSubtopics');
+            const selected=kind==='review' && reviewTopic.value;
+            const topicIds=selected ? [selected] : extraDeck.topics.map(topic=>topic.id);
+            const available=extraDeck.cards.filter(card=>topicIds.includes(card.topicId) && card.level<=maxDifficulty).length;
+            const requested=input.valueAsNumber;
+            const validCount=Number.isSafeInteger(requested) && requested>=min;
+            if(!validCount || requested>available) {
+                if(!validCount) {valid=false;input.setAttribute('aria-invalid','true');}
+                write(limit,m(validCount?'lessonAvailable':'lessonCountError',[validCount?available:min]));
+                limit.hidden=false;
+            }
+            const count=validCount ? Math.min(requested,available) : 0;
+            counts[kind]=count;
+            if(count) lessonPlan.push({kind,deck:extraDeck,topicIds,count,source:variant.filename});
+        }
+        $('lesson-lecture-field').hidden=!lecture;
+        $('lesson-lecture').disabled=!lecture;
+        write($('lesson-total'),m('lessonTotal',[mainCount+counts.review+counts.puzzle,mainCount,counts.review,counts.puzzle]));
+        return valid;
     }
 
     /** Recompute availability and actionable validation after any settings edit. */
@@ -592,7 +680,9 @@
             const count=available.get(topic.id);
             return sum+(check ? count : Math.min(length,count));
         },0) : 0;
-        const valid=total>0;
+        const lecture=settingsLectureSelection(selected);
+        const lesson=!check && !$('lesson-setup').hidden;
+        const valid=updateLesson(total,maxDifficulty,lecture) && total>0;
         write($('length-hint'),m('quotaHelp',[total]));
         write($('length'),m('quotaHelp',[total]),'title');
         $('review-help').hidden=!check;
@@ -602,10 +692,10 @@
         $('practice-order').hidden=check;
         $('quota-down').disabled=length<=1;
         $('adaptation-help').hidden=check;
-        write($('start-label'),m(check?'cardReview':'start'));
+        write($('start-label'),m(check?'cardReview':lesson?(activeScreen==='lecture'?'lessonPractice':'lessonStart'):'start'));
         $('start').disabled = !valid;
         if(activeScreen==='lecture' && lectureReturn.settings) $('lecture-practice').disabled=!valid;
-        $('lecture-open').hidden=!settingsLectureSelection(selected);
+        $('lecture-open').hidden=lesson || !lecture;
         renderImportedLectureAction();
         let warning='';
         if (!ids.length) warning=m('selectTopic');
@@ -625,18 +715,24 @@
 
     /** Render one question, with answer hints only under the explicit debug policy. */
     function renderQuestion() {
-        const {card,options}=session.current;
+        const {card,options,kind,deck:cardDeck=deck}=session.current;
         const reviewing=session.mode==='review';
-        const position=reviewing?session.index:session.records.length;
+        const lesson=session instanceof LessonSession;
+        const position=reviewing?session.index:lesson?session.position:session.records.length;
+        const extra=kind==='review' || kind==='puzzle';
         write($('theory-title'),m('theory')); $('theory-body').classList.remove('theory-article');
         for(const id of ['hint-body','theory-body','explanation-body']) $(id).replaceChildren();
         $('answer-scroll').scrollTop=0; $('question-text').scrollTop=0;
-        write($('test-mode'),m(reviewing?'cardReview':'learning'));
+        write($('test-mode'),m(reviewing?'cardReview':lesson?'lesson':'learning'));
+        const {subject,topic,education_level}=cardDeck.metadata;
+        write($('practice-test-meta'),m('testMetadata',[subject,topic,education_level]));
         write($('finish'),m(reviewing?'exitReview':'finish'));
         write($('position'),m(reviewing?'reviewPosition':'position',[position+1,session.length]));
         $('progress').max=session.length; $('progress').value=reviewing?position+1:position;
         write($('progress'),m(reviewing?'reviewProgress':'answeredProgress'),'aria-label');
-        write($('question-topic'),deck.topics.find(topic=>topic.id===card.topicId).title);
+        $('lesson-question-kind').hidden=!extra;
+        if(extra) write($('lesson-question-kind'),m(lessonKind(kind)));
+        write($('question-topic'),cardDeck.topics.find(topic=>topic.id===card.topicId).title);
         $('question-topic').lang=messages.htmlLanguage(testLanguage);
         write($('question-level'),card.level+'/5');
         write($('question-heading'),m('questionNumber',[position+1]));
@@ -651,7 +747,8 @@
             label.append(input,marker,content); $('options').append(label);
         }
         $('next-question').hidden=true; $('next-question').disabled=true;
-        $('unknown').disabled=false; $('unknown').hidden=reviewing;
+        $('unknown').disabled=false; $('unknown').hidden=reviewing || kind==='puzzle';
+        $('lesson-skip').hidden=kind!=='puzzle';
         $('hint').disabled=!card.hint; write($('hint'),'','title');
         for(const id of ['theory','explain']) {$(id).hidden=!reviewing; $(id).disabled=!reviewing; write($(id),'','title');}
         write($('answer-status'),'');
@@ -677,8 +774,9 @@
 
     /** Open separately authored theory after an attempt or from results; Session stays unchanged.
      * @param {object} card - Answered/reviewed card with a nonempty theory.
+     * @param {object} cardDeck - Source deck holding this card's local theory library.
      */
-    function theory(card) {
+    function theory(card,cardDeck=session?.current?.deck || deck) {
         if(!hasTheory(card)) {
             if(session?.mode==='review') {write($('theory-title'),m('theory'));write($('theory-body'),m('noTheory'));openModal('theory-dialog',$('theory-close'));}
             return;
@@ -688,7 +786,7 @@
         if (!card.theoryRefs?.length) {
             write(title,m('theory'));renderPart(body,card,'theory',card.theory);
         } else {
-            const articles=card.theoryRefs.map(id=>deck.theoryLibrary.find(article=>article.id===id));
+            const articles=card.theoryRefs.map(id=>cardDeck.theoryLibrary.find(article=>article.id===id));
             /** Display the author's ordered list without touching Session. */
             function list() {
                 write(title,m('theory'));body.replaceChildren();body.classList.remove('theory-article');
@@ -746,18 +844,25 @@
     function submit(choice) {
         if(!session || session.done || session.mode==='review' || session.current.answered) return;
         const record=session.answer(choice);
-        $('answers').disabled=true; $('unknown').disabled=true;
-        for(const id of ['theory','explain','next-question']) $(id).hidden=false;
-        $('next-question').disabled=false; $('explain').disabled=false;
-        $('theory').disabled=!hasTheory(record.card);
-        write($('theory'),hasTheory(record.card) ? '' : m('noTheory'),'title');
+        showAnswerActions(record.card);
         if(record.outcome==='correct') {
             $('hint').disabled=true;
             write($('hint'),m('correctHint'),'title');
         }
-        $('progress').value=session.records.length;
         showAnswerFeedback(record);
         if(record.outcome!=='unknown') void playAnswerSound(record.outcome);
+    }
+
+    /** Expose feedback actions for a committed answer or a skipped optional puzzle.
+     * @param {object} card - Current card whose answer phase has ended.
+     */
+    function showAnswerActions(card) {
+        $('answers').disabled=true; $('unknown').disabled=true; $('lesson-skip').hidden=true;
+        for(const id of ['theory','explain','next-question']) $(id).hidden=false;
+        $('next-question').disabled=false; $('explain').disabled=false;
+        $('theory').disabled=!hasTheory(card);
+        write($('theory'),hasTheory(card) ? '' : m('noTheory'),'title');
+        $('progress').value=session.completed ?? session.records.length;
     }
 
     /** Move focus between unanswered options without activating their native radio selection.
@@ -796,15 +901,30 @@
         return box;
     }
 
+    const lessonKind=kind=>kind==='review'?'lessonReview':'lessonPuzzle';
+
     /** Build end-of-session analysis entirely from committed records; untested topics remain visible. */
     function renderResults() {
         const summary = session.summary();
+        const lesson=session instanceof LessonSession;
         const resultTitle=element('span',deck.title);resultTitle.lang=messages.htmlLanguage(testLanguage);
-        $('results-count').replaceChildren(resultTitle,element('span',m('resultSummary',[m('resultCount',['',summary.total,summary.planned,m(summary.total<summary.planned?'finishedEarly':'finished')]),m('independenceCount',[summary.independent.total,summary.independent.correct,summary.independent.wrong,summary.independent.unknown,summary.assisted.total,summary.assisted.correct,summary.assisted.wrong,summary.assisted.unknown])])));
+        const mainProgress=m('resultCount',['',summary.total,summary.planned,m(summary.total<summary.planned?'finishedEarly':'finished')]);
+        const independence=m('independenceCount',[summary.independent.total,summary.independent.correct,summary.independent.wrong,summary.independent.unknown,summary.assisted.total,summary.assisted.correct,summary.assisted.wrong,summary.assisted.unknown]);
+        $('results-count').replaceChildren(resultTitle);
+        $('results-count').className=lesson?'lesson-result-overview':'';
+        if(lesson) $('results-count').append(element('span',m('lessonExercisesDone',[session.completed,session.length])),element('span',m('lessonMainResult',[summary.total ? m('metric',[summary.correct,summary.total]) : m('untested')])));
+        $('results-count').append(element('span',lesson?independence:m('resultSummary',[mainProgress,independence])));
         $('score').replaceChildren();
         const average=element('div','','score-item');average.append(element('strong',m('scoreNumber',[summary.averageScore])),element('span',m('averageScore')));$('score').append(average);
         for (const [value,label] of [[summary.correct,m('correct')],[summary.wrong,m('errors')],[summary.unknown,m('unknown')]]) {
             const card = element('div','','score-item'); card.append(element('strong',m('number',[value])),element('span',label)); $('score').append(card);
+        }
+        $('lesson-results').hidden=!summary.supplements?.length;
+        $('lesson-results-groups').replaceChildren();
+        for(const item of summary.supplements || []) {
+            const result=item.total ? m('metric',[item.correct,item.total]) : m('untested');
+            $('lesson-results-groups').append(element('p',m('lessonExtraResult',[m(lessonKind(item.kind)),result,item.planned])));
+            if(item.skipped) $('lesson-results-groups').append(element('p',m('lessonSkipped',[item.skipped]),'muted'));
         }
         $('topic-results').replaceChildren(...summary.topics.map(metric));
         $('level-results').replaceChildren(...summary.levels.filter(item=>item.total>0).map(item=>metric({...item,title:String(item.level)})));
@@ -819,9 +939,12 @@
         if (!session.records.length) $('review').append(element('p',m('noAnswers')));
         session.records.forEach((record,index)=>{
             const details = element('details','','review-item');
-            const topic = deck.topics.find(item=>item.id===record.card.topicId);
+            const cardDeck=record.deck || deck;
+            const topic = cardDeck.topics.find(item=>item.id===record.card.topicId);
             const heading=element('summary'),topicTitle=element('span',topic.title);topicTitle.lang=messages.htmlLanguage(testLanguage);
-            heading.append(element('span',m('reviewNumber',[index+1])),topicTitle,element('span',m('reviewTail',[record.card.level,outcomes[record.outcome],m(record.independent?'independent':'assisted')])));details.append(heading);
+            heading.append(element('span',m('reviewNumber',[(record.position ?? index)+1])));
+            if(record.kind && record.kind!=='main') heading.append(element('span',m(lessonKind(record.kind)),'eyebrow lesson-review-kind'));
+            heading.append(topicTitle,element('span',m('reviewTail',[record.card.level,outcomes[record.outcome],m(record.independent?'independent':'assisted')])));details.append(heading);
             const question = element('div','','rich question-text'); renderPart(question,record.card,'question',record.card.question); details.append(question);
             const selected = element('p','','rich');
             if (record.choice === null) write(selected,m('yourUnknown'));
@@ -835,7 +958,7 @@
             const theoryButton=element('button',m('theory'),'secondary'); theoryButton.type='button'; theoryButton.setAttribute('aria-haspopup','dialog');
             theoryButton.disabled=!hasTheory(record.card);
             write(theoryButton,hasTheory(record.card) ? '' : m('noTheory'),'title');
-            theoryButton.addEventListener('click',()=>theory(record.card));
+            theoryButton.addEventListener('click',()=>theory(record.card,cardDeck));
             const actions=element('div','','actions'); actions.append(hintButton,theoryButton,button); details.append(actions);
             if(!record.card.hint) details.append(element('p',m('noHint'),'muted'));
             $('review').append(details);
@@ -914,12 +1037,27 @@
         const selection=settingsLectureSelection(deck.topics.filter(topic=>ids.includes(topic.id)));
         if(selection) showLecture(selection,{preview:false,canPractice:!$('start').disabled},'lecture-open');
     });
+    $('lesson-toggle').addEventListener('click',()=>{
+        const builder=$('lesson-setup');
+        builder.hidden=!builder.hidden;
+        if(builder.hidden && activeScreen==='lecture') show('setup','lesson-toggle');
+        updateSettings();
+        if(!builder.hidden) $('lesson-heading').focus();
+    });
     for(const [id,step] of [['quota-up','stepUp'],['quota-down','stepDown']]) $(id).addEventListener('click',()=>{
         $('length')[step](); updateSettings();
     });
     $('settings').addEventListener('submit',event=>{
         event.preventDefault(); updateSettings(); if($('start').disabled) return;
-        session=check ? new CardReview(deck,selectedTopics()) : new Session(deck,{topicIds:selectedTopics(),perTopic:$('length').valueAsNumber,maxDifficulty:Number($('max-difficulty').value),order:$('order').value,mode:'learning'});
+        const settings={topicIds:selectedTopics(),perTopic:$('length').valueAsNumber,maxDifficulty:Number($('max-difficulty').value),order:$('order').value,mode:'learning'};
+        const lesson=!$('lesson-setup').hidden;
+        if(lesson && activeScreen!=='lecture' && !$('lesson-lecture').disabled && $('lesson-lecture').checked) {
+            const lecture=settingsLectureSelection(deck.topics.filter(topic=>settings.topicIds.includes(topic.id)));
+            showLecture(lecture,{preview:false,canPractice:true},'start');
+            updateSettings();
+            return;
+        }
+        session=check ? new CardReview(deck,settings.topicIds) : lesson ? new LessonSession(deck,settings,lessonPlan) : new Session(deck,settings);
         renderQuestion();
         $('test').scrollIntoView({block:'start'});
     });
@@ -933,9 +1071,16 @@
         session.next(); if(session.done) renderResults(); else renderQuestion();
     });
     $('unknown').addEventListener('click',()=>submit(null));
+    $('lesson-skip').addEventListener('click',()=>{
+        if(!(session instanceof LessonSession) || session.current?.kind!=='puzzle' || session.current.answered) return;
+        session.skipPuzzle();
+        showAnswerActions(session.current.card);
+        $('hint').disabled=true;
+        $('explain').focus();
+    });
     for(const [id,direction]of [['previous-card',-1],['next-card',1]])$(id).addEventListener('click',()=>{if(session?.mode==='review' && session.move(direction))renderQuestion();});
     $('hint').addEventListener('click',()=>{if(session && !session.done && (session.mode==='review' || session.mode==='learning' && (!session.current.answered || session.records.at(-1)?.outcome!=='correct'))) hint(session.current.card);});
-    $('explain').addEventListener('click',()=>{if(session?.mode==='review')explain({card:session.current.card});else if(session?.current?.answered && session.mode==='learning') explain(session.records.at(-1));});
+    $('explain').addEventListener('click',()=>{if(session?.mode==='review' || session?.current?.skipped)explain({card:session.current.card});else if(session?.current?.answered && session.mode==='learning') explain(session.records.at(-1));});
     $('theory').addEventListener('click',()=>{if(session?.mode==='review' || session?.current?.answered && session.mode==='learning') theory(session.current.card);});
     $('finish').addEventListener('click',async()=>{
         const active=session;
@@ -943,7 +1088,11 @@
         const accepted=await confirmAction(m('finishTitle'),m('finishMessage'));
         if(accepted && session===active && session && !session.done) {session.finish(); renderResults();}
     });
-    $('back').addEventListener('click',()=>{session=null; setup();});
+    $('back').addEventListener('click',()=>{
+        const lesson=session instanceof LessonSession;
+        session=null; setup(lesson);
+        if(lesson) {show('setup','lesson-heading');updateSettings();}
+    });
     window.addEventListener('beforeunload',event=>{if(session && !session.done && session.mode!=='review') {event.preventDefault(); event.returnValue='';}});
     window.addEventListener('pagehide',()=>{
         leaveLecture();

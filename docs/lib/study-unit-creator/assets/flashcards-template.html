@@ -61,6 +61,22 @@
 
 .test-meta{margin:4px 0 0;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
 .settings-start{grid-column:1/-1;justify-self:center;margin-block:2px 6px;max-width:100%}
+.lesson-setup{grid-column:1/-1;min-width:0;border-top:1px solid var(--line);padding-top:12px}
+.lesson-settings{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px}
+.lesson-group{border:1px solid var(--line);padding:0 12px 10px;min-width:0}
+.lesson-group legend{font-size:1rem;margin-bottom:4px;padding-inline:4px}
+.lesson-fields{display:flex;flex-wrap:wrap;align-items:end;gap:8px}
+.lesson-group label{display:grid;gap:4px;font-size:14px;min-width:0}
+.lesson-source{flex:1 1 10rem}
+.lesson-count{width:5.5rem}
+.lesson-limit{margin:8px 0 0}
+.lesson-overview{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin-top:8px}
+.lesson-lecture{display:flex;gap:8px;min-height:44px;align-items:center;cursor:pointer}
+#lesson-total{font-weight:650;margin:6px 0}
+#lesson-results-groups p{margin:4px 0}
+.lesson-result-overview>span{display:block}
+.lesson-review-kind{margin-inline-end:.5em}
+@media(max-width:639px){.lesson-settings{grid-template-columns:minmax(0,1fr)}}
 #start{display:grid;grid-template-columns:20px minmax(0,1fr) 20px;gap:8px;align-items:center;text-align:center}
 #start svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .quota-input,#max-difficulty{width:4rem;max-width:100%}
@@ -386,7 +402,30 @@
                     <div class="setting-field settings-language" role="group" aria-labelledby="test-language-label"><span id="test-language-label" data-i18n="language">Язык</span><div id="test-language-options" class="language-options"></div></div>
                 </div>
                 <p id="settings-warning" class="notice" role="status" hidden></p></div>
-                <div class="settings-start actions"><button id="lecture-open" class="secondary" type="button" data-i18n="lectureOpen" hidden>Лекция</button><button id="start" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5H6v16h12V5h-2M9 3h6v4H9zM9 14l2 2 4-5"/></svg><span id="start-label" data-i18n="start">Начать практику</span></button></div>
+                <section id="lesson-setup" class="lesson-setup" aria-labelledby="lesson-heading" hidden>
+                    <h3 id="lesson-heading" tabindex="-1" data-i18n="lessonContents">Состав урока</h3>
+                    <div class="lesson-settings">
+                        <fieldset class="lesson-group">
+                            <legend data-i18n="lessonReview">Повторение</legend>
+                            <div class="lesson-fields">
+                                <label class="lesson-source"><span data-i18n="topic">Тема</span><select id="lesson-review-bank"></select></label>
+                                <label id="lesson-review-topic-field" class="lesson-source" hidden><span data-i18n="lessonSubtopic">Подтема</span><select id="lesson-review-topic"></select></label>
+                                <label id="lesson-review-count-field" hidden><span data-i18n="questionCount">Вопросов</span><input id="lesson-review-count" class="lesson-count" type="number" min="1" step="1" value="1" inputmode="numeric" aria-describedby="lesson-review-limit"></label>
+                            </div>
+                            <p id="lesson-review-limit" class="muted lesson-limit" hidden></p>
+                        </fieldset>
+                        <fieldset class="lesson-group">
+                            <legend data-i18n="lessonPuzzle">Сообразительность</legend>
+                            <label id="lesson-puzzle-count-field"><span data-i18n="questionCount">Вопросов</span><input id="lesson-puzzle-count" class="lesson-count" type="number" min="0" step="1" value="0" inputmode="numeric" aria-describedby="lesson-puzzle-limit"></label>
+                            <p id="lesson-puzzle-limit" class="muted lesson-limit" hidden></p>
+                        </fieldset>
+                    </div>
+                    <div class="lesson-overview">
+                        <label id="lesson-lecture-field" class="lesson-lecture" hidden><input id="lesson-lecture" type="checkbox"><span data-i18n="lessonLecture">Лекция перед заданиями</span></label>
+                        <p id="lesson-total" role="status" aria-atomic="true"></p>
+                    </div>
+                </section>
+                <div class="settings-start actions"><button id="lecture-open" class="secondary" type="button" data-i18n="lectureOpen" hidden>Лекция</button><button id="lesson-toggle" class="secondary" type="button" aria-expanded="false" aria-controls="lesson-setup" hidden>Собрать урок</button><button id="start" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5H6v16h12V5h-2M9 3h6v4H9zM9 14l2 2 4-5"/></svg><span id="start-label">Начать практику</span></button></div>
             </form><p id="adaptation-help" class="footnote" data-i18n="adaptationHelp"><span data-i18n="adaptationHelp">Старт с уровня 1. Каждый самостоятельный успех повышает цель; ошибка или «Не знаю» понижают. Подсказка до ответа сохраняет цель.</span></p>
         </section>
         <section id="lecture" hidden aria-labelledby="lecture-heading">
@@ -449,7 +488,7 @@
             <div id="answer-form">
                 <div id="question-grid" class="question-grid">
                     <article id="question-panel" class="panel question-panel" aria-labelledby="question-topic">
-                        <div class="question-meta"><h3 id="question-topic" class="card-heading"></h3></div>
+                        <div class="question-meta"><span id="lesson-question-kind" class="eyebrow" hidden></span><h3 id="question-topic" class="card-heading"></h3></div>
                         <div id="question-text" class="rich question-text" tabindex="0" role="region" aria-label="Условие вопроса" data-i18n-aria-label="questionRegion"></div>
                         <div class="level-slot"><span id="question-level" class="muted"></span></div>
                     </article>
@@ -461,6 +500,7 @@
                                 <button id="previous-card" type="button" class="secondary icon-button" aria-label="Предыдущая карточка" data-i18n-aria-label="previousCard" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
                                 <button id="next-card" type="button" class="secondary icon-button" aria-label="Следующая карточка" data-i18n-aria-label="nextCard" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
                                 <button id="unknown" type="button" class="secondary" data-i18n="unknown">Не знаю</button>
+                                <button id="lesson-skip" type="button" class="secondary" data-i18n="lessonSkip" hidden>Пропустить</button>
                                 <button id="hint" type="button" class="secondary" aria-haspopup="dialog" data-i18n="hint" disabled>Подсказка</button>
                                 <button id="theory" type="button" class="secondary" aria-haspopup="dialog" data-i18n="theory" disabled hidden>Теория</button>
                                 <button id="explain" type="button" class="secondary" aria-haspopup="dialog" data-i18n="explain" disabled hidden>Объясни</button>
@@ -471,7 +511,7 @@
                 </div>
             </div>
         </section>
-        <section id="results" hidden aria-labelledby="results-title"><h2 id="results-title" class="eyebrow" tabindex="-1"><span data-i18n="results">РЕЗУЛЬТАТЫ ЭТОГО ПРОХОЖДЕНИЯ</span></h2><p id="results-count"></p><div id="score" class="score-grid"></div><div class="results-grid"><section class="panel"><h3><span data-i18n="byTopic">По подтемам</span></h3><div id="topic-results"></div></section><section class="panel"><h3><span data-i18n="byDifficulty">По сложности вопросов</span></h3><div id="level-results"></div></section></div><section class="panel"><h3><span data-i18n="repeat">Что повторить</span></h3><ul id="recommendations"></ul></section><section class="panel"><h3><span data-i18n="review">Разбор ответов</span></h3><div id="review"></div></section><button id="back" type="button" class="secondary"><span data-i18n="back">К настройкам нового прохождения</span></button></section>
+        <section id="results" hidden aria-labelledby="results-title"><h2 id="results-title" class="eyebrow" tabindex="-1"><span data-i18n="results">РЕЗУЛЬТАТЫ ЭТОГО ПРОХОЖДЕНИЯ</span></h2><p id="results-count"></p><div id="score" class="score-grid"></div><section id="lesson-results" class="panel" aria-labelledby="lesson-results-heading" hidden><h3 id="lesson-results-heading" data-i18n="lessonExtras">Дополнительные задания</h3><div id="lesson-results-groups"></div></section><div class="results-grid"><section class="panel"><h3><span data-i18n="byTopic">По подтемам</span></h3><div id="topic-results"></div></section><section class="panel"><h3><span data-i18n="byDifficulty">По сложности вопросов</span></h3><div id="level-results"></div></section></div><section class="panel"><h3><span data-i18n="repeat">Что повторить</span></h3><ul id="recommendations"></ul></section><section class="panel"><h3><span data-i18n="review">Разбор ответов</span></h3><div id="review"></div></section><button id="back" type="button" class="secondary"><span data-i18n="back">К настройкам нового прохождения</span></button></section>
     </main><footer><div class="footer-identifiers"><span id="footer-test"></span><span class="identity-separator" aria-hidden="true"> · </span><span id="footer-card"></span><span id="footer-lecture"></span></div></footer>
     <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message"><div class="dialog-heading"><h2 id="confirm-title"><span data-i18n="finishTitle"></span></h2><button id="confirm-close" class="secondary icon-button" type="button" aria-label="Закрыть" data-i18n-aria-label="close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="dialog-body"><p id="confirm-message"></p><div class="actions"><button id="confirm-cancel" class="secondary" type="button" autofocus><span data-i18n="cancel">Отмена</span></button><button id="confirm-ok" type="button"><span data-i18n="confirm">Подтвердить</span></button></div></div></dialog>
     <dialog id="query-dialog" aria-labelledby="query-title" aria-describedby="query-description">
@@ -592,6 +632,28 @@ SOFTWARE.
         questionCount:['Questions','Питань','Вопросов'],
         difficultyMaximum:['Maximum','Максимум','Максимум'],
         maxDifficulty:['Maximum difficulty','Максимальна складність','Максимальная сложность'],
+        lessonBuild:['Build a lesson','Зібрати урок','Собрать урок'],
+        lessonCollapse:['Collapse lesson settings','Згорнути склад уроку','Свернуть состав урока'],
+        lessonStart:['Start lesson','Почати урок','Начать урок'],
+        lessonPractice:['Go to lesson exercises','Перейти до вправ уроку','Перейти к заданиям урока'],
+        lesson:['Lesson','Урок','Урок'],
+        lessonContents:['Lesson plan','Склад уроку','Состав урока'],
+        lessonReview:['Review','Повторення','Повторение'],
+        lessonPuzzle:['Brain teasers','Кмітливість','Сообразительность'],
+        lessonSubtopic:['Subtopic','Підтема','Подтема'],
+        lessonLecture:['Lecture before exercises','Лекція перед вправами','Лекция перед заданиями'],
+        lessonNoReview:['No review','Без повторення','Без повторения'],
+        lessonAllSubtopics:['All subtopics','Усі підтеми','Все подтемы'],
+        lessonUnavailable:['No matching questions at this level and language.','Немає відповідних завдань для цього рівня й мови.','Нет подходящих заданий для этого уровня и языка.'],
+        lessonAvailable:['Available at the selected difficulty: {0}.','Доступно за вибраної складності: {0}.','Доступно при выбранной сложности: {0}.'],
+        lessonCountError:['Enter a whole number from {0}.','Введіть ціле число від {0}.','Введите целое число от {0}.'],
+        lessonTotal:['{0} questions · Main topic: {1} · Review: {2} · Brain teasers: {3}','Завдань: {0} · Основна тема: {1} · Повторення: {2} · Кмітливість: {3}','Заданий: {0} · Основная тема: {1} · Повторение: {2} · Сообразительность: {3}'],
+        lessonSkip:['Skip','Пропустити','Пропустить'],
+        lessonExercisesDone:['Lesson progress: {0} of {1} questions completed.','Перебіг уроку: пройдено {0} з {1} завдань.','Пройдено заданий урока: {0} из {1}.'],
+        lessonMainResult:['Main topic · {0}','Основна тема · {0}','Основная тема · {0}'],
+        lessonExtras:['Extra questions','Додаткові завдання','Дополнительные задания'],
+        lessonExtraResult:['{0} · {1} · Planned: {2}','{0} · {1} · Заплановано: {2}','{0} · {1} · Запланировано: {2}'],
+        lessonSkipped:['Skipped: {0}','Пропущено: {0}','Пропущено: {0}'],
         quotaIncrease:['Increase question count','Збільшити кількість питань','Увеличить количество вопросов'],
         quotaDecrease:['Decrease question count','Зменшити кількість питань','Уменьшить количество вопросов'],
         order:['Subtopic order','Порядок підтем','Порядок подтем'],sequential:['Sequential','Послідовно','Последовательно'],random:['Random','Випадково','Случайно'],
@@ -1619,7 +1681,7 @@ SOFTWARE.
     root.FlashcardsTheoryRenderer=Object.freeze({renderArticle,renderContent});
 })(typeof globalThis!=='undefined'?globalThis:this);
 </script>
-    <script>/** Strict v6 import, adaptive sessions and isolated card review; no DOM, persistence or network. */
+    <script>/** Strict v6 import, adaptive practice and lessons, and isolated card review; no DOM, persistence or network. */
 (function (root) {
     'use strict';
     const messages = typeof module !== 'undefined' && module.exports ? require('./messages.js') : root.FlashcardsMessages;
@@ -1878,8 +1940,10 @@ SOFTWARE.
          */
         draw() {
             const remaining = this.pool.filter(card => !this.seen.has(card.id));
-            if (!remaining.length || this.records.length >= this.length) { this.done = true; this.current = null; return; }
-            const topic = this.topics.find(item => item.id === this.schedule[this.records.length]);
+            // A displayed puzzle can consume its position without contributing an answer record.
+            const position = this.seen.size;
+            if (!remaining.length || position >= this.length) { this.done = true; this.current = null; return; }
+            const topic = this.topics.find(item => item.id === this.schedule[position]);
             const target = this.states[topic.id].level;
             const candidates = remaining.filter(card => card.topicId === topic.id);
             const levels = [...new Set(candidates.map(card => card.level))].sort((a,b) => Math.abs(a-target)-Math.abs(b-target) || a-b);
@@ -1944,6 +2008,168 @@ SOFTWARE.
                 levels:[1,2,3,4,5].map(level=>({level,...statistics(this.records.filter(r=>r.card.level===level))}))};
         }
     }
+
+    /** A learning run composed of independent main, review and puzzle practice streams. */
+    class LessonSession {
+        #main;
+        #supplements;
+        #schedule;
+        #position = 0;
+        #completed = 0;
+        #done = false;
+
+        /** Create the run and show the first main question.
+         * @param {object} mainDeck - Validated deck; all decks remain read-only to the run.
+         * @param {object} settings - Session options with learning mode and unique selected topic IDs.
+         * @param {Array<object>} supplements - At most one entry per review/puzzle kind and distinct source names.
+         * Each entry has kind, validated deck, unique topicIds, positive total count within the shared difficulty limit and source label.
+         * @param {Function} random - Source returning values in [0,1); supplemental draws use a separate stream.
+         * @throws {Error} When the run settings or supplement selections are invalid.
+         */
+        constructor(mainDeck, settings, supplements = [], random = Math.random) {
+            if (settings?.mode !== 'learning' || !Array.isArray(settings.topicIds) ||
+                new Set(settings.topicIds).size !== settings.topicIds.length || !Array.isArray(supplements) ||
+                !Array.isArray(mainDeck?.topics) || !Array.isArray(mainDeck?.cards) ||
+                typeof random !== 'function') throw messages.error('error.core_43',[]);
+            const kinds = new Set();
+            const sources = new Set();
+            for (const supplement of supplements) {
+                const {kind, deck, topicIds, count, source} = supplement ?? {};
+                if (!['review','puzzle'].includes(kind) || kinds.has(kind) ||
+                    typeof source !== 'string' || !source.trim() || sources.has(source) ||
+                    !Array.isArray(deck?.topics) || !Array.isArray(deck?.cards) || !Array.isArray(topicIds) ||
+                    new Set(topicIds).size !== topicIds.length || !Number.isSafeInteger(count) || count < 1) {
+                    throw messages.error('error.core_43',[]);
+                }
+                kinds.add(kind);
+                sources.add(source);
+            }
+
+            // Seed a separate reproducible generator with the first main sample, preserving the main draw sequence.
+            let supplementSeed;
+            const mainRandom = () => {
+                const sample = random();
+                supplementSeed ??= Math.floor(sample * 2 ** 32);
+                return sample;
+            };
+            const supplementRandom = () => {
+                supplementSeed = (Math.imul(supplementSeed,1664525) + 1013904223) >>> 0;
+                return supplementSeed / 2 ** 32;
+            };
+            const main = new Session(mainDeck,settings,mainRandom);
+            this.#main = {kind:'main',deck:mainDeck,source:null,session:main};
+            this.#supplements = supplements.map(({kind,deck,topicIds,count,source}) => ({
+                kind,deck,source,skipped:0,
+                session:new Session(deck,{mode:main.mode,order:main.order,maxDifficulty:main.maxDifficulty,topicIds,length:count},supplementRandom)
+            }));
+            this.#schedule = this.#buildSchedule();
+            this.length = this.#schedule.length;
+            this.mode = main.mode;
+            this.records = [];
+            this.#labelCurrent();
+        }
+
+        /** Alternate available supplements and distribute them across gaps after main positions.
+         * @returns {Array<object>} Stream at each planned position; that stream draws its own cards.
+         */
+        #buildSchedule() {
+            const extraStreams = [];
+            const longest = Math.max(0,...this.#supplements.map(stream => stream.session.length));
+            for (let index = 0; index < longest; index++) {
+                for (const stream of this.#supplements) {
+                    if (index < stream.session.length) extraStreams.push(stream);
+                }
+            }
+            const mainLength = this.#main.session.length;
+            const schedule = [];
+            let extra = 0;
+            for (let main = 1; main <= mainLength; main++) {
+                schedule.push(this.#main);
+                while (extra < extraStreams.length &&
+                    Math.max(1,Math.round((extra + 1) * mainLength / (extraStreams.length + 1))) === main) {
+                    schedule.push(extraStreams[extra++]);
+                }
+            }
+            return schedule;
+        }
+
+        /** Attach lesson context to the displayed question while preserving its identity through feedback. */
+        #labelCurrent() {
+            const stream = this.#schedule[this.#position];
+            if (!stream) return;
+            const {kind,deck,source,session} = stream;
+            Object.assign(session.current,{kind,deck,source,skipped:false});
+        }
+
+        /** @returns {object|null} Current Session question with kind, deck, source and skip status. */
+        get current() { return this.done ? null : this.#schedule[this.#position].session.current; }
+
+        /** @returns {boolean} Whether the run has ended. */
+        get done() { return this.#done; }
+
+        /** @returns {number} Zero-based displayed position; length after ordinary completion. */
+        get position() { return this.#position; }
+
+        /** @returns {number} Number of answered or explicitly skipped positions. */
+        get completed() { return this.#completed; }
+
+        /** @returns {boolean} Whether the current unanswered question is assisted. */
+        markHintUsed() {
+            return !this.done && this.#schedule[this.#position].session.markHintUsed();
+        }
+
+        /** Commit one answer to the current stream and record it in lesson order.
+         * @param {string|null} choice - Option ID, or null for “don't know”.
+         * @returns {object} Session answer record with kind, deck, source and zero-based lesson position.
+         * @throws {Error} When no answer is available or the choice is invalid.
+         */
+        answer(choice) {
+            if (this.done) throw messages.error('error.core_44',[]);
+            const {kind,deck,source,session} = this.#schedule[this.#position];
+            const record = {...session.answer(choice),kind,deck,source,position:this.#position};
+            this.records.push(record);
+            this.#completed++;
+            return record;
+        }
+
+        /** Keep a skipped puzzle displayed for feedback until next(); no answer or adaptation is recorded.
+         * @returns {boolean} Whether an unanswered puzzle was skipped.
+         */
+        skipPuzzle() {
+            const current = this.current;
+            if (current?.kind !== 'puzzle' || current.answered) return false;
+            current.answered = true;
+            current.skipped = true;
+            this.#schedule[this.#position].skipped++;
+            this.#completed++;
+            return true;
+        }
+
+        /** Advance after an answer or explicit puzzle skip.
+         * @throws {Error} If the current question is still awaiting an answer.
+         */
+        next() {
+            if (this.done) return;
+            this.#schedule[this.#position].session.next();
+            this.#position++;
+            this.#done = this.#position === this.length;
+            this.#labelCurrent();
+        }
+
+        /** End the run, preserving completed answers and explicit skips. */
+        finish() {
+            this.#done = true;
+            this.#main.session.finish();
+            for (const {session} of this.#supplements) session.finish();
+        }
+
+        /** @returns {object} Main-only Session stats plus separate supplement stats and skip counts. */
+        summary() {
+            const supplements = this.#supplements.map(({kind,session,skipped}) => ({kind,...session.summary(),skipped}));
+            return {...this.#main.session.summary(),supplements};
+        }
+    }
+
     /** Read-only traversal, deliberately without answer, adaptation, score or result APIs. */
     class CardReview {
         /** Include all selected topics in bank order, then stable ascending difficulty.
@@ -1972,7 +2198,7 @@ SOFTWARE.
         /** End review without creating test results. */
         finish() { this.done = true; }
     }
-    const api = Object.freeze({parseDocument,shuffle,Session,CardReview});
+    const api = Object.freeze({parseDocument,shuffle,Session,LessonSession,CardReview});
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.FlashcardsCore = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -3138,7 +3364,7 @@ SOFTWARE.
     <script>/** Page controller: transactional file import, accessible controls and disposable in-memory sessions. */
 (function () {
     'use strict';
-    const {parseDocument,Session,CardReview} = globalThis.FlashcardsCore;
+    const {parseDocument,Session,LessonSession,CardReview} = globalThis.FlashcardsCore;
     const {renderContent} = globalThis.FlashcardsTheoryRenderer;
     const {renderDiagram} = globalThis.FlashcardsVectorRenderer;
     const $ = id => document.getElementById(id);
@@ -3159,6 +3385,9 @@ SOFTWARE.
     const debug = enabled.has('debug'), check = enabled.has('check');
     const testFilename = new RegExp('^(.+)-(' + messages.contentLanguages.join('|') + ')\\.(?:md|markdown)$', 'i');
     const catalog = globalThis.FlashcardsCatalog;
+    const puzzleBankId = 'ingenuity';
+    const lessonDecks = new WeakMap();
+    let lessonPlan = [], lessonReviewSource = null;
     const lectureTopics = new Map(catalog.map(item => [item, new Set(
         Object.values(globalThis.FlashcardsLectures?.[item.id] ?? {}).flatMap(lecture => lecture.chapters.map(chapter => chapter.id))
     ).size]));
@@ -3228,7 +3457,7 @@ SOFTWARE.
         const lecture=activeScreen==='lecture' ? lectureReturn : null;
         const source=lecture
             ? m(lecture.test ? 'source' : 'lectureSource',[lecture.source])
-            : sourceName ? m('source',[sourceName]) : '';
+            : sourceName ? m('source',[card && session.current?.source || sourceName]) : '';
         const position=lecture ? lecturePosition : null;
         write($('footer-test'),source);
         write($('footer-card'),card ? m('cardId',[card.id]) : '');
@@ -3578,7 +3807,12 @@ SOFTWARE.
             const title=element('span',topic.title);title.lang=messages.htmlLanguage(testLanguage);
             label.append(input,title,element('small',m('pieces',[topic.count]))); $('topics').append(label);
         }
-        if(!preserve) {$('length').value=5;$('max-difficulty').value='5';$('order').value='sequential';}
+        if(!preserve) {
+            $('length').value=5; $('max-difficulty').value='5'; $('order').value='sequential';
+            $('lesson-setup').hidden=true; $('lesson-lecture').checked=false;
+            $('lesson-review-bank').value=''; $('lesson-review-topic').value='';
+            $('lesson-review-count').value='1'; $('lesson-puzzle-count').value='0';
+        }
         if(!preserve)renderTestLanguages();
         updateSettings(); if(!preserve)show('setup','deck-title');else renderIdentity();
     }
@@ -3696,7 +3930,7 @@ SOFTWARE.
         const test=settings || lecture===pairedImportedLecture();
         lectureReturn={screen:lectureHostScreen(),focus,settings,test,source:test ? sourceName : importedLectureName};
         lecturePlayer.open(lecture,options);
-        for(const attribute of ['title','aria-label']) write($('lecture-practice'),m(check?'cardReview':'start'),attribute);
+        for(const attribute of ['title','aria-label']) write($('lecture-practice'),m(check?'cardReview':$('lesson-setup').hidden?'start':'lessonPractice'),attribute);
         if(lecture===globalThis.FlashcardsStandaloneLecture) $('lecture-preview-label').hidden=true;
         show('lecture','lecture-heading');
         $('lecture').scrollIntoView({block:'start'});
@@ -3706,6 +3940,86 @@ SOFTWARE.
     function leaveLecture() {
         if(!lectureReturn) return;
         show(lectureReturn.screen,lectureReturn.focus);
+        if(activeScreen==='setup') updateSettings();
+    }
+
+    /** Update source choices without replacing the select or disturbing an unchanged choice.
+     * @param {HTMLSelectElement} control - Owned source control.
+     * @param {Array<object>} choices - Stable IDs and display names.
+     * @param {string} placeholder - Message for the empty/default choice.
+     */
+    function lessonChoices(control,choices,placeholder) {
+        const options=[...control.options];
+        if(options.length===choices.length+1 && choices.every((choice,index)=>options[index+1].value===choice.id && options[index+1].textContent===choice.title)) return;
+        const previous=control.value;
+        const empty=element('option',m(placeholder)); empty.value='';
+        control.replaceChildren(empty,...choices.map(choice=>{
+            const option=element('option',choice.title); option.value=choice.id;
+            return option;
+        }));
+        if(choices.some(choice=>choice.id===previous)) control.value=previous;
+    }
+
+    /** Read the current composition from matching catalog variants and count eligible cards.
+     * @param {number} mainCount - Final number of main questions after its existing caps.
+     * @param {number} maxDifficulty - Upper difficulty bound for every lesson source.
+     * @param {object|null} lecture - Selected chapters, if available.
+     * @returns {boolean} Whether composition fields permit starting the lesson.
+     */
+    function updateLesson(mainCount,maxDifficulty,lecture) {
+        const builder=$('lesson-setup'),toggle=$('lesson-toggle');
+        toggle.hidden=check;
+        toggle.setAttribute('aria-expanded',String(!builder.hidden));
+        write(toggle,m(builder.hidden?'lessonBuild':'lessonCollapse'));
+        lessonPlan=[];
+        if(builder.hidden || check) return true;
+
+        const ownId=testGroup?.id || testFilename.exec(sourceName)?.[1]?.toLowerCase();
+        const peers=catalog.filter(item=>item.id!==ownId && item.metadata.education_level===deck.metadata.education_level && item.variants[testLanguage]);
+        const reviewBanks=peers.filter(item=>item.id!==puzzleBankId);
+        const reviewBank=$('lesson-review-bank'),reviewTopic=$('lesson-review-topic');
+        lessonChoices(reviewBank,reviewBanks.map(item=>({id:item.id,title:item.variants[testLanguage].metadata.title})),reviewBanks.length?'lessonNoReview':'lessonUnavailable');
+        reviewBank.disabled=!reviewBanks.length;
+        const reviewVariant=reviewBanks.find(item=>item.id===reviewBank.value)?.variants[testLanguage] || null;
+        if(reviewVariant!==lessonReviewSource) {
+            reviewTopic.value='';
+            lessonReviewSource=reviewVariant;
+        }
+        const puzzleVariant=peers.find(item=>item.id===puzzleBankId)?.variants[testLanguage];
+        let valid=true;
+        const counts={review:0,puzzle:0};
+        for(const [kind,variant,min] of [['review',reviewVariant,1],['puzzle',puzzleVariant,0]]) {
+            const input=$(`lesson-${kind}-count`), limit=$(`lesson-${kind}-limit`);
+            $(`lesson-${kind}-count-field`).hidden=!variant;
+            input.disabled=!variant;
+            input.removeAttribute('aria-invalid');
+            limit.hidden=true;
+            if(kind==='review') $('lesson-review-topic-field').hidden=!variant;
+            if(!variant) {
+                if(kind==='puzzle') {write(limit,m('lessonUnavailable'));limit.hidden=false;}
+                continue;
+            }
+            if(!lessonDecks.has(variant)) lessonDecks.set(variant,parseDocument(variant.source));
+            const extraDeck=lessonDecks.get(variant);
+            if(kind==='review') lessonChoices(reviewTopic,extraDeck.topics,'lessonAllSubtopics');
+            const selected=kind==='review' && reviewTopic.value;
+            const topicIds=selected ? [selected] : extraDeck.topics.map(topic=>topic.id);
+            const available=extraDeck.cards.filter(card=>topicIds.includes(card.topicId) && card.level<=maxDifficulty).length;
+            const requested=input.valueAsNumber;
+            const validCount=Number.isSafeInteger(requested) && requested>=min;
+            if(!validCount || requested>available) {
+                if(!validCount) {valid=false;input.setAttribute('aria-invalid','true');}
+                write(limit,m(validCount?'lessonAvailable':'lessonCountError',[validCount?available:min]));
+                limit.hidden=false;
+            }
+            const count=validCount ? Math.min(requested,available) : 0;
+            counts[kind]=count;
+            if(count) lessonPlan.push({kind,deck:extraDeck,topicIds,count,source:variant.filename});
+        }
+        $('lesson-lecture-field').hidden=!lecture;
+        $('lesson-lecture').disabled=!lecture;
+        write($('lesson-total'),m('lessonTotal',[mainCount+counts.review+counts.puzzle,mainCount,counts.review,counts.puzzle]));
+        return valid;
     }
 
     /** Recompute availability and actionable validation after any settings edit. */
@@ -3729,7 +4043,9 @@ SOFTWARE.
             const count=available.get(topic.id);
             return sum+(check ? count : Math.min(length,count));
         },0) : 0;
-        const valid=total>0;
+        const lecture=settingsLectureSelection(selected);
+        const lesson=!check && !$('lesson-setup').hidden;
+        const valid=updateLesson(total,maxDifficulty,lecture) && total>0;
         write($('length-hint'),m('quotaHelp',[total]));
         write($('length'),m('quotaHelp',[total]),'title');
         $('review-help').hidden=!check;
@@ -3739,10 +4055,10 @@ SOFTWARE.
         $('practice-order').hidden=check;
         $('quota-down').disabled=length<=1;
         $('adaptation-help').hidden=check;
-        write($('start-label'),m(check?'cardReview':'start'));
+        write($('start-label'),m(check?'cardReview':lesson?(activeScreen==='lecture'?'lessonPractice':'lessonStart'):'start'));
         $('start').disabled = !valid;
         if(activeScreen==='lecture' && lectureReturn.settings) $('lecture-practice').disabled=!valid;
-        $('lecture-open').hidden=!settingsLectureSelection(selected);
+        $('lecture-open').hidden=lesson || !lecture;
         renderImportedLectureAction();
         let warning='';
         if (!ids.length) warning=m('selectTopic');
@@ -3762,18 +4078,24 @@ SOFTWARE.
 
     /** Render one question, with answer hints only under the explicit debug policy. */
     function renderQuestion() {
-        const {card,options}=session.current;
+        const {card,options,kind,deck:cardDeck=deck}=session.current;
         const reviewing=session.mode==='review';
-        const position=reviewing?session.index:session.records.length;
+        const lesson=session instanceof LessonSession;
+        const position=reviewing?session.index:lesson?session.position:session.records.length;
+        const extra=kind==='review' || kind==='puzzle';
         write($('theory-title'),m('theory')); $('theory-body').classList.remove('theory-article');
         for(const id of ['hint-body','theory-body','explanation-body']) $(id).replaceChildren();
         $('answer-scroll').scrollTop=0; $('question-text').scrollTop=0;
-        write($('test-mode'),m(reviewing?'cardReview':'learning'));
+        write($('test-mode'),m(reviewing?'cardReview':lesson?'lesson':'learning'));
+        const {subject,topic,education_level}=cardDeck.metadata;
+        write($('practice-test-meta'),m('testMetadata',[subject,topic,education_level]));
         write($('finish'),m(reviewing?'exitReview':'finish'));
         write($('position'),m(reviewing?'reviewPosition':'position',[position+1,session.length]));
         $('progress').max=session.length; $('progress').value=reviewing?position+1:position;
         write($('progress'),m(reviewing?'reviewProgress':'answeredProgress'),'aria-label');
-        write($('question-topic'),deck.topics.find(topic=>topic.id===card.topicId).title);
+        $('lesson-question-kind').hidden=!extra;
+        if(extra) write($('lesson-question-kind'),m(lessonKind(kind)));
+        write($('question-topic'),cardDeck.topics.find(topic=>topic.id===card.topicId).title);
         $('question-topic').lang=messages.htmlLanguage(testLanguage);
         write($('question-level'),card.level+'/5');
         write($('question-heading'),m('questionNumber',[position+1]));
@@ -3788,7 +4110,8 @@ SOFTWARE.
             label.append(input,marker,content); $('options').append(label);
         }
         $('next-question').hidden=true; $('next-question').disabled=true;
-        $('unknown').disabled=false; $('unknown').hidden=reviewing;
+        $('unknown').disabled=false; $('unknown').hidden=reviewing || kind==='puzzle';
+        $('lesson-skip').hidden=kind!=='puzzle';
         $('hint').disabled=!card.hint; write($('hint'),'','title');
         for(const id of ['theory','explain']) {$(id).hidden=!reviewing; $(id).disabled=!reviewing; write($(id),'','title');}
         write($('answer-status'),'');
@@ -3814,8 +4137,9 @@ SOFTWARE.
 
     /** Open separately authored theory after an attempt or from results; Session stays unchanged.
      * @param {object} card - Answered/reviewed card with a nonempty theory.
+     * @param {object} cardDeck - Source deck holding this card's local theory library.
      */
-    function theory(card) {
+    function theory(card,cardDeck=session?.current?.deck || deck) {
         if(!hasTheory(card)) {
             if(session?.mode==='review') {write($('theory-title'),m('theory'));write($('theory-body'),m('noTheory'));openModal('theory-dialog',$('theory-close'));}
             return;
@@ -3825,7 +4149,7 @@ SOFTWARE.
         if (!card.theoryRefs?.length) {
             write(title,m('theory'));renderPart(body,card,'theory',card.theory);
         } else {
-            const articles=card.theoryRefs.map(id=>deck.theoryLibrary.find(article=>article.id===id));
+            const articles=card.theoryRefs.map(id=>cardDeck.theoryLibrary.find(article=>article.id===id));
             /** Display the author's ordered list without touching Session. */
             function list() {
                 write(title,m('theory'));body.replaceChildren();body.classList.remove('theory-article');
@@ -3883,18 +4207,25 @@ SOFTWARE.
     function submit(choice) {
         if(!session || session.done || session.mode==='review' || session.current.answered) return;
         const record=session.answer(choice);
-        $('answers').disabled=true; $('unknown').disabled=true;
-        for(const id of ['theory','explain','next-question']) $(id).hidden=false;
-        $('next-question').disabled=false; $('explain').disabled=false;
-        $('theory').disabled=!hasTheory(record.card);
-        write($('theory'),hasTheory(record.card) ? '' : m('noTheory'),'title');
+        showAnswerActions(record.card);
         if(record.outcome==='correct') {
             $('hint').disabled=true;
             write($('hint'),m('correctHint'),'title');
         }
-        $('progress').value=session.records.length;
         showAnswerFeedback(record);
         if(record.outcome!=='unknown') void playAnswerSound(record.outcome);
+    }
+
+    /** Expose feedback actions for a committed answer or a skipped optional puzzle.
+     * @param {object} card - Current card whose answer phase has ended.
+     */
+    function showAnswerActions(card) {
+        $('answers').disabled=true; $('unknown').disabled=true; $('lesson-skip').hidden=true;
+        for(const id of ['theory','explain','next-question']) $(id).hidden=false;
+        $('next-question').disabled=false; $('explain').disabled=false;
+        $('theory').disabled=!hasTheory(card);
+        write($('theory'),hasTheory(card) ? '' : m('noTheory'),'title');
+        $('progress').value=session.completed ?? session.records.length;
     }
 
     /** Move focus between unanswered options without activating their native radio selection.
@@ -3933,15 +4264,30 @@ SOFTWARE.
         return box;
     }
 
+    const lessonKind=kind=>kind==='review'?'lessonReview':'lessonPuzzle';
+
     /** Build end-of-session analysis entirely from committed records; untested topics remain visible. */
     function renderResults() {
         const summary = session.summary();
+        const lesson=session instanceof LessonSession;
         const resultTitle=element('span',deck.title);resultTitle.lang=messages.htmlLanguage(testLanguage);
-        $('results-count').replaceChildren(resultTitle,element('span',m('resultSummary',[m('resultCount',['',summary.total,summary.planned,m(summary.total<summary.planned?'finishedEarly':'finished')]),m('independenceCount',[summary.independent.total,summary.independent.correct,summary.independent.wrong,summary.independent.unknown,summary.assisted.total,summary.assisted.correct,summary.assisted.wrong,summary.assisted.unknown])])));
+        const mainProgress=m('resultCount',['',summary.total,summary.planned,m(summary.total<summary.planned?'finishedEarly':'finished')]);
+        const independence=m('independenceCount',[summary.independent.total,summary.independent.correct,summary.independent.wrong,summary.independent.unknown,summary.assisted.total,summary.assisted.correct,summary.assisted.wrong,summary.assisted.unknown]);
+        $('results-count').replaceChildren(resultTitle);
+        $('results-count').className=lesson?'lesson-result-overview':'';
+        if(lesson) $('results-count').append(element('span',m('lessonExercisesDone',[session.completed,session.length])),element('span',m('lessonMainResult',[summary.total ? m('metric',[summary.correct,summary.total]) : m('untested')])));
+        $('results-count').append(element('span',lesson?independence:m('resultSummary',[mainProgress,independence])));
         $('score').replaceChildren();
         const average=element('div','','score-item');average.append(element('strong',m('scoreNumber',[summary.averageScore])),element('span',m('averageScore')));$('score').append(average);
         for (const [value,label] of [[summary.correct,m('correct')],[summary.wrong,m('errors')],[summary.unknown,m('unknown')]]) {
             const card = element('div','','score-item'); card.append(element('strong',m('number',[value])),element('span',label)); $('score').append(card);
+        }
+        $('lesson-results').hidden=!summary.supplements?.length;
+        $('lesson-results-groups').replaceChildren();
+        for(const item of summary.supplements || []) {
+            const result=item.total ? m('metric',[item.correct,item.total]) : m('untested');
+            $('lesson-results-groups').append(element('p',m('lessonExtraResult',[m(lessonKind(item.kind)),result,item.planned])));
+            if(item.skipped) $('lesson-results-groups').append(element('p',m('lessonSkipped',[item.skipped]),'muted'));
         }
         $('topic-results').replaceChildren(...summary.topics.map(metric));
         $('level-results').replaceChildren(...summary.levels.filter(item=>item.total>0).map(item=>metric({...item,title:String(item.level)})));
@@ -3956,9 +4302,12 @@ SOFTWARE.
         if (!session.records.length) $('review').append(element('p',m('noAnswers')));
         session.records.forEach((record,index)=>{
             const details = element('details','','review-item');
-            const topic = deck.topics.find(item=>item.id===record.card.topicId);
+            const cardDeck=record.deck || deck;
+            const topic = cardDeck.topics.find(item=>item.id===record.card.topicId);
             const heading=element('summary'),topicTitle=element('span',topic.title);topicTitle.lang=messages.htmlLanguage(testLanguage);
-            heading.append(element('span',m('reviewNumber',[index+1])),topicTitle,element('span',m('reviewTail',[record.card.level,outcomes[record.outcome],m(record.independent?'independent':'assisted')])));details.append(heading);
+            heading.append(element('span',m('reviewNumber',[(record.position ?? index)+1])));
+            if(record.kind && record.kind!=='main') heading.append(element('span',m(lessonKind(record.kind)),'eyebrow lesson-review-kind'));
+            heading.append(topicTitle,element('span',m('reviewTail',[record.card.level,outcomes[record.outcome],m(record.independent?'independent':'assisted')])));details.append(heading);
             const question = element('div','','rich question-text'); renderPart(question,record.card,'question',record.card.question); details.append(question);
             const selected = element('p','','rich');
             if (record.choice === null) write(selected,m('yourUnknown'));
@@ -3972,7 +4321,7 @@ SOFTWARE.
             const theoryButton=element('button',m('theory'),'secondary'); theoryButton.type='button'; theoryButton.setAttribute('aria-haspopup','dialog');
             theoryButton.disabled=!hasTheory(record.card);
             write(theoryButton,hasTheory(record.card) ? '' : m('noTheory'),'title');
-            theoryButton.addEventListener('click',()=>theory(record.card));
+            theoryButton.addEventListener('click',()=>theory(record.card,cardDeck));
             const actions=element('div','','actions'); actions.append(hintButton,theoryButton,button); details.append(actions);
             if(!record.card.hint) details.append(element('p',m('noHint'),'muted'));
             $('review').append(details);
@@ -4051,12 +4400,27 @@ SOFTWARE.
         const selection=settingsLectureSelection(deck.topics.filter(topic=>ids.includes(topic.id)));
         if(selection) showLecture(selection,{preview:false,canPractice:!$('start').disabled},'lecture-open');
     });
+    $('lesson-toggle').addEventListener('click',()=>{
+        const builder=$('lesson-setup');
+        builder.hidden=!builder.hidden;
+        if(builder.hidden && activeScreen==='lecture') show('setup','lesson-toggle');
+        updateSettings();
+        if(!builder.hidden) $('lesson-heading').focus();
+    });
     for(const [id,step] of [['quota-up','stepUp'],['quota-down','stepDown']]) $(id).addEventListener('click',()=>{
         $('length')[step](); updateSettings();
     });
     $('settings').addEventListener('submit',event=>{
         event.preventDefault(); updateSettings(); if($('start').disabled) return;
-        session=check ? new CardReview(deck,selectedTopics()) : new Session(deck,{topicIds:selectedTopics(),perTopic:$('length').valueAsNumber,maxDifficulty:Number($('max-difficulty').value),order:$('order').value,mode:'learning'});
+        const settings={topicIds:selectedTopics(),perTopic:$('length').valueAsNumber,maxDifficulty:Number($('max-difficulty').value),order:$('order').value,mode:'learning'};
+        const lesson=!$('lesson-setup').hidden;
+        if(lesson && activeScreen!=='lecture' && !$('lesson-lecture').disabled && $('lesson-lecture').checked) {
+            const lecture=settingsLectureSelection(deck.topics.filter(topic=>settings.topicIds.includes(topic.id)));
+            showLecture(lecture,{preview:false,canPractice:true},'start');
+            updateSettings();
+            return;
+        }
+        session=check ? new CardReview(deck,settings.topicIds) : lesson ? new LessonSession(deck,settings,lessonPlan) : new Session(deck,settings);
         renderQuestion();
         $('test').scrollIntoView({block:'start'});
     });
@@ -4070,9 +4434,16 @@ SOFTWARE.
         session.next(); if(session.done) renderResults(); else renderQuestion();
     });
     $('unknown').addEventListener('click',()=>submit(null));
+    $('lesson-skip').addEventListener('click',()=>{
+        if(!(session instanceof LessonSession) || session.current?.kind!=='puzzle' || session.current.answered) return;
+        session.skipPuzzle();
+        showAnswerActions(session.current.card);
+        $('hint').disabled=true;
+        $('explain').focus();
+    });
     for(const [id,direction]of [['previous-card',-1],['next-card',1]])$(id).addEventListener('click',()=>{if(session?.mode==='review' && session.move(direction))renderQuestion();});
     $('hint').addEventListener('click',()=>{if(session && !session.done && (session.mode==='review' || session.mode==='learning' && (!session.current.answered || session.records.at(-1)?.outcome!=='correct'))) hint(session.current.card);});
-    $('explain').addEventListener('click',()=>{if(session?.mode==='review')explain({card:session.current.card});else if(session?.current?.answered && session.mode==='learning') explain(session.records.at(-1));});
+    $('explain').addEventListener('click',()=>{if(session?.mode==='review' || session?.current?.skipped)explain({card:session.current.card});else if(session?.current?.answered && session.mode==='learning') explain(session.records.at(-1));});
     $('theory').addEventListener('click',()=>{if(session?.mode==='review' || session?.current?.answered && session.mode==='learning') theory(session.current.card);});
     $('finish').addEventListener('click',async()=>{
         const active=session;
@@ -4080,7 +4451,11 @@ SOFTWARE.
         const accepted=await confirmAction(m('finishTitle'),m('finishMessage'));
         if(accepted && session===active && session && !session.done) {session.finish(); renderResults();}
     });
-    $('back').addEventListener('click',()=>{session=null; setup();});
+    $('back').addEventListener('click',()=>{
+        const lesson=session instanceof LessonSession;
+        session=null; setup(lesson);
+        if(lesson) {show('setup','lesson-heading');updateSettings();}
+    });
     window.addEventListener('beforeunload',event=>{if(session && !session.done && session.mode!=='review') {event.preventDefault(); event.returnValue='';}});
     window.addEventListener('pagehide',()=>{
         leaveLecture();
