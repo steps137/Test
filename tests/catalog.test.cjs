@@ -50,7 +50,7 @@ test('the catalog embeds twelve v6 tests with their expected subjects and sizes'
    assert.deepEqual(deck.topics.map(topic=>topic.count),[28,25,44,29]);
    assert.deepEqual([1,2,3,4,5].map(level=>deck.cards.filter(card=>card.level===level).length),[26,44,35,13,8]);
   }
-   else assert.equal(deck.cards.length,[36,null,54,48,66,66,75,86,111,62,60,60,6,6][i]);
+   else assert.equal(deck.cards.length,[36,null,54,48,66,66,75,86,111,62,60,60,120,120][i]);
   if(i===2) {
    assert.deepEqual(deck.topics.map(topic=>[topic.id,topic.count]),[
     ['quantum-math',13],['quantum-states',14],['quantum-measurements',13],['quantum-dynamics',14]
@@ -98,6 +98,14 @@ test('the catalog embeds twelve v6 tests with their expected subjects and sizes'
    assert.equal(deck.theoryLibrary.length,20);
    for(const topic of deck.topics) {
     assert.deepEqual([1,2,3,4,5].map(level=>deck.cards.filter(card=>card.topicId===topic.id && card.level===level).length),[3,3,3,3,3]);
+   }
+  }
+  if(file.startsWith('app/tests/ingenuity-')) {
+   assert.deepEqual(deck.topics.map(topic=>topic.id),[
+    'ingenuity','number-reasoning','pattern-reasoning','spatial-reasoning','counting-choices','groups-guarantees'
+   ]);
+   for(const topic of deck.topics) {
+    assert.deepEqual([1,2,3,4,5].map(level=>deck.cards.filter(card=>card.topicId===topic.id && card.level===level).length),[4,4,4,4,4]);
    }
   }
   assert.ok(deck.cards.every(card=>card.skill?.id && card.skill.statement && card.theory===null && card.theoryRefs.length && Array.isArray(card.illustrations)));
